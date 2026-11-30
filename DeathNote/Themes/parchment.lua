@@ -91,6 +91,6 @@ ns.Theme.Register("parchment", {
              langs = "deDE enUS frFR esES itIT ptBR ruRU koKR zhCN zhTW svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR ukUA trTR" },
     tab  = { file = "Fonts\\Amarante\\Amarante-Regular.ttf",
              langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
-             size = { [11] = 13, [10] = 11 } },   -- small letters: one step of Look.SIZE up
+             size = { [11] = 13 } },   -- small letters: one step of Look.SIZE up (five tabs keep 10 to fit)
   },
 })
