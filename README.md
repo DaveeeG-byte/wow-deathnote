@@ -18,7 +18,8 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
 ## Folders
 - `DeathNote/` the addon (copy it as is to `_forever_/Interface/AddOns/DeathNote/`)
 - `DeathNote/Media/` textures (TGA); `DeathNote/Media/Sounds/` alarm sounds (Ogg Vorbis, mono): `feder`, `glocke`,
-  `gong`, `herzschlag`, `sirene`, each in 5 levels `_1` to `_5` (soft to loud)
+  `gong`, `herzschlag`, `sirene`, each in 5 levels `_1` to `_5` (soft to loud); `DeathNote/Media/Fonts/` the fonts of
+  the band with their licences (1.8.0, see Embedded libraries)
 - `tests/` logic tests (`bash tests/run.sh`), `tests/ui/` UI tests (`bash tests/ui/run.sh`), both run with luajit;
   `tests/fixtures/` holds real SavedVariables from 1.0.1 as a migration case, and `addon-1.1.0/` and `addon-1.2.0/` as
   old clients for the mixed-version tests
@@ -449,13 +450,24 @@ are never touched.
 ## Covers (themes, 1.3.0)
 Four covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
 (`harbor`), The Workshop (`trade`) and, since 1.8.0, The Old Parchment (`parchment`: an old book of aged parchment,
-sepia ink, dark warm leather, a wax seal; it has no words of its own and speaks those of The Black Book). A cover sets colours, textures, stamps, fonts per role (only the client's
-fonts) and its show words: book title, tabs, page heads, stamps, alarm titles, the currency of the book's bounty, the
-welcome and the empty pages, and the top title (PUBLIC ENEMY No. 1, HIGHEST BOUNTY, BEST CUSTOMER). Buttons, menus
-and switches keep their names in every cover. Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
-first-start window; stored as `ui.theme` (an id), active after `/reload`. A new cover comes with new files: after
-such an update restart the game once (a `/reload` loads no new files), then `/reload` is enough (1.8.0; not measured in
-the game). An unknown or missing id falls back to The
+sepia ink, dark warm leather, a wax seal; it has no words of its own and speaks those of The Black Book). A cover sets colours, textures, stamps, fonts per role (the client's
+fonts; since 1.8.0 also a font of its own for the band, see below) and its show words: book title, tabs, page heads,
+stamps, alarm titles, the currency of the book's bounty, the welcome and the empty pages, and the top title (PUBLIC
+ENEMY No. 1, HIGHEST BOUNTY, BEST CUSTOMER). Buttons, menus and switches keep their names in every cover.
+
+The band (1.8.0): the strip at the top with the book title, the tabs, "?", the cog and the cross looks different in
+every cover. The Black Book keeps its band and the client's fonts unchanged. Privateer's Ledger writes its title in
+Pirata One and its tabs in Mate SC on riveted plates (the open tab polished brass) above a brass rail; The Workshop
+writes title and tabs in Special Elite on index tabs (the open tab a light card) above the cards' red line; The Old
+Parchment writes its title in Metamorphous and its tabs in Amarante on leather flaps (the open tab a flap of
+parchment) above a stitched strip. The cover's own font is used only for these fixed words, never for player names or
+running text, and only in the languages whose words it covers completely; elsewhere (Russian, Ukrainian, Korean,
+Chinese for the tabs and for the localised titles) the band keeps the client's fonts. The fonts ship unchanged in
+`DeathNote/Media/Fonts/<name>/` with their licence; a client that has not loaded them yet (an update without a restart)
+writes the band in its own fonts until the next start (not measured in the game). Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
+first-start window; stored as `ui.theme` (an id), active after `/reload`. A new cover comes with new files, and 1.8.0
+also with new fonts: after such an update restart the game once (a `/reload` loads no new files), then `/reload` is
+enough (1.8.0; not measured in the game). An unknown or missing id falls back to The
 Black Book without a word. Nothing of a cover is stored except its id.
 
 How a cover is built:
@@ -464,8 +476,15 @@ How a cover is built:
    name), `color` (roles in `Theme.COLORS`, `{ r, g, b [, a] }` or `"#rrggbb[aa]"`), `tex` (`Theme.TEXTURES`, a file
    in `Media/` or a client path), `tint` (a colour laid over a texture), `stamp = { blank = ..., baked = ... }`
    (`Theme.STAMPS`: frames without text, optional pictures with burnt-in text), `fallback` (colours when a texture
-   file is missing), `font` (role → `title`, `hand`, `body` or `type`), `tone` (opacity of ink per role), `words`
-   (id of the words file). Anything left out comes from `notebook`; `Themes/trade.lua` is a short example.
+   file is missing), `font` (role → `title`, `hand`, `body` or `type`; 1.8.0 the roles `band` for the book title and
+   `tab` for the tabs), `tone` (opacity of ink per role), `words` (id of the words file). 1.8.0: `face` (an own font
+   per role of `Theme.FACES`, `band` and `tab`: `{ file = "Fonts\\<folder>\\<file>.ttf", langs = "<codes>",
+   size = { [11] = 13 } }`; `langs` lists exactly the languages whose words of that role the font covers, checked by
+   `tests/ui/band180_schrift.lua`, `size` optionally maps a size of the role onto another of `Look.SIZE`) and `band`
+   (`Theme.BAND`: pictures for an inactive and the open tab, 64 x 32 for a tab 24 high, drawn with their ends kept and
+   the middle stretched; a rail under the band; `cap`, `inset`, `railH`, `mark`); the colour roles `tabOn` and
+   `tabOnAccent` are the text and the red number of the open tab. Anything left out comes from `notebook`;
+   `Themes/trade.lua` is a short example.
 2. Words: `DeathNote/Locales/Themes/<id>.lua`, one `Locale.RegisterWords("<id>", "<code>", function(T) ... end)` per
    language, only keys of `Locale.THEME_KEYS` (see `TRANSLATING.md`). German and English carry the same keys. The name
    (`nameKey`) goes into all 21 language files.
@@ -473,6 +492,9 @@ How a cover is built:
    with the parts `all`, `base`, `kit`, `harbor`, `trade`, `parchment`). Files of a cover are named `<id>_*.tga`; the grey
    kit `g_*.tga` is shared and tinted. Edges a power of two, 32-bit, uncompressed (checked by the UI suite). A picture
    in place of one of the black book (`parchment_paper.tga` for `paper.tga`) has its edges and packs no bigger in the zip.
+   Fonts (1.8.0): a free font (SIL OFL or Apache 2.0) as published, not subset or renamed, in
+   `DeathNote/Media/Fonts/<folder>/` next to its licence text, at most 250 KB per file and 700 KB together, recorded in
+   `tests/ui/band180_schrift.lua` and in the table below.
 4. TOC: the words file after the 21 languages and before `Theme.lua`, the theme file after `Theme.lua` and before
    `Alert.lua`; the same files in `M.FILES` of `tests/mock_wow.lua`. Rank names per cover: `Ranks.NAMES` (optional,
    else those of `notebook`). A cover without `words` speaks the words of `notebook` (`parchment`).
@@ -645,6 +667,17 @@ the newest minor of all installed addons wins. Without them the addon falls back
 | LibDBIcon-1.0 | 57 | Ace3 style BSD license, `LibDBIcon-1.0/LICENSE.txt` |
 
 Details: `DeathNote/Libs/README.txt`. The release zip contains the folder with its license files.
+
+Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its licence text in its folder under
+`DeathNote/Media/Fonts/`:
+
+| Font | File | Cover, role | Designer, copyright | License |
+|---|---|---|---|---|
+| Pirata One | `PirataOne/PirataOne-Regular.ttf` | Privateer's Ledger, title | Rodrigo Fuenzalida, Nicolas Massi | SIL OFL 1.1, `OFL.txt` |
+| Mate SC | `MateSC/MateSC-Regular.ttf` | Privateer's Ledger, tabs | Eduardo Tunni (The Mate Project Authors) | SIL OFL 1.1, `OFL.txt` |
+| Special Elite | `SpecialElite/SpecialElite-Regular.ttf` | The Workshop, title and tabs | Astigmatic (Brian J. Bonislawsky) | Apache License 2.0, `LICENSE.txt` |
+| Metamorphous | `Metamorphous/Metamorphous-Regular.ttf` | The Old Parchment, title | James Grieshaber (Sorkin Type Co) | SIL OFL 1.1, `OFL.txt` |
+| Amarante | `Amarante/Amarante-Regular.ttf` | The Old Parchment, tabs | Karolina Lach (Sorkin Type Co) | SIL OFL 1.1, `OFL.txt` |
 
 ## Guild protocol (version 1)
 1. Prefix `DeathNote`, GUILD channel only, silent addon messages, no visible chat.

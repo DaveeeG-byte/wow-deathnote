@@ -38,6 +38,8 @@ ns.Theme.Register("harbor", {
     stampCount    = "#7c0f1af2",
     tipLabel      = "#e3bd62",
     tipListed     = "#c06050",
+    tabOn         = "#1a1206",     -- 1.8.0 band: engraved dark on the polished brass of the active tab
+    tabOnAccent   = "#6a0a10",     -- oxblood number on the brass
   },
   tex = {
     cover   = "g_cover.tga",       -- grey kit cover, tinted to sailcloth blue
@@ -72,4 +74,16 @@ ns.Theme.Register("harbor", {
   },
   sound = { alert = "glocke" },    -- ship's bell
   words = "harbor",
+  -- 1.8.0 band: tabs as riveted plates (dark sea-blue enamel in brass, the active one polished brass), a brass rail
+  band = { tab = "harbor_tab.tga", tabOn = "harbor_tab_on.tga", rail = "harbor_rail.tga", mark = false, inset = 2 },
+  -- 1.8.0 band: own fonts for the band (Media\Fonts\, licence next to each file): the title in Pirata One, a black
+  -- letter of old sea charts; the tabs in Mate SC, small capitals of an old printing type. Only in the languages whose
+  -- words they cover (tests/ui/band180_schrift.lua), else the client fonts as before.
+  face = {
+    band = { file = "Fonts\\PirataOne\\PirataOne-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+    tab  = { file = "Fonts\\MateSC\\MateSC-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
+             size = { [11] = 13 } },   -- small letters: one step of Look.SIZE up (five tabs keep 10 to fit)
+  },
 })

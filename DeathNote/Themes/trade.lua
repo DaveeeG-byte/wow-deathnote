@@ -37,6 +37,8 @@ ns.Theme.Register("trade", {
     stampCount    = "#8a1414f2",
     tipLabel      = "#ffcf70",
     tipListed     = "#c86048",
+    tabOn         = "#0e1628",     -- 1.8.0 band: ballpoint blue on the light card of the active tab
+    tabOnAccent   = "#8a1414",     -- stamp-pad red number on the card
   },
   tex = {
     cover = "g_cover.tga",         -- grey kit cover, tinted to hardboard brown
@@ -66,4 +68,16 @@ ns.Theme.Register("trade", {
   font = { head = "type" },
   sound = { alert = "glocke" },    -- shop door bell
   words = "trade",
+  -- 1.8.0 band: tabs as index tabs of a card file (blue-grey pressboard, the active one a light card), the top edge of
+  -- the cards under the band with its red line
+  -- (the round corners are above the text: no inset)
+  band = { tab = "trade_tab.tga", tabOn = "trade_tab_on.tga", rail = "trade_rail.tga", mark = false, inset = 0 },
+  -- 1.8.0 band: own font for the band (Media\Fonts\, licence next to the file): Special Elite, a worn typewriter, for
+  -- the title and the tabs. Only in the languages whose words it covers (tests/ui/band180_schrift.lua).
+  face = {
+    band = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+    tab  = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+  },
 })

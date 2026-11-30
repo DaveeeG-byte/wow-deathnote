@@ -58,9 +58,13 @@ function Look.Font(fs, kind, size, flags, list)
   end
   list = list or Look.FONT[kind] or Look.FONT.body
   for i = 1, #list do
-    if fs:SetFont(list[i], size or 12, flags or "") then return fs end
+    -- 1.8.0 band: a font shipped with the addon may take another size of Look.SIZE for the role's size (Theme.FACES)
+    local map = Look.FACE_SIZE and Look.FACE_SIZE[list[i]]
+    local s = map and map[size or 12] or size or 12
+    if fs:SetFont(list[i], s, flags or "") then return fs end
   end
-  -- the client's standard font (covers its language), then the font object
+  -- the client's standard font (covers its language), then the font object (1.8.0 band: an own font whose file the
+  -- running client does not know yet, after an update without a restart, ends up here only when the whole list fails)
   local std = ns.Locale and ns.Locale.Global and ns.Locale.Global("STANDARD_TEXT_FONT")
   if type(std) == "string" and fs:SetFont(std, size or 12, flags or "") then return fs end
   fs:SetFontObject(GameFontNormal)

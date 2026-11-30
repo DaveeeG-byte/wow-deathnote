@@ -60,6 +60,7 @@ Theme.COLORS = {
   "shadow",        -- drop shadow of the poster (alpha in the code)
   "titleShadow",   -- shadow of the book title on the cover
   "tabFill", "tabHi",                  -- tab on the cover: glaze and highlight
+  "tabOn", "tabOnAccent",              -- 1.8.0 band: text and red number of the active tab (on its own picture)
   "quipFill",      -- strip under the notice with a remark (humor)
   "edgeIdle", "edgeHot", "edgeNr1",    -- edge of the alarm popup: idle, under the mouse, rank 1
   -- tints of pictures
@@ -87,15 +88,38 @@ for _, k in ipairs(Theme.TEXTURES) do Theme.TINTS[#Theme.TINTS + 1] = k end
 Theme.STAMPS = { "nr1", "rache", "pardon", "suspect", "guild", "hunt" }
 -- fallback colours: shown instead of a texture whose file is missing (name = texture key or a variant)
 Theme.FALLBACKS = { "paper", "page", "cover", "coverDark", "ink", "inkRed", "mugshot", "mugshotDark", "edge",
-  "check", "pin", "skull", "tape", "tri", "gear", "stamp", "stampNotice", "white", "classes", "icon", "slip" }
+  "check", "pin", "skull", "tape", "tri", "gear", "stamp", "stampNotice", "white", "classes", "icon", "slip",
+  "tab", "tabOn", "rail" }   -- 1.8.0 band: the band's pictures (the mean colour of each picture)
+-- 1.8.0 band: the look of the band (field band); every key optional, a theme without the field keeps the black book's
+-- band (glaze tabFill, red line under the active tab). Pictures are files in Media\ with their own colours (no tint):
+--   tab, tabOn  an inactive tab and the active tab (pictures 64 x 32 for a tab 24 high), drawn in three slices: both
+--               ends `cap` units wide as in the picture (rivets, rounded corners), the middle stretched to the tab's width
+--   cap         width of the ends on the screen (default 6 = 8 pixels of the picture)
+--   inset       room the text keeps from each end of the tab beyond the black book's (default cap - 2: off the rivets
+--               or the stitch; 0 for a picture whose ends carry nothing at the height of the text)
+--   rail        a strip under the band over the width of the book, `railH` units high (default 4)
+--   mark        false: no red line under the active tab (its own picture shows it)
+Theme.BAND = { tab = "string", tabOn = "string", rail = "string", cap = "number", railH = "number", mark = "boolean",
+  inset = "number" }
 -- font roles -> kind in Locale.FONTS (title, hand, body, type)
-Theme.FONTS = { "title", "head", "hand", "body", "type" }
+-- 1.8.0 band: "band" (the book title on the band, the title of a first-start tile) and "tab" (the words of the tabs)
+-- are roles of their own, so a theme's own font there never reaches a player name (names stand in "head" and "hand")
+Theme.FONTS = { "title", "head", "hand", "body", "type", "band", "tab" }
 Theme.FONT_KINDS = { title = true, hand = true, body = true, type = true }
+-- 1.8.0 band: roles that may take a font shipped with the addon (field face). Value per role:
+--   { file = "Fonts\\<folder>\\<file>.ttf" (under Media\), langs = "deDE enUS ..." (the languages in which the font has
+--     every character of every text this role can show in this theme; tests/ui/band180_schrift.lua checks it against
+--     the font's character table), size = { [11] = 13, ... } (optional: the size this font takes for a size of the role,
+--     every value one of Look.SIZE) }
+-- In every other language, and whenever the file cannot be loaded (Look.Font tries the next font), the role takes the
+-- client fonts of its kind as before.
+Theme.FACES = { "band", "tab" }
 -- opacity of ink on paper per role
 Theme.TONES = { "ink", "label", "sub", "hint", "hand", "off" }
 -- fields of a theme table
 Theme.FIELDS = { order = "number", nameKey = "string", color = "table", tex = "table", tint = "table",
   stamp = "table", fallback = "table", font = "table", tone = "table", sound = "table", words = "string",
+  face = "table", band = "table",  -- 1.8.0 band: own fonts (Theme.FACES) and the look of the band (Theme.BAND)
   size = "nil", page = "nil" }    -- size, page: reserved (font scale, measures), not read in 1.3.0
 
 ---------------------------------------------------------------------------
@@ -328,6 +352,20 @@ function Theme.Fill(Look)
     Look.TONE[role] = type(v) == "number" and v or 1
   end
   Theme.FillFonts(Look)
+  -- 1.8.0 band: the band of the theme (Look.BAND keeps its identity; absent keys = the black book's band)
+  Look.BAND = Look.BAND or {}
+  local band = registry[id] and registry[id].band
+  band = type(band) == "table" and band or {}
+  for key, kind in pairs(Theme.BAND) do
+    local v = band[key]
+    if type(v) ~= kind then v = nil end
+    if kind == "string" then v = path(v) end
+    Look.BAND[key] = v
+  end
+  if Look.BAND.mark == nil then Look.BAND.mark = true end
+  Look.BAND.cap = Look.BAND.cap or 6
+  Look.BAND.inset = Look.BAND.inset or (Look.BAND.cap - 2)
+  Look.BAND.railH = Look.BAND.railH or 4
   -- sound suggested by the theme (only while the player has not chosen one)
   Look.THEME_SOUND = pick(id, "sound", "alert")
 end
@@ -338,13 +376,57 @@ function Theme.FillFonts(Look)
   local id = current()
   Look.FONT = Look.FONT or {}
   Look.FONT_KIND = Look.FONT_KIND or {}
-  local FL = ns.Locale and ns.Locale.FontList
-  for _, role in ipairs(Theme.FONTS) do
-    local kind = pick(id, "font", role)
-    if not Theme.FONT_KINDS[kind] then kind = pick(Theme.BASE, "font", role) or "body" end
-    Look.FONT_KIND[role] = kind
-    Look.FONT[role] = FL and FL(kind) or Look.FONT[role] or {}
+  -- the size maps of every theme's own fonts (the first-start tiles show every theme), the active theme's last
+  Look.FACE_SIZE = Look.FACE_SIZE or {}
+  for k in pairs(Look.FACE_SIZE) do Look.FACE_SIZE[k] = nil end
+  if type(Look.MEDIA) == "string" then
+    local ids = {}
+    for _, tid in ipairs(Theme.List()) do ids[#ids + 1] = tid end
+    ids[#ids + 1] = id
+    for _, tid in ipairs(ids) do
+      local face = registry[tid] and registry[tid].face
+      for _, role in ipairs(Theme.FACES) do
+        local f = type(face) == "table" and face[role]
+        if type(f) == "table" and type(f.file) == "string" and type(f.size) == "table" then
+          Look.FACE_SIZE[Look.MEDIA .. f.file] = f.size
+        end
+      end
+    end
   end
+  local code = ns.Locale and ns.Locale.code or nil     -- no own font before the language is known
+  for _, role in ipairs(Theme.FONTS) do
+    local list, kind = Theme.FontList(id, role, code, Look.MEDIA)
+    Look.FONT_KIND[role] = kind
+    Look.FONT[role] = list or Look.FONT[role] or {}
+  end
+end
+
+-- 1.8.0 band: the theme's own font for `role` in language `code`: the file under Media\ and its size map, or nil
+-- (no own font for this role, a broken entry, or a language whose texts it does not cover)
+function Theme.Face(id, role, code)
+  local t = registry[id]
+  local f = t and type(t.face) == "table" and t.face[role]
+  if type(f) ~= "table" or type(f.file) ~= "string" or f.file == "" or type(f.langs) ~= "string" then return nil end
+  if type(code) ~= "string" or secret(code) then return nil end
+  if not (" " .. f.langs .. " "):find(" " .. code .. " ", 1, true) then return nil end
+  return f.file, type(f.size) == "table" and f.size or nil
+end
+
+-- The font list of `role` for theme `id` in language `code` (nil: the active one): the theme's own font first (when it
+-- covers the language), then the client fonts of the role's kind (Locale.FONTS), which also take over when the own
+-- file cannot be loaded (Look.Font). Returns the list, the kind, the own font's path and its size map.
+-- media: the Media\ path (Look.MEDIA). A new table only when an own font is in front; else Locale's own list.
+function Theme.FontList(id, role, code, media)
+  local kind = pick(id, "font", role)
+  if not Theme.FONT_KINDS[kind] then kind = pick(Theme.BASE, "font", role) or "body" end
+  local FL = ns.Locale and ns.Locale.FontList
+  local list = FL and FL(kind, code) or nil
+  local file, sizes = Theme.Face(id, role, code or (ns.Locale and ns.Locale.code))
+  if not (file and list and type(media) == "string") then return list, kind end
+  local own = media .. file
+  local out = { own }
+  for i = 1, #list do out[#out + 1] = list[i] end
+  return out, kind, own, sizes
 end
 
 -- Activates the chosen theme (choice: nil = the stored one). Runs once; a change takes a /reload.

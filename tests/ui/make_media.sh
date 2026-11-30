@@ -264,6 +264,28 @@ kit_media() {
   tga "$TMP/g_cover.png" "$OUT/g_cover.tga"
 }
 
+# 1.8.0 band: the pictures of a theme's band (Themes/<id>.lua, field band). A tab is 64x32 for a tab 24 high: the book
+# keeps 8 px at each end as they are (cap 6 on the screen: rivets, round corners, the stitch at the side) and stretches
+# the middle. The rail is a strip 512x8 under the band over the width of the book. Own colours, no tint; the text of a
+# tab stands in the middle (x 12..52, y 8..24), tests/ui/band180_kontrast.lua measures it there. Seeds 500s.
+# $1 output png, $2 seed, $3 fill (colour or gradient), $4 rim colour, $5 shape (plate|card|flap), $6 extra draw arguments
+band_tab() {
+  local out="$1" s="$2" fill="$3" rim="$4" shape="$5"; shift 5
+  local mask
+  case "$shape" in
+    plate) mask="roundrectangle 1,2 62,30 3,3" ;;            # a plate with small round corners
+    card)  mask="roundrectangle 1,1 62,40 7,7" ;;            # an index tab: round top corners, open at the bottom
+    flap)  mask="roundrectangle 1,0 62,30 6,6" ;;            # a flap: square on top (sewn to the band), round below
+  esac
+  magick -size 64x32 xc:none -fill white -draw "$mask" "$TMP/bt_mask.png"
+  magick -seed "$s" -size 64x32 $fill \( -size 64x32 xc:gray50 -attenuate 0.3 +noise Gaussian -colorspace gray -blur 0x0.5 \
+       -auto-level +level 92%,100% \) -compose multiply -composite \
+    \( -size 64x32 xc:none -fill none -stroke "$rim" -strokewidth 1.4 -draw "$mask" \) -compose over -composite \
+    "$@" "$TMP/bt_rgb.png"
+  magick "$TMP/bt_rgb.png" \( "$TMP/bt_mask.png" -colorspace gray -alpha off \) -compose copy_opacity -composite \
+    -compose over -posterize 40 "$out"
+}
+
 # Privateer's Ledger (harbor): stamps with cut corners in oxblood, a dagger instead of the thumbtack, brass nails
 # instead of tape. Cover, photo background, paper, page: kit and the black book's files, tinted (Themes/harbor.lua).
 theme_harbor() {
@@ -299,6 +321,17 @@ theme_harbor() {
        -fill '#c4c4c4' -draw 'ellipse 31.5,15.5 6,7.8 0,360' \
        -fill '#f4f4f4' -draw 'ellipse 29.5,12.5 2.2,2.8 0,360' \) -compose over -composite "$TMP/harbor_nail.png"
   tga "$TMP/harbor_nail.png" "$OUT/harbor_nail.tga"
+  # 4) 1.8.0 band: tabs as riveted plates (inactive: dark sea-blue enamel in a brass rim; active: polished brass), a
+  #    brass rail under the band
+  band_tab "$TMP/harbor_tab.png" 501 "gradient:#1a2a34-#0c161c" '#8a6a2c' plate \
+    -fill '#b08a3c' -draw 'circle 2.5,16 2.5,14.7' -draw 'circle 60.5,16 60.5,14.7' -fill '#e8cc80' -draw 'point 2,15' -draw 'point 60,15'
+  tga "$TMP/harbor_tab.png" "$OUT/harbor_tab.tga"
+  band_tab "$TMP/harbor_tab_on.png" 502 "gradient:#e6c878-#b08a3c" '#5c4218' plate \
+    -fill '#6a4c1a' -draw 'circle 2.5,16 2.5,14.7' -draw 'circle 60.5,16 60.5,14.7' -fill '#f4e0a0' -draw 'point 2,15' -draw 'point 60,15'
+  tga "$TMP/harbor_tab_on.png" "$OUT/harbor_tab_on.tga"
+  magick -size 512x8 gradient:'#d8b45c'-'#6a4c1a' \( -size 512x1 xc:'#f0d890' \) -geometry +0+1 -compose over -composite \
+    \( -size 512x1 xc:'#2a1c08' \) -geometry +0+7 -compose over -composite -alpha set -posterize 32 "$TMP/harbor_rail.png"
+  tga "$TMP/harbor_rail.png" "$OUT/harbor_rail.tga"
 }
 
 # The Workshop (trade): box stamps in stamp-pad red, a clipboard clamp instead of the thumbtack. Tape and the
@@ -326,6 +359,15 @@ theme_trade() {
        -fill '#c9d0d4' -draw 'circle 13,40 13,39' -draw 'circle 49,40 49,39' \) \
     -compose over -composite "$TMP/trade_clamp.png"
   tga "$TMP/trade_clamp.png" "$OUT/trade_clamp.tga"
+  # 3) 1.8.0 band: tabs as index tabs of a card file (inactive: blue-grey pressboard; active: a light card), the top
+  #    edge of the cards under the band with its red line
+  band_tab "$TMP/trade_tab.png" 511 "gradient:#46525e-#323c46" '#262e36' card
+  tga "$TMP/trade_tab.png" "$OUT/trade_tab.tga"
+  band_tab "$TMP/trade_tab_on.png" 512 "xc:#f4ecd4" '#b8a882' card
+  tga "$TMP/trade_tab_on.png" "$OUT/trade_tab_on.tga"
+  magick -size 512x8 xc:'#f4ecd4' -fill '#c0302a' -draw 'rectangle 0,4 511,4' -fill '#8a7a5a' -draw 'rectangle 0,7 511,7' \
+    -alpha set -posterize 32 "$TMP/trade_rail.png"
+  tga "$TMP/trade_rail.png" "$OUT/trade_rail.tga"
 }
 
 # 1.8.0 The Old Parchment (parchment): an old book of parchment. Poster, page and notice slip are their own pictures
@@ -378,15 +420,15 @@ theme_parchment() {
   # 1) Poster 512x512 (as paper.tga) and page 256x512 (as page.tga, lighter than the poster: the palest small text of the
   #    book, ink at 64 % in the guild chronicle's column of versions, keeps 4.5:1 where it stands, second fix round N-1;
   #    a little darker towards the left edge, which the book mirrors to the fold)
-  parchment_sheet 512 512 401 '#f6e8c4' '#e8d2a2' "$TMP/parchment_paper.png" 0 2
+  parchment_sheet 512 512 401 '#f5c672' '#e2ac58' "$TMP/parchment_paper.png" 0 2
   tga "$TMP/parchment_paper.png" "$OUT/parchment_paper.tga"
-  parchment_sheet 256 512 411 '#fdf5dc' '#f4e2bc' "$TMP/pp.png" 1 2
-  magick "$TMP/pp.png" \( -size 512x256 gradient:white-'#faf2e0' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) \
+  parchment_sheet 256 512 411 '#fdd083' '#f0bc6c' "$TMP/pp.png" 1 2
+  magick "$TMP/pp.png" \( -size 512x256 gradient:white-'#f8eccc' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) \
     -compose multiply -composite -alpha off -posterize 48 "$TMP/parchment_page.png"
   tga "$TMP/parchment_page.png" "$OUT/parchment_page.tga"
   # 2) Notice slip 256x64 (as slip.tga): a lighter strip of the same parchment (class ink of a name keeps 4.5:1),
   #    the outline of the black book's slip, no seam (the outline is its edge)
-  parchment_sheet 256 64 421 '#fff6dc' '#f8e8c2' "$TMP/ps_rgb.png" 0 0
+  parchment_sheet 256 64 421 '#fff0c4' '#fae0a8' "$TMP/ps_rgb.png" 0 0
   magick -size 256x64 xc:black -fill white -draw "polygon $SLIP_POLY" -blur 0x0.8 \
     \( -size 64x256 gradient:black-white -rotate 90 -fx 'min(1,min(u*256/40,(1-u)*256/40))' \) \
     -compose multiply -composite -colorspace gray "$TMP/ps_a.png"
@@ -410,6 +452,17 @@ theme_parchment() {
        -stroke none -fill '#4c0c08' -font "$SYMFONT" -pointsize 17 -gravity center -annotate -1-2 $'☠' \) \
     -compose over -composite -posterize 32 "$TMP/parchment_seal.png"
   tga "$TMP/parchment_seal.png" "$OUT/parchment_seal.tga"
+  # 5) 1.8.0 band: tabs as leather flaps sewn to the band (inactive: lighter leather with a light stitch; active: a flap
+  #    of parchment with a brown stitch), a stitched leather strip under the band
+  band_tab "$TMP/parchment_tab.png" 521 "gradient:#6a4a2c-#4a321c" '#2a1a0c' flap \
+    -fill none -stroke '#c8a070' -strokewidth 1 -draw 'stroke-dasharray 3 2 roundrectangle 4,-3 59,27 4,4'
+  tga "$TMP/parchment_tab.png" "$OUT/parchment_tab.tga"
+  band_tab "$TMP/parchment_tab_on.png" 522 "gradient:#f2e0b4-#e2c890" '#8a6a44' flap \
+    -fill none -stroke '#9a7448' -strokewidth 1 -draw 'stroke-dasharray 3 2 roundrectangle 4,-3 59,27 4,4'
+  tga "$TMP/parchment_tab_on.png" "$OUT/parchment_tab_on.tga"
+  magick -size 512x8 gradient:'#4e3620'-'#2a1a0c' -fill none -stroke '#c8a070' -strokewidth 1 \
+    -draw 'stroke-dasharray 4 3 line 0,3.5 511,3.5' -alpha set -posterize 32 "$TMP/parchment_rail.png"
+  tga "$TMP/parchment_rail.png" "$OUT/parchment_rail.tga"
 }
 
 # 1.5.0 grip: the crosshair stamp of the nameplate mark (hit list), 64x64: a red ring with four ticks and a dot, worn

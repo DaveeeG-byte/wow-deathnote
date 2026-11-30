@@ -31,6 +31,8 @@ ns.Theme.Register("notebook", {
     titleShadow   = { 0, 0, 0, 1 },
     tabFill       = { 1, 1, 1, 0.05 },
     tabHi         = { 1, 1, 1, 0.06 },
+    tabOn         = { 0.93, 0.90, 0.82 },      -- 1.8.0 band: text of the active tab, as onCover
+    tabOnAccent   = { 1.0, 0.40, 0.33 },       -- 1.8.0 band: red number on the active tab, as accentOnCover
     quipFill      = { 0.06, 0.05, 0.05, 0.85 },
     edgeIdle      = { 0.55, 0.03, 0.03 },
     edgeHot       = { 0.95, 0.10, 0.08 },
@@ -98,9 +100,14 @@ ns.Theme.Register("notebook", {
     classes     = { 0.3, 0.3, 0.3, 1 },
     icon        = { 0.5, 0.05, 0.05, 1 },
     slip        = { 0.93, 0.90, 0.82, 0.96 },  -- notice slip (style "slip")
+    -- 1.8.0 band: pictures of the band (the black book has none; read only by a theme that names them)
+    tab         = { 0.15, 0.14, 0.13, 1 },
+    tabOn       = { 0.20, 0.19, 0.18, 1 },
+    rail        = { 0.30, 0.28, 0.25, 1 },
   },
-  -- role -> kind in Locale.FONTS: title Skurri, head and hand Morpheus, body Friz Quadrata, type Nimrod
-  font = { title = "title", head = "hand", hand = "hand", body = "body", type = "type" },
+  -- role -> kind in Locale.FONTS: title Skurri, head and hand Morpheus, body Friz Quadrata, type Nimrod;
+  -- 1.8.0 band: the book title on the band in Skurri and the tabs in Friz Quadrata as before (no own fonts)
+  font = { title = "title", head = "hand", hand = "hand", body = "body", type = "type", band = "title", tab = "body" },
   -- Ink on paper: opacity per role. Measured against page and poster (contrast guard in tests/ui):
   -- every role for small text keeps 4.5:1, "hand" and "off" are for text of 16 pt and up only.
   tone = { ink = 1, label = 0.85, sub = 0.8, hint = 0.8, hand = 0.7, off = 0.5 },

@@ -382,6 +382,14 @@ function methods.SetFontObject(self, o) self._fontObject = o end
 local WIDTH = { ["Fonts\\MORPHEUS.TTF"] = 0.56, ["Fonts\\MORPHEUS_CYR.TTF"] = 0.60, ["Fonts\\FRIZQT__.TTF"] = 0.56,
   ["Fonts\\FRIZQT___CYR.TTF"] = 0.58, ["Fonts\\NIM_____.ttf"] = 0.60, ["Fonts\\SKURRI.TTF"] = 0.60,
   ["Fonts\\SKURRI_CYR.TTF"] = 0.60, ["Fonts\\ARIALN.TTF"] = 0.45 }
+-- 1.8.0 band: the fonts shipped with the addon (Media\Fonts\), from their files: mean advance per character over the
+-- band's words of the Latin languages (title and tabs) times 1.10, the margin Friz Quadrata has here (0.511 -> 0.56)
+local OWN = "Interface\\AddOns\\DeathNote\\Media\\Fonts\\"
+WIDTH[OWN .. "PirataOne\\PirataOne-Regular.ttf"] = 0.42          -- 0.377 em per character
+WIDTH[OWN .. "MateSC\\MateSC-Regular.ttf"] = 0.55                 -- 0.502
+WIDTH[OWN .. "SpecialElite\\SpecialElite-Regular.ttf"] = 0.62     -- 0.563
+WIDTH[OWN .. "Metamorphous\\Metamorphous-Regular.ttf"] = 0.66     -- 0.595
+WIDTH[OWN .. "Amarante\\Amarante-Regular.ttf"] = 0.51             -- 0.460
 M.WIDTH, M.CAPS, M.CJK, M.LINE = WIDTH, 0.70, 1.07, 1.10
 local function wideCp(cp)
   return (cp >= 0x1100 and cp <= 0x115F) or (cp >= 0x2E80 and cp <= 0xA4CF) or (cp >= 0xAC00 and cp <= 0xD7A3)
@@ -515,12 +523,27 @@ function methods.GetPoint(self, i)
   return p, a, b or p, c or 0, d or 0
 end
 
+-- 1.8.0 band: fonts shipped with the addon (Media\Fonts\, Theme.FACES). Like the client: false when the file is not
+-- there (with M.mediaDir set) or when the running client does not know it yet (M.ownFontFails: an update without a
+-- restart; the client only loads files that were there at its start). Every call is counted in M.ownFonts.
+M.ownFontFails = false
+M.ownFonts = {}
 function methods.SetFont(self, path, size, flags)
-  if not FONTS[path] then error("Schrift nicht belegt: " .. tostring(path), 2) end
+  local own = type(path) == "string" and path:find("^Interface\\AddOns\\" .. M.addon .. "\\Media\\Fonts\\") ~= nil
+  if not FONTS[path] and not own then error("Schrift nicht belegt: " .. tostring(path), 2) end
   if type(size) ~= "number" then error("Schriftgroesse fehlt", 2) end
   M.fontSizes = M.fontSizes or {}
   M.fontSizes[size] = true
   if M.fontFails then return false end
+  if own then
+    M.ownFonts[path] = (M.ownFonts[path] or 0) + 1
+    if not path:lower():find("%.ttf$") and not path:lower():find("%.otf$") then error("Schrift ohne .ttf/.otf: " .. path, 2) end
+    if M.ownFontFails then return false end
+    if M.mediaDir then
+      local file = path:sub(#("Interface\\AddOns\\" .. M.addon .. "\\Media\\") + 1):gsub("\\", "/")
+      if not fileExists(M.mediaDir .. "/" .. file) then return false end
+    end
+  end
   self._font, self._fontSize, self._fontFlags = path, size, flags
   return true
 end

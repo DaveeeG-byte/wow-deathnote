@@ -34,7 +34,8 @@ for i, key in ipairs(T.STAMPS) do
   baked[key], blank[key] = base.stamp.baked[nxt], base.stamp.blank[nxt]
 end
 -- every role in another kind than in the base (head and hand differ, so both can be told apart)
-local font = { title = "type", head = "body", hand = "title", body = "hand", type = "title" }
+-- (1.8.0 band: the band's title and the tabs as well)
+local font = { title = "type", head = "body", hand = "title", body = "hand", type = "title", band = "type", tab = "title" }
 local tone = {}
 for i, role in ipairs(T.TONES) do tone[role] = base.tone[role] - 0.01 * i end
 

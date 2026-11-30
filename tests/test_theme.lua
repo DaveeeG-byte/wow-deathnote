@@ -23,7 +23,15 @@ local function read(p) local f = io.open(p, "rb"); if not f then return nil end 
 ---------------------------------------------------------------------------
 -- Schema: every theme has the values of the base theme, nothing unknown, files that exist
 ---------------------------------------------------------------------------
+-- 1.8.0 band: the language codes and the size steps of Look.SIZE (Alert.lua) for the check of face
+local ns_codes
+local LOOK_SIZE = {}
+do
+  local src = read(DIR .. "Alert.lua") or ""
+  for n in (src:match("Look%.SIZE = (%b{})") or ""):gmatch("%d+") do LOOK_SIZE[#LOOK_SIZE + 1] = tonumber(n) end
+end
 local function problems(T, id)
+  ns_codes = ns_codes or (M.ns and M.ns.Locale and M.ns.Locale.CODES)
   local d, base, out = T.Get(id), T.Get(T.BASE), {}
   local function bad(s) out[#out + 1] = s end
   for k, v in pairs(d) do
@@ -55,6 +63,35 @@ local function problems(T, id)
     end
   end
   for k in pairs(d.stamp or {}) do if k ~= "baked" and k ~= "blank" then bad("stamp." .. tostring(k) .. ": unknown") end end
+  -- 1.8.0 band: the band (keys of Theme.BAND with their types, pictures in Media\) and the own fonts (Theme.FACES:
+  -- a file under Media\, the languages as known codes, the size map onto Look.SIZE)
+  for k, v in pairs(d.band or {}) do
+    local want = T.BAND[k]
+    if not want then bad("band." .. tostring(k) .. ": unknown")
+    elseif type(v) ~= want then bad(("band.%s: %s instead of %s"):format(k, type(v), want))
+    elseif want == "string" and not read(DIR .. "Media/" .. v) then bad("band." .. k .. ": missing Media/" .. v) end
+  end
+  local faces, codes = set(T.FACES), {}
+  for _, c in ipairs(ns_codes or {}) do codes[c] = true end
+  for k, f in pairs(d.face or {}) do
+    if not faces[k] then bad("face." .. tostring(k) .. ": unknown role")
+    elseif type(f) ~= "table" or type(f.file) ~= "string" or type(f.langs) ~= "string" then bad("face." .. k .. ": needs file and langs")
+    else
+      if not f.file:find("^Fonts\\[%w_%-]+\\[%w_%-]+%.[ot]tf$") then bad("face." .. k .. ": not Fonts\\<folder>\\<file>.ttf: " .. f.file)
+      elseif not read(DIR .. "Media/" .. f.file:gsub("\\", "/")) then bad("face." .. k .. ": missing Media/" .. f.file) end
+      for c in f.langs:gmatch("%S+") do if not codes[c] then bad("face." .. k .. ".langs: unknown code " .. c) end end
+      for kk in pairs(f) do if kk ~= "file" and kk ~= "langs" and kk ~= "size" then bad("face." .. k .. "." .. tostring(kk) .. ": unknown") end end
+      if f.size ~= nil then
+        if type(f.size) ~= "table" then bad("face." .. k .. ".size: no table")
+        else
+          local steps = set(LOOK_SIZE)
+          for a, b in pairs(f.size) do
+            if not steps[a] or not steps[b] then bad(("face.%s.size: %s -> %s not in Look.SIZE"):format(k, tostring(a), tostring(b))) end
+          end
+        end
+      end
+    end
+  end
   -- the base theme is complete (every other theme may leave values out: they come from the base)
   if id == T.BASE then
     for _, pair in ipairs({ { "color", T.COLORS }, { "tex", T.TEXTURES }, { "fallback", T.FALLBACKS }, { "font", T.FONTS },
@@ -85,6 +122,12 @@ test("Every registered theme against the schema (also the probe of the tests)", 
   -- red probe of the checker: an unknown colour role and a missing file are found
   T.Register("broken", { color = { inkk = { 0, 0, 0 } }, tex = { paper = "no_such_file.tga" } })
   eq(#problems(T, "broken"), 2)
+  -- 1.8.0 band: an unknown band key, a band picture that is missing, a wrong type, an own font without its file, an
+  -- unknown language and a size off Look.SIZE are found (six)
+  T.Register("broken2", { band = { tabb = "x.tga", tab = "no_such_tab.tga", mark = "no" },
+    face = { band = { file = "Fonts\\None\\none.ttf", langs = "deDE xxXX" },
+             tab = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf", langs = "deDE", size = { [11] = 12 } } } })
+  eq(#problems(T, "broken2"), 6, table.concat(problems(T, "broken2"), "; "))
 end)
 
 test("Media: every <id>_*.tga belongs to a registered theme that names it", function()
@@ -95,6 +138,7 @@ test("Media: every <id>_*.tga belongs to a registered theme that names it", func
     local d = T.Get(id)
     for _, f in pairs(d.tex or {}) do named[f] = true end
     for _, sub in ipairs({ "baked", "blank" }) do for _, f in pairs((d.stamp or {})[sub] or {}) do named[f] = true end end
+    for _, f in pairs(d.band or {}) do if type(f) == "string" then named[f] = true end end   -- 1.8.0 band
   end
   local p = io.popen('ls "' .. DIR .. 'Media"')
   local orphans = {}

@@ -5668,6 +5668,7 @@ end
 
 function UX.UpdateTabs()
   local guild, record = HasGuild(), RS.On()
+  local band = Look.BAND and Look.BAND.tab and true or false
   -- 1.3.0: the fifth tab comes with the first own kill; the row is laid out again when the shown tabs change
   local sig, shown = "", 0
   for _, t in ipairs(F.tabs) do
@@ -5678,17 +5679,20 @@ function UX.UpdateTabs()
   if F.tabSig ~= sig then F.tabSig = sig; GF.LayoutTabs() end
   for _, t in ipairs(F.tabs) do
     local on = t.id == state.filter
-    local text = GF.TabText(t)
-    if shown >= 5 then
-      -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip
+    local text = GF.TabText(t, on)
+    if shown >= 5 or band then
+      -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip (1.8.0 band: a band
+      -- of its own always, its font may be wider than the black book's)
       Look.FitText(t.text, text, GF.FIT_TAB)
     else
       t.text.fitText = nil      -- written plainly as in 1.2.2 (four tabs always fit)
       t.text:SetText(text)
     end
-    t.text:SetTextColor(C(on and Look.BONE or Look.TAB_OFF))
-    t.mark:SetShown(on)
+    t.text:SetTextColor(C(on and Look.COLOR.tabOn or Look.TAB_OFF))
+    t.mark:SetShown(on and (Look.BAND and Look.BAND.mark) ~= false)
+    GF.SkinTab(t, on)
   end
+  if band then GF.EvenTabs() end
   -- 1.2.2: a four-digit number does not fit the room for "  123": lay out the tabs again
   for _, t in ipairs(F.tabs) do
     if (Look.TextW(t.text) or 0) > (t.text:GetWidth() or 999) + 0.5 then GF.LayoutTabs(true); break end
@@ -7062,7 +7066,8 @@ end
 -- and cover; only when even that is not enough do all get evenly narrower (a four-digit number in a long word).
 GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 184, 704, 4, 150, 34
 -- 1.5.0 name: the book title left of the tabs (Skurri 26, 22, 19 of Look.SIZE), from x 22 to 8 before the first tab
-UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19 }, kind = "title" }
+-- 1.8.0 band: the font role "band" (the theme's own font where it has one, Theme.FACES)
+UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19 }, kind = "band" }
 GF.TAB_PAD = 10          -- the least room around a tab text: 4 px of the text field, 1.5 of the fit margin, air
 GF.FIT_PH = { sizes = { 16, 13, 11 } }
 -- withCount (1.2.2): kept for the callers; the width always comes from the shown text with its number now
@@ -7070,14 +7075,23 @@ GF.TAB_BASE5 = 92        -- 1.3.0: with five tabs every tab may be this narrow (
 GF.FIT_TAB = { sizes = { 11, 10 } }
 GF.tabList = {}
 -- the text of a tab: its word, and its number when there is something ("Unsolved" in red)
-function GF.TabText(t)
+-- 1.8.0 band: on the active tab the red number takes tabOnAccent (the tab can be a light picture of its own)
+function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
   if n <= 0 then return t.label end
-  if t.id == "open" then return t.label .. "  " .. Look.HEX.accentOnCover .. n .. "|r" end
+  if t.id == "open" then return t.label .. "  " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r" end
   return t.label .. "  " .. n
+end
+-- 1.8.0 band: a tab with its own picture keeps its text off the picture's ends (rivets, stitch): Look.BAND.inset more
+-- on each side (default cap - 2: the text field, 2 units in from the edge, then starts cap units in); the black book's
+-- tabs have none (0)
+function GF.TabInset()
+  local B = Look.BAND
+  return (B and B.tab) and 2 * math.max(0, B.inset or 4) or 0
 end
 function GF.LayoutTabs(withCount)
   local ws, need, total, needs = {}, {}, 0, 0
+  local inset = GF.TabInset()
   -- 1.3.0: only the shown tabs, one after the other (the fifth comes and goes with the rap sheet)
   local list = GF.tabList
   for i = #list, 1, -1 do list[i] = nil end
@@ -7092,8 +7106,8 @@ function GF.LayoutTabs(withCount)
     t.text:SetText(t.label)
     local base = five and math.min(t.base, GF.TAB_BASE5) or t.base
     local room = t.id == "record" and GF.TAB_PAD or GF.TAB_ROOM     -- UX.TabCount: the rap sheet has no number
-    need[i] = math.min(GF.TAB_MAX, math.ceil(tw + GF.TAB_PAD))
-    ws[i] = math.min(GF.TAB_MAX, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + 0.5)))
+    need[i] = math.min(GF.TAB_MAX, math.ceil(tw + GF.TAB_PAD + inset))
+    ws[i] = math.min(GF.TAB_MAX, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + inset + 0.5)))
     total, needs = total + ws[i], needs + need[i]
     if cur then t.text:SetText(cur) end
   end
@@ -7110,11 +7124,76 @@ function GF.LayoutTabs(withCount)
   local x = GF.TAB_X0
   for i, t in ipairs(list) do
     t:SetWidth(ws[i])
-    t.text:SetWidth(ws[i] - 4)
+    t.text:SetWidth(ws[i] - 4 - inset)
     t:ClearAllPoints()
     t:SetPoint("TOPLEFT", x, -12)
     x = x + ws[i] + GF.TAB_GAP
   end
+end
+
+-- 1.8.0 band: a picture in three slices: both ends `cap` wide as in the picture (rivets, round corners), the middle
+-- stretched. Returns the three textures (shown and hidden together).
+local function Slices(parent, file, fb, cap, layer, sub)
+  local out = {}
+  for i = 1, 3 do
+    local x = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub)
+    x.dnBand = true          -- tests/ui/theme_guard.lua: a picture of the theme's own band
+    Look.Tex(x, file, Look.FB(fb))
+    out[i] = x
+  end
+  local l, m, r = out[1], out[2], out[3]
+  -- the picture is 64 x 32 for a tab 24 high (make_media.sh band_tab): cap units on the screen are cap * 4 / 3 pixels
+  local u = cap * 32 / 24 / 64
+  l:SetPoint("TOPLEFT"); l:SetPoint("BOTTOMLEFT"); l:SetWidth(cap)
+  r:SetPoint("TOPRIGHT"); r:SetPoint("BOTTOMRIGHT"); r:SetWidth(cap)
+  m:SetPoint("TOPLEFT", l, "TOPRIGHT"); m:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT")
+  if not l.dnFlat then
+    l:SetTexCoord(0, u, 0, 1); m:SetTexCoord(u, 1 - u, 0, 1); r:SetTexCoord(1 - u, 1, 0, 1)
+  end
+  return out
+end
+GF.Slices = Slices
+-- the pictures of a tab (a theme with Look.BAND.tab); the black book keeps its glaze
+function GF.BuildTabSkin(t)
+  local B = Look.BAND
+  if not (B and B.tab) then return end
+  t.glaze:Hide()
+  t.skinOff = Slices(t, B.tab, "tab", B.cap)
+  t.skinOn = Slices(t, B.tabOn or B.tab, B.tabOn and "tabOn" or "tab", B.cap)
+  GF.SkinTab(t, false)
+end
+-- 1.8.0 band: in a band of its own every tab writes in one size, the smallest any of them needed (a size map of the
+-- theme's font makes the steps bigger than the black book's 11 and 10, which it keeps as before)
+function GF.EvenTabs()
+  local least
+  for _, t in ipairs(F.tabs) do
+    if t:IsShown() and t.text.fontSize and (not least or t.text.fontSize < least) then least = t.text.fontSize end
+  end
+  if not least then return end
+  for _, t in ipairs(F.tabs) do
+    if t:IsShown() and t.text.fontSize ~= least and t.text.full then
+      local o = GF.FIT_AT[least]
+      if not o then o = { sizes = { least } }; GF.FIT_AT[least] = o end
+      Look.FitText(t.text, t.text.full, o)
+    end
+  end
+end
+function GF.SkinTab(t, on)
+  if not t.skinOff then return end
+  for _, x in ipairs(t.skinOff) do x:SetShown(not on) end
+  for _, x in ipairs(t.skinOn) do x:SetShown(on and true or false) end
+end
+-- the strip under the band, over the width of the book (only a theme with Look.BAND.rail)
+function GF.BuildRail(F)
+  local B = Look.BAND
+  if not (B and B.rail) then return end
+  local r = F:CreateTexture(nil, "BORDER")
+  r.dnBand = true
+  Look.Tex(r, B.rail, Look.FB("rail"))
+  r:SetPoint("TOPLEFT", 6, -36)       -- right under the tabs (y -12, 24 high), over the top of the pages (y -44)
+  r:SetPoint("TOPRIGHT", -6, -36)
+  r:SetHeight(B.railH)
+  F.rail = r
 end
 
 -- head buttons: bone white, red on hover (only the colour changes)
@@ -7183,7 +7262,9 @@ local function Build()
   spine:SetPoint("BOTTOMLEFT", 394, 10)
   spine:SetWidth(12)
 
-  local title = Look.Text(F, "title", 26, Look.BONE)
+  -- 1.8.0 band: a strip under the band (rail) and the tabs' own pictures, when the theme has them (Theme.BAND)
+  GF.BuildRail(F)
+  local title = Look.Text(F, "band", 26, Look.BONE)
   title:SetPoint("TOPLEFT", 22, -9)
   -- 1.5.0 name: "Revenge Book" is longer than "DeathNote"; the title steps down a size before it would reach the
   -- first tab (tabs start at GF.TAB_X0), measured by the client, so every cover and scale keeps its gap
@@ -7243,6 +7324,8 @@ local function Build()
     local tb = t:CreateTexture(nil, "BACKGROUND")
     tb:SetAllPoints()
     tb:SetColorTexture(C(Look.COLOR.tabFill))
+    t.glaze = tb
+    GF.BuildTabSkin(t)
     local hl = t:CreateTexture(nil, "HIGHLIGHT")
     hl:SetAllPoints()
     hl:SetColorTexture(C(Look.COLOR.tabHi))
@@ -7250,7 +7333,7 @@ local function Build()
     t.mark:SetColorTexture(C(Look.RED, 1))
     t.mark:SetHeight(2)
     t.mark:SetPoint("BOTTOMLEFT", 6, 0); t.mark:SetPoint("BOTTOMRIGHT", -6, 0)
-    t.text = Look.Text(t, "body", 11, Look.BONE)
+    t.text = Look.Text(t, "tab", 11, Look.BONE)
     t.text:SetPoint("CENTER", 0, 1)
     t.text:SetWordWrap(false)
     t:SetScript("OnClick", function(self) Look.Sound("click"); SetFilter(self.id) end)

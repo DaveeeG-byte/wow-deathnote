@@ -169,14 +169,16 @@ local function snapshot()
     while f do if rawget(f, "otherTheme") then return true end f = f._parent end
     return false
   end
-  for i, f in ipairs(BM.frames) do
+  for _, f in ipairs(BM.frames) do
     local o = { kind = f._kind, src = f._src, tex = f._tex, font = f._font, text = f._text,
       vis = f.IsVisible and f:IsVisible() or false }
     for _, k in ipairs(COLS) do o[k] = f[k] end
     -- the backdrop's own colours live in _bd (bgFile, edgeFile)
     if type(f._bd) == "table" then o.bg, o.edge = f._bd.bgFile, f._bd.edgeFile end
     if other(f) then o = { kind = f._kind } end
-    out[i] = o
+    -- 1.8.0 band: the pictures of a theme's own band (tab slices, rail; UI.lua marks them dnBand) exist only in a theme
+    -- that has them: not compared, so the rest of both trees still lines up element by element
+    if not rawget(f, "dnBand") then out[#out + 1] = o end
   end
   return out
 end

@@ -12,9 +12,9 @@ ns.Theme.Register("parchment", {
   nameKey = "THEME_PARCHMENT",
   -- Palette: sepia ink, faded brown lines, muted seal red on paper, warm gold on the leather
   color = {
-    ink           = "#24160a",     -- sepia, dark enough for the class ink on the notice slip
+    ink           = "#160c04",     -- sepia (1.8.0 band: darker for the warmer sheet: slip, palest text)
     accent        = "#8a2416",
-    accentSmall   = "#76200f",     -- muted seal red, 4.5:1 on poster and page
+    accentSmall   = "#681a0c",     -- muted seal red, 4.5:1 on poster and page (1.8.0 band: darker)
     accentOnCover = "#f2cf80",
     onCover       = "#f6ecd4",
     faded         = "#5e4a34",
@@ -38,9 +38,11 @@ ns.Theme.Register("parchment", {
     stampInk      = "#7c1c12",     -- seal red, 3:1 on the photo as on the poster
     stampDark     = "#3a0e08",     -- pardoned (the frame is grey 34 % under the same tint)
     stampDarker   = "#4e140c",     -- suspect (grey 46 %)
-    stampCount    = "#76200ff2",
+    stampCount    = "#681a0cf2",
     tipLabel      = "#f2cf80",
     tipListed     = "#c8704c",
+    tabOn         = "#160c04",     -- 1.8.0 band: sepia on the parchment flap of the active tab
+    tabOnAccent   = "#681a0c",     -- seal red number on the flap
   },
   tex = {
     paper = "parchment_paper.tga", -- own pictures, not a tint of the white paper
@@ -78,4 +80,17 @@ ns.Theme.Register("parchment", {
   },
   -- no sound of its own: "feder" (quill) is the quiet sound of settled scores (Look.QUIET_SOUND), as the alarm it
   -- would make the two alike; the black book's alarm stays
+  -- 1.8.0 band: tabs as leather flaps sewn to the band (the active one a flap of parchment), a stitched leather strip
+  band = { tab = "parchment_tab.tga", tabOn = "parchment_tab_on.tga", rail = "parchment_rail.tga", mark = false },
+  -- 1.8.0 band: own fonts for the band (Media\Fonts\, licence next to each file): the title in Metamorphous, the round
+  -- capitals of old manuscripts; the tabs in Amarante, a readable sister of the same old hand. Only in the languages
+  -- whose words they cover (tests/ui/band180_schrift.lua): the title "Revenge Book" in every language, the tabs in the
+  -- Latin ones.
+  face = {
+    band = { file = "Fonts\\Metamorphous\\Metamorphous-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR ruRU koKR zhCN zhTW svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR ukUA trTR" },
+    tab  = { file = "Fonts\\Amarante\\Amarante-Regular.ttf",
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
+             size = { [11] = 13, [10] = 11 } },   -- small letters: one step of Look.SIZE up
+  },
 })

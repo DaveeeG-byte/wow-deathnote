@@ -17,7 +17,8 @@
 -- Markers in DeathNoteDB.settings: firstRun = "new" (the dialog is due) or "done" (asked, or the chat line was
 -- given); absent = data from before 1.3.0. welcomed (1.1.0) is set as before, so 1.2.2 after a downgrade greets
 -- nobody twice, and 1.3.0 after an upgrade back asks nobody twice.
--- Colours only as roles of the themes, fonts only the client's (Locale.FONTS), no OnUpdate.
+-- Colours only as roles of the themes, fonts the client's (Locale.FONTS) and, 1.8.0, the theme's own font for the book
+-- title of a tile where it has one (Theme.FontList, role "band"), no OnUpdate.
 
 local ADDON, ns = ...
 local Start = {}
@@ -325,7 +326,10 @@ local function Skin(tex, id, key)
   Look.Tint(tex, tint or { 1, 1, 1, 1 })
 end
 -- the fonts of role `role` of theme `id` for the writing of language `code`
+-- 1.8.0 band: through Theme.FontList, so a tile shows its theme's own font for the book title (role "band")
 local function Fonts(id, role, code)
+  local list = ns.Theme.FontList and ns.Theme.FontList(id, role, code, Look.MEDIA)
+  if list then return list end
   local kind = ns.Theme.Pick(id, "font", role)
   if not ns.Theme.FONT_KINDS[kind] then kind = "body" end
   return ns.Locale.FontList(kind, code)
@@ -558,7 +562,7 @@ function Start.Fill()
   frame:SetBackdropColor(RGB(Color(id, "black")))
   frame:SetBackdropBorderColor(RGB(Color(id, "btnEdge")))
   Skin(frame.cover, id, "cover")
-  Fit(frame.title, ThemeWord(id, "BOOK_TITLE", W, code) or "", inner - 40, id, "title", { 22, 19, 16 }, code)
+  Fit(frame.title, ThemeWord(id, "BOOK_TITLE", W, code) or "", inner - 40, id, "band", { 22, 19, 16 }, code)
   frame.title:SetTextColor(RGB(on))
   frame.title:SetShadowColor(RGB(Color(id, "titleShadow")))
   Font(frame.close.text, id, "body", 19, code)
@@ -621,7 +625,7 @@ function Start.Fill()
     t:SetPoint("TOPLEFT", PAD + col * (tw + tg), y - row * (Start.TILE_H + 10))
     Skin(t.cover, tid, "cover")
     Skin(t.paper, tid, "paper")
-    Fit(t.title, ThemeWord(tid, "BOOK_TITLE", W, code) or "", tw - 20, tid, "title", { 19, 16, 13 }, code)
+    Fit(t.title, ThemeWord(tid, "BOOK_TITLE", W, code) or "", tw - 20, tid, "band", { 19, 16, 13 }, code)
     t.title:SetTextColor(RGB(Color(tid, "onCover")))
     t.title:SetShadowColor(RGB(Color(tid, "titleShadow")))
     Fit(t.head, ThemeWord(tid, "POSTER_HEAD", W, code) or "", tw - 40, tid, "head", { 19, 16, 13 }, code)
