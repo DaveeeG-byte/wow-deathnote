@@ -429,7 +429,7 @@ theme_parchment() {
   tga "$TMP/parchment_page.png" "$OUT/parchment_page.tga"
   # 2) Notice slip 256x64 (as slip.tga): a lighter strip of the same parchment (class ink of a name keeps 4.5:1),
   #    the outline of the black book's slip, no seam (the outline is its edge)
-  parchment_sheet 256 64 421 '#fff0c4' '#fae0a8' "$TMP/ps_rgb.png" 0 0
+  parchment_sheet 256 64 421 '#fff8e0' '#fdf0cc' "$TMP/ps_rgb.png" 0 0
   magick -size 256x64 xc:black -fill white -draw "polygon $SLIP_POLY" -blur 0x0.8 \
     \( -size 64x256 gradient:black-white -rotate 90 -fx 'min(1,min(u*256/40,(1-u)*256/40))' \) \
     -compose multiply -composite -colorspace gray "$TMP/ps_a.png"

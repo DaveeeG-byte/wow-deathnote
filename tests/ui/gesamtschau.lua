@@ -604,6 +604,56 @@ for _, id in ipairs(themes) do
     end
   end
 end
+-- 1.8.0 band fixer (B-6): the name in class ink on the notice slip, measured where it can stand: every pixel of the
+-- middle of the slip (x 10..90 %, y 15..85 %, at least half opaque, over the notice's dark ground), the 10th percentile of the contrast (as the hunt measured under
+-- the letters), not the mean. The brightest class inks (white, yellow) 4.5:1. Values below the line that an old cover
+-- already had stand in KNOWN_SLIP with their measured value (they may not get worse; only the three old covers).
+local KNOWN_SLIP = { ["notebook slip class ink white"] = 4.05, ["notebook slip class ink yellow"] = 4.34,
+  ["harbor slip class ink white"] = 3.76, ["harbor slip class ink yellow"] = 4.06,
+  ["trade slip class ink white"] = 3.93, ["trade slip class ink yellow"] = 4.26 }
+do
+  for k in pairs(KNOWN_SLIP) do
+    local id = k:match("^(%S+)")
+    check("Waechter Kontrast KNOWN_SLIP nur fuer notebook, harbor, trade: " .. k, id == "notebook" or id == "harbor" or id == "trade")
+  end
+  local function slipCells(file)
+    local s = readAll(MEDIA .. "/" .. file)
+    local w, h = s:byte(13) + s:byte(14) * 256, s:byte(15) + s:byte(16) * 256
+    local off = 18 + s:byte(1)
+    local out = {}
+    for y = math.floor(h * 0.15), math.floor(h * 0.85) - 1 do for x = math.floor(w * 0.10), math.floor(w * 0.90) - 1 do
+      local i = off + (y * w + x) * 4
+      out[#out + 1] = { s:byte(i + 3) / 255, s:byte(i + 2) / 255, s:byte(i + 1) / 255, s:byte(i + 4) / 255 }
+    end end
+    return out
+  end
+  local share = ns.Extras.SLIP_CLASS_SHARE
+  for _, id in ipairs(themes) do
+    local t = Th.ParseColor(Th.Pick(id, "tint", "slip")) or Th.ParseColor(Th.Pick(id, "tint", "paper")) or { 1, 1, 1 }
+    local ink = Th.Color("ink", id)
+    for what, cls in pairs({ white = { 1, 1, 1 }, yellow = { 1, 0.96, 0.41 } }) do
+      local fg, all = mix(cls, ink, share), {}
+      -- the slip lies on the notice's dark ground (fallback coverDark): its faded ends are mixed with it
+      local under = Th.ParseColor(Th.Pick(id, "fallback", "coverDark")) or { 0, 0, 0 }
+      for _, c in ipairs(slipCells(Th.Pick(id, "tex", "slip"))) do
+        if c[4] >= 0.5 then
+          all[#all + 1] = ratio(fg, mix({ c[1] * t[1], c[2] * t[2], c[3] * t[3] }, under, c[4]))
+        end
+      end
+      table.sort(all)
+      local worst = all[math.max(1, math.floor(#all * 0.10))] or 0
+      local name = id .. " slip class ink " .. what
+      GS_WORST[name] = worst
+      local known = KNOWN_SLIP[name]
+      check(("Waechter Kontrast Zettel p10 [%s] slip class ink %s >= %.2f"):format(id, what, known or 4.5),
+        worst >= (known and known - 0.01 or 4.5), ("%.2f:1"):format(worst))
+      if known then
+        check(("Waechter Kontrast KNOWN_SLIP [%s] %s nicht verwaist (%.2f)"):format(id, what, known), worst <= known + 0.05,
+          ("%.2f:1"):format(worst))
+      end
+    end
+  end
+end
 if os.getenv("DN_PRINT_WORST") then
   local ks = {}
   for k in pairs(GS_WORST) do ks[#ks + 1] = k end
