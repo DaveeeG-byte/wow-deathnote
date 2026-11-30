@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Rebuilds DeathNote's own textures (ImageMagick 7, `magick`).
 # Output: <addon folder>/Media/*.tga (DeathNote/, or the old Staatsfeind/), 32-bit RGBA, uncompressed, edges a power of two.
-# Deterministic (fixed seeds). Usage: tests/ui/make_media.sh [all|base|kit|harbor|trade|grip|griprim|scene|scenefix|fates|call]
+# Deterministic (fixed seeds). Usage: tests/ui/make_media.sh [all|base|kit|harbor|trade|parchment|grip|griprim|scene|scenefix|fates|call]
 #   all (default) = everything; base = the black book's files; kit = the shared grey parts of the themes (g_*.tga);
-#   harbor, trade = the kit plus the files of that theme only (<id>_*.tga). The header check runs over every file.
+#   harbor, trade, parchment = the kit plus the files of that theme only (<id>_*.tga). The header check runs over every file.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -29,6 +29,14 @@ tga() { magick "$1" -alpha set -flip -orient BottomLeft -type TrueColorAlpha -de
 # ImageMagick tints the result gray. Always set -compose over after copy_opacity.
 
 WHAT="${1:-all}"
+
+# 1.8.0: the outline of the notice slip (ragged short ends, uneven long edges), shared by every slip picture
+SLIP_POLY="  20,2 40,3 60,2 80,1 100,1 120,2 140,1 160,1 180,2 200,1 220,1 245,1 246,3 246,5 243,7 242,9 239,11 \
+  237,13 239,15 245,17 243,19 244,21 245,23 242,25 241,27 240,29 239,31 243,33 243,35 242,37 243,39 \
+  244,41 243,43 242,45 237,47 241,49 243,51 242,53 246,55 245,57 242,59 242,61 242,63 240,62 220,61 \
+  200,61 180,62 160,60 140,62 120,60 100,62 80,61 60,61 40,60 20,62 13,63 14,61 18,59 16,57 13,55 \
+  16,53 12,51 10,49 8,47 10,45 14,43 16,41 14,39 15,37 18,35 15,33 13,31 9,29 11,27 8,25 9,23 14,21 \
+  13,19 18,17 14,15 13,13 13,11 10,9 13,7 10,5 10,3 12,1"
 
 # The black book (base theme "notebook") and the parts every theme shares (ink, check, edge, skull, icon, triangle)
 base_media() {
@@ -182,13 +190,7 @@ magick -seed 91 -size 256x64 plasma:fractal -blur 0x4 -colorspace gray -auto-lev
   \( -size 256x64 xc:'#f2ebdb' \) -compose multiply -composite \
   \( -size 256x64 xc:white -fill none -stroke '#b8ab92' -strokewidth 6 -draw 'rectangle 0,0 255,63' -blur 0x4 \) \
   -compose multiply -composite -alpha off "$TMP/slip_rgb.png"
-magick -size 256x64 xc:black -fill white -draw "polygon \
-  20,2 40,3 60,2 80,1 100,1 120,2 140,1 160,1 180,2 200,1 220,1 245,1 246,3 246,5 243,7 242,9 239,11 \
-  237,13 239,15 245,17 243,19 244,21 245,23 242,25 241,27 240,29 239,31 243,33 243,35 242,37 243,39 \
-  244,41 243,43 242,45 237,47 241,49 243,51 242,53 246,55 245,57 242,59 242,61 242,63 240,62 220,61 \
-  200,61 180,62 160,60 140,62 120,60 100,62 80,61 60,61 40,60 20,62 13,63 14,61 18,59 16,57 13,55 \
-  16,53 12,51 10,49 8,47 10,45 14,43 16,41 14,39 15,37 18,35 15,33 13,31 9,29 11,27 8,25 9,23 14,21 \
-  13,19 18,17 14,15 13,13 13,11 10,9 13,7 10,5 10,3 12,1" -blur 0x0.8 \
+magick -size 256x64 xc:black -fill white -draw "polygon $SLIP_POLY" -blur 0x0.8 \
   \( -size 64x256 gradient:black-white -rotate 90 -fx 'min(1,min(u*256/40,(1-u)*256/40))' \) \
   -compose multiply -composite -colorspace gray "$TMP/slip_a.png"
 magick "$TMP/slip_rgb.png" "$TMP/slip_a.png" -alpha off -compose copy_opacity -composite -compose over "$TMP/slip.png"
@@ -204,7 +206,7 @@ tga "$TMP/tri.png" "$OUT/tri.tga"
 
 ###########################################################################
 # 1.3.0 themes. Shared kit files are g_*.tga, the files of one theme <id>_*.tga, all flat in Media\.
-# Seed ranges: kit 100s, harbor 200s, trade 300s, so a new theme never changes an older picture.
+# Seed ranges: kit 100s, harbor 200s, trade 300s, parchment 400s, so a new theme never changes an older picture.
 # Paper and page are not repeated: a theme tints paper.tga and page.tga (SetVertexColor multiplies).
 ###########################################################################
 
@@ -221,6 +223,13 @@ frame() {
     magick -size 512x256 xc:none -fill none -stroke white -strokewidth 16 \
       -draw "rectangle $x0,$y0 $x1,$y1" -strokewidth 5 \
       -draw "rectangle $((x0+i)),$((y0+i)) $((x1-i)),$((y1-i))" "$TMP/fr_mask.png"
+  elif [ "$shape" = ink ]; then
+    # 1.8.0 old ink: a double frame with round corners (the text area of the black book), drawn with a wet pen:
+    # the ink ran into the paper (soft, uneven edges)
+    magick -size 512x256 xc:none -fill none -stroke white -strokewidth 14 \
+      -draw "roundrectangle $x0,$y0 $x1,$y1 38,38" -strokewidth 5 \
+      -draw "roundrectangle $((x0+i+2)),$((y0+i+2)) $((x1-i-2)),$((y1-i-2)) 26,26" \
+      -channel A -blur 0x2.6 -level 22%,70% +channel "$TMP/fr_mask.png"
   else
     # cut corners: an octagon (ship's plate), double line
     magick -size 512x256 xc:none -fill none -stroke white -strokewidth 13 \
@@ -317,6 +326,79 @@ theme_trade() {
        -fill '#c9d0d4' -draw 'circle 13,40 13,39' -draw 'circle 49,40 49,39' \) \
     -compose over -composite "$TMP/trade_clamp.png"
   tga "$TMP/trade_clamp.png" "$OUT/trade_clamp.tga"
+}
+
+# 1.8.0 The Old Parchment (parchment): an old book of parchment. Poster, page and notice slip are their own pictures
+# (warm yellow brown, cloudy, foxing, fibres, darker scorched edges), not a tint of the white paper. Ink stamps
+# that ran into the paper, a wax seal instead of the thumbtack. Cover from the kit, tinted to worn light leather.
+# Seeds 400s. The centre stays light enough for small sepia text (contrast guard in tests/ui/gesamtschau.lua); few
+# grey levels so the pictures pack no bigger than the black book's in the zip.
+# $1 width, $2 height, $3 seed, $4 centre colour, $5 rim colour, $6 output (png, no alpha), $7 how far the scorch
+# reaches in (1.9 poster and page, less on the narrow slip)
+parchment_sheet() {
+  local w="$1" h="$2" s="$3" mid="$4" rim="$5" out="$6" burn="${7:-1.9}"
+  local r=$(( (w < h ? w : h) / 2 ))
+  # cloud (large blotches), fibres (short streaks across), fine grain
+  magick -seed "$s" -size "${w}x${h}" plasma:fractal -blur 0x9 -colorspace gray -auto-level +level 84%,100% \
+    \( -seed $((s + 1)) -size "${w}x${h}" xc:gray50 +noise Random -colorspace gray -motion-blur 0x9+12 -auto-level \
+       -level 25%,75% +level 93%,100% \) -compose multiply -composite \
+    -seed $((s + 2)) -attenuate 0.15 +noise Gaussian -colorspace gray -blur 0x0.5 -colorspace sRGB \
+    \( -size "${w}x${h}" radial-gradient:"$mid"-"$rim" \) -compose multiply -composite \
+    "$TMP/pa_base.png"
+  # foxing: brown spots of mould, a few large and soft, several small and sharper
+  magick -size "${w}x${h}" xc:none -fill 'rgba(128,78,28,0.22)' \
+    -draw "ellipse $((w * 72 / 100)),$((h * 22 / 100)) $((r / 9)),$((r / 11)) 0,360" \
+    -draw "ellipse $((w * 24 / 100)),$((h * 80 / 100)) $((r / 12)),$((r / 13)) 0,360" \
+    -draw "ellipse $((w * 86 / 100)),$((h * 66 / 100)) $((r / 14)),$((r / 16)) 0,360" -blur 0x5 \
+    \( -size "${w}x${h}" xc:none -fill 'rgba(110,64,22,0.30)' \
+       -draw "circle $((w * 15 / 100)),$((h * 30 / 100)) $((w * 15 / 100 + 3)),$((h * 30 / 100))" \
+       -draw "circle $((w * 62 / 100)),$((h * 88 / 100)) $((w * 62 / 100 + 2)),$((h * 88 / 100))" \
+       -draw "circle $((w * 80 / 100)),$((h * 12 / 100)) $((w * 80 / 100 + 2)),$((h * 12 / 100))" \
+       -draw "circle $((w * 40 / 100)),$((h * 8 / 100)) $((w * 40 / 100 + 2)),$((h * 8 / 100))" -blur 0x1.2 \) \
+    -compose over -composite "$TMP/pa_spots.png"
+  # scorched edges: dark brown towards the rim, uneven (a cloud breaks the line)
+  magick \( -size "${w}x${h}" xc:black -fill white -draw "rectangle 9,9 $((w - 10)),$((h - 10))" -blur 0x$((r / 18 + 4)) \) \
+    \( -seed $((s + 3)) -size "${w}x${h}" plasma:fractal -blur 0x4 -colorspace gray -auto-level \) \
+    -fx "1-0.9*min(1,max(0,(1-u)*$burn+(v-0.5)*1.4*sqrt(1-u)))" +level-colors '#4a2810',white "$TMP/pa_edge.png"
+  magick "$TMP/pa_base.png" "$TMP/pa_spots.png" -compose over -composite "$TMP/pa_edge.png" -compose multiply -composite \
+    -alpha off -posterize 48 "$out"
+}
+
+theme_parchment() {
+  # 1) Poster 512x512 (as paper.tga) and page 256x512 (as page.tga, darker towards the fold on the right)
+  parchment_sheet 512 512 401 '#f6dfab' '#d2a964' "$TMP/parchment_paper.png"
+  tga "$TMP/parchment_paper.png" "$OUT/parchment_paper.tga"
+  parchment_sheet 256 512 411 '#f8e2ae' '#d6ae6a' "$TMP/pp.png"
+  magick "$TMP/pp.png" \( -size 512x256 gradient:white-'#d6b880' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) \
+    -compose multiply -composite -alpha off -posterize 48 "$TMP/parchment_page.png"
+  tga "$TMP/parchment_page.png" "$OUT/parchment_page.tga"
+  # 2) Notice slip 256x64 (as slip.tga): a lighter strip of the same parchment (class ink of a name keeps 4.5:1),
+  #    the outline of the black book's slip
+  parchment_sheet 256 64 421 '#fff2d0' '#f6e0b2' "$TMP/ps_raw.png" 0.7
+  magick "$TMP/ps_raw.png" -level 0%,90% "$TMP/ps_rgb.png"
+  magick -size 256x64 xc:black -fill white -draw "polygon $SLIP_POLY" -blur 0x0.8 \
+    \( -size 64x256 gradient:black-white -rotate 90 -fx 'min(1,min(u*256/40,(1-u)*256/40))' \) \
+    -compose multiply -composite -colorspace gray "$TMP/ps_a.png"
+  magick "$TMP/ps_rgb.png" "$TMP/ps_a.png" -alpha off -compose copy_opacity -composite -compose over "$TMP/parchment_slip.png"
+  tga "$TMP/parchment_slip.png" "$OUT/parchment_slip.tga"
+  # 3) Stamp frames of run ink (same angles as the black book), white and grey, tinted seal red
+  frame "$OUT/parchment_stamp_nr1.tga"     -11 ink 431 100
+  frame "$OUT/parchment_stamp_rache.tga"     9 ink 432 100
+  frame "$OUT/parchment_stamp_pardon.tga"   -6 ink 433 34
+  frame "$OUT/parchment_stamp_suspect.tga"   7 ink 434 46
+  frame "$OUT/parchment_stamp_guild.tga"    -9 ink 435 100
+  frame "$OUT/parchment_stamp_hunt.tga"      8 ink 436 100
+  # 4) Wax seal 64x64 (shown at 28x28 in place of the thumbtack, the top 12 px above the poster): a lump of dark red
+  #    wax with an uneven rim, a pressed ring and a skull, light from the top left. Own colours, 32 levels so it packs
+  #    no bigger than the thumbtack.
+  magick -size 64x64 xc:none \
+    -fill 'rgba(0,0,0,0.42)' -draw 'circle 34,33 34,52' -blur 0x2 \
+    \( -size 64x64 xc:none -fill '#7a1610' -draw 'polygon 31,10 36,10 41,9 45,12 49,15 50,20 52,25 51,30 52,36 49,40 47,45 43,48 38,50 32,50 27,51 22,48 17,46 15,41 12,36 12,31 11,26 13,21 15,16 19,13 24,10 28,11' -blur 0x0.6 \
+       -fill none -stroke '#4c0c08' -strokewidth 2.2 -draw 'circle 31,30 31,42' \
+       -stroke '#a8322a' -strokewidth 1.2 -draw 'arc 19,18 43,42 200,270' \
+       -stroke none -fill '#4c0c08' -font "$SYMFONT" -pointsize 17 -gravity center -annotate -1-2 $'☠' \) \
+    -compose over -composite -posterize 32 "$TMP/parchment_seal.png"
+  tga "$TMP/parchment_seal.png" "$OUT/parchment_seal.tga"
 }
 
 # 1.5.0 grip: the crosshair stamp of the nameplate mark (hit list), 64x64: a red ring with four ticks and a dot, worn
@@ -465,7 +547,7 @@ call_media() {
 }
 
 case "$WHAT" in
-  all) base_media; kit_media; theme_harbor; theme_trade; grip_media; plate_rim_media; scene_media; scene_fix_media; fates_media; call_media ;;
+  all) base_media; kit_media; theme_harbor; theme_trade; theme_parchment; grip_media; plate_rim_media; scene_media; scene_fix_media; fates_media; call_media ;;
   fates) fates_media ;;
   call) call_media ;;
   griprim) plate_rim_media ;;
@@ -476,7 +558,8 @@ case "$WHAT" in
   kit) kit_media ;;
   harbor) kit_media; theme_harbor ;;
   trade) kit_media; theme_trade ;;
-  *) echo "unknown part: $WHAT (all, base, kit, harbor, trade, grip, griprim, scene, scenefix, fates, call)" >&2; exit 2 ;;
+  parchment) kit_media; theme_parchment ;;
+  *) echo "unknown part: $WHAT (all, base, kit, harbor, trade, parchment, grip, griprim, scene, scenefix, fates, call)" >&2; exit 2 ;;
 esac
 
 # Check the headers: type 2 (uncompressed), 32 bpp, descriptor 0x08, edges a power of two

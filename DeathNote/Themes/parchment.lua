@@ -1,0 +1,78 @@
+-- DeathNote theme "parchment": The Old Parchment (1.8.0). An old book of parchment: worn light brown leather, poster,
+-- page and notice slip of aged parchment (warm yellow brown, foxing, scorched edges), sepia ink, stamps of run seal
+-- red ink, a wax seal instead of the thumbtack, yellowed tape.
+-- Pure data. Every value left out comes from the base theme "notebook" (fonts, tones, tape, the photo's height chart).
+-- No words of its own: the cover speaks the words of the black book (no words field, no Locales\Themes file).
+-- Fields: see the schema in Theme.lua. Contrast of every role: tests/ui/gesamtschau.lua and tests/test_theme_parchment.lua.
+local _, ns = ...
+if not (ns.Theme and ns.Theme.Register) then return end
+
+ns.Theme.Register("parchment", {
+  order = 4,
+  nameKey = "THEME_PARCHMENT",
+  -- Palette: sepia ink, faded brown lines, muted seal red on paper, warm gold on the leather
+  color = {
+    ink           = "#24160a",     -- sepia, dark enough for the class ink on the notice slip
+    accent        = "#8a2416",
+    accentSmall   = "#76200f",     -- muted seal red, 4.5:1 on poster and page
+    accentOnCover = "#f2cf80",
+    onCover       = "#f6ecd4",
+    faded         = "#5e4a34",
+    tabOff        = "#e2d2b2",
+    hint          = "#d8c6a2",
+    btnFill       = "#2a1c10f0",
+    btnEdge       = "#9a7040",     -- also the edge of the menus
+    btnEdgeHot    = "#f2cf80",
+    menuFill      = "#24180ef7",
+    rule          = "#8a6a44",     -- lines of the left page: faded brown
+    frameEdge     = "#1a1008",
+    fold          = "#1a1008d9",
+    quipFill      = "#2a1c10d9",
+    edgeIdle      = "#9a7040",
+    edgeHot       = "#f2cf80",
+    edgeNr1       = "#c43a22",
+    mugTint       = "#e6d6b4",
+    skullTint     = "#3a2614",
+    skullFaint    = "#3a2614b3",
+    coinTint      = "#a8803ce6",
+    stampInk      = "#8e2418",
+    stampDark     = "#3a0e08",     -- pardoned (the frame is grey 34 % under the same tint)
+    stampDarker   = "#4e140c",     -- suspect (grey 46 %)
+    stampCount    = "#76200ff2",
+    tipLabel      = "#f2cf80",
+    tipListed     = "#c8704c",
+  },
+  tex = {
+    paper = "parchment_paper.tga", -- own pictures, not a tint of the white paper
+    page  = "parchment_page.tga",
+    slip  = "parchment_slip.tga",
+    cover = "g_cover.tga",         -- grey kit cover, tinted to worn light brown leather
+    pin   = "parchment_seal.tga",
+  },
+  -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey; paper, page and slip keep their own colours
+  tint = {
+    cover   = "#b08250",           -- mean about #644a2e
+    mugshot = "#efdcb4",           -- the height chart yellowed
+    tape    = "#ead8ac",           -- the tape yellowed
+    stamp   = "#8e2418",           -- seal red
+  },
+  stamp = {
+    -- frames without text in every language (also German): the text is the black book's word
+    blank = { nr1 = "parchment_stamp_nr1.tga", rache = "parchment_stamp_rache.tga", pardon = "parchment_stamp_pardon.tga",
+              suspect = "parchment_stamp_suspect.tga", guild = "parchment_stamp_guild.tga", hunt = "parchment_stamp_hunt.tga" },
+  },
+  fallback = {
+    paper       = "#d8c08aff",
+    page        = "#d8c08aff",
+    slip        = "#f0e2bcf5",
+    cover       = "#644a2eff",
+    coverDark   = "#644a2eff",
+    mugshot     = "#b8a684ff",
+    mugshotDark = "#5a4c38ff",
+    pin         = "#7a1610ff",
+    stamp       = "#8e241880",
+    stampNotice = "#8e241880",
+  },
+  -- no sound of its own: "feder" (quill) is the quiet sound of settled scores (Look.QUIET_SOUND), as the alarm it
+  -- would make the two alike; the black book's alarm stays
+})
