@@ -24,6 +24,8 @@ M.secrets = { SECRET_NAME = true, SECRET_UNIT = true, SECRET_GUID = true }
 -- switches for fallback tests
 M.fontFails = false       -- SetFont returns false (font cannot be loaded)
 M.textureFails = false    -- SetTexture returns false (file missing)
+M.missingMedia = {}       -- 1.8.0 band: files under Media\ (path as the addon writes it after Media\) the client does
+                          -- not know yet (an update without a restart): SetTexture and SetFont return false for them
 M.setUnitResult = true    -- return value of PlayerModel:SetUnit (client: false if there is no model)
 M.secureHideFails = false -- Hide on secure frames has no effect (blocked action)
 M.uiScale = 1             -- scale of UIParent (GetEffectiveScale)
@@ -74,12 +76,12 @@ local WHITELIST = {
     SetRotation SetDrawLayer SetAtlas SetGradient]], REGION),   -- SetGradient: Leatrix_Maps.lua:997, WhatsTraining Forever/Widgets.lua:103
   FontString = set([[SetFont SetFontObject SetText GetText SetFormattedText SetTextColor SetShadowOffset
     SetShadowColor SetJustifyH SetJustifyV SetWordWrap SetMaxLines SetSpacing GetStringWidth GetStringHeight
-    IsTruncated SetRotation SetNonSpaceWrap GetUnboundedStringWidth]], REGION),
+    IsTruncated SetRotation SetNonSpaceWrap GetUnboundedStringWidth GetFont]], REGION),   -- GetFont: Leatrix_Maps.lua:2457
   Frame = FRAME,
   Button = BUTTON,
   CheckButton = set("SetChecked GetChecked", BUTTON),
   EditBox = set([[SetText GetText SetFocus ClearFocus HasFocus SetAutoFocus SetMaxLetters SetMultiLine
-    HighlightText SetFont SetFontObject SetTextColor SetTextInsets SetJustifyH SetCursorPosition Insert]], FRAME),
+    HighlightText SetFont SetFontObject SetTextColor SetTextInsets SetJustifyH SetCursorPosition Insert GetFont]], FRAME),
   Slider = set([[SetOrientation SetMinMaxValues GetMinMaxValues SetValue GetValue SetValueStep SetObeyStepOnDrag
     SetThumbTexture]], FRAME),
   ScrollFrame = set("SetScrollChild SetVerticalScroll GetVerticalScroll GetVerticalScrollRange", FRAME),
@@ -528,6 +530,11 @@ end
 -- restart; the client only loads files that were there at its start). Every call is counted in M.ownFonts.
 M.ownFontFails = false
 M.ownFonts = {}
+-- 1.8.0 band fixer (B-1): how a client that cannot load an own font may answer, for the second check in Look.Font:
+-- nil = as a working client; "false" = SetFont returns false; "nothing" = returns nothing and sets nothing;
+-- "true" = returns true and sets nothing (GetFont still shows the font before)
+M.ownFontMode = nil
+function methods.GetFont(self) return self._font, self._fontSize, self._fontFlags end
 function methods.SetFont(self, path, size, flags)
   local own = type(path) == "string" and path:find("^Interface\\AddOns\\" .. M.addon .. "\\Media\\Fonts\\") ~= nil
   if not FONTS[path] and not own then error("Schrift nicht belegt: " .. tostring(path), 2) end
@@ -538,7 +545,10 @@ function methods.SetFont(self, path, size, flags)
   if own then
     M.ownFonts[path] = (M.ownFonts[path] or 0) + 1
     if not path:lower():find("%.ttf$") and not path:lower():find("%.otf$") then error("Schrift ohne .ttf/.otf: " .. path, 2) end
-    if M.ownFontFails then return false end
+    if M.ownFontFails or M.ownFontMode == "false" then return false end
+    if M.ownFontMode == "nothing" then return end
+    if M.ownFontMode == "true" then return true end
+    if M.missingMedia[path:match("\\Media\\(.+)$") or ""] then return false end
     if M.mediaDir then
       local file = path:sub(#("Interface\\AddOns\\" .. M.addon .. "\\Media\\") + 1):gsub("\\", "/")
       if not fileExists(M.mediaDir .. "/" .. file) then return false end
@@ -553,6 +563,7 @@ function methods.SetTexture(self, path)
     if not fileExists(M.mediaDir .. "/" .. file) then error("Textur fehlt: " .. path, 2) end
   end
   if M.textureFails then return false end
+  if type(path) == "string" and M.missingMedia[(path:match("\\Media\\(.+)$") or "")] then return false end
   self._tex = path
   return true
 end

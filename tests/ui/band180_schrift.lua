@@ -82,6 +82,56 @@ local function cmap(s)
   end
   return has
 end
+-- fixer B-4: glyph id of a character (cmap 3/10 format 12 or 3/1 format 4), the outline box of a glyph (loca, glyf),
+-- the line of the font (hhea ascent, descent) and its em
+local function s16(s, i) local v = u16(s, i); return v >= 32768 and v - 65536 or v end
+local function glyphOf(s, cp)
+  local t = tables(s).cmap
+  local base, best, fmt = t.off, nil, nil
+  for k = 0, u16(s, base + 2) - 1 do
+    local r = base + 4 + k * 8
+    local pid, eid, off = u16(s, r), u16(s, r + 2), u32(s, r + 4)
+    local f = u16(s, base + off)
+    if pid == 3 and eid == 10 and f == 12 then best, fmt = base + off, 12
+    elseif pid == 3 and eid == 1 and f == 4 and fmt ~= 12 then best, fmt = base + off, 4 end
+  end
+  if fmt == 12 then
+    for g = 0, u32(s, best + 12) - 1 do
+      local r = best + 16 + g * 12
+      local a, b, start = u32(s, r), u32(s, r + 4), u32(s, r + 8)
+      if cp >= a and cp <= b then return start + cp - a end
+    end
+    return nil
+  end
+  local n = u16(s, best + 6) / 2
+  local ends, starts = best + 14, best + 16 + n * 2
+  local deltas, ranges = starts + n * 2, starts + n * 4
+  for g = 0, n - 1 do
+    local e, st = u16(s, ends + g * 2), u16(s, starts + g * 2)
+    if cp >= st and cp <= e then
+      local delta, ro = u16(s, deltas + g * 2), u16(s, ranges + g * 2)
+      if ro == 0 then return (cp + delta) % 65536 end
+      local glyph = u16(s, ranges + g * 2 + ro + (cp - st) * 2)
+      return glyph ~= 0 and (glyph + delta) % 65536 or nil
+    end
+  end
+  return nil
+end
+local function outline(s, gid)
+  local T = tables(s)
+  local long = s16(s, T.head.off + 50) == 1
+  local a, b
+  if long then a, b = u32(s, T.loca.off + gid * 4), u32(s, T.loca.off + gid * 4 + 4)
+  else a, b = u16(s, T.loca.off + gid * 2) * 2, u16(s, T.loca.off + gid * 2 + 2) * 2 end
+  if b <= a then return nil end                       -- empty glyph (space)
+  local g = T.glyf.off + a
+  return s16(s, g + 4), s16(s, g + 8)                 -- yMin, yMax
+end
+local function line(s)
+  local T = tables(s)
+  return u16(s, T.head.off + 18), s16(s, T.hhea.off + 4), s16(s, T.hhea.off + 6)   -- em, ascent, descent
+end
+
 local function fullName(s)
   local t = tables(s).name
   if not t then return nil end
@@ -144,6 +194,15 @@ local function font(file)
   return fonts[file]
 end
 local table1 = {}   -- report: theme -> role -> covered languages
+local heights = {}  -- fixer B-4: report lines
+local BAND_LINE = tonumber(ui:match("GF%.BAND_LINE = ([%d%.]+)"))
+check("GF.BAND_LINE found in UI.lua", BAND_LINE ~= nil)
+-- fixer B-4: nothing in the addon clips its children (a letter above the field would else be cut by a frame)
+do
+  local clips = {}
+  for l in io.popen('grep -rln "SetClipsChildren" "' .. DIR .. '" 2>/dev/null'):lines() do clips[#clips + 1] = l end
+  check("no frame of the addon clips its children", #clips == 0, table.concat(clips, " "))
+end
 for _, id in ipairs(Th.List()) do
   local d = Th.Get(id)
   for role, f in pairs(d.face or {}) do
@@ -159,7 +218,28 @@ for _, id in ipairs(Th.List()) do
         for _, k in ipairs(ROLE_KEYS[role]) do text = text .. (rawget(t, k) or t[k] or "") end
         local miss = {}
         for _, cp in ipairs(codepoints(text)) do if not F.has[cp] then miss[#miss + 1] = cp end end
-        if #miss == 0 then want[#want + 1] = code end
+        if #miss == 0 then
+          want[#want + 1] = code
+          -- fixer B-4: the real height of every letter this font writes in the band (from the outlines)
+          for _, cp in ipairs(codepoints(text)) do
+            local gid = glyphOf(F.data, cp)
+            local lo, hi = nil, nil
+            if gid then lo, hi = outline(F.data, gid) end
+            if lo then
+              F.top = math.max(F.top or -1e9, hi); F.bottom = math.min(F.bottom or 1e9, lo)
+              if hi == F.top then F.topChar = cp end
+            end
+          end
+        end
+      end
+      if F.top then
+        local em, asc, desc = line(F.data)
+        local c = (asc + desc) / 2
+        local need = 2 * math.max(F.top - c, c - F.bottom) / em
+        heights[#heights + 1] = ("%s %s %s: letters %.3f to %.3f em, line %.3f to %.3f, field needs %.2f x size")
+          :format(id, role, f.file:match("[^\\]+$"), F.bottom / em, F.top / em, desc / em, asc / em, need)
+        check(("%s %s: the band's field (%.2f x size) holds the real letters (%.2f)"):format(id, role, BAND_LINE, need),
+          BAND_LINE and need <= BAND_LINE, need)
       end
       local declared = {}
       for c in f.langs:gmatch("%S+") do declared[#declared + 1] = c end
@@ -168,6 +248,18 @@ for _, id in ipairs(Th.List()) do
         "covered: " .. table.concat(want, " ") .. " | declared: " .. table.concat(declared, " "))
       table1[id] = table1[id] or {}
       table1[id][role] = want
+      -- fixer B-2: `chars` (what Theme.Face checks a text against) is exactly the font's character table above space
+      local set, okParse = {}, type(f.chars) == "string"
+      for tok in tostring(f.chars or ""):gmatch("%S+") do
+        local a, b = tok:match("^(%x+)%-(%x+)$")
+        if not a then a = tok:match("^(%x+)$"); b = a end
+        if not a then okParse = false else for c = tonumber(a, 16), tonumber(b, 16) do set[c] = true end end
+      end
+      local extra, lack = 0, 0
+      for c in pairs(set) do if not F.has[c] then extra = extra + 1 end end
+      for c in pairs(F.has) do if c > 32 and not set[c] then lack = lack + 1 end end
+      check(("%s %s: chars is the font's character table"):format(id, role), okParse and extra == 0 and lack == 0,
+        ("parse %s, %d not in the font, %d of the font missing"):format(tostring(okParse), extra, lack))
     end
   end
 end
@@ -213,5 +305,6 @@ for _, id in ipairs(Th.List()) do
   end
 end
 print(("  fonts: %d files, %d bytes"):format(#list, total))
+for _, h in ipairs(heights) do print("  " .. h) end
 print(("band180 schrift: %d ok, %d rot"):format(good, bad))
 os.exit(bad == 0 and 0 or 1)

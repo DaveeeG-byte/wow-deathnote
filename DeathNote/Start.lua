@@ -327,21 +327,22 @@ local function Skin(tex, id, key)
 end
 -- the fonts of role `role` of theme `id` for the writing of language `code`
 -- 1.8.0 band: through Theme.FontList, so a tile shows its theme's own font for the book title (role "band")
-local function Fonts(id, role, code)
-  local list = ns.Theme.FontList and ns.Theme.FontList(id, role, code, Look.MEDIA)
+-- (fixer B-2: with the text that will stand there, so an own font only writes what it has)
+local function Fonts(id, role, code, text)
+  local list = ns.Theme.FontList and ns.Theme.FontList(id, role, code, Look.MEDIA, text)
   if list then return list end
   local kind = ns.Theme.Pick(id, "font", role)
   if not ns.Theme.FONT_KINDS[kind] then kind = "body" end
   return ns.Locale.FontList(kind, code)
 end
-local function Font(fs, id, role, size, code, flags)
+local function Font(fs, id, role, size, code, flags, text)
   fs.dnRole, fs.dnSize = role, size
-  Look.Font(fs, role, size, flags, Fonts(id, role, code))
+  Look.Font(fs, role, size, flags, Fonts(id, role, code, text))
 end
 -- the largest size of `sizes` in which text fits into width w on one line (the last one else)
 local function Fit(fs, text, w, id, role, sizes, code)
   for i, s in ipairs(sizes) do
-    Font(fs, id, role, s, code)
+    Font(fs, id, role, s, code, nil, text)
     fs:SetText(text)
     local tw = Look.TextW(fs)
     if not tw or tw <= w - 1.5 or i == #sizes then return end

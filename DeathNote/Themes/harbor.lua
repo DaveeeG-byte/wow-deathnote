@@ -71,6 +71,11 @@ ns.Theme.Register("harbor", {
     tape        = "#b08a3cff",
     stamp       = "#8a181880",
     stampNotice = "#8a181880",
+    -- 1.8.0 band: the mean of each band picture, shown while the client does not know the picture yet (an update
+    -- without a restart): the open tab stays light under its dark text, every text of the band keeps its contrast
+    tab         = "#222927ff",
+    tabOn       = "#b6964eff",
+    rail        = "#9e8041ff",
   },
   sound = { alert = "glocke" },    -- ship's bell
   words = "harbor",
@@ -79,11 +84,21 @@ ns.Theme.Register("harbor", {
   -- 1.8.0 band: own fonts for the band (Media\Fonts\, licence next to each file): the title in Pirata One, a black
   -- letter of old sea charts; the tabs in Mate SC, small capitals of an old printing type. Only in the languages whose
   -- words they cover (tests/ui/band180_schrift.lua), else the client fonts as before.
+  -- chars: every character the file has (its cmap, checked by tests/ui/band180_schrift.lua); a text with any other
+  -- character keeps the client's font (Theme.Face)
   face = {
     band = { file = "Fonts\\PirataOne\\PirataOne-Regular.ttf",
-             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
+             chars = "0021-007E 00A0-00BB 00BD 00BF-017E 0192 01EA-01EB 01FC-01FF 0218-021B 0237 0259 02BC 02C6-02C7 " ..
+               "02D8-02DD 03BC 1E44-1E45 1E80-1E85 1EBC-1EBD 1EF2-1EF3 1EF8-1EF9 2013-2014 2018-201A 201C-201E " ..
+               "2020-2022 2026 2030 2039-203A 2044 20AC 2122 2153-2154 2212 2215 2219 FB00-FB03" },
     tab  = { file = "Fonts\\MateSC\\MateSC-Regular.ttf",
              langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
-             size = { [11] = 13 } },   -- small letters: one step of Look.SIZE up (five tabs keep 10 to fit)
+             size = { [11] = 13 },   -- small letters: one step of Look.SIZE up
+             chars = "0021-007E 00A0-00AC 00AE-017E 0192 01FA-01FF 0218-021B 0237 02C6-02C7 02D8-02DD 0300-0304 " ..
+               "0306-0308 030A-030C 0312 0326-0328 0394 03A9 03BC 03C0 1E80-1E85 1EF2-1EF3 2013-2014 2018-201A " ..
+               "201C-201E 2020-2022 2026 2030 2039-203A 2044 2070 2074-2079 207D-207E 2080-2089 208D-208E " ..
+               "20A3-20A4 20AC 2113 2122 2126 212E 2153-2154 215B-215E 2202 2206 220F 2211-2212 221A 221E 222B " ..
+               "2248 2260 2264-2265 25CA F8FF FB01-FB02 FE56-FE57" },
   },
 })

@@ -54,14 +54,22 @@ function Look.Font(fs, kind, size, flags, list)
     end
     if fs.fontScript and ns.Locale and ns.Locale.FontList then
       list = ns.Locale.FontList((Look.FONT_KIND and Look.FONT_KIND[kind]) or kind, nil, fs.fontScript)
+    elseif fs.faceBare and Look.FONT_PLAIN and Look.FONT_PLAIN[kind] then
+      list = Look.FONT_PLAIN[kind]      -- fixer B-2: the own font lacks a character of this text
     end
   end
   list = list or Look.FONT[kind] or Look.FONT.body
   for i = 1, #list do
-    -- 1.8.0 band: a font shipped with the addon may take another size of Look.SIZE for the role's size (Theme.FACES)
+    -- 1.8.0 band: a font shipped with the addon may take another size of Look.SIZE for the role's size (Theme.FACES;
+    -- fixer B-7: only a number counts, anything else keeps the role's size)
     local map = Look.FACE_SIZE and Look.FACE_SIZE[list[i]]
-    local s = map and map[size or 12] or size or 12
-    if fs:SetFont(list[i], s, flags or "") then return fs end
+    local s = size or 12
+    if type(map) == "table" and type(map[s]) == "number" and map[s] > 0 then s = map[s] end
+    local ok = fs:SetFont(list[i], s, flags or "")
+    -- fixer B-1: an own font counts only when the string really carries it afterwards (a client that does not know the
+    -- file yet may answer true or nothing); else the next font of the list, the client's
+    if ok and Look.OwnFont(list[i]) then ok = Look.FontSet(fs, list[i]) end
+    if ok then return fs end
   end
   -- the client's standard font (covers its language), then the font object (1.8.0 band: an own font whose file the
   -- running client does not know yet, after an update without a restart, ends up here only when the whole list fails)
@@ -71,14 +79,34 @@ function Look.Font(fs, kind, size, flags, list)
   return fs
 end
 
+-- 1.8.0 band: a font shipped with the addon (Media\Fonts\)
+function Look.OwnFont(path)
+  return type(path) == "string" and type(Look.MEDIA) == "string" and path:sub(1, #Look.MEDIA + 6) == Look.MEDIA .. "Fonts\\"
+end
+-- fixer B-1: does the string carry the font `path` now (GetFont: the same file, a size above 0)? false when it cannot say
+function Look.FontSet(fs, path)
+  if type(fs.GetFont) ~= "function" then return false end
+  local ok, p, s = pcall(fs.GetFont, fs)
+  if not ok or type(p) ~= "string" or Look.Secret(p) or type(s) ~= "number" or Look.Secret(s) or s <= 0 then return false end
+  local function norm(x) return (x:gsub("/", "\\"):lower()) end
+  return norm(p) == norm(path)
+end
+
 -- 1.6.0: sets the fonts of the script this text needs (Locale.TextScript), back to the language's own fonts when
 -- it needs none. Only for strings whose font came from Look.Font by kind; a secret text is left alone.
+-- 1.8.0 band fixer (B-2): a role with an own font (Look.FONT_PLAIN) asks Theme.Face whether that font has every
+-- character of this text; if not, the string takes the client's fonts of the role.
 function Look.Script(fs, text)
   if not fs.fontKind then return end
   local need = nil
   if not issecret(text) and ns.Locale and ns.Locale.TextScript then need = ns.Locale.TextScript(text) end
-  if need == fs.fontScript then return end
-  fs.fontScript = need
+  local bare = nil
+  if Look.FONT_PLAIN and Look.FONT_PLAIN[fs.fontKind] and ns.Theme and ns.Theme.Face then
+    bare = issecret(text) or type(text) ~= "string"
+      or ns.Theme.Face(ns.Theme.id, fs.fontKind, ns.Locale and ns.Locale.code, text) == nil
+  end
+  if need == fs.fontScript and bare == fs.faceBare then return end
+  fs.fontScript, fs.faceBare = need, bare
   Look.Font(fs, fs.fontKind, fs.fontSize, fs.fontFlags)
 end
 

@@ -77,6 +77,11 @@ ns.Theme.Register("parchment", {
     pin         = "#7a1610ff",
     stamp       = "#7c1c1280",
     stampNotice = "#7c1c1280",
+    -- 1.8.0 band: the mean of each band picture, shown while the client does not know the picture yet (an update
+    -- without a restart): the open tab stays light under its dark text, every text of the band keeps its contrast
+    tab         = "#583d25ff",
+    tabOn       = "#d4bd8eff",
+    rail        = "#543e27ff",
   },
   -- no sound of its own: "feder" (quill) is the quiet sound of settled scores (Look.QUIET_SOUND), as the alarm it
   -- would make the two alike; the black book's alarm stays
@@ -86,11 +91,21 @@ ns.Theme.Register("parchment", {
   -- capitals of old manuscripts; the tabs in Amarante, a readable sister of the same old hand. Only in the languages
   -- whose words they cover (tests/ui/band180_schrift.lua): the title "Revenge Book" in every language, the tabs in the
   -- Latin ones.
+  -- chars: every character the file has (its cmap, checked by tests/ui/band180_schrift.lua); a text with any other
+  -- character keeps the client's font (Theme.Face)
   face = {
     band = { file = "Fonts\\Metamorphous\\Metamorphous-Regular.ttf",
-             langs = "deDE enUS frFR esES itIT ptBR ruRU koKR zhCN zhTW svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR ukUA trTR" },
+             langs = "deDE enUS frFR esES itIT ptBR ruRU koKR zhCN zhTW svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR ukUA trTR",
+             chars = "0021-007E 00A0-0148 014A-017E 0192 01FC-01FD 0218-0219 0237 02C6-02C7 02D8-02DD 0394 03A9 03BC " ..
+               "03C0 1E02-1E03 1E0A-1E0B 1E1E-1E1F 1E40-1E41 1E56-1E57 1E60-1E61 1E6A-1E6B 1E80-1E85 1EF2-1EF3 " ..
+               "2013-2014 2018-201A 201C-201E 2020-2022 2026 2030 2039-203A 2044 20AC 2122 2126 2202 2206 220F " ..
+               "2211-2212 221A 221E 222B 2248 2260 2264-2265 25CA FB00-FB02" },
     tab  = { file = "Fonts\\Amarante\\Amarante-Regular.ttf",
              langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
-             size = { [11] = 13 } },   -- small letters: one step of Look.SIZE up (five tabs keep 10 to fit)
+             size = { [11] = 13 },   -- small letters: one step of Look.SIZE up
+             chars = "0021-007E 00A0-0148 014A-017E 0192 01FC-01FD 0218-0219 0237 02C6-02C7 02D8-02DD 0394 03A9 03BC " ..
+               "03C0 1E02-1E03 1E0A-1E0B 1E1E-1E1F 1E40-1E41 1E56-1E57 1E60-1E61 1E6A-1E6B 1E80-1E85 1EF2-1EF3 " ..
+               "2013-2014 2018-201A 201C-201E 2020-2022 2026 2030 2039-203A 2044 20AC 2122 2126 2202 2206 220F " ..
+               "2211-2212 221A 221E 222B 2248 2260 2264-2265 25CA FB00-FB02" },
   },
 })

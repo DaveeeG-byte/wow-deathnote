@@ -394,24 +394,70 @@ function Theme.FillFonts(Look)
     end
   end
   local code = ns.Locale and ns.Locale.code or nil     -- no own font before the language is known
+  -- fixer B-2: Look.FONT_PLAIN[role] is the client's list of a role that has an own font (Look.Script takes it for a
+  -- text the own font cannot write)
+  Look.FONT_PLAIN = Look.FONT_PLAIN or {}
   for _, role in ipairs(Theme.FONTS) do
-    local list, kind = Theme.FontList(id, role, code, Look.MEDIA)
+    local list, kind, own = Theme.FontList(id, role, code, Look.MEDIA)
     Look.FONT_KIND[role] = kind
     Look.FONT[role] = list or Look.FONT[role] or {}
+    Look.FONT_PLAIN[role] = own and ns.Locale and ns.Locale.FontList and ns.Locale.FontList(kind, code) or nil
   end
 end
 
+-- fixer B-2: the characters of an own font (`chars`: "0021-007E 00A0 ..."), parsed once per string; nil when broken
+local charSets = {}
+local function charSet(chars)
+  if type(chars) ~= "string" or secret(chars) then return nil end
+  local set = charSets[chars]
+  if set ~= nil then return set or nil end
+  set = {}
+  local n = 0
+  for tok in chars:gmatch("%S+") do
+    local a, b = tok:match("^(%x+)%-(%x+)$")
+    if not a then a = tok:match("^(%x+)$"); b = a end
+    if not a then charSets[chars] = false; return nil end
+    set[#set + 1] = { tonumber(a, 16), tonumber(b, 16) }
+    n = n + 1
+  end
+  if n == 0 then charSets[chars] = false; return nil end
+  charSets[chars] = set
+  return set
+end
+local function has(set, cp)
+  for i = 1, #set do if cp >= set[i][1] and cp <= set[i][2] then return true end end
+  return false
+end
+-- every character of `text` (colour codes left out; space and below always) is in the set
+local function covers(set, text)
+  text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+  for ch in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+    local b, n = ch:byte(1), #ch
+    local cp = n == 1 and b or n == 2 and (b - 0xC0) * 64 + ch:byte(2) - 0x80
+      or n == 3 and ((b - 0xE0) * 64 + ch:byte(2) - 0x80) * 64 + ch:byte(3) - 0x80
+      or (((b - 0xF0) * 64 + (ch:byte(2) or 0x80) - 0x80) * 64 + (ch:byte(3) or 0x80) - 0x80) * 64 + (ch:byte(4) or 0x80) - 0x80
+    if cp > 32 and not has(set, cp) then return false end
+  end
+  return true
+end
+
 -- 1.8.0 band: the theme's own font for `role` in language `code`: the file under Media\ and its size map, or nil
--- (no own font for this role, a broken entry, or a language whose texts it does not cover)
+-- (no own font for this role, a broken entry, or a language whose texts it does not cover).
+-- Fixer B-2: with `text`, also nil when the font lacks any character of that text (checked against `chars`): every
+-- choice of an own font goes through here, the language list is not enough (a tile shows another cover's word).
 local FACE_ROLE = {}
 for _, r in ipairs(Theme.FACES) do FACE_ROLE[r] = true end
-function Theme.Face(id, role, code)
+function Theme.Face(id, role, code, text)
   if not FACE_ROLE[role] then return nil end     -- only the band's roles: never a name or running text
   local t = registry[id]
   local f = t and type(t.face) == "table" and t.face[role]
   if type(f) ~= "table" or type(f.file) ~= "string" or f.file == "" or type(f.langs) ~= "string" then return nil end
   if type(code) ~= "string" or secret(code) then return nil end
   if not (" " .. f.langs .. " "):find(" " .. code .. " ", 1, true) then return nil end
+  if text ~= nil then
+    local set = charSet(f.chars)
+    if type(text) ~= "string" or secret(text) or not set or not covers(set, text) then return nil end
+  end
   return f.file, type(f.size) == "table" and f.size or nil
 end
 
@@ -419,12 +465,13 @@ end
 -- covers the language), then the client fonts of the role's kind (Locale.FONTS), which also take over when the own
 -- file cannot be loaded (Look.Font). Returns the list, the kind, the own font's path and its size map.
 -- media: the Media\ path (Look.MEDIA). A new table only when an own font is in front; else Locale's own list.
-function Theme.FontList(id, role, code, media)
+-- Fixer B-2: with `text`, the own font only when it has every character of that text.
+function Theme.FontList(id, role, code, media, text)
   local kind = pick(id, "font", role)
   if not Theme.FONT_KINDS[kind] then kind = pick(Theme.BASE, "font", role) or "body" end
   local FL = ns.Locale and ns.Locale.FontList
   local list = FL and FL(kind, code) or nil
-  local file, sizes = Theme.Face(id, role, code or (ns.Locale and ns.Locale.code))
+  local file, sizes = Theme.Face(id, role, code or (ns.Locale and ns.Locale.code), text)
   if not (file and list and type(media) == "string") then return list, kind end
   local own = media .. file
   local out = { own }

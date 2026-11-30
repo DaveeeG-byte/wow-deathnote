@@ -5680,9 +5680,16 @@ function UX.UpdateTabs()
   for _, t in ipairs(F.tabs) do
     local on = t.id == state.filter
     local text = GF.TabText(t, on)
-    if shown >= 5 or band then
-      -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip (1.8.0 band: a band
-      -- of its own always, its font may be wider than the black book's)
+    if band then
+      -- 1.8.0 band (fixer B-5): one fixed size for every tab of a band of its own (GF.BandSize); what does not fit even
+      -- so (a four-digit number) is cut with the whole of it in the tab's tooltip
+      local s = GF.BandSize()
+      local o = GF.FIT_AT[s]
+      if not o then o = { sizes = { s } }; GF.FIT_AT[s] = o end
+      Look.FitText(t.text, text, o)
+      GF.BandLine(t.text, "tab")
+    elseif shown >= 5 then
+      -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip
       Look.FitText(t.text, text, GF.FIT_TAB)
     else
       t.text.fitText = nil      -- written plainly as in 1.2.2 (four tabs always fit)
@@ -5692,7 +5699,6 @@ function UX.UpdateTabs()
     t.mark:SetShown(on and (Look.BAND and Look.BAND.mark) ~= false)
     GF.SkinTab(t, on)
   end
-  if band then GF.EvenTabs() end
   -- 1.2.2: a four-digit number does not fit the room for "  123": lay out the tabs again
   for _, t in ipairs(F.tabs) do
     if (Look.TextW(t.text) or 0) > (t.text:GetWidth() or 999) + 0.5 then GF.LayoutTabs(true); break end
@@ -7082,16 +7088,56 @@ function GF.TabText(t, on)
   if t.id == "open" then return t.label .. "  " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r" end
   return t.label .. "  " .. n
 end
--- 1.8.0 band: a tab with its own picture keeps its text off the picture's ends (rivets, stitch): Look.BAND.inset more
--- on each side (default cap - 2: the text field, 2 units in from the edge, then starts cap units in); the black book's
--- tabs have none (0)
+-- 1.8.0 band: a tab with its own picture keeps its text off the picture's ends (rivets, stitch): up to Look.BAND.inset
+-- more on each side (default cap - 2: the text field, 2 units in from the edge, then starts cap units in); the black
+-- book's tabs have none (0). Fixer B-3: the inset is only taken from room the text does not need, never from the text:
+-- the widths of the tabs are laid out as in the black book, so no tab is cut that fits there.
 function GF.TabInset()
   local B = Look.BAND
-  return (B and B.tab) and 2 * math.max(0, B.inset or 4) or 0
+  return (B and B.tab) and math.max(0, B.inset or 4) or 0
+end
+-- 1.8.0 band fixer (B-3, B-5): a band of its own writes every tab in one size, fixed once per book (theme and language
+-- are fixed until a reload): the largest of GF.BAND_SIZES (sizes of the role; a theme's size map may turn 11 into 13) in
+-- which the worst case fits, five tabs with three-digit numbers, by the same rule as GF.LayoutTabs (each tab its text
+-- plus GF.TAB_PAD, at most GF.TAB_MAX, between GF.TAB_X0 and GF.TAB_X1). The size does not change with the numbers.
+GF.BAND_SIZES = { 11, 10, 9 }
+-- fixer B-4: a text of the band in an own font gets a field GF.BAND_LINE times its size high, centred where it stood:
+-- room for the real height of its letters (measured from the outlines of every shipped font over every text of the band,
+-- tests/ui/band180_schrift.lua: at most 1.40 times the size around the middle of the font's line), so no letter is cut
+-- even where a font's head says less (Special Elite: accents over capitals above its ascent). Nothing in the band clips.
+GF.BAND_LINE = 1.5
+function GF.BandLine(fs, kind)
+  if not (Look.FONT_PLAIN and Look.FONT_PLAIN[kind]) then return false end
+  local size = fs.fontSize or 12
+  if fs.GetFont then
+    local ok, _, s = pcall(fs.GetFont, fs)
+    if ok and type(s) == "number" and not Look.Secret(s) and s > 0 then size = s end
+  end
+  fs:SetHeight(math.ceil(GF.BAND_LINE * size))
+  return true
+end
+GF.BAND_PAD = 6          -- the least room around a tab text in a band of its own: the 4 of the field and the fit margin
+function GF.BandSize()
+  if F.bandSize then return F.bandSize end
+  local avail = GF.TAB_X1 - GF.TAB_X0 - GF.TAB_GAP * math.max(0, #F.tabs - 1)
+  local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], false
+  for _, s in ipairs(GF.BAND_SIZES) do
+    local sum = 0
+    for _, t in ipairs(F.tabs) do
+      local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. "  999"), s)
+      if w and w > 0 then measured = true end
+      sum = sum + math.min(GF.TAB_MAX, math.ceil((w or 0) + GF.BAND_PAD))
+    end
+    if sum <= avail then pick = s; break end
+  end
+  for _, t in ipairs(F.tabs) do t.text.fitText = nil; t.text:SetText(t.label) end
+  if measured then F.bandSize = pick end      -- a client that cannot measure yet asks again at the next layout
+  return pick
 end
 function GF.LayoutTabs(withCount)
   local ws, need, total, needs = {}, {}, 0, 0
   local inset = GF.TabInset()
+  local bandSize = Look.BAND and Look.BAND.tab and GF.BandSize() or nil
   -- 1.3.0: only the shown tabs, one after the other (the fifth comes and goes with the rap sheet)
   local list = GF.tabList
   for i = #list, 1, -1 do list[i] = nil end
@@ -7101,13 +7147,15 @@ function GF.LayoutTabs(withCount)
   for i, t in ipairs(list) do
     local cur = t.text:GetText()
     -- what the shown text needs: five tabs are fitted down to the smallest size, fewer are written in 11 pt
-    local tw = GF.MeasureAt(t.text, GF.TabText(t), five and small or GF.FIT_TAB.sizes[1]) or 0
+    -- (a band of its own: its fixed size)
+    local tw = GF.MeasureAt(t.text, GF.TabText(t), bandSize or (five and small or GF.FIT_TAB.sizes[1])) or 0
+    t.tw = tw
     t.text.fitText, t.text.cut = nil, nil
     t.text:SetText(t.label)
     local base = five and math.min(t.base, GF.TAB_BASE5) or t.base
     local room = t.id == "record" and GF.TAB_PAD or GF.TAB_ROOM     -- UX.TabCount: the rap sheet has no number
-    need[i] = math.min(GF.TAB_MAX, math.ceil(tw + GF.TAB_PAD + inset))
-    ws[i] = math.min(GF.TAB_MAX, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + inset + 0.5)))
+    need[i] = math.min(GF.TAB_MAX, math.ceil(tw + (bandSize and GF.BAND_PAD or GF.TAB_PAD)))
+    ws[i] = math.min(GF.TAB_MAX, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + 0.5)))
     total, needs = total + ws[i], needs + need[i]
     if cur then t.text:SetText(cur) end
   end
@@ -7124,7 +7172,9 @@ function GF.LayoutTabs(withCount)
   local x = GF.TAB_X0
   for i, t in ipairs(list) do
     t:SetWidth(ws[i])
-    t.text:SetWidth(ws[i] - 4 - inset)
+    -- fixer B-3: the inset only from room the shown text does not need
+    local pad = math.max(0, math.min(inset, math.floor((ws[i] - 4 - (t.tw or 0)) / 2)))
+    t.text:SetWidth(ws[i] - 4 - 2 * pad)
     t:ClearAllPoints()
     t:SetPoint("TOPLEFT", x, -12)
     x = x + ws[i] + GF.TAB_GAP
@@ -7161,22 +7211,6 @@ function GF.BuildTabSkin(t)
   t.skinOff = Slices(t, B.tab, "tab", B.cap)
   t.skinOn = Slices(t, B.tabOn or B.tab, B.tabOn and "tabOn" or "tab", B.cap)
   GF.SkinTab(t, false)
-end
--- 1.8.0 band: in a band of its own every tab writes in one size, the smallest any of them needed (a size map of the
--- theme's font makes the steps bigger than the black book's 11 and 10, which it keeps as before)
-function GF.EvenTabs()
-  local least
-  for _, t in ipairs(F.tabs) do
-    if t:IsShown() and t.text.fontSize and (not least or t.text.fontSize < least) then least = t.text.fontSize end
-  end
-  if not least then return end
-  for _, t in ipairs(F.tabs) do
-    if t:IsShown() and t.text.fontSize ~= least and t.text.full then
-      local o = GF.FIT_AT[least]
-      if not o then o = { sizes = { least } }; GF.FIT_AT[least] = o end
-      Look.FitText(t.text, t.text.full, o)
-    end
-  end
 end
 function GF.SkinTab(t, on)
   if not t.skinOff then return end
@@ -7270,6 +7304,8 @@ local function Build()
   -- first tab (tabs start at GF.TAB_X0), measured by the client, so every cover and scale keeps its gap
   Look.FitText(title, L.BOOK_TITLE, UX.FIT_BOOK_TITLE)
   F.bookTitle = title
+  -- fixer B-4: in the theme's own font the title stands in a field tall enough for its letters, centred in the band
+  if GF.BandLine(title, "band") then title:ClearAllPoints(); title:SetPoint("LEFT", F, "TOPLEFT", 22, -24) end
   title:SetShadowOffset(1, -1)
   title:SetShadowColor(C(Look.COLOR.titleShadow))
 

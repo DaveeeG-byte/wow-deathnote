@@ -88,6 +88,18 @@ for theme, faces in pairs(FACE) do
       K.check(id .. ": tab " .. t.id .. " glaze hidden", not t.glaze:IsShown())
     end
     K.check(id .. ": rail there", F.rail and F.rail:IsShown() and F.rail._tex == Look.BAND.rail)
+    -- fixer B-4: a text in an own font stands in a field GF.BAND_LINE times its size high
+    local GF = ns.UI.JK.GF
+    if titleOwn then
+      K.check(id .. ": title field tall enough", F.bookTitle._hset and F.bookTitle._h == math.ceil(GF.BAND_LINE * F.bookTitle._fontSize),
+        tostring(F.bookTitle._h) .. " for " .. tostring(F.bookTitle._fontSize))
+    end
+    if COVER[code] then
+      for _, t in ipairs(shownTabs(F)) do
+        K.check(id .. ": tab " .. t.id .. " field tall enough", t.text._hset and t.text._h == math.ceil(GF.BAND_LINE * t.text._fontSize)
+          and t.text._h <= t._h, tostring(t.text._h))
+      end
+    end
     -- one size for every tab
     local sizes = {}
     for _, t in ipairs(shownTabs(F)) do sizes[t.text._fontSize or 0] = true end

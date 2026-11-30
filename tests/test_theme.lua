@@ -80,7 +80,11 @@ local function problems(T, id)
       if not f.file:find("^Fonts\\[%w_%-]+\\[%w_%-]+%.[ot]tf$") then bad("face." .. k .. ": not Fonts\\<folder>\\<file>.ttf: " .. f.file)
       elseif not read(DIR .. "Media/" .. f.file:gsub("\\", "/")) then bad("face." .. k .. ": missing Media/" .. f.file) end
       for c in f.langs:gmatch("%S+") do if not codes[c] then bad("face." .. k .. ".langs: unknown code " .. c) end end
-      for kk in pairs(f) do if kk ~= "file" and kk ~= "langs" and kk ~= "size" then bad("face." .. k .. "." .. tostring(kk) .. ": unknown") end end
+      for kk in pairs(f) do
+        if kk ~= "file" and kk ~= "langs" and kk ~= "size" and kk ~= "chars" then bad("face." .. k .. "." .. tostring(kk) .. ": unknown") end
+      end
+      -- fixer B-2: the characters of the font (Theme.Face checks every text against them)
+      if type(f.chars) ~= "string" or not f.chars:find("^%x") then bad("face." .. k .. ".chars: missing") end
       if f.size ~= nil then
         if type(f.size) ~= "table" then bad("face." .. k .. ".size: no table")
         else
@@ -123,11 +127,11 @@ test("Every registered theme against the schema (also the probe of the tests)", 
   T.Register("broken", { color = { inkk = { 0, 0, 0 } }, tex = { paper = "no_such_file.tga" } })
   eq(#problems(T, "broken"), 2)
   -- 1.8.0 band: an unknown band key, a band picture that is missing, a wrong type, an own font without its file, an
-  -- unknown language and a size off Look.SIZE are found (six)
+  -- unknown language and a size off Look.SIZE are found (six; fixer B-2: and both fonts without chars, eight)
   T.Register("broken2", { band = { tabb = "x.tga", tab = "no_such_tab.tga", mark = "no" },
     face = { band = { file = "Fonts\\None\\none.ttf", langs = "deDE xxXX" },
              tab = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf", langs = "deDE", size = { [11] = 12 } } } })
-  eq(#problems(T, "broken2"), 6, table.concat(problems(T, "broken2"), "; "))
+  eq(#problems(T, "broken2"), 8, table.concat(problems(T, "broken2"), "; "))
 end)
 
 test("Media: every <id>_*.tga belongs to a registered theme that names it", function()

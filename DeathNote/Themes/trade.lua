@@ -62,6 +62,11 @@ ns.Theme.Register("trade", {
     pin         = "#8d9499ff",
     stamp       = "#a81c1c80",
     stampNotice = "#a81c1c80",
+    -- 1.8.0 band: the mean of each band picture, shown while the client does not know the picture yet (an update
+    -- without a restart): the open tab stays light under its dark text, every text of the band keeps its contrast
+    tab         = "#37414cff",
+    tabOn       = "#e7dfc7ff",
+    rail        = "#e2c9b1ff",
   },
   -- headings in Nimrod (form print); names stay in the hand of the black book: Friz Quadrata for names (concept)
   -- also widens the hand-written input fields (release reason without a tooltip: a finding of the layout hunt)
@@ -74,10 +79,18 @@ ns.Theme.Register("trade", {
   band = { tab = "trade_tab.tga", tabOn = "trade_tab_on.tga", rail = "trade_rail.tga", mark = false, inset = 0 },
   -- 1.8.0 band: own font for the band (Media\Fonts\, licence next to the file): Special Elite, a worn typewriter, for
   -- the title and the tabs. Only in the languages whose words it covers (tests/ui/band180_schrift.lua).
+  -- chars: every character the file has (its cmap, checked by tests/ui/band180_schrift.lua); a text with any other
+  -- character keeps the client's font (Theme.Face)
   face = {
     band = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf",
-             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
+             chars = "0021-007E 00A0-017E 01FC-01FF 0237 02C6-02C7 02D8-02DD 0312 0315 0326 03BC 1E80-1E85 1EF2-1EF3 " ..
+               "2013-2014 2018-201A 201C-201E 2020-2022 2026 2030 2039-203A 2044 20AC 2122 2202 220F 2212 2248 " ..
+               "2260 FB01-FB02" },
     tab  = { file = "Fonts\\SpecialElite\\SpecialElite-Regular.ttf",
-             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR" },
+             langs = "deDE enUS frFR esES itIT ptBR svSE nbNO daDK fiFI nlNL plPL csCZ huHU hrHR trTR",
+             chars = "0021-007E 00A0-017E 01FC-01FF 0237 02C6-02C7 02D8-02DD 0312 0315 0326 03BC 1E80-1E85 1EF2-1EF3 " ..
+               "2013-2014 2018-201A 201C-201E 2020-2022 2026 2030 2039-203A 2044 20AC 2122 2202 220F 2212 2248 " ..
+               "2260 FB01-FB02" },
   },
 })
