@@ -65,7 +65,7 @@ if [ -z "$1" ] && [ -f "$adir/Core.lua" ] && [ -f tests/mock_wow.lua ]; then
     luajit tests/ui/layout_belege.lua . || status=1
     luajit tests/ui/layout_fixes.lua . || status=1
     luajit tests/ui/layout_red_probes.lua . || status=1
-    # 1.3.1: five tabs with a three-digit count in 3 covers x 21 languages, nothing cut
+    # 1.3.1: five tabs with a three-digit count in every cover (1.8.0: 4) x 21 languages, nothing cut
     luajit tests/ui/tabs_five.lua . || status=1
     # 1.3.0: the look comes from the theme only (test theme "probe" against the black book)
     luajit tests/ui/theme_guard.lua . || status=1

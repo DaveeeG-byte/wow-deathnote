@@ -284,7 +284,7 @@ do
   local ns = world("enUS", "notebook")
   for _, id in ipairs(ns.Theme.List()) do if id ~= "notebook" and id ~= "probe" then REAL[#REAL + 1] = id end end
 end
-check("real themes registered (harbor, trade)", #REAL >= 2, table.concat(REAL, ","))
+check("real themes registered (harbor, trade, parchment)", #REAL >= 3, table.concat(REAL, ","))
 
 for _, code in ipairs(CODES) do
   local ns0 = world(code, "notebook")

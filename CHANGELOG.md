@@ -13,8 +13,8 @@
 - One chat line after the update names the new cover and where to choose it (once per account, never in combat).
 
 ### Changed
-- The first-start window shows the four covers in two rows of two (three in a row stay as before); four in one row
-  left too little room for the titles in some languages.
+- The first-start window shows the four covers in two rows of two (three covers would stay in one row); in one row of
+  four the titles had to shrink and some names barely fitted.
 - The manual's paragraph on covers names every cover and no longer says how many there are; it says that covers change
   colours and pictures, some also words.
 

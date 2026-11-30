@@ -1,5 +1,5 @@
 -- 1.7.1 fixer (Seite B1): a keyword of the manual never breaks inside a word. For every chapter in 21 languages and
--- the three covers, every keyword the page shows: it says the whole keyword (letter-spacing taken off, the lines
+-- every cover (1.8.0: four), every keyword the page shows: it says the whole keyword (letter-spacing taken off, the lines
 -- joined at a gap: the same words), a line break stands only at a gap between two words, every line fits its
 -- column on its own (the client never has to break one, so it cannot break inside a word), and a keyword that had to
 -- be cut has its tooltip. Widths are the UI mock's (wider than the client's); the image tool measures with the real

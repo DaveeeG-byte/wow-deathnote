@@ -1,5 +1,5 @@
 -- 1.7.1 fixer (Seite B2): the words of the surface set into the manual's paragraphs and its way in stand out in the
--- small red ink of the cover (GF.ManualMark, one place: GF.ManualArgs). For deDE and enUS in the three covers, on
+-- small red ink of the cover (GF.ManualMark, one place: GF.ManualArgs). For deDE and enUS in every cover (1.8.0: four), on
 -- the page itself: every word filled into a paragraph or the way in is wrapped in exactly one colour code of the
 -- cover's red ink (Look.RED_INK), nothing else is coloured, no code is nested; titles, the rows of the contents, the
 -- keywords and the head carry no colour; UI.Manual(true) gives the same texts without any colour code; a word that
