@@ -403,7 +403,10 @@ end
 
 -- 1.8.0 band: the theme's own font for `role` in language `code`: the file under Media\ and its size map, or nil
 -- (no own font for this role, a broken entry, or a language whose texts it does not cover)
+local FACE_ROLE = {}
+for _, r in ipairs(Theme.FACES) do FACE_ROLE[r] = true end
 function Theme.Face(id, role, code)
+  if not FACE_ROLE[role] then return nil end     -- only the band's roles: never a name or running text
   local t = registry[id]
   local f = t and type(t.face) == "table" and t.face[role]
   if type(f) ~= "table" or type(f.file) ~= "string" or f.file == "" or type(f.langs) ~= "string" then return nil end
