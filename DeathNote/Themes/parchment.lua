@@ -19,6 +19,7 @@ ns.Theme.Register("parchment", {
     onCover       = "#f6ecd4",
     faded         = "#5e4a34",
     tabOff        = "#e2d2b2",
+    warn          = "#ffb84a",     -- level above yours in the alarm: the black book's orange is too dark on the leather
     hint          = "#d8c6a2",
     btnFill       = "#2a1c10f0",
     btnEdge       = "#9a7040",     -- also the edge of the menus
@@ -35,7 +36,7 @@ ns.Theme.Register("parchment", {
     skullTint     = "#3a2614",
     skullFaint    = "#3a2614b3",
     coinTint      = "#a8803ce6",
-    stampInk      = "#8e2418",
+    stampInk      = "#7c1c12",     -- seal red, 3:1 on the photo as on the poster
     stampDark     = "#3a0e08",     -- pardoned (the frame is grey 34 % under the same tint)
     stampDarker   = "#4e140c",     -- suspect (grey 46 %)
     stampCount    = "#76200ff2",
@@ -52,10 +53,13 @@ ns.Theme.Register("parchment", {
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey; paper, page and slip keep their own colours
   tint = {
     cover   = "#b08250",           -- mean about #644a2e
-    mugshot = "#efdcb4",           -- the height chart yellowed
+    mugshot = "#fff2d4",           -- the height chart yellowed (light: the stamp ink on the photo keeps its contrast)
     tape    = "#ead8ac",           -- the tape yellowed
-    stamp   = "#8e2418",           -- seal red
+    stamp   = "#7c1c12",           -- seal red
   },
+  -- ink on paper: the black book's opacities, only "off" (switched-off controls, 16 pt and up) a little stronger, so it
+  -- keeps 3:1 on the darker parchment page
+  tone = { off = 0.58 },
   stamp = {
     -- frames without text in every language (also German): the text is the black book's word
     blank = { nr1 = "parchment_stamp_nr1.tga", rache = "parchment_stamp_rache.tga", pardon = "parchment_stamp_pardon.tga",
@@ -70,8 +74,8 @@ ns.Theme.Register("parchment", {
     mugshot     = "#b8a684ff",
     mugshotDark = "#5a4c38ff",
     pin         = "#7a1610ff",
-    stamp       = "#8e241880",
-    stampNotice = "#8e241880",
+    stamp       = "#7c1c1280",
+    stampNotice = "#7c1c1280",
   },
   -- no sound of its own: "feder" (quill) is the quiet sound of settled scores (Look.QUIET_SOUND), as the alarm it
   -- would make the two alike; the black book's alarm stays
