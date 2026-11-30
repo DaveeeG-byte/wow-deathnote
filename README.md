@@ -449,7 +449,9 @@ sepia ink, light brown leather, a wax seal; it has no words of its own and speak
 fonts) and its show words: book title, tabs, page heads, stamps, alarm titles, the currency of the book's bounty, the
 welcome and the empty pages, and the top title (PUBLIC ENEMY No. 1, HIGHEST BOUNTY, BEST CUSTOMER). Buttons, menus
 and switches keep their names in every cover. Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
-first-start window; stored as `ui.theme` (an id), active after `/reload`. An unknown or missing id falls back to The
+first-start window; stored as `ui.theme` (an id), active after `/reload`. A new cover comes with new files: after
+such an update restart the game once (a `/reload` loads no new files), then `/reload` is enough (1.8.0; not measured in
+the game). An unknown or missing id falls back to The
 Black Book without a word. Nothing of a cover is stored except its id.
 
 How a cover is built:

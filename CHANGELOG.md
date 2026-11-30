@@ -10,7 +10,11 @@
   The Black Book (book title, tabs, stamps, rank names) and keeps its alarm sound. Choose it in the House Rules, sheet
   Book, row "Cover", with `/dn theme parchment` (or its name in your language or in English) or in the first-start
   window; it shows after a reload. The Black Book stays the default, nobody's cover changes by itself.
-- One chat line after the update names the new cover and where to choose it (once per account, never in combat).
+- The new cover brings new files: after the update, restart the game once (a `/reload` does not load new files);
+  after that a `/reload` is enough to switch covers. Until the restart the book shows three covers, the manual names
+  only those, and the chat line about the new cover waits for the restart (not measured in the game).
+- One chat line after the update names the new cover and where to choose it (once per account, never in combat, only
+  once the cover is loaded).
 
 ### Changed
 - The first-start window shows the four covers in two rows of two (three covers would stay in one row); in one row of

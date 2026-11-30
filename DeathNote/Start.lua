@@ -212,9 +212,19 @@ function Start.News()
     end
     Print(Start.NewsLine171())
   end
+  if st[Start.NEWS_171] == nil then Set(Start.NEWS_171, true) end
+  -- 1.8.0 fixer (F4): after an update while the game ran, the client loads new files only after a restart: the cover
+  -- is not there yet. Then no line and no marker, so the line comes after the restart (the older chain is told now).
+  if not (ns.Theme and ns.Theme.Known and ns.Theme.Known("parchment")) then
+    if st[Start.NEWS_170] == nil then Set(Start.NEWS_170, true) end
+    if st[Start.NEWS_164] == nil then Set(Start.NEWS_164, true) end
+    if st[Start.NEWS_160] == nil then Set(Start.NEWS_160, true) end
+    if st[Start.NEWS_PREV] == nil then Set(Start.NEWS_PREV, true) end
+    if st[Start.NEWS_OLD] == nil then Set(Start.NEWS_OLD, true) end
+    return
+  end
   Print(Start.NewsLine180())
   Set(Start.NEWS, true)
-  if st[Start.NEWS_171] == nil then Set(Start.NEWS_171, true) end
   if st[Start.NEWS_170] == nil then Set(Start.NEWS_170, true) end
   if st[Start.NEWS_164] == nil then Set(Start.NEWS_164, true) end
   if st[Start.NEWS_160] == nil then Set(Start.NEWS_160, true) end

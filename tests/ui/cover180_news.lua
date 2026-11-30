@@ -89,4 +89,49 @@ do -- a new installation: no line, every marker at once
   W.tick(60)
   check("neu: keine Zeile", count(W, W.ns.Start.NewsLine180()) == 0)
 end
+-- 1.8.0 fixer (F4): an update while the game ran. The client knows new files only after a restart: everything of 1.8.0
+-- but Themes/parchment.lua runs. Then no line news180 and no marker; the older chain is told; the manual names only the
+-- covers there are. After the restart (the file loads) the line comes once.
+do
+  local realLoad = loadfile
+  local function without() _G.loadfile = function(p, ...)
+    if type(p) == "string" and p:find("Themes/parchment.lua", 1, true) then return function() end end
+    return realLoad(p, ...)
+  end end
+  for _, code in ipairs({ "deDE", "enUS", "ruRU", "csCZ", "zhCN", "plPL" }) do
+    without()
+    local d = db({ news164 = true, news160 = true, news150 = true, news140 = true, lang = code })
+    local W = J.world(code, { db = d })
+    W.tick(60)
+    local ns = W.ns
+    check(code .. " ohne Datei: Einband nicht registriert", not ns.Theme.Known("parchment"))
+    check(code .. " ohne Datei: Kette bis 1.7.1 kommt", count(W, ns.Start.NewsLine171()) == 1 and count(W, ns.Start.NewsLine170()) == 1)
+    check(code .. " ohne Datei: keine Zeile news180", count(W, ns.Start.NewsLine180()) == 0)
+    check(code .. " ohne Datei: Merker news180 offen, aeltere gesetzt", d.settings.news180 == nil and d.settings.news171 == true
+      and d.settings.news170 == true)
+    -- the manual: three covers by name, no fourth name, nothing open
+    local M = ns.UI.Manual(true)
+    local para
+    for i, c in ipairs(ns.UI.MANUAL_DATA.chapters) do
+      for p, k in ipairs(c.paras) do if k[2] == "MANUAL_RULES_4" then para = M.chapters[i].paras[p][2] end end
+    end
+    para = para or ""
+    local L = ns.L
+    check(code .. " ohne Datei: Anleitung nennt die drei", para:find(L.THEME_NOTEBOOK, 1, true) and para:find(L.THEME_HARBOR, 1, true)
+      and para:find(L.THEME_TRADE, 1, true), para)
+    check(code .. " ohne Datei: Anleitung nennt das Pergament nicht", not para:find(L.THEME_PARCHMENT, 1, true), para)
+    check(code .. " ohne Datei: kein Platzhalter, keine leeren Zeichen", not para:find("[{}]") and not para:find(", %.")
+      and not para:find("„”", 1, true) and not para:find("«»", 1, true) and not para:find("、。", 1, true), para)
+    _G.loadfile = realLoad
+    -- the restart: the file loads, the line comes once
+    local R = W.reload(code)
+    R.tick(60)
+    check(code .. " nach dem Neustart: Einband da, Zeile einmal", R.ns.Theme.Known("parchment") and count(R, R.ns.Start.NewsLine180()) == 1)
+    check(code .. " nach dem Neustart: Merker", _G.DeathNoteDB.settings.news180 == true)
+    local R2 = R.reload(code)
+    R2.tick(60)
+    check(code .. " danach: keine zweite", count(R2, R2.ns.Start.NewsLine180()) == 0)
+  end
+  _G.loadfile = realLoad
+end
 J.done("cover180 news")

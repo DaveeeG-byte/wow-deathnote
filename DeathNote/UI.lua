@@ -4831,6 +4831,36 @@ function GF.ManualArgs(mark)
   return a
 end
 
+-- 1.8.0 fixer (F4): a cover the manual names ({theme_<n>}) whose file the client has not loaded yet (an update while
+-- the game ran: new files come only with a restart) is left out of the sentence, with its separator and quotes, so
+-- the manual never names a cover the book does not have. Only placeholders of UX.MANUAL_WORDS with a THEME_ key.
+local MANUAL_QUOTES = { { "", "" }, { "\226\128\158", "\226\128\157" }, { "\226\128\158", "\226\128\156" },
+  { "\194\171", "\194\187" } }
+local MANUAL_SEPS = { ", ", "\227\128\129", "," }
+function GF.ManualText(raw)
+  if type(raw) ~= "string" or not raw:find("{theme_", 1, true) then return raw end
+  local T = ns.Theme
+  local known = {}
+  for _, id in ipairs(T and T.List and T.List() or {}) do
+    local d = T.Get(id)
+    if d and d.nameKey then known[d.nameKey] = true end
+  end
+  for ph, key in pairs(UX.MANUAL_WORDS) do
+    if ph:find("^theme_") and type(key) == "string" and key:find("^THEME_") and not known[key] then
+      local tag = "{" .. ph .. "}"
+      local done = false
+      for _, q in ipairs(MANUAL_QUOTES) do
+        for _, sep in ipairs(MANUAL_SEPS) do
+          local cut = sep .. q[1] .. tag .. q[2]
+          local i = not done and raw:find(cut, 1, true)
+          if i then raw = raw:sub(1, i - 1) .. raw:sub(i + #cut); done = true end
+        end
+      end
+    end
+  end
+  return raw
+end
+
 -- UI.Manual(plain): the manual in the active language, filled: { intro = { head, text }, chapters = { { id, title,
 -- paras = { { head, text }, ... } }, ... } }. As the page shows it: the words of the surface in the paragraphs and
 -- the way in carry the colour code of GF.ManualMark; titles and keywords are plain. plain == true: every text
@@ -4841,7 +4871,7 @@ function UI.Manual(plain)
   local out = { intro = { L.MANUAL_INTRO_HEAD, Fmt(L.MANUAL_INTRO, m) }, chapters = {} }
   for i, c in ipairs(UX.MANUAL) do
     local ch = { id = c.id, title = Fmt(L[c.title], a), paras = {} }
-    for p, k in ipairs(c.paras) do ch.paras[p] = { Fmt(L[k[1]], a), Fmt(L[k[2]], m) } end
+    for p, k in ipairs(c.paras) do ch.paras[p] = { Fmt(L[k[1]], a), Fmt(GF.ManualText(L[k[2]]), m) } end
     out.chapters[i] = ch
   end
   return out
