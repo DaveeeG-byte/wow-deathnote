@@ -142,4 +142,41 @@ do
   K.check("the tab word again: own font", own(t.text._font), t.text._font)
 end
 
+-- second fix round (M-1): whatever the client answers for a band picture it does not know (false, nothing, true) and
+-- draws nothing, under every picture lies an area in its fallback colour: every text of the band keeps 4.5:1 on it;
+-- the area sits inside the tab (GF.UNDER_INSET), so no edge of it shows past the picture.
+for _, mode in ipairs({ "false", "nothing", "true" }) do
+  for _, id in ipairs(banded) do
+    local ns, F = book("deDE", id, function(_, BM) BM.missingMedia = MISSING; BM.missingMode = mode end)
+    local tag = id .. " deDE, SetTexture answers " .. mode .. " for the band's pictures"
+    local GF = ns.UI.JK.GF
+    for _, tabId in ipairs({ "wanted", "open" }) do
+      local t0
+      for _, t in ipairs(F.tabs) do if t.id == tabId then t0 = t end end
+      t0._scripts.OnClick(t0); K.tick(); K.settle()
+      for _, t in ipairs(F.tabs) do
+        if t:IsShown() and t.skinOff then
+          local on = t.skinOn[2]:IsShown()
+          local skin = on and t.skinOn or t.skinOff
+          local u = skin.under
+          K.check(tag .. ": tab " .. t.id .. " area under the picture, shown with it", u and u:IsShown() and u._color ~= nil)
+          K.check(tag .. ": tab " .. t.id .. " area inside the tab", u and u._points and #u._points == 2)
+          if u and u._color then
+            local r = ratio(t.text._tc, u._color)
+            K.check(("%s: tab %s (%s) text %.2f:1 >= 4.5"):format(tag, t.id, on and "open" or "closed", r), r >= 4.5)
+            for _, c in ipairs(hexes(t.text._text)) do
+              local r2 = ratio(c, u._color)
+              K.check(("%s: tab %s number %.2f:1 >= 4.5"):format(tag, t.id, r2), r2 >= 4.5)
+            end
+          end
+        end
+      end
+    end
+    K.check(tag .. ": rail area", F.railUnder and F.railUnder._color ~= nil)
+    -- the title stands on the cover (an old file the client knows; its contrast: tests/ui/band180_kontrast.lua)
+    K.check(tag .. ": no errors", #K.AM.errors + #K.BM.violations == 0, tostring(K.AM.errors[1] or K.BM.violations[1]))
+    K.BM.missingMedia, K.BM.missingMode = {}, nil
+  end
+end
+
 K.done("band180 rueckfall")

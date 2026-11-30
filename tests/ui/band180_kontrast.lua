@@ -104,6 +104,31 @@ for _, id in ipairs(Th.List()) do
     check(("%s %s >= %.1f"):format(id, p[1], p[4]), r >= p[4], ("%.2f:1"):format(r))
   end
 end
+-- second fix round (M-1): the fallback area under a tab picture (GF.UNDER_INSET units inside the tab, a tab 24 high
+-- shows its 32 pixel picture at 4/3 pixels per unit) lies only under opaque pixels of every band picture: no edge of it
+-- can show through the picture's round corners or rim
+do
+  local ui = read(DIR .. "UI.lua") or ""
+  local inset = tonumber(ui:match("GF%.UNDER_INSET = (%d+)"))
+  check("GF.UNDER_INSET found", inset ~= nil)
+  for _, id in ipairs(Th.List()) do
+    local band = type(Th.Get(id).band) == "table" and Th.Get(id).band or {}
+    for _, k in ipairs({ "tab", "tabOn" }) do
+      local file = band[k]
+      if type(file) == "string" and inset then
+        local s = assert(read(DIR .. "Media/" .. file), file)
+        local w, h = s:byte(13) + s:byte(14) * 256, s:byte(15) + s:byte(16) * 256
+        local off = 18 + s:byte(1)
+        local px = math.floor(inset * 4 / 3)        -- pixels of the picture outside the area on each side
+        local bad = 0
+        for y = px, h - 1 - px do for x = px, w - 1 - px do
+          if s:byte(off + (y * w + x) * 4 + 4) < 255 then bad = bad + 1 end
+        end end
+        check(("%s %s: opaque wherever the fallback area lies under it"):format(id, k), bad == 0, bad .. " pixels not opaque")
+      end
+    end
+  end
+end
 for _, r in ipairs(rows) do print(r) end
 print(("band180 kontrast: %d ok, %d rot"):format(good, bad))
 os.exit(bad == 0 and 0 or 1)

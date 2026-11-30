@@ -24,6 +24,7 @@ M.secrets = { SECRET_NAME = true, SECRET_UNIT = true, SECRET_GUID = true }
 -- switches for fallback tests
 M.fontFails = false       -- SetFont returns false (font cannot be loaded)
 M.textureFails = false    -- SetTexture returns false (file missing)
+M.missingMode = nil       -- second fix round: nil/"false", "nothing", "true" (see SetTexture)
 M.missingMedia = {}       -- 1.8.0 band: files under Media\ (path as the addon writes it after Media\) the client does
                           -- not know yet (an update without a restart): SetTexture and SetFont return false for them
 M.setUnitResult = true    -- return value of PlayerModel:SetUnit (client: false if there is no model)
@@ -563,7 +564,13 @@ function methods.SetTexture(self, path)
     if not fileExists(M.mediaDir .. "/" .. file) then error("Textur fehlt: " .. path, 2) end
   end
   if M.textureFails then return false end
-  if type(path) == "string" and M.missingMedia[(path:match("\\Media\\(.+)$") or "")] then return false end
+  if type(path) == "string" and M.missingMedia[(path:match("\\Media\\(.+)$") or "")] then
+    -- second fix round (M-1): how a client may answer for a file it does not know: false (default), nothing, or true;
+    -- it draws nothing in every case
+    if M.missingMode == "nothing" then self._tex = nil; return end
+    if M.missingMode == "true" then self._tex = nil; return true end
+    return false
+  end
   self._tex = path
   return true
 end

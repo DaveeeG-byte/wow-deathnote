@@ -7191,6 +7191,7 @@ local function Slices(parent, file, fb, cap, layer, sub)
   for i = 1, 3 do
     local x = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub)
     x.dnBand = true          -- tests/ui/theme_guard.lua: a picture of the theme's own band
+    x:SetColorTexture(Look.FB(fb))     -- second fix round (M-1): the fallback colour first, the picture replaces it
     Look.Tex(x, file, Look.FB(fb))
     out[i] = x
   end
@@ -7203,8 +7204,19 @@ local function Slices(parent, file, fb, cap, layer, sub)
   if not l.dnFlat then
     l:SetTexCoord(0, u, 0, 1); m:SetTexCoord(u, 1 - u, 0, 1); r:SetTexCoord(1 - u, 1, 0, 1)
   end
+  -- second fix round (M-1): under the picture always an area in its fallback colour, one sublayer below. A picture the
+  -- client draws covers it; one it does not know yet (whatever SetTexture answers) leaves the area, so the tab's text
+  -- keeps its contrast. GF.UNDER_INSET units inside the tab: within the opaque inside of every band picture (the round
+  -- corners and the antialiased rim stay the picture's own, no edge of the area shows).
+  local under = parent:CreateTexture(nil, layer or "BACKGROUND", nil, (sub or 0) - 1)
+  under.dnBand = true
+  under:SetColorTexture(Look.FB(fb))
+  under:SetPoint("TOPLEFT", GF.UNDER_INSET, -GF.UNDER_INSET)
+  under:SetPoint("BOTTOMRIGHT", -GF.UNDER_INSET, GF.UNDER_INSET)
+  out.under = under
   return out
 end
+GF.UNDER_INSET = 4
 GF.Slices = Slices
 -- the pictures of a tab (a theme with Look.BAND.tab); the black book keeps its glaze
 function GF.BuildTabSkin(t)
@@ -7219,13 +7231,24 @@ function GF.SkinTab(t, on)
   if not t.skinOff then return end
   for _, x in ipairs(t.skinOff) do x:SetShown(not on) end
   for _, x in ipairs(t.skinOn) do x:SetShown(on and true or false) end
+  t.skinOff.under:SetShown(not on)
+  t.skinOn.under:SetShown(on and true or false)
 end
 -- the strip under the band, over the width of the book (only a theme with Look.BAND.rail)
 function GF.BuildRail(F)
   local B = Look.BAND
   if not (B and B.rail) then return end
+  -- second fix round (M-1): the rail's fallback colour under it (the strip is opaque over its whole area)
+  local u = F:CreateTexture(nil, "BORDER", nil, -1)
+  u.dnBand = true
+  u:SetColorTexture(Look.FB("rail"))
+  u:SetPoint("TOPLEFT", 6, -36)
+  u:SetPoint("TOPRIGHT", -6, -36)
+  u:SetHeight(B.railH)
+  F.railUnder = u
   local r = F:CreateTexture(nil, "BORDER")
   r.dnBand = true
+  r:SetColorTexture(Look.FB("rail"))
   Look.Tex(r, B.rail, Look.FB("rail"))
   r:SetPoint("TOPLEFT", 6, -36)       -- right under the tabs (y -12, 24 high), over the top of the pages (y -44)
   r:SetPoint("TOPRIGHT", -6, -36)
