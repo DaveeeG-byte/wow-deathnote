@@ -363,9 +363,14 @@ function Theme.Fill(Look)
     Look.BAND[key] = v
   end
   if Look.BAND.mark == nil then Look.BAND.mark = true end
-  Look.BAND.cap = Look.BAND.cap or 6
-  Look.BAND.inset = Look.BAND.inset or (Look.BAND.cap - 2)
-  Look.BAND.railH = Look.BAND.railH or 4
+  -- fixer B-7: numbers kept to what the band can draw (a broken value never breaks the book)
+  local function clamp(v, lo, hi, d)
+    if type(v) ~= "number" or v ~= v then return d end
+    return math.max(lo, math.min(hi, v))
+  end
+  Look.BAND.cap = clamp(Look.BAND.cap, 1, 16, 6)
+  Look.BAND.inset = clamp(Look.BAND.inset, 0, Look.BAND.cap, math.max(0, Look.BAND.cap - 2))
+  Look.BAND.railH = clamp(Look.BAND.railH, 1, 8, 4)
   -- sound suggested by the theme (only while the player has not chosen one)
   Look.THEME_SOUND = pick(id, "sound", "alert")
 end

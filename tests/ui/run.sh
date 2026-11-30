@@ -24,7 +24,7 @@ for f in "$src"/Alert.lua "$src"/UI.lua "$src"/Extras.lua "$adir"/Humor.lua test
          "$adir"/Place.lua tests/ui/_mv164.lua tests/ui/mv164_*.lua \
          "$adir"/FeudUI.lua tests/ui/_fe160.lua tests/ui/fe160_*.lua tests/ui/dr160_*.lua tests/ui/fd160_*.lua tests/ui/_fdwelt.lua \
          tests/ui/_cu170.lua tests/ui/cu170_*.lua tests/ui/_fx170.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/manual_inventar.lua \
-         tests/ui/_j180.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua \
+         tests/ui/_j180.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua tests/ui/_band180_kaputt.lua \
          tests/belege/_kopf_ui.lua tests/belege/_kopf_hu.lua tests/belege/beleg_ui_*.lua tests/belege/beleg_hu_*.lua; do
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
