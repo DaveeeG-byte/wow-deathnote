@@ -485,13 +485,9 @@ test("four covers in 21 languages: two rows of two, every text inside its tile",
       local t = tile(id)
       local l, b, r, top = rect(t)
       tops[math.floor(top + 0.5)] = (tops[math.floor(top + 0.5)] or 0) + 1
-      -- 1.8.0 fixer (F10): the strip shows a piece from the middle of the poster in its own proportions
-      local tc = t.paper._tcoord
-      local pl, pb, pr, pt = rect(t.paper)
-      if not (tc and tc[1] > 0.05 and tc[2] < 0.95 and tc[3] > 0.05 and tc[4] < 0.95
-        and math.abs((tc[2] - tc[1]) / (tc[4] - tc[3]) - (pr - pl) / (pt - pb)) < 0.1) then
-        bad[#bad + 1] = code .. " " .. id .. " strip of the poster squeezed"
-      end
+      -- 1.8.0 second fix round (N-5): the strip draws the whole poster as in 1.7.1 (its soft paper edge stays; the
+      -- piece from the middle of F10 made every tile flat), the same for every cover
+      if t.paper._tcoord ~= nil then bad[#bad + 1] = code .. " " .. id .. " strip of the poster cut (not as in 1.7.1)" end
       for _, k in ipairs({ "title", "head", "name" }) do
         local fs = t[k]
         local w = fs and fs.GetStringWidth and fs:GetStringWidth()

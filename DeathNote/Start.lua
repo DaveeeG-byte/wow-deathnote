@@ -621,11 +621,6 @@ function Start.Fill()
     t:SetPoint("TOPLEFT", PAD + col * (tw + tg), y - row * (Start.TILE_H + 10))
     Skin(t.cover, tid, "cover")
     Skin(t.paper, tid, "paper")
-    -- 1.8.0 fixer (F10): a piece from the middle of the poster in the strip's proportions, not the whole poster
-    -- squeezed into it (the edge of a poster would fill the ends), the same for every cover
-    local pw = math.max(1, tw - 28)
-    local vs = math.min(0.8, 0.8 * 38 / pw)
-    t.paper:SetTexCoord(0.1, 0.9, 0.5 - vs / 2, 0.5 + vs / 2)
     Fit(t.title, ThemeWord(tid, "BOOK_TITLE", W, code) or "", tw - 20, tid, "title", { 19, 16, 13 }, code)
     t.title:SetTextColor(RGB(Color(tid, "onCover")))
     t.title:SetShadowColor(RGB(Color(tid, "titleShadow")))
