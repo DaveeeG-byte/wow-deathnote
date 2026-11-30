@@ -119,6 +119,11 @@ test("every cover: the alarm's name in every class colour and its hint line on t
   local ns = M.Load()
   local Th = ns.Theme
   local low = {}
+  -- second round (N-3): exceptions only for the three old covers
+  for k in pairs(KNOWN) do
+    local id = k:match("^(%S+)")
+    if id ~= "notebook" and id ~= "harbor" and id ~= "trade" then low[#low + 1] = "KNOWN for a new cover: " .. k end
+  end
   for _, id in ipairs(Th.List()) do
     local t = Th.ParseColor(Th.Pick(id, "tint", "cover")) or { 1, 1, 1 }
     local function leather(u0, v0, u1, v1)
@@ -131,6 +136,8 @@ test("every cover: the alarm's name in every class colour and its hint line on t
       local known = KNOWN[id .. " " .. name]
       io.write(("  %-10s %-30s %6.2f:1 (needs %.2f)\n"):format(id, name, r, known or need))
       if r < (known and known - 0.01 or need) then low[#low + 1] = ("%s %s %.2f:1"):format(id, name, r) end
+      -- second round (N-3): an exception that is better now (by more than 0.05) is orphaned: red until set or struck
+      if known and r > known + 0.05 then low[#low + 1] = ("%s %s %.2f:1: KNOWN verwaist (%.2f)"):format(id, name, r, known) end
     end
     for cls, c in pairs(CLASSES) do one(cls, Th.ParseColor(c), strip, 3) end
     one("classUnknown", Th.Color("classUnknown", id), strip, 3)

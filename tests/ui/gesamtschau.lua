@@ -566,6 +566,16 @@ local function cells(file, m)
   end end
   return out
 end
+-- second round (N-3): exceptions only for the three old covers; a new cover holds the line from its first day
+do
+  local bad = {}
+  for k in pairs(KNOWN) do
+    local id = k:match("^(%S+)")
+    if id ~= "notebook" and id ~= "harbor" and id ~= "trade" then bad[#bad + 1] = k end
+  end
+  table.sort(bad)
+  check("Waechter Kontrast KNOWN nur fuer notebook, harbor, trade", #bad == 0, table.concat(bad, ", "))
+end
 GS_WORST = {}
 for _, id in ipairs(themes) do
   for _, key in ipairs({ "page", "paper" }) do
@@ -585,6 +595,12 @@ for _, id in ipairs(themes) do
       GS_WORST[name] = r
       check(("Waechter Kontrast schlechteste Zelle [%s] %s %s >= %.2f"):format(id, key, what, known or need),
         r >= (known and known - 0.01 or need), ("%.2f:1"):format(r))
+      -- second round (N-3): an exception is a marker, not a lower line: one that is better now (by more than 0.05) is
+      -- orphaned and turns red until the entry is set to the new value or struck
+      if known then
+        check(("Waechter Kontrast KNOWN [%s] %s %s nicht verwaist (%.2f)"):format(id, key, what, known), r <= known + 0.05,
+          ("%.2f:1: Ausnahme verwaist, Eintrag auf diesen Wert setzen oder streichen"):format(r))
+      end
     end
   end
 end
