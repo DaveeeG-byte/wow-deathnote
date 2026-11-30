@@ -7122,13 +7122,15 @@ function GF.BandSize()
   local avail = GF.TAB_X1 - GF.TAB_X0 - GF.TAB_GAP * math.max(0, #F.tabs - 1)
   local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], false
   for _, s in ipairs(GF.BAND_SIZES) do
-    local sum = 0
+    local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
       local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. "  999"), s)
       if w and w > 0 then measured = true end
-      sum = sum + math.min(GF.TAB_MAX, math.ceil((w or 0) + GF.BAND_PAD))
+      local need = math.ceil((w or 0) + GF.BAND_PAD)
+      if need > GF.TAB_MAX then wide = true end      -- no tab grows beyond GF.TAB_MAX: this one would be cut
+      sum = sum + math.min(GF.TAB_MAX, need)
     end
-    if sum <= avail then pick = s; break end
+    if sum <= avail and not wide then pick = s; break end
   end
   for _, t in ipairs(F.tabs) do t.text.fitText = nil; t.text:SetText(t.label) end
   if measured then F.bandSize = pick end      -- a client that cannot measure yet asks again at the next layout
@@ -7172,8 +7174,9 @@ function GF.LayoutTabs(withCount)
   local x = GF.TAB_X0
   for i, t in ipairs(list) do
     t:SetWidth(ws[i])
-    -- fixer B-3: the inset only from room the shown text does not need
-    local pad = math.max(0, math.min(inset, math.floor((ws[i] - 4 - (t.tw or 0)) / 2)))
+    -- fixer B-3: the inset only from room the shown text does not need (one unit each side kept for the measuring:
+    -- the client's widths are not ours to the last tenth)
+    local pad = math.max(0, math.min(inset, math.floor((ws[i] - 4 - (t.tw or 0) - 2) / 2)))
     t.text:SetWidth(ws[i] - 4 - 2 * pad)
     t:ClearAllPoints()
     t:SetPoint("TOPLEFT", x, -12)
