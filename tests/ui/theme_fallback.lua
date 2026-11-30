@@ -1,6 +1,6 @@
 -- 1.3.0: a texture file that does not load shows the theme's fallback colour, and that colour is the finished one: the
 -- theme's tint is not laid over it a second time (the client multiplies a colour texture with the vertex colour too).
--- Covers harbor and trade (the black book has no tints) with the book, a notice with a stamp and the slip. Also: with
+-- Covers every registered cover but the black book (it has no tints; 1.8.0: from Theme.List) with the book, a notice with a stamp and the slip. Also: with
 -- the files there, the tint still lies on the textures.
 -- Call from the project root: luajit tests/ui/theme_fallback.lua .
 local DIR = (arg[1] or "."):gsub("/+$", "")
@@ -38,7 +38,16 @@ end
 local function hex(c) return ("#%02x%02x%02x"):format(math.floor(c[1] * 255 + .5), math.floor(c[2] * 255 + .5), math.floor(c[3] * 255 + .5)) end
 local function white(v) return not v or (math.abs(v[1] - 1) < 0.01 and math.abs(v[2] - 1) < 0.01 and math.abs(v[3] - 1) < 0.01) end
 
-for _, theme in ipairs({ "harbor", "trade" }) do
+-- 1.8.0 fixer (F6c): every registered cover except the base one (it has no tints), not a fixed list
+local COVERS = {}
+do
+  local W = world("deDE", "notebook", false)
+  for _, id in ipairs(W.ns.Theme.List()) do
+    if id ~= W.ns.Theme.BASE and id ~= "noslip" then COVERS[#COVERS + 1] = id end
+  end
+end
+check("covers to check: every registered one but the base (" .. table.concat(COVERS, ", ") .. ")", #COVERS >= 3, #COVERS)
+for _, theme in ipairs(COVERS) do
   for _, fails in ipairs({ true, false }) do
     local W = world("deDE", theme, fails)
     local ns = W.ns

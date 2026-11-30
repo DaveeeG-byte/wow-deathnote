@@ -531,6 +531,52 @@ for _, id in ipairs(themes) do
   end
 end
 
+-- 1.8.0 fixer (F6a): the mean of the middle is not where every text stands: the book writes up to 3 % from the edge of
+-- its page and poster. The worst cell of a 32 x 32 grid over the writing area (every cell but the outermost ring) per
+-- cover: hint tone and small red 4.5:1, the pale hand tone (16 pt and up) 3:1. Values below the line that the old
+-- covers already had stand in KNOWN with their measured value (1.8.0): they may not get worse, a new one is red.
+local KNOWN = {
+  ["notebook paper small red"] = 3.83, ["harbor paper hint tone"] = 4.43, ["harbor paper small red"] = 3.74,
+  ["trade page small red"] = 3.99, ["trade paper small red"] = 3.45,
+}
+local function cells(file)
+  local s = readAll(MEDIA .. "/" .. file)
+  local w, h = s:byte(13) + s:byte(14) * 256, s:byte(15) + s:byte(16) * 256
+  local off = 18 + s:byte(1)
+  local out = {}
+  for ci = 1, 30 do for cj = 1, 30 do
+    local r, g, b, n = 0, 0, 0, 0
+    for y = math.floor(ci * h / 32), math.floor((ci + 1) * h / 32) - 1 do
+      for x = math.floor(cj * w / 32), math.floor((cj + 1) * w / 32) - 1 do
+        local i = off + (y * w + x) * 4
+        b, g, r, n = b + s:byte(i + 1), g + s:byte(i + 2), r + s:byte(i + 3), n + 1
+      end
+    end
+    out[#out + 1] = { r / n / 255, g / n / 255, b / n / 255 }
+  end end
+  return out
+end
+for _, id in ipairs(themes) do
+  for _, key in ipairs({ "page", "paper" }) do
+    local t = Th.ParseColor(Th.Pick(id, "tint", key)) or { 1, 1, 1 }
+    local ink, red = Th.Color("ink", id), Th.Color("accentSmall", id)
+    local worst = { ["hint tone"] = 99, ["small red"] = 99, ["hand tone"] = 99 }
+    for _, c in ipairs(cells(Th.Pick(id, "tex", key))) do
+      c = { c[1] * t[1], c[2] * t[2], c[3] * t[3] }
+      worst["hint tone"] = math.min(worst["hint tone"], ratio(mix(ink, c, Th.Pick(id, "tone", "hint")), c))
+      worst["hand tone"] = math.min(worst["hand tone"], ratio(mix(ink, c, Th.Pick(id, "tone", "hand")), c))
+      worst["small red"] = math.min(worst["small red"], ratio(red, c))
+    end
+    for what, need in pairs({ ["hint tone"] = 4.5, ["small red"] = 4.5, ["hand tone"] = 3 }) do
+      local name = id .. " " .. key .. " " .. what
+      local known = KNOWN[name]
+      local r = worst[what]
+      check(("Waechter Kontrast schlechteste Zelle [%s] %s %s >= %.2f"):format(id, key, what, known or need),
+        r >= (known and known - 0.01 or need), ("%.2f:1"):format(r))
+    end
+  end
+end
+
 -- Final hunt 1.1.0: stamps sit on a layer ABOVE the wanted photo (child frames cover every region of
 -- the parent frame in the client) and guild entries are named as in your own book.
 do
