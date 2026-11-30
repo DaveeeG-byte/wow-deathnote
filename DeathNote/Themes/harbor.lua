@@ -39,7 +39,7 @@ ns.Theme.Register("harbor", {
     tipLabel      = "#e3bd62",
     tipListed     = "#c06050",
     tabOn         = "#1a1206",     -- 1.8.0 band: engraved dark on the polished brass of the active tab
-    tabOnAccent   = "#6a0a10",     -- oxblood number on the brass
+    tabOnAccent   = "#540810",     -- oxblood number on the brass
   },
   tex = {
     cover   = "g_cover.tga",       -- grey kit cover, tinted to sailcloth blue
