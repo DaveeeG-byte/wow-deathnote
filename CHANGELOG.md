@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.8.0 (unreleased)
+
+### Added
+- **A fourth cover: The Old Parchment** (`parchment`). An old book of parchment: the poster, the pages and the notice
+  slip are aged parchment of their own (warm yellow brown, cloudy, foxing, fibres, darker scorched edges), the ink is
+  sepia, the lines a faded brown, the red a muted seal red; the cover is worn light brown leather, a wax seal takes the
+  place of the thumbtack, the stamps are frames of run seal red ink and the tape is yellowed. It speaks the words of
+  The Black Book (book title, tabs, stamps, rank names) and keeps its alarm sound. Choose it in the House Rules, sheet
+  Book, row "Cover", with `/dn theme parchment` (or its name in your language or in English) or in the first-start
+  window; it shows after a reload. The Black Book stays the default, nobody's cover changes by itself.
+- One chat line after the update names the new cover and where to choose it (once per account, never in combat).
+
+### Changed
+- The first-start window shows the four covers in two rows of two (three in a row stay as before); four in one row
+  left too little room for the titles in some languages.
+- The manual's paragraph on covers names every cover and no longer says how many there are; it says that covers change
+  colours and pictures, some also words.
+
+### For contributors
+- `tests/ui/make_media.sh parchment` builds the cover's pictures (seeds 400s); each packs no bigger than the black
+  book's picture of the same role (checked by `tests/test_theme_parchment.lua`). `tests/test_theme_parchment_kontrast.lua`
+  measures every role of a cover on its surfaces (also every class colour on the slip, the alarm's warning and hint
+  line, the stamp ink on the photo; `luajit tests/test_theme_parchment_kontrast.lua <id>` for another cover).
+  `DN_THEME=<id> luajit tests/ui/layout_guard.lua .` runs the layout guard with that cover stored (the UI suite does it
+  for parchment). A book that stored `parchment` and is read by 1.7.1 shows The Black Book without a word and keeps the
+  id, so 1.8.0 finds the choice again (tested against the tag `v1.7.1`).
+
+### Not measured in the game yet
+- The new cover was measured in the stand-in of the client and in rendered pictures in 21 languages (contrast of
+  every role, overlaps), not in the game: how the parchment, the leather and the seal look on a real screen, and the
+  first-start window with four covers.
+
 ## 1.7.1 (2026-11-26)
 
 ### Changed

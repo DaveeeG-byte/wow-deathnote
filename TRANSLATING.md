@@ -44,7 +44,7 @@ Jagd / Hunt (the path) · Schutz / Protection · Orden / award · Einband / cove
 for players who had the book before) and `RECORD` (the rap sheet in the book: tab, stamps, states, your file, victim
 sheet, chat lines, notices, House Rules sheet, help paragraph). Keep the blocks and their order in your file. Next to
 them, in the chat section, stand `HELP_THEME`, `CHAT_THEME_*` and the names of the covers `THEME_NOTEBOOK`,
-`THEME_HARBOR`, `THEME_TRADE` (every language has its own name for every cover).
+`THEME_HARBOR`, `THEME_TRADE`, `THEME_PARCHMENT` (1.8.0; every language has its own name for every cover).
 
 - The score is always "you : them", in that order, with the same notation as in English (`{score}` comes filled).
 - `STATE_*`, `STAMP_QUITT` and `STAMP_OVERPAID` are one word each where possible: open, settled, overpaid.
@@ -65,8 +65,8 @@ blank where your script puts none after a full stop, as in Chinese: `{line}{grou
 
 A cover may change the show words of the book: book title, poster head, tabs, page heads, stamps, alarm titles, the
 currency of the book's bounty, the welcome and the empty pages. Buttons, menus, switches and commands never change.
-Each cover has its own file `DeathNote/Locales/Themes/<id>.lua` (now `harbor.lua` and `trade.lua`) with one block per
-language:
+Each cover with words of its own has its own file `DeathNote/Locales/Themes/<id>.lua` (now `harbor.lua` and
+`trade.lua`; The Old Parchment has none and speaks the base words) with one block per language:
 
 ```lua
 Locale.RegisterWords("harbor", "frFR", function(T)
@@ -98,7 +98,10 @@ nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
   paragraph `MANUAL_<KEY>_<n>_HEAD` (keyword, capitals, `[max 14]`) and `MANUAL_<KEY>_<n>` (the text). `<KEY>` is the
   id in capitals (the chapter `alert` keeps its keys `MANUAL_ALARM_*`). Around them: `MANUAL_INTRO_HEAD` and
   `MANUAL_INTRO` (the way in above the contents), `MANUAL_TOC` and `MANUAL_NEXT` (the two buttons of a chapter),
-  `CHAT_NEWS_171` (the line after the update).
+  `CHAT_NEWS_171` (the line after the update). 1.8.0 adds the block `-- 1.8.0 cover`: `THEME_PARCHMENT` (the name of
+  the fourth cover) and `CHAT_NEWS_180` (one sentence after the update; `{theme}`, `{rules}`, `{sheet}`, `{row}` are the
+  cover's name and the words House Rules, Book and Cover of your table). `MANUAL_RULES_4` names the covers with
+  `{theme_1}` to `{theme_4}` and no number, so it stays true when a cover comes.
 - **Placeholders.** Words the book shows somewhere else (tabs, buttons, sheets, switches, menu entries, stamps) are
   never typed out: write `{rules}`, `{claims}`, `{keep}` and so on, the list is `UX.MANUAL_WORDS` in `UI.lua` (key of
   the word in the language table). They fill from your own table, so the text names exactly the word the surface
@@ -124,7 +127,7 @@ nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
 | `luajit tests/test_locale_waechter.lua` | no visible text written into the code outside `Locales/` (also not in `Themes/`), every key the code reads exists in `enUS.lua`. |
 | `luajit tests/ui/sprachen.lua xxXX` | builds the whole book once in your language (every tab, poster, House Rules, help, alarm, notices): red on errors, missing keys or keys read too early. |
 | `luajit tests/ui/layout_guard.lua . xxXX` | the guard per language: every view with the longest data, red on overlapping or cut text without a tooltip and on text that leaves its view. Run it for your language after every change of long words (tabs, House Rules sheets, rap sheet, stamps). |
-| `luajit tests/ui/ma171_platzhalter.lua .` | the manual in all 21 languages and three covers: no placeholder open or unknown, every placeholder word really on the surface, the length per chapter (see "The manual"). |
+| `luajit tests/ui/ma171_platzhalter.lua .` | the manual in all 21 languages and every cover: no placeholder open or unknown, every placeholder word really on the surface, the length per chapter (see "The manual"). |
 | `luajit tests/ui/theme_guard.lua . xxXX` | the same views with a test cover: every show word of the cover reaches the screen, nothing of the black book shows through. |
 
 `bash tests/run.sh` and `bash tests/ui/run.sh` run all of them (the layout guard over all 21 languages).

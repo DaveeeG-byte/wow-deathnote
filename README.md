@@ -1,10 +1,10 @@
-# Revenge Book 1.7.1
+# Revenge Book 1.8.0
 
 An addon for WoW Forever (Interface 16001). In open-world PvP it writes down who killed you, shows your killers as a
 book and warns you when one of them is in sight again. Confirmed kills are shared silently with your guildmates (the
 guild book) and with friends from your friend list (the friends' book); together you can put killers on a hit list and
 post your own bounties. Since 1.3.0 it also keeps your own kills on players (the rap sheet: the score
-"you : them" per killer and a repute with ranks), and the book comes in three covers. Changes per version:
+"you : them" per killer and a repute with ranks), and the book comes in four covers (1.8.0). Changes per version:
 `CHANGELOG.md`.
 
 ## Name (1.5.0)
@@ -32,7 +32,8 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
   `tests/ui/theme_guard.lua` (with the test theme `tests/ui/theme_probe.lua`) and the contrast guard in
   `tests/ui/gesamtschau.lua` check the covers; `tests/ui/rapsheet.lua`, `rapsheet_off.lua`, `victim_alarm.lua`,
   `first_start.lua` and `notice_first.lua` check the rap sheet tab, the victim alarm, the first-start window and the
-  notice (1.3.0)
+  notice (1.3.0); `tests/test_theme_parchment.lua`, `tests/test_theme_parchment_kontrast.lua`,
+  `tests/ui/cover180_anleitung.lua` and `tests/ui/cover180_news.lua` check the fourth cover (1.8.0)
 - `tests/ui/make_media.sh` rebuilds the textures (ImageMagick), `tests/ui/make_sounds.sh` the sounds
 - `TRANSLATING.md` how to translate the addon
 
@@ -442,8 +443,9 @@ everybody), `quiet` (soft sound, no flashing edge) or `off` for killers whose sc
 are never touched.
 
 ## Covers (themes, 1.3.0)
-Three covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
-(`harbor`) and The Workshop (`trade`). A cover sets colours, textures, stamps, fonts per role (only the client's
+Four covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
+(`harbor`), The Workshop (`trade`) and, since 1.8.0, The Old Parchment (`parchment`: an old book of aged parchment,
+sepia ink, light brown leather, a wax seal; it has no words of its own and speaks those of The Black Book). A cover sets colours, textures, stamps, fonts per role (only the client's
 fonts) and its show words: book title, tabs, page heads, stamps, alarm titles, the currency of the book's bounty, the
 welcome and the empty pages, and the top title (PUBLIC ENEMY No. 1, HIGHEST BOUNTY, BEST CUSTOMER). Buttons, menus
 and switches keep their names in every cover. Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
@@ -462,21 +464,26 @@ How a cover is built:
    language, only keys of `Locale.THEME_KEYS` (see `TRANSLATING.md`). German and English carry the same keys. The name
    (`nameKey`) goes into all 21 language files.
 3. Media: textures as TGA from `tests/ui/make_media.sh` (ImageMagick, fixed seeds; `bash tests/ui/make_media.sh <part>`
-   with the parts `all`, `base`, `kit`, `harbor`, `trade`). Files of a cover are named `<id>_*.tga`; the grey kit
-   `g_*.tga` is shared and tinted. Edges a power of two, 32-bit, uncompressed (checked by the UI suite).
+   with the parts `all`, `base`, `kit`, `harbor`, `trade`, `parchment`). Files of a cover are named `<id>_*.tga`; the grey
+   kit `g_*.tga` is shared and tinted. Edges a power of two, 32-bit, uncompressed (checked by the UI suite). A picture
+   in place of one of the black book (`parchment_paper.tga` for `paper.tga`) has its edges and packs no bigger in the zip.
 4. TOC: the words file after the 21 languages and before `Theme.lua`, the theme file after `Theme.lua` and before
    `Alert.lua`; the same files in `M.FILES` of `tests/mock_wow.lua`. Rank names per cover: `Ranks.NAMES` (optional,
-   else those of `notebook`).
+   else those of `notebook`). A cover without `words` speaks the words of `notebook` (`parchment`).
 5. Tests a new cover must pass: `tests/test_theme.lua` (schema, files exist, every `<id>_*.tga` named by its cover),
    `luajit tests/test_locales.lua` (also `STRICT=1`: words, length limits, name in 21 languages, TOC order), the
    contrast guard in `tests/ui/gesamtschau.lua` (every cover is measured), `tests/ui/theme_guard.lua` and
-   `tests/ui/layout_guard.lua` with the cover as the stored choice, then `bash tests/run.sh` and
-   `bash tests/ui/run.sh`.
+   `tests/ui/layout_guard.lua` with the cover as the stored choice (`DN_THEME=<id>`), the contrast of every role
+   (`luajit tests/test_theme_parchment_kontrast.lua <id>`), then `bash tests/run.sh` and `bash tests/ui/run.sh`.
+   The House Rules, `/dn theme`, the first-start window and the line of the manual list the covers from
+   `Theme.List()`; the manual's paragraph on covers (`MANUAL_RULES_4`, 21 languages) needs `{theme_<n>}` for a new
+   cover and `UX.MANUAL_WORDS` in `UI.lua` its key.
 
 ## First start (1.3.0)
 Only on a new installation (no saved data before this login): 3 s after the first entering of the open world, never
 in combat (it closes when a fight starts and comes back after it) or in an instance, one window asks for the language
-and the cover. "Go" takes both at once, without `/reload`; Esc or the cross keeps the client's language and the
+and the cover (1.8.0: four covers in two rows of two; three per row at most, never one cover alone in the last row when
+two per row avoid it, `Start.TileCols`). "Go" takes both at once, without `/reload`; Esc or the cross keeps the client's language and the
 default cover. Members of the guild known to `Humor.lua` find The Workshop picked in advance. `/dn start` shows the
 window again. Players with data from before get one chat line instead (the book now comes in other covers), once.
 Marker: `firstRun` in the settings (`"new"` = the window is due, `"done"` = asked or told; absent = data from before
@@ -596,7 +603,7 @@ Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledg
 | `Attribution.lua` | death → killer: Death Recap, otherwise exactly one player targeting you in the last 6 s (suspect only); revenge |
 | `Probe.lua` | diagnostic probe, writes to `DeathNoteDB.probe` |
 | `Theme.lua` | theme core: schema, registry, choice, fills `ns.Look` with the active cover (1.3.0) |
-| `Themes/<id>.lua` | one cover as data: `notebook`, `harbor`, `trade` (1.3.0) |
+| `Themes/<id>.lua` | one cover as data: `notebook`, `harbor`, `trade` (1.3.0), `parchment` (1.8.0) |
 | `Locales/Themes/<id>.lua` | the show words of a cover per language (1.3.0) |
 | `Ranks.lua` | rank thresholds, paths, rank names per cover and language (1.3.0) |
 | `Ledger.lua` | rap sheet: own kills, score, repute, awards, victim hook, `probe.kills` (1.3.0) |
