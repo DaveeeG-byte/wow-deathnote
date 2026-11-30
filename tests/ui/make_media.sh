@@ -13,7 +13,8 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT"
 
-# Fonts only for burning text into images (SIL OFL); in the game only the client's fonts are used.
+# Fonts only for burning text into images (SIL OFL); in the game the client's fonts are used, and since 1.8.0 the fonts
+# of the bands that ship in Media/Fonts/ (unchanged, not made here).
 STAMPFONT="/usr/share/fonts/noto/NotoSans-Black.ttf"
 SERIFFONT="/usr/share/fonts/noto/NotoSerif-Black.ttf"
 SYMFONT="/usr/share/fonts/TTF/Symbola.ttf"

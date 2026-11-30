@@ -37,7 +37,8 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
   leather of every cover), `tests/ui/cover180_anleitung.lua`, `tests/ui/cover180_news.lua` and the proofs of the hunts
   of 1.8.0 `tests/ui/cover180_j*.lua` and `cover180_n*.lua` (with `tests/ui/_j180.lua`) check the fourth cover; the
   cell guard in `tests/ui/gesamtschau.lua` checks the worst place of every cover's page and poster where text can stand
-  (1.8.0)
+  (1.8.0); `tests/ui/band180_schrift.lua`, `band180_band.lua` and `band180_kontrast.lua` check the bands and their
+  fonts (1.8.0)
 - `tests/ui/make_media.sh` rebuilds the textures (ImageMagick), `tests/ui/make_sounds.sh` the sounds
 - `TRANSLATING.md` how to translate the addon
 

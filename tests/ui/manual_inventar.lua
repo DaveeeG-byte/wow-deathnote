@@ -109,6 +109,7 @@ return {
   { "sheets Guild (More) and Rap Sheet; button Post on the payback notice", "1.2.0", "rules", "MANUAL_RULES_3" },
   { "the covers; language and cover after a reload; /dn start: the first-start window again", "1.3.0", "rules", "MANUAL_RULES_4" },
   { "a fourth cover, The Old Parchment: every cover by name in the paragraph on covers", "1.8.0", "rules", "MANUAL_RULES_4" },
+  { "the band of each cover: fonts and the look of the tabs (The Black Book keeps its own)", "1.8.0", "rules", "MANUAL_RULES_4" },
   { "Empty guild book and Empty friends' book (More): only this computer, own calls stay", "1.2.0", "rules", "MANUAL_RULES_5" },
   { "Clear rap sheet: victims and latest kills, rank, points and awards stay", "1.3.0", "rules", "MANUAL_RULES_5" },
   -- limits and commands

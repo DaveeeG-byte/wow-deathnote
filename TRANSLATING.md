@@ -87,6 +87,12 @@ end)
 - No names of the game world (zones, factions, persons) and no guild names in the words of a cover.
 - Keep the tone of the cover: the Privateer's Ledger speaks like a ship's log, The Workshop like the customer file of
   a trade business.
+- Fonts of the band (1.8.0): the book title and the tab words of a cover may stand in a font the addon ships
+  (`face` in `DeathNote/Themes/<id>.lua`). Such a font is used in your language only when it has every character of
+  those words; the list `langs` there names those languages and `tests/ui/band180_schrift.lua` reads the font files and
+  turns red when the list and the characters disagree. If you change `BOOK_TITLE` or a `TAB_*` word (in `xxXX.lua` or
+  in a cover's words) and the test turns red, take your code out of `langs` (the band then keeps the client's font in
+  your language) or choose a word the font can write. Never change or subset a font file.
 
 ## The manual (1.7.1)
 
@@ -101,7 +107,9 @@ nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
   `CHAT_NEWS_171` (the line after the update). 1.8.0 adds the block `-- 1.8.0 cover`: `THEME_PARCHMENT` (the name of
   the fourth cover) and `CHAT_NEWS_180` (one sentence after the update; `{theme}`, `{rules}`, `{sheet}`, `{row}` are the
   cover's name and the words House Rules, Book and Cover of your table). `MANUAL_RULES_4` names the covers with
-  `{theme_1}` to `{theme_4}` and no number, so it stays true when a cover comes. Write the covers as a plain list
+  `{theme_1}` to `{theme_4}` and no number, so it stays true when a cover comes. Since the band of 1.8.0 its second
+  sentence also says that some covers change fonts and the look of the tabs (The Black Book changes neither, so the
+  sentence keeps "some"). Write the covers as a plain list
   with commas (or your script's list sign, such as `、`), each name alone or in your quotes „…“, „…”, «…», never with
   "and" before the last: a cover the game has not loaded yet (after an update, before the restart) is left out of the
   sentence together with its comma (`GF.ManualText` in `UI.lua`), and `tests/ui/cover180_news.lua` checks that in all

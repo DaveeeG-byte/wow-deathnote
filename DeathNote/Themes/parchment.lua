@@ -1,7 +1,7 @@
 -- DeathNote theme "parchment": The Old Parchment (1.8.0). An old book of parchment: worn dark warm leather, poster,
--- page and notice slip of aged parchment (warm yellow, faint foxing, a thin scorched seam), sepia ink, stamps of run seal
--- red ink, a wax seal instead of the thumbtack, yellowed tape.
--- Pure data. Every value left out comes from the base theme "notebook" (fonts, tones, tape, the photo's height chart).
+-- page and notice slip of aged parchment (ochre yellow-brown, faint foxing, a thin scorched seam), sepia ink, stamps of
+-- run seal red ink, a wax seal instead of the thumbtack, yellowed tape.
+-- Pure data. Every value left out comes from the base theme "notebook" (fonts but the band's, tones, tape, the height chart).
 -- No words of its own: the cover speaks the words of the black book (no words field, no Locales\Themes file).
 -- Fields: see the schema in Theme.lua. Contrast of every role: tests/ui/gesamtschau.lua and tests/test_theme_parchment.lua.
 local _, ns = ...

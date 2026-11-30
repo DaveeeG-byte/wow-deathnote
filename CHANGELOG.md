@@ -16,12 +16,25 @@
   only those, and the chat line about the new cover waits for the restart (not measured in the game).
 - One chat line after the update names the new cover and where to choose it (once per account, never in combat, only
   once the cover is loaded).
+- **Every cover but The Black Book has a band of its own**: the strip at the top with the book title and the tabs.
+  Privateer's Ledger writes its title in Pirata One and its tabs in Mate SC on riveted plates (the open tab polished
+  brass) above a brass rail; The Workshop writes title and tabs in Special Elite, a worn typewriter, on index tabs (the
+  open tab a light card) above the cards' red line; The Old Parchment writes its title in Metamorphous and its tabs in
+  Amarante on leather flaps (the open tab a flap of parchment) above a stitched strip. The fonts are free (SIL Open Font
+  License, Apache License 2.0), ship unchanged in `DeathNote/Media/Fonts/` with their licences and are used only for
+  the book title and the tabs, only in the languages whose words they can write; names and all other text keep the
+  game's fonts. In Russian, Ukrainian, Korean and Chinese the tabs (and the localised titles of the Privateer's Ledger
+  and The Workshop) keep the game's fonts. The Black Book looks exactly as before.
+- The fonts are new files too: until the game has been restarted once after the update, the bands write in the game's
+  fonts (not measured in the game).
 
 ### Changed
 - The first-start window shows the four covers in two rows of two (three covers would stay in one row); in one row of
   four the titles had to shrink and some names barely fitted.
 - The manual's paragraph on covers names every cover and no longer says how many there are; it says that covers change
-  colours and pictures, some also words.
+  colours and pictures, some also words, fonts and the look of the tabs.
+- The Old Parchment is warmer: poster, pages and slip are an older ochre yellow-brown that sets it apart from The
+  Workshop's carbon yellow; its sepia ink and seal red are a little darker so every text keeps its contrast.
 
 ### Fixed
 - `/dn theme <name>` finds a cover by its name typed in small or capital letters also in Cyrillic, with accented
@@ -35,11 +48,21 @@
   `DN_THEME=<id> luajit tests/ui/layout_guard.lua .` runs the layout guard with that cover stored (the UI suite does it
   for parchment). A book that stored `parchment` and is read by 1.7.1 shows The Black Book without a word and keeps the
   id, so 1.8.0 finds the choice again (tested against the tag `v1.7.1`).
+- The band of a cover is data: `face` (an own font per role `band` and `tab`, with the languages it covers and an
+  optional size map onto `Look.SIZE`) and `band` (pictures of the tabs and a rail, `Theme.BAND`); the colour roles
+  `tabOn` and `tabOnAccent` are the open tab's text and red number. `tests/ui/band180_schrift.lua` reads the fonts'
+  character tables and checks the languages, the licences and the size caps; `tests/ui/band180_band.lua` the band in
+  every cover, the fall back to the game's fonts when a font cannot be loaded and that The Black Book keeps its band;
+  `tests/ui/band180_kontrast.lua` the contrast of every role of the band where its text stands. The image tool renders
+  the shipped fonts from their files.
 
 ### Not measured in the game yet
 - The new cover was measured in the stand-in of the client and in rendered pictures in 21 languages (contrast of
   every role, overlaps), not in the game: how the parchment, the leather and the seal look on a real screen, and the
   first-start window with four covers.
+- The bands and their fonts: whether the game loads the shipped fonts at the sizes chosen, how wide they run there
+  (the stand-in measures them from their files), and that a client not restarted after the update writes the bands in
+  its own fonts.
 
 ## 1.7.1 (2026-11-26)
 

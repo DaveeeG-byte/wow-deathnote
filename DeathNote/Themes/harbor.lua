@@ -1,6 +1,6 @@
 -- DeathNote theme "harbor": the Privateer's Ledger. A privateer's log book: sailcloth cover in deep sea blue,
 -- brass, sea chart paper, oxblood stamps with cut corners, a dagger in the poster, brass nails instead of tape.
--- Pure data. Every value left out comes from the base theme "notebook" (fonts, tones, the shared textures).
+-- Pure data. Every value left out comes from the base theme "notebook" (fonts but the band's, tones, shared textures).
 -- Fields: see the schema in Theme.lua. Words: Locales\Themes\harbor.lua.
 local _, ns = ...
 if not (ns.Theme and ns.Theme.Register) then return end
