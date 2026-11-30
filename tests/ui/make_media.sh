@@ -224,12 +224,12 @@ frame() {
       -draw "rectangle $x0,$y0 $x1,$y1" -strokewidth 5 \
       -draw "rectangle $((x0+i)),$((y0+i)) $((x1-i)),$((y1-i))" "$TMP/fr_mask.png"
   elif [ "$shape" = ink ]; then
-    # 1.8.0 old ink: a double frame with round corners (the text area of the black book), drawn with a wet pen:
-    # the ink ran into the paper (soft, uneven edges)
-    magick -size 512x256 xc:none -fill none -stroke white -strokewidth 14 \
-      -draw "roundrectangle $x0,$y0 $x1,$y1 38,38" -strokewidth 5 \
-      -draw "roundrectangle $((x0+i+2)),$((y0+i+2)) $((x1-i-2)),$((y1-i-2)) 26,26" \
-      -channel A -blur 0x2.6 -level 22%,70% +channel "$TMP/fr_mask.png"
+    # 1.8.0 old ink: the black book's double frame (same lines, corners and free inside, so the words fit as there:
+    # fixer F3), drawn with a wet pen: the ink ran a little into the paper (soft edges, mostly outwards)
+    magick -size 512x256 xc:none -fill none -stroke white -strokewidth 10 \
+      -draw "roundrectangle $x0,$y0 $x1,$y1 14,14" -strokewidth 3 \
+      -draw "roundrectangle $((x0+15)),$((y0+15)) $((x1-15)),$((y1-15)) 8,8" \
+      -channel A -blur 0x1.6 -level 12%,60% +channel "$TMP/fr_mask.png"
   else
     # cut corners: an octagon (ship's plate), double line
     magick -size 512x256 xc:none -fill none -stroke white -strokewidth 13 \
