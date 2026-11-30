@@ -66,7 +66,7 @@ tga "$TMP/cover.png" "$OUT/cover.tga"
 magick -seed 23 -size 256x512 plasma:fractal -blur 0x8 -colorspace gray -auto-level +level 88%,100% \
   -seed 24 -attenuate 0.25 +noise Gaussian -colorspace gray -blur 0x0.4 -colorspace sRGB \
   \( -size 256x512 xc:'#f3ecdc' \) -compose multiply -composite \
-  \( -size 512x256 gradient:white-'#faf2e0' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) -compose multiply -composite \
+  \( -size 512x256 gradient:white-'#c9b896' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) -compose multiply -composite \
   \( -size 256x512 xc:white -fill none -stroke '#8a7a5a' -strokewidth 8 -draw 'rectangle 0,0 255,511' -blur 0x6 \) \
   -compose multiply -composite \
   "$TMP/page.png"
