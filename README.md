@@ -23,7 +23,7 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
   `tests/fixtures/` holds real SavedVariables from 1.0.1 as a migration case, and `addon-1.1.0/` and `addon-1.2.0/` as
   old clients for the mixed-version tests
 - `DeathNote/Libs/` embedded libraries (see below)
-- `DeathNote/Themes/` one data file per cover, `DeathNote/Locales/Themes/` the words of each cover (1.3.0, see Covers)
+- `DeathNote/Themes/` one data file per cover, `DeathNote/Locales/Themes/` the words of each cover that has its own (1.3.0, see Covers; The Old Parchment has none)
 - `tests/ui/layout_guard.lua` checks every view in all 21 languages for overlapping or cut text (1.2.2);
   `tests/test_plates_libs.lua` and `tests/ui/minimap_real_libs.lua` (loader `tests/ui/real_libs.lua`) check the
   nameplate status and the minimap button with the real embedded libraries (1.2.2)
@@ -412,7 +412,8 @@ nothing. Each value is rounded and stays at least 1 where it was above 0.
 
 The path is the biggest account of a sliding value (each kill: value × 0.98 + points), named from 10 counted kills or
 rank 3; another account takes over only when it is 15 % bigger. Ranks 1 and 2 have one name for all paths, ranks 3 to
-10 one per path and per cover, in German and English (`Ranks.NAMES`); other languages show "Rank 6 · Path: Honour".
+10 one per path and per cover with names of its own (The Old Parchment takes those of The Black Book), in German and
+English (`Ranks.NAMES`); other languages show "Rank 6 · Path: Honour".
 The needle runs from −100 (ruthless) to +100 (honourable): 100 × (Honour + Protection − Infamy) / sum of the sliding
 values. Hunt pushes it to neither side, but it counts in the sum and so draws the needle towards the middle.
 
@@ -477,9 +478,9 @@ How a cover is built:
    contrast guard in `tests/ui/gesamtschau.lua` (every cover is measured), `tests/ui/theme_guard.lua` and
    `tests/ui/layout_guard.lua` with the cover as the stored choice (`DN_THEME=<id>`), the contrast of every role
    (`luajit tests/test_theme_parchment_kontrast.lua <id>`), then `bash tests/run.sh` and `bash tests/ui/run.sh`.
-   The House Rules, `/dn theme`, the first-start window and the line of the manual list the covers from
-   `Theme.List()`; the manual's paragraph on covers (`MANUAL_RULES_4`, 21 languages) needs `{theme_<n>}` for a new
-   cover and `UX.MANUAL_WORDS` in `UI.lua` its key.
+   The House Rules, `/dn theme` and the first-start window list the covers from `Theme.List()` by themselves. The
+   manual does not: its paragraph on covers (`MANUAL_RULES_4`, 21 languages) needs `{theme_<n>}` for a new cover and
+   `UX.MANUAL_WORDS` in `UI.lua` its key (a cover that is not loaded is left out of the sentence, `GF.ManualText`).
 
 ## First start (1.3.0)
 Only on a new installation (no saved data before this login): 3 s after the first entering of the open world, never
@@ -607,7 +608,7 @@ Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledg
 | `Theme.lua` | theme core: schema, registry, choice, fills `ns.Look` with the active cover (1.3.0) |
 | `Themes/<id>.lua` | one cover as data: `notebook`, `harbor`, `trade` (1.3.0), `parchment` (1.8.0) |
 | `Locales/Themes/<id>.lua` | the show words of a cover per language (1.3.0) |
-| `Ranks.lua` | rank thresholds, paths, rank names per cover and language (1.3.0) |
+| `Ranks.lua` | rank thresholds, paths, rank names per cover (or those of `notebook`) and language (1.3.0) |
 | `Ledger.lua` | rap sheet: own kills, score, repute, awards, victim hook, `probe.kills` (1.3.0) |
 | `Start.lua` | first-start window (language and cover), `/dn start` (1.3.0) |
 | `Sync.lua` | guild book via addon messages on the GUILD channel, send queue for both channels, hit list |
