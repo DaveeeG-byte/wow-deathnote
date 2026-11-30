@@ -445,7 +445,7 @@ are never touched.
 ## Covers (themes, 1.3.0)
 Four covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
 (`harbor`), The Workshop (`trade`) and, since 1.8.0, The Old Parchment (`parchment`: an old book of aged parchment,
-sepia ink, light brown leather, a wax seal; it has no words of its own and speaks those of The Black Book). A cover sets colours, textures, stamps, fonts per role (only the client's
+sepia ink, dark warm leather, a wax seal; it has no words of its own and speaks those of The Black Book). A cover sets colours, textures, stamps, fonts per role (only the client's
 fonts) and its show words: book title, tabs, page heads, stamps, alarm titles, the currency of the book's bounty, the
 welcome and the empty pages, and the top title (PUBLIC ENEMY No. 1, HIGHEST BOUNTY, BEST CUSTOMER). Buttons, menus
 and switches keep their names in every cover. Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the

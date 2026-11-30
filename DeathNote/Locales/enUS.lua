@@ -1423,6 +1423,6 @@ L.MANUAL_LIMITS_5_HEAD = "NAMES"  -- [max 14] keyword of a manual paragraph, 100
 L.MANUAL_LIMITS_5 = "A friend listed without a surname: if two players show up with his first name, the book takes nothing from either. Right-click in {by_mate} (tab {guild}) picks the right one; {tie_loose} undoes it."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.CHAT_NEWS_171 = "New in 1.7.1: the \"?\" button in the book ({help}) now explains everything the book can do, chapter by chapter."  -- chat, once per account after the update to 1.7.1; {help} = HEAD_HELP (the manual's head)
 -- 1.8.0 cover
-L.THEME_PARCHMENT = "The Old Parchment"  -- 1.8.0: name of the fourth cover "parchment" (an old book of parchment: worn light leather, aged parchment, sepia ink, a wax seal); first-start tile, House Rules row "Cover", /dn theme, manual
+L.THEME_PARCHMENT = "The Old Parchment"  -- 1.8.0: name of the fourth cover "parchment" (an old book of parchment: worn dark leather, aged parchment, sepia ink, a wax seal); first-start tile, House Rules row "Cover", /dn theme, manual
 L.CHAT_NEWS_180 = "New in 1.8.0: a fourth cover, {theme}, to pick in {rules} > {sheet} > {row} or with /dn theme."  -- chat, once per account after the update to 1.8.0, one sentence; {theme} = THEME_PARCHMENT, {rules} = HEAD_RULES, {sheet} = SHEET_BOOK, {row} = SET_THEME (the words of the surface)
 end)

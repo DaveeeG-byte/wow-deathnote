@@ -1,5 +1,5 @@
--- DeathNote theme "parchment": The Old Parchment (1.8.0). An old book of parchment: worn light brown leather, poster,
--- page and notice slip of aged parchment (warm yellow brown, foxing, scorched edges), sepia ink, stamps of run seal
+-- DeathNote theme "parchment": The Old Parchment (1.8.0). An old book of parchment: worn dark warm leather, poster,
+-- page and notice slip of aged parchment (warm yellow, faint foxing, a thin scorched seam), sepia ink, stamps of run seal
 -- red ink, a wax seal instead of the thumbtack, yellowed tape.
 -- Pure data. Every value left out comes from the base theme "notebook" (fonts, tones, tape, the photo's height chart).
 -- No words of its own: the cover speaks the words of the black book (no words field, no Locales\Themes file).
@@ -19,7 +19,6 @@ ns.Theme.Register("parchment", {
     onCover       = "#f6ecd4",
     faded         = "#5e4a34",
     tabOff        = "#e2d2b2",
-    warn          = "#ffb84a",     -- level above yours in the alarm: the black book's orange is too dark on the leather
     hint          = "#d8c6a2",
     btnFill       = "#2a1c10f0",
     btnEdge       = "#9a7040",     -- also the edge of the menus
@@ -47,12 +46,12 @@ ns.Theme.Register("parchment", {
     paper = "parchment_paper.tga", -- own pictures, not a tint of the white paper
     page  = "parchment_page.tga",
     slip  = "parchment_slip.tga",
-    cover = "g_cover.tga",         -- grey kit cover, tinted to worn light brown leather
+    cover = "g_cover.tga",         -- grey kit cover, tinted to dark warm leather
     pin   = "parchment_seal.tga",
   },
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey; paper, page and slip keep their own colours
   tint = {
-    cover   = "#b08250",           -- mean about #644a2e
+    cover   = "#4e3a24",           -- dark warm leather: every class colour of the game as the alarm name keeps 3:1 (fixer F2)
     mugshot = "#fff2d4",           -- the height chart yellowed (light: the stamp ink on the photo keeps its contrast)
     tape    = "#ead8ac",           -- the tape yellowed
     stamp   = "#7c1c12",           -- seal red
@@ -69,8 +68,8 @@ ns.Theme.Register("parchment", {
     paper       = "#d8c08aff",
     page        = "#d8c08aff",
     slip        = "#f0e2bcf5",
-    cover       = "#644a2eff",
-    coverDark   = "#644a2eff",
+    cover       = "#2d2115ff",
+    coverDark   = "#2d2115ff",
     mugshot     = "#b8a684ff",
     mugshotDark = "#5a4c38ff",
     pin         = "#7a1610ff",
