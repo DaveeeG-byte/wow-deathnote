@@ -332,7 +332,7 @@ theme_trade() {
 # (warm yellow, cloudy, faint foxing, fibres, a slight shade towards the rim and a thin scorched seam at the very
 # edge), not a tint of the white paper. Ink stamps that ran into the paper, a wax seal instead of the thumbtack. Cover
 # from the kit, tinted to dark warm leather. Seeds 400s.
-# Fixer F1/F5 of 1.8.0, second round N-2/N-6: the book writes nearly to the edge of its page and poster (measured in the
+# Fixer F1/F5 of 1.8.0, second round N-2: the book writes nearly to the edge of its page and poster (measured in the
 # rendered views, 78 scenes x 21 languages: page 0.79 % of the width and 0.92 % of the height, poster 0 % of the width
 # and 2.65 % of the height; tests/ui/gesamtschau.lua holds the area). So the sheet holds the contrast of the small text
 # up to there: the age comes from cloud, fibres, foxing and the rim shade; the dark scorch is a seam of a pixel or two
@@ -375,9 +375,9 @@ parchment_sheet() {
 }
 
 theme_parchment() {
-  # 1) Poster 512x512 (as paper.tga) and page 256x512 (as page.tga, lighter: the palest small text of the book, ink at
-  #    64 %, keeps 4.5:1 on it (second fix round N-1); a little darker towards the left edge, which the
-  #    book mirrors to the fold)
+  # 1) Poster 512x512 (as paper.tga) and page 256x512 (as page.tga, lighter than the poster: the palest small text of the
+  #    book, ink at 64 % in the guild chronicle's column of versions, keeps 4.5:1 where it stands, second fix round N-1;
+  #    a little darker towards the left edge, which the book mirrors to the fold)
   parchment_sheet 512 512 401 '#f6e8c4' '#e8d2a2' "$TMP/parchment_paper.png" 0 2
   tga "$TMP/parchment_paper.png" "$OUT/parchment_paper.tga"
   parchment_sheet 256 512 411 '#fdf5dc' '#f4e2bc' "$TMP/pp.png" 1 2

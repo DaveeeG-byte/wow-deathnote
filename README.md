@@ -32,8 +32,11 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
   `tests/ui/theme_guard.lua` (with the test theme `tests/ui/theme_probe.lua`) and the contrast guard in
   `tests/ui/gesamtschau.lua` check the covers; `tests/ui/rapsheet.lua`, `rapsheet_off.lua`, `victim_alarm.lua`,
   `first_start.lua` and `notice_first.lua` check the rap sheet tab, the victim alarm, the first-start window and the
-  notice (1.3.0); `tests/test_theme_parchment.lua`, `tests/test_theme_parchment_kontrast.lua`,
-  `tests/ui/cover180_anleitung.lua` and `tests/ui/cover180_news.lua` check the fourth cover (1.8.0)
+  notice (1.3.0); `tests/test_theme_parchment.lua`, `tests/test_theme_parchment_kontrast.lua` (also the alarm on the
+  leather of every cover), `tests/ui/cover180_anleitung.lua`, `tests/ui/cover180_news.lua` and the proofs of the hunts
+  of 1.8.0 `tests/ui/cover180_j*.lua` and `cover180_n*.lua` (with `tests/ui/_j180.lua`) check the fourth cover; the
+  cell guard in `tests/ui/gesamtschau.lua` checks the worst place of every cover's page and poster where text can stand
+  (1.8.0)
 - `tests/ui/make_media.sh` rebuilds the textures (ImageMagick), `tests/ui/make_sounds.sh` the sounds
 - `TRANSLATING.md` how to translate the addon
 

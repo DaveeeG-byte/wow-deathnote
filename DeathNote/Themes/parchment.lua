@@ -56,8 +56,8 @@ ns.Theme.Register("parchment", {
     tape    = "#ead8ac",           -- the tape yellowed
     stamp   = "#7c1c12",           -- seal red
   },
-  -- ink on paper: the black book's opacities, only "off" (switched-off controls, 16 pt and up) a little stronger, so it
-  -- keeps 3:1 on the darker parchment page
+  -- ink on paper: the black book's opacities, only "off" (switched-off controls, 16 pt and up) a little stronger: with
+  -- the sepia ink it gives 3.97:1 on the page (the black book's 0.5 would give 3.16:1, just over the line)
   tone = { off = 0.58 },
   stamp = {
     -- frames without text in every language (also German): the text is the black book's word
