@@ -332,13 +332,16 @@ theme_trade() {
 # (warm yellow, cloudy, faint foxing, fibres, a slight shade towards the rim and a thin scorched seam at the very
 # edge), not a tint of the white paper. Ink stamps that ran into the paper, a wax seal instead of the thumbtack. Cover
 # from the kit, tinted to dark warm leather. Seeds 400s.
-# Fixer F1/F5 of 1.8.0: the book writes up to 3 % from the edge of its page and poster, so the whole sheet but a seam of
-# about 1 % holds the contrast of the palest small text (sepia ink at 70 %, 4.5:1), not only its middle: the age comes
-# from cloud, fibres, foxing and the rim shade, all within that; the dark scorch is the seam only (checked by
-# tests/test_theme_parchment_kontrast.lua cell by cell). Few grey levels so the pictures pack small in the zip.
-# $1 width, $2 height, $3 seed, $4 centre colour, $5 rim colour, $6 output (png, no alpha), $7 seam in px (0: none)
+# Fixer F1/F5 of 1.8.0, second round N-2/N-6: the book writes nearly to the edge of its page and poster (measured in the
+# rendered views, 78 scenes x 21 languages: page 0.79 % of the width and 0.92 % of the height, poster 0 % of the width
+# and 2.65 % of the height; tests/ui/gesamtschau.lua holds the area). So the sheet holds the contrast of the small text
+# up to there: the age comes from cloud, fibres, foxing and the rim shade; the dark scorch is a seam of a pixel or two
+# outside that area only (none at the sides of the poster). The worst place is checked by the cell guard in
+# tests/ui/gesamtschau.lua. Few grey levels so the pictures pack small in the zip.
+# $1 width, $2 height, $3 seed, $4 centre colour, $5 rim colour, $6 output (png, no alpha), $7 seam at the sides in px,
+# $8 seam at top and bottom in px (0: none)
 parchment_sheet() {
-  local w="$1" h="$2" s="$3" mid="$4" rim="$5" out="$6" seam="${7:-0}"
+  local w="$1" h="$2" s="$3" mid="$4" rim="$5" out="$6" sx="${7:-0}" sy="${8:-0}"
   local r=$(( (w < h ? w : h) / 2 ))
   # cloud (large blotches), fibres (short streaks across), fine grain: all gentle
   magick -seed "$s" -size "${w}x${h}" plasma:fractal -blur 0x9 -colorspace gray -auto-level +level 93%,100% \
@@ -359,10 +362,10 @@ parchment_sheet() {
        -draw "circle $((w * 40 / 100)),$((h * 8 / 100)) $((w * 40 / 100 + 2)),$((h * 8 / 100))" -blur 0x1.2 \) \
     -compose over -composite "$TMP/pa_spots.png"
   magick "$TMP/pa_base.png" "$TMP/pa_spots.png" -compose over -composite -alpha off "$TMP/pa_aged.png"
-  if [ "$seam" -gt 0 ]; then
-    # the scorched seam: dark brown at the very edge, gone a few pixels in, a little uneven
-    magick \( -size "${w}x${h}" xc:black -fill white -draw "rectangle $seam,$seam $((w - 1 - seam)),$((h - 1 - seam))" \
-         -blur 0x$(( seam / 2 + 1 )) \) \
+  if [ "$sx" -gt 0 ] || [ "$sy" -gt 0 ]; then
+    # the scorched seam: dark brown at the very edge, gone a pixel or two in, a little uneven
+    magick \( -size "${w}x${h}" xc:black -fill white -draw "rectangle $sx,$sy $((w - 1 - sx)),$((h - 1 - sy))" \
+         -blur 0x0.7 \) \
       \( -seed $((s + 3)) -size "${w}x${h}" plasma:fractal -blur 0x3 -colorspace gray -auto-level \) \
       -fx "1-0.85*min(1,max(0,(1-u)*(1.3+0.6*v)))" +level-colors '#4a2810',white "$TMP/pa_edge.png"
     magick "$TMP/pa_aged.png" "$TMP/pa_edge.png" -compose multiply -composite -alpha off -posterize 48 "$out"
@@ -375,15 +378,15 @@ theme_parchment() {
   # 1) Poster 512x512 (as paper.tga) and page 256x512 (as page.tga, lighter: the palest small text of the book, ink at
   #    64 %, keeps 4.5:1 on it (second fix round N-1); a little darker towards the left edge, which the
   #    book mirrors to the fold)
-  parchment_sheet 512 512 401 '#f6e8c4' '#e8d2a2' "$TMP/parchment_paper.png" 5
+  parchment_sheet 512 512 401 '#f6e8c4' '#e8d2a2' "$TMP/parchment_paper.png" 0 2
   tga "$TMP/parchment_paper.png" "$OUT/parchment_paper.tga"
-  parchment_sheet 256 512 411 '#fdf5dc' '#f4e2bc' "$TMP/pp.png" 3
+  parchment_sheet 256 512 411 '#fdf5dc' '#f4e2bc' "$TMP/pp.png" 1 2
   magick "$TMP/pp.png" \( -size 512x256 gradient:white-'#faf2e0' -rotate 90 -fx 'pow(u,0.35)' -colorspace sRGB \) \
     -compose multiply -composite -alpha off -posterize 48 "$TMP/parchment_page.png"
   tga "$TMP/parchment_page.png" "$OUT/parchment_page.tga"
   # 2) Notice slip 256x64 (as slip.tga): a lighter strip of the same parchment (class ink of a name keeps 4.5:1),
   #    the outline of the black book's slip, no seam (the outline is its edge)
-  parchment_sheet 256 64 421 '#fff6dc' '#f8e8c2' "$TMP/ps_rgb.png" 0
+  parchment_sheet 256 64 421 '#fff6dc' '#f8e8c2' "$TMP/ps_rgb.png" 0 0
   magick -size 256x64 xc:black -fill white -draw "polygon $SLIP_POLY" -blur 0x0.8 \
     \( -size 64x256 gradient:black-white -rotate 90 -fx 'min(1,min(u*256/40,(1-u)*256/40))' \) \
     -compose multiply -composite -colorspace gray "$TMP/ps_a.png"

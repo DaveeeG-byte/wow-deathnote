@@ -531,23 +531,33 @@ for _, id in ipairs(themes) do
   end
 end
 
--- 1.8.0 fixer (F6a): the mean of the middle is not where every text stands: the book writes up to 3 % from the edge of
--- its page and poster. The worst cell of a 32 x 32 grid over the writing area (every cell but the outermost ring) per
--- cover: hint tone and small red 4.5:1, the pale hand tone (16 pt and up) 3:1. Values below the line that the old
--- covers already had stand in KNOWN with their measured value (1.8.0): they may not get worse, a new one is red.
+-- 1.8.0 fixer (F6a), second round (N-2): the mean of the middle is not where every text stands. The area in which text
+-- can stand on a texture, measured in the rendered views (bild tool, 78 scenes x 21 languages, every text over a page
+-- or a poster, 1.8.0): page from 0.79 % of its width and 0.92 % of its height to the edge, poster from 0 % of its width
+-- (a right-aligned word in the window "Show") and 2.65 % of its height. TEXT_AREA keeps those margins; the worst cell
+-- (1 % of the texture) inside the area per cover: hint tone and small red 4.5:1, the pale hand tone (16 pt and up) 3:1.
+-- A dark seam of a texture must lie outside the area. Values below the line that the old covers already had stand in
+-- KNOWN with their measured value (1.8.0): they may not get worse, a new one is red.
+local TEXT_AREA = { page = { x = 0.0079, y = 0.0092 }, paper = { x = 0, y = 0.0265 } }
 local KNOWN = {
-  ["notebook paper small red"] = 3.83, ["harbor paper hint tone"] = 4.43, ["harbor paper small red"] = 3.74,
-  ["trade page small red"] = 3.99, ["trade paper small red"] = 3.45,
+  ["notebook page small red"] = 2.16, ["notebook paper small red"] = 2.11, ["notebook page hand tone"] = 2.91,
+  ["notebook paper hand tone"] = 2.86, ["notebook page hint tone"] = 3.34, ["notebook paper hint tone"] = 3.27,
+  ["harbor page small red"] = 2.18, ["harbor paper small red"] = 2.10, ["harbor page hand tone"] = 2.56,
+  ["harbor paper hand tone"] = 2.50, ["harbor page hint tone"] = 2.89, ["harbor paper hint tone"] = 2.81,
+  ["trade page small red"] = 1.93, ["trade paper small red"] = 1.93, ["trade page hand tone"] = 2.64,
+  ["trade paper hand tone"] = 2.64, ["trade page hint tone"] = 2.99, ["trade paper hint tone"] = 2.99,
 }
-local function cells(file)
+local function cells(file, m)
   local s = readAll(MEDIA .. "/" .. file)
   local w, h = s:byte(13) + s:byte(14) * 256, s:byte(15) + s:byte(16) * 256
   local off = 18 + s:byte(1)
+  local x0, y0 = math.floor(m.x * w), math.floor(m.y * h)
+  local cw, ch = math.max(1, math.floor(w / 100)), math.max(1, math.floor(h / 100))
   local out = {}
-  for ci = 1, 30 do for cj = 1, 30 do
+  for cy = y0, h - y0 - ch, ch do for cx = x0, w - x0 - cw, cw do
     local r, g, b, n = 0, 0, 0, 0
-    for y = math.floor(ci * h / 32), math.floor((ci + 1) * h / 32) - 1 do
-      for x = math.floor(cj * w / 32), math.floor((cj + 1) * w / 32) - 1 do
+    for y = cy, cy + ch - 1 do
+      for x = cx, cx + cw - 1 do
         local i = off + (y * w + x) * 4
         b, g, r, n = b + s:byte(i + 1), g + s:byte(i + 2), r + s:byte(i + 3), n + 1
       end
@@ -556,12 +566,13 @@ local function cells(file)
   end end
   return out
 end
+GS_WORST = {}
 for _, id in ipairs(themes) do
   for _, key in ipairs({ "page", "paper" }) do
     local t = Th.ParseColor(Th.Pick(id, "tint", key)) or { 1, 1, 1 }
     local ink, red = Th.Color("ink", id), Th.Color("accentSmall", id)
     local worst = { ["hint tone"] = 99, ["small red"] = 99, ["hand tone"] = 99 }
-    for _, c in ipairs(cells(Th.Pick(id, "tex", key))) do
+    for _, c in ipairs(cells(Th.Pick(id, "tex", key), TEXT_AREA[key])) do
       c = { c[1] * t[1], c[2] * t[2], c[3] * t[3] }
       worst["hint tone"] = math.min(worst["hint tone"], ratio(mix(ink, c, Th.Pick(id, "tone", "hint")), c))
       worst["hand tone"] = math.min(worst["hand tone"], ratio(mix(ink, c, Th.Pick(id, "tone", "hand")), c))
@@ -571,10 +582,17 @@ for _, id in ipairs(themes) do
       local name = id .. " " .. key .. " " .. what
       local known = KNOWN[name]
       local r = worst[what]
+      GS_WORST[name] = r
       check(("Waechter Kontrast schlechteste Zelle [%s] %s %s >= %.2f"):format(id, key, what, known or need),
         r >= (known and known - 0.01 or need), ("%.2f:1"):format(r))
     end
   end
+end
+if os.getenv("DN_PRINT_WORST") then
+  local ks = {}
+  for k in pairs(GS_WORST) do ks[#ks + 1] = k end
+  table.sort(ks)
+  for _, k in ipairs(ks) do print(("WORST %-32s %.2f"):format(k, GS_WORST[k])) end
 end
 
 -- Final hunt 1.1.0: stamps sit on a layer ABOVE the wanted photo (child frames cover every region of
