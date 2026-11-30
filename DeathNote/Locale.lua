@@ -616,11 +616,34 @@ end
 -- 1.3.0: the names a player may type for a theme (/dn theme <name>): its name and its book title, in the active
 -- language and in English, lower case. Gathered while the builders are there (a few short strings, kept after them).
 Locale.themeNames = {}
+-- 1.8.0 fixer (F7): lower case beyond ASCII, as the search of the book folds (UI.lua OV.Fold): the two-byte capitals
+-- of Latin-1 (À..Þ), Latin Extended-A (Ā..Ž) and Cyrillic (Ѐ..Я), and the Turkish dotted İ as i, so a name typed
+-- in capitals or in small letters finds the cover ("старый пергамент", "ESKİ PARŞÖMEN"). Built once.
+local FOLD
+function Locale.Fold(s)
+  if type(s) ~= "string" then return "" end
+  s = s:lower()
+  if not s:find("[\195-\208]") then return s end
+  if not FOLD then
+    FOLD = {}
+    local function u8(cp) return string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64) end
+    for cp = 0xC0, 0xDE do if cp ~= 0xD7 then FOLD[u8(cp)] = u8(cp + 32) end end
+    for cp = 0x100, 0x17E do
+      local up = (cp <= 0x137 and cp % 2 == 0) or (cp >= 0x139 and cp <= 0x148 and cp % 2 == 1)
+        or (cp >= 0x14A and cp <= 0x177 and cp % 2 == 0) or (cp >= 0x179 and cp % 2 == 1)
+      if up then FOLD[u8(cp)] = u8(cp + 1) end
+    end
+    FOLD[u8(0x130)] = "i"
+    for cp = 0x400, 0x40F do FOLD[u8(cp)] = u8(cp + 80) end
+    for cp = 0x410, 0x42F do FOLD[u8(cp)] = u8(cp + 32) end
+  end
+  return (s:gsub("[\195-\208][\128-\191]", FOLD))
+end
 local function lowerName(s)
   if type(s) ~= "string" then return nil end
   s = s:gsub("^%s+", ""):gsub("%s+$", "")
   if s == "" then return nil end
-  return s:lower()
+  return Locale.Fold(s)
 end
 local function gatherThemeNames(code, en, base)
   local T = ns.Theme

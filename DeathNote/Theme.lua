@@ -162,12 +162,14 @@ function Theme.Normalize(v)
 end
 
 -- 1.3.0 (/dn theme <name>): an id for its id, or for its name or book title in the active language or in English
--- (any case; Locale.themeNames), else nil
+-- (any case, 1.8.0 also beyond ASCII; Locale.themeNames), else nil
 function Theme.FromName(v)
   local id = Theme.Normalize(v)
   if id then return id end
   if type(v) ~= "string" or secret(v) then return nil end
-  v = v:gsub("^%s+", ""):gsub("%s+$", ""):lower()
+  v = v:gsub("^%s+", ""):gsub("%s+$", "")
+  -- 1.8.0 fixer (F7): folded like the names (Locale.Fold: also accented Latin, Cyrillic, the Turkish İ)
+  v = ns.Locale and ns.Locale.Fold and ns.Locale.Fold(v) or v:lower()
   local names = ns.Locale and ns.Locale.themeNames
   if type(names) ~= "table" or v == "" then return nil end
   for _, tid in ipairs(Theme.List()) do

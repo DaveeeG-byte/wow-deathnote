@@ -8,7 +8,7 @@
   sepia, the lines a faded brown, the red a muted seal red; the cover is worn light brown leather, a wax seal takes the
   place of the thumbtack, the stamps are frames of run seal red ink and the tape is yellowed. It speaks the words of
   The Black Book (book title, tabs, stamps, rank names) and keeps its alarm sound. Choose it in the House Rules, sheet
-  Book, row "Cover", with `/dn theme parchment` (or its name in your language or in English) or in the first-start
+  Book, row "Cover", with `/dn theme parchment` (or its full name in your language, in small or capital letters, or in English) or in the first-start
   window; it shows after a reload. The Black Book stays the default, nobody's cover changes by itself.
 - The new cover brings new files: after the update, restart the game once (a `/reload` does not load new files);
   after that a `/reload` is enough to switch covers. Until the restart the book shows three covers, the manual names
@@ -21,6 +21,10 @@
   four the titles had to shrink and some names barely fitted.
 - The manual's paragraph on covers names every cover and no longer says how many there are; it says that covers change
   colours and pictures, some also words.
+
+### Fixed
+- `/dn theme <name>` finds a cover by its name typed in small or capital letters also in Cyrillic, with accented
+  letters and with the Turkish İ (before: only A to Z).
 
 ### For contributors
 - `tests/ui/make_media.sh parchment` builds the cover's pictures (seeds 400s); each packs no bigger than the black

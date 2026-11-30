@@ -141,6 +141,48 @@ test("/dn theme finds parchment by id, by its German and English name, in any ca
   M.locale = saved
 end)
 
+-- 1.8.0 fixer (F7): every cover by its name in every language, typed in small letters and in capitals (also Cyrillic,
+-- accented Latin, the Turkish İ); no name of one cover finds another
+test("/dn theme: every cover by its name in 21 languages, small and capital letters, no collision", function()
+  local saved = M.locale
+  local CODES = { "enUS", "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
+    "fiFI", "nlNL", "plPL", "csCZ", "huHU", "hrHR", "ukUA", "trTR" }
+  -- upper case beyond ASCII: the inverse of Locale.Fold for the letters of the names
+  local function upper(ns, s)
+    local out = s:upper()
+    local inv = {}
+    for cp = 0xC0, 0x17E do
+      local ch = cp < 0x800 and string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
+      local f = ns.Locale.Fold(ch)
+      if f ~= ch and #f == 2 then inv[f] = ch end
+    end
+    for cp = 0x400, 0x42F do
+      local ch = string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
+      inv[ns.Locale.Fold(ch)] = ch
+    end
+    inv["i"] = nil
+    return (out:gsub("[\195-\209][\128-\191]", function(c) return inv[c] or c end))
+  end
+  local bad = {}
+  for _, code in ipairs(CODES) do
+    M.locale = code
+    local ns = M.Load({})
+    local seen = {}
+    for _, id in ipairs(ns.Theme.List()) do
+      for _, n in ipairs(ns.Locale.themeNames[id] or {}) do
+        if seen[n] and seen[n] ~= id then bad[#bad + 1] = code .. " " .. n .. ": " .. seen[n] .. "/" .. id end
+        seen[n] = id
+      end
+      local name = rawget(ns.L, ns.Theme.Get(id).nameKey)
+      for _, typed in ipairs({ name, ns.Locale.Fold(name), upper(ns, name) }) do
+        if ns.Theme.FromName(typed) ~= id then bad[#bad + 1] = code .. " " .. typed .. " -> " .. tostring(ns.Theme.FromName(typed)) end
+      end
+    end
+  end
+  M.locale = saved
+  eq(table.concat(bad, " | "), "")
+end)
+
 test("Choice over a reload: /dn theme parchment, the next login has it; back to the black book the same way", function()
   local ns = M.Load({ db = { settings = { ui = { theme = "notebook" } } } })
   _G.SlashCmdList.DEATHNOTE("theme parchment")
