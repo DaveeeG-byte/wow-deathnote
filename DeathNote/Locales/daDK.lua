@@ -1390,7 +1390,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltip-linje, minimap-knap, arkivering, {size
 L.MANUAL_RULES_3_HEAD = "FLERE ARK"
 L.MANUAL_RULES_3 = "{sheet_guild}: deling, advarsler og knappen {show} på beskeden {payback}; det, der sjældent bruges, venter bag {more}. {sheet_record}: straffeattest, offeralarm, {grudge_sec}, mærket over navneskilte."
 L.MANUAL_RULES_4_HEAD = "BIND"
-L.MANUAL_RULES_4 = "Tre bind: {theme_1}, {theme_2}, {theme_3}. De ændrer farver og nogle ord, aldrig knapperne. Sprog og bind gælder efter en genindlæsning; /dn start stiller spørgsmålene fra første start igen."
+L.MANUAL_RULES_4 = "Bind: {theme_1}, {theme_2}, {theme_3}, {theme_4}. De ændrer farver og billeder, nogle også ord, aldrig knapperne. Sprog og bind gælder efter en genindlæsning; /dn start stiller spørgsmålene fra første start igen."
 L.MANUAL_RULES_5_HEAD = "TØMNING"
 L.MANUAL_RULES_5 = "{guild_clear} og {friends_clear} bag {more} tømmer efter et spørgsmål den bog på din computer, med de andres udlysninger og dusører; dine egne bliver. {record_clear} på {sheet_record} tømmer ofre og seneste drab; rang, point og medaljer bliver."
 L.MANUAL_LIMITS_TITLE = "Grænser og kommandoer"
@@ -1405,4 +1405,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "NAVNE"
 L.MANUAL_LIMITS_5 = "En ven uden efternavn på din venneliste: dukker to spillere op med hans fornavn, tager bogen intet imod fra nogen af dem. Højreklik i {by_mate} (fanen {guild}) vælger den rigtige; {tie_loose} fortryder det."
 L.CHAT_NEWS_171 = "Nyt i 1.7.1: knappen „?“ i bogen ({help}) forklarer nu alt, hvad bogen kan, kapitel for kapitel."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Det gamle pergament"
+L.CHAT_NEWS_180 = "Nyt i 1.8.0: et fjerde bind, {theme}, som vælges under {rules} > {sheet} > {row} eller med /dn theme."
 end)

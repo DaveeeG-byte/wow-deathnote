@@ -9,7 +9,7 @@ local check = J.check
 
 local CODES = { "enUS", "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
   "fiFI", "nlNL", "plPL", "csCZ", "huHU", "hrHR", "ukUA", "trTR" }
-local COVERS = { "notebook", "harbor", "trade" }
+local COVERS = { "notebook", "harbor", "trade", "parchment" }   -- 1.8.0: the fourth cover
 
 -- a line as the page writes it, back to the plain words ("A F T E R    A" -> "AFTER A"; a plain line stays)
 local function plain(line, Spaced)

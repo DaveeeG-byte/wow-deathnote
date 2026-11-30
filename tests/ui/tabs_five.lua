@@ -5,7 +5,7 @@ local DIR = (arg[1] or "."):gsub("/+$", "")
 local K = dofile(DIR .. "/tests/ui/layout_kit.lua")(DIR, "tabs_five")
 local LANGS = { "deDE", "enUS", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
   "fiFI", "nlNL", "plPL", "csCZ", "huHU", "hrHR", "ukUA", "trTR" }
-for _, theme in ipairs({ "notebook", "harbor", "trade" }) do
+for _, theme in ipairs({ "notebook", "harbor", "trade", "parchment" }) do   -- 1.8.0: the fourth cover
   for _, lang in ipairs(LANGS) do
     for _, n in ipairs({ 150, 999 }) do
       local ns = K.world(lang, { before = function()
@@ -33,4 +33,4 @@ for _, theme in ipairs({ "notebook", "harbor", "trade" }) do
     end
   end
 end
-K.done("five tabs with a three-digit count, 3 covers x 21 languages")
+K.done("five tabs with a three-digit count, 4 covers x 21 languages")

@@ -1385,7 +1385,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: Tooltip-Zeile, Minimap-Knopf, Ablegen, {size},
 L.MANUAL_RULES_3_HEAD = "MEHR BLÄTTER"
 L.MANUAL_RULES_3 = "{sheet_guild}: Teilen, Warnen und der Knopf {show} an der Meldung {payback}; Seltenes wartet hinter {more}. {sheet_record}: Strafregister, Opfer-Alarm, {grudge_sec}, die Marke über Namensplaketten."
 L.MANUAL_RULES_4_HEAD = "EINBÄNDE"
-L.MANUAL_RULES_4 = "Drei Einbände: {theme_1}, {theme_2}, {theme_3}. Sie ändern Farben und manche Wörter, nie die Knöpfe. Sprache und Einband gelten nach dem Neuladen; /dn start stellt die Fragen des ersten Starts noch einmal."
+L.MANUAL_RULES_4 = "Einbände: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Sie ändern Farben und Bilder, manche auch Wörter, nie die Knöpfe. Sprache und Einband gelten nach dem Neuladen; /dn start stellt die Fragen des ersten Starts noch einmal."
 L.MANUAL_RULES_5_HEAD = "LEEREN"
 L.MANUAL_RULES_5 = "{guild_clear} und {friends_clear} hinter {more} leeren nach einer Rückfrage dieses Buch auf deinem Rechner, samt Freigaben und Kopfgeldern der anderen; deine eigenen bleiben. {record_clear} auf {sheet_record} leert Opfer und letzte Kills; Rang, Punkte und Orden bleiben."
 L.MANUAL_LIMITS_TITLE = "Grenzen und Befehle"
@@ -1400,4 +1400,7 @@ L.MANUAL_LIMITS_4 = "Esc > Optionen > Tastaturbelegung > Revenge Book: {k_toggle
 L.MANUAL_LIMITS_5_HEAD = "NAMEN"
 L.MANUAL_LIMITS_5 = "Ein Freund ohne Nachnamen auf deiner Freundesliste: melden sich zwei mit seinem Vornamen, nimmt das Buch von keinem etwas an. Per Rechtsklick in {by_mate} (Reiter {guild}) wählst du den richtigen; {tie_loose} löst den Namen."
 L.CHAT_NEWS_171 = "Neu in 1.7.1: Der Knopf „?“ im Buch ({help}) erklärt jetzt alles, was das Buch kann, Kapitel für Kapitel."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Das alte Pergament"
+L.CHAT_NEWS_180 = "Neu in 1.8.0: ein vierter Einband, {theme}, zu wählen unter {rules} > {sheet} > {row} oder mit /dn einband."
 end)

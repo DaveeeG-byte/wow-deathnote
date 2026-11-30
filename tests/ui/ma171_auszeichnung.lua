@@ -51,7 +51,7 @@ local function lin(c) return c <= 0.04045 and c / 12.92 or ((c + 0.055) / 1.055)
 local function lum(c) return 0.2126 * lin(c[1]) + 0.7152 * lin(c[2]) + 0.0722 * lin(c[3]) end
 local function ratio(a, b) local x, y = lum(a), lum(b); return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05) end
 
-for _, cover in ipairs({ "notebook", "harbor", "trade" }) do
+for _, cover in ipairs({ "notebook", "harbor", "trade", "parchment" }) do   -- 1.8.0: the fourth cover
   for _, lang in ipairs({ "deDE", "enUS" }) do
     local W = J.world(lang, { db = { version = 5, settings = { welcomed = true, firstRun = "done", news171 = true,
       news170 = true, ["ui.theme"] = cover, ui = { theme = cover } }, enemies = {}, deaths = {} } })

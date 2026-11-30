@@ -101,7 +101,7 @@ UX.MANUAL = {
 -- version: bring tests/ui/manual_inventar.lua up to date, change the chapters it touches in all 21 languages, then set it.
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
-UI.MANUAL_CHECKED = "1.7.1"
+UI.MANUAL_CHECKED = "1.8.0"
 for i, c in ipairs(UX.MANUAL) do
   local K = "MANUAL_" .. (c.key or c.id:upper())
   c.index, c.title, c.paras = i, K .. "_TITLE", {}
@@ -126,7 +126,7 @@ UX.MANUAL_WORDS = {
   t_week = "SHARE_TAB_WEEK", t_discord = "SHARE_TAB_DISCORD", earned_slip = "BANNER_EARNED",
   chron_guild = "GLOG_HEAD", holders = "GLOG_VIEW_HOLDERS", avengers = "GLOG_VIEW_AVENGERS", card = "GLOG_VIEW_CARD",
   size = "SET_BOOK_SIZE", language = "SET_LANGUAGE", cover = "SET_THEME", settled = "SET_SETTLED",
-  grudge_sec = "SET_SEC_GRUDGE", opt_scene = "OPT_SCENE", theme_1 = "THEME_NOTEBOOK", theme_2 = "THEME_HARBOR", theme_3 = "THEME_TRADE",
+  grudge_sec = "SET_SEC_GRUDGE", opt_scene = "OPT_SCENE", theme_1 = "THEME_NOTEBOOK", theme_2 = "THEME_HARBOR", theme_3 = "THEME_TRADE", theme_4 = "THEME_PARCHMENT",
   k_toggle = "BIND_TOGGLE", k_add = "BIND_ADD", k_hunt = "BIND_HUNT", k_alarm = "BIND_ALARM", k_help = "BIND_HELP",
   state_open = "STATE_OPEN", state_even = "STATE_EVEN", state_ahead = "STATE_AHEAD",
   path_r = "PATH_R", path_e = "PATH_E", path_j = "PATH_J", path_s = "PATH_S", awards = "RECORD_AWARDS",

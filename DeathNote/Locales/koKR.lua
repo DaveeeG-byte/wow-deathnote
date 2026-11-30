@@ -1398,7 +1398,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: 툴팁 줄, 미니맵 버튼, 보관, {size}, 
 L.MANUAL_RULES_3_HEAD = "다른 탭"
 L.MANUAL_RULES_3 = "{sheet_guild}: 공유, 경보, 그리고 {payback} 알림의 {show} 버튼, 드물게 쓰는 것은 {more} 뒤에 있다. {sheet_record}: 전과 기록, 피해자 경보, {grudge_sec}, 이름표 위의 표식."
 L.MANUAL_RULES_4_HEAD = "표지"
-L.MANUAL_RULES_4 = "표지는 셋: {theme_1}, {theme_2}, {theme_3}. 색과 일부 단어를 바꾸지만 버튼은 절대 바꾸지 않는다. 언어와 표지는 다시 불러온 뒤에 적용되고, /dn start는 첫 실행 때의 질문을 다시 묻는다."
+L.MANUAL_RULES_4 = "표지: {theme_1}, {theme_2}, {theme_3}, {theme_4}. 색과 그림을 바꾸고 일부는 단어도 바꾸지만 버튼은 절대 바꾸지 않는다. 언어와 표지는 다시 불러온 뒤에 적용되고, /dn start는 첫 실행 때의 질문을 다시 묻는다."
 L.MANUAL_RULES_5_HEAD = "비우기"
 L.MANUAL_RULES_5 = "{more} 뒤의 {guild_clear}, {friends_clear} 버튼은 확인을 거쳐 네 컴퓨터에 있는 그 수첩을 다른 사람의 척살령과 현상금까지 비우며, 네 것은 남는다. {sheet_record}의 {record_clear} 버튼은 피해자와 최근 처치를 비운다. 계급, 점수, 훈장은 남는다."
 L.MANUAL_LIMITS_TITLE = "한계와 명령어"
@@ -1413,4 +1413,7 @@ L.MANUAL_LIMITS_4 = "Esc > 설정 > 단축키 > Revenge Book: {k_toggle}, {k_add
 L.MANUAL_LIMITS_5_HEAD = "이름"
 L.MANUAL_LIMITS_5 = "성 없이 친구 목록에 있는 친구: 그 이름을 가진 플레이어가 둘 나타나면 수첩은 어느 쪽에서도 아무것도 받지 않는다. {by_mate} 보기({guild} 탭)에서 오른쪽 클릭으로 맞는 쪽을 고르고, {tie_loose} 항목으로 되돌린다."
 L.CHAT_NEWS_171 = "1.7.1 새 기능: 수첩의 \"?\" 버튼({help})이 이제 수첩이 할 수 있는 모든 것을 장별로 설명한다."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "낡은 양피지"
+L.CHAT_NEWS_180 = "1.8.0 새 기능: 네 번째 표지 {theme}를 {rules} > {sheet} > {row}에서 또는 /dn theme으로 고를 수 있다."
 end)

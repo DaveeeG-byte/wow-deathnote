@@ -1398,7 +1398,7 @@ L.MANUAL_RULES_2 = "{sheet_book}：鼠标提示行、小地图按钮、归档、
 L.MANUAL_RULES_3_HEAD = "更多设置页"
 L.MANUAL_RULES_3 = "{sheet_guild}：共享、警报和{payback}提示上的{show}按钮；不常用的在{more}后面。{sheet_record}：案底、受害者警报、{grudge_sec}、姓名板上方的标记。"
 L.MANUAL_RULES_4_HEAD = "封面"
-L.MANUAL_RULES_4 = "三种封面：{theme_1}、{theme_2}、{theme_3}。它们改变颜色和部分用词，从不改变按钮。语言和封面在重新载入后生效；/dn start会再问一遍首次启动的问题。"
+L.MANUAL_RULES_4 = "封面：{theme_1}、{theme_2}、{theme_3}、{theme_4}。它们改变颜色和图案，有的也改变部分用词，从不改变按钮。语言和封面在重新载入后生效；/dn start会再问一遍首次启动的问题。"
 L.MANUAL_RULES_5_HEAD = "清空"
 L.MANUAL_RULES_5 = "{more}后面的{guild_clear}和{friends_clear}在确认后清空你电脑上的那本记仇本，连同别人的追杀令和赏金；你自己的保留。{sheet_record}上的{record_clear}清空受害者和最近击杀；等阶、点数和勋章保留。"
 L.MANUAL_LIMITS_TITLE = "限制与命令"
@@ -1413,4 +1413,7 @@ L.MANUAL_LIMITS_4 = "Esc > 选项 > 按键设置 > Revenge Book：{k_toggle}、{
 L.MANUAL_LIMITS_5_HEAD = "名字"
 L.MANUAL_LIMITS_5 = "好友名单上没有姓氏的好友：如果有两个玩家用他的名字出现，记仇本不从任何一方接收内容。在{by_mate}（{guild}标签）里右键点击选出正确的那个；{tie_loose}撤销这个选择。"
 L.CHAT_NEWS_171 = "1.7.1 新功能：记仇本里的“?”按钮（{help}）现在会逐章讲解记仇本能做的一切。"
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "古旧羊皮纸"
+L.CHAT_NEWS_180 = "1.8.0 新功能：第四种封面{theme}，可在{rules} > {sheet} > {row}或用/dn theme选择。"
 end)

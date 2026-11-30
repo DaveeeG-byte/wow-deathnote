@@ -1390,7 +1390,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltip-linje, minimap-knapp, arkivering, {siz
 L.MANUAL_RULES_3_HEAD = "FLERE ARK"
 L.MANUAL_RULES_3 = "{sheet_guild}: deling, varsler og knappen {show} på meldingen {payback}; det som sjelden trengs, venter bak {more}. {sheet_record}: rulleblad, offeralarm, {grudge_sec}, merket over navneskilt."
 L.MANUAL_RULES_4_HEAD = "PERMER"
-L.MANUAL_RULES_4 = "Tre permer: {theme_1}, {theme_2}, {theme_3}. De endrer farger og noen ord, aldri knappene. Språk og perm gjelder etter en ny innlasting; /dn start stiller spørsmålene fra første start på nytt."
+L.MANUAL_RULES_4 = "Permer: {theme_1}, {theme_2}, {theme_3}, {theme_4}. De endrer farger og bilder, noen også ord, aldri knappene. Språk og perm gjelder etter en ny innlasting; /dn start stiller spørsmålene fra første start på nytt."
 L.MANUAL_RULES_5_HEAD = "TØMMING"
 L.MANUAL_RULES_5 = "{guild_clear} og {friends_clear} bak {more} tømmer etter et spørsmål den boken på datamaskinen din, med andres utlysninger og dusører; dine egne blir. {record_clear} på {sheet_record} tømmer ofre og siste drap; rang, poeng og medaljer blir."
 L.MANUAL_LIMITS_TITLE = "Grenser og kommandoer"
@@ -1405,4 +1405,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "NAVN"
 L.MANUAL_LIMITS_5 = "En venn uten etternavn på vennelisten din: dukker to spillere opp med fornavnet hans, tar boken ikke imot noe fra noen av dem. Høyreklikk i {by_mate} (fanen {guild}) velger den riktige; {tie_loose} angrer det."
 L.CHAT_NEWS_171 = "Nytt i 1.7.1: knappen «?» i boken ({help}) forklarer nå alt boken kan, kapittel for kapittel."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Det gamle pergamentet"
+L.CHAT_NEWS_180 = "Nytt i 1.8.0: en fjerde perm, {theme}, å velge under {rules} > {sheet} > {row} eller med /dn theme."
 end)

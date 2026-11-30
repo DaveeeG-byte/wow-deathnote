@@ -24,6 +24,7 @@ for f in "$src"/Alert.lua "$src"/UI.lua "$src"/Extras.lua "$adir"/Humor.lua test
          "$adir"/Place.lua tests/ui/_mv164.lua tests/ui/mv164_*.lua \
          "$adir"/FeudUI.lua tests/ui/_fe160.lua tests/ui/fe160_*.lua tests/ui/dr160_*.lua tests/ui/fd160_*.lua tests/ui/_fdwelt.lua \
          tests/ui/_cu170.lua tests/ui/cu170_*.lua tests/ui/_fx170.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/manual_inventar.lua \
+         tests/ui/cover180_*.lua \
          tests/belege/_kopf_ui.lua tests/belege/_kopf_hu.lua tests/belege/beleg_ui_*.lua tests/belege/beleg_hu_*.lua; do
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
@@ -58,6 +59,9 @@ if [ -z "$1" ] && [ -f "$adir/Core.lua" ] && [ -f tests/mock_wow.lua ]; then
     # 1.2.2: layout guard (nothing overlaps, nothing cut without tooltip, scroll pages) in all 21 languages
     out=$(luajit tests/ui/layout_guard.lua . 2>&1) || status=1
     printf '%s\n' "$out" | grep -v "^[a-z][a-z][A-Z][A-Z]: 0 findings"
+    # 1.8.0: the same views with the fourth cover (parchment) as the stored choice
+    out=$(DN_THEME=parchment luajit tests/ui/layout_guard.lua . 2>&1) || status=1
+    printf '%s\n' "$out" | grep -v "^[a-z][a-z][A-Z][A-Z]: 0 findings" | sed 's/^Layout guard/Layout guard (parchment)/'
     luajit tests/ui/layout_belege.lua . || status=1
     luajit tests/ui/layout_fixes.lua . || status=1
     luajit tests/ui/layout_red_probes.lua . || status=1
@@ -125,8 +129,9 @@ if [ -z "$1" ] && [ -f "$adir/Core.lua" ] && [ -f tests/mock_wow.lua ]; then
     # 1.6.1: the victim sheet names his deeds (whom he killed and when)
     # 1.6.4 move: the placing mode (ways in and out, real events, kept places, the notice as in 1.6.3, finding it)
     # 1.7.0 claim: book value and bounty on the poster, the alarm's bounty, the shooter's notice, Claims both ways, news170
-    # 1.7.1 manual: the ways through the manual, placeholders in 21 languages and 3 covers, inventory, version guard, news171
-    for t in tests/ui/fix150_*.lua tests/ui/fix160_*.lua tests/ui/fix161_*.lua tests/ui/fix162_*.lua tests/ui/fix163_*.lua tests/ui/fe160_*.lua tests/ui/fd160_*.lua tests/ui/mv164_*.lua tests/ui/cu170_*.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua; do
+    # 1.7.1 manual: the ways through the manual, placeholders in 21 languages and every cover, inventory, version guard, news171
+    # 1.8.0 cover: the manual names every registered cover, the line news180
+    for t in tests/ui/fix150_*.lua tests/ui/fix160_*.lua tests/ui/fix161_*.lua tests/ui/fix162_*.lua tests/ui/fix163_*.lua tests/ui/fe160_*.lua tests/ui/fd160_*.lua tests/ui/mv164_*.lua tests/ui/cu170_*.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/cover180_*.lua; do
       out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
       printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
     done

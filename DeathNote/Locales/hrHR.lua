@@ -1397,7 +1397,7 @@ L.MANUAL_RULES_2 = "„{sheet_book}”: redak u tooltipu, gumb uz minikartu, arh
 L.MANUAL_RULES_3_HEAD = "JOŠ LISTOVA"
 L.MANUAL_RULES_3 = "„{sheet_guild}”: dijeljenje, upozorenja i gumb „{show}” na poruci „{payback}”; ono rijetko potrebno čeka iza „{more}”. „{sheet_record}”: kartoteka, uzbuna za žrtve, „{grudge_sec}”, oznaka iznad pločica."
 L.MANUAL_RULES_4_HEAD = "UVEZI"
-L.MANUAL_RULES_4 = "Tri uveza: „{theme_1}”, „{theme_2}”, „{theme_3}”. Mijenjaju boje i neke riječi, nikad gumbe. Jezik i uvez vrijede nakon ponovnog učitavanja; /dn start ponovno postavlja pitanja prvog pokretanja."
+L.MANUAL_RULES_4 = "Uvezi: „{theme_1}”, „{theme_2}”, „{theme_3}”, „{theme_4}”. Mijenjaju boje i slike, neki i riječi, nikad gumbe. Jezik i uvez vrijede nakon ponovnog učitavanja; /dn start ponovno postavlja pitanja prvog pokretanja."
 L.MANUAL_RULES_5_HEAD = "PRAŽNJENJE"
 L.MANUAL_RULES_5 = "„{guild_clear}” i „{friends_clear}” iza „{more}” nakon pitanja prazne tu knjigu na tvom računalu, zajedno s pozivima i ucjenama drugih; tvoji ostaju. „{record_clear}” na listu „{sheet_record}” prazni žrtve i zadnja ubojstva; rang, bodovi i odlikovanja ostaju."
 L.MANUAL_LIMITS_TITLE = "Granice i naredbe"
@@ -1412,4 +1412,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}�
 L.MANUAL_LIMITS_5_HEAD = "IMENA"
 L.MANUAL_LIMITS_5 = "Prijatelj na popisu bez prezimena: ako se jave dva igrača s njegovim imenom, knjiga ne prima ništa ni od jednog. Desni klik u „{by_mate}” (kartica „{guild}”) bira pravoga; „{tie_loose}” to poništava."
 L.CHAT_NEWS_171 = "Novo u 1.7.1: gumb „?” u knjizi („{help}”) sada objašnjava sve što knjiga može, poglavlje po poglavlje."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Stari pergament"
+L.CHAT_NEWS_180 = "Novo u 1.8.0: četvrti uvez, „{theme}”, bira se u „{rules}” > „{sheet}” > „{row}” ili naredbom /dn theme."
 end)

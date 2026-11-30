@@ -6,7 +6,8 @@
 -- open world), the choice takes effect without a reload (book, alarm and notice equal a client that had the choice
 -- stored from the start), Esc keeps the defaults, the cover for members of the guild Humor knows (also when the
 -- guild data comes late), /dn start, the texts follow the language picked in the window, something built before
--- means a reload, 1/3/6 covers wrap and stay inside the window, existing installations hold no builders.
+-- means a reload, 1 to 6 covers wrap (1.8.0: four in two rows of two) and stay inside the window, existing
+-- installations hold no builders.
 -- Call from the project root: luajit tests/ui/first_start.lua .
 local DIR = (arg[1] or "."):gsub("/+$", "")
 package.path = DIR .. "/tests/ui/?.lua;" .. DIR .. "/tests/?.lua;" .. package.path
@@ -46,6 +47,7 @@ local function world(o)
   AM = require("mock_wow")
   BM = require("mock")
   BM.mediaDir = ADDON .. "/Media"
+  BM.measure = o.measure or nil       -- 1.8.0: text widths like the layout guard (only where a test asks for it)
   G = BM.G
   AM.Reset()
   AM.locale = o.client or "deDE"
@@ -418,25 +420,102 @@ local function inside(ns, n)
   return tiles, out
 end
 
-for _, n in ipairs({ 1, 3, 6 }) do
-  test(n .. " cover(s): one tile each, wrapped after three, inside the window", function()
-    local ns = world({ db = NEW, themes = n, only = n == 1 and { "notebook" } or nil })
+-- 1.8.0: four covers since parchment. Tiles per row from Start.TileCols: three, but never one tile alone in the last
+-- row when two per row avoid it (four: two rows of two). Every count from one to six, the real covers first.
+local REAL = { "notebook", "harbor", "trade", "parchment" }
+for _, n in ipairs({ 1, 2, 3, 4, 5, 6 }) do
+  test(n .. " cover(s): one tile each, no tile alone in the last row, rows of equal tiles, inside the window", function()
+    local only
+    if n <= #REAL then only = {}; for i = 1, n do only[i] = REAL[i] end end
+    local ns = world({ db = NEW, themes = n, only = only })
     tick(4)
     check("shown", shown())
-    local want = #ns.Theme.List()
+    local list = ns.Theme.List()
+    local want = #list
+    check("covers", want == n, want)
     local tiles, out = inside(ns, n)
     check("one tile per cover", tiles == want, tiles .. " / " .. want)
     check("all inside the window", #out == 0, table.concat(out, ","))
     local d = dialog()
-    local rows = math.ceil(want / 3)
-    local t1, tl = tile(ns.Theme.List()[1]), tile(ns.Theme.List()[want])
-    local _, _, _, top1 = rect(t1)
-    local _, _, _, topL = rect(tl)
-    check("rows", (rows == 1 and top1 == topL) or (rows > 1 and topL < top1), rows)
+    -- rows by the top edge of each tile
+    local rows, order = {}, {}
+    for _, id in ipairs(list) do
+      local l, b, r, t = rect(tile(id))
+      local key = math.floor(t + 0.5)
+      if not rows[key] then rows[key] = {}; order[#order + 1] = key end
+      table.insert(rows[key], { l = l, r = r, b = b, t = t })
+    end
+    table.sort(order, function(a, b) return a > b end)
+    local cols = ns.Start.TileCols(want)
+    check("rows as Start.TileCols says", #order == math.ceil(want / cols), #order .. " rows for " .. want)
+    if want > 1 then check("no tile alone in the last row", #rows[order[#order]] > 1 or #order == 1, #rows[order[#order]]) end
+    -- no two tiles on each other, every tile as wide as the others
+    local all, w0 = {}, nil
+    for _, k in ipairs(order) do for _, t in ipairs(rows[k]) do all[#all + 1] = t end end
+    local over, widths = 0, true
+    for i = 1, #all do
+      w0 = w0 or (all[i].r - all[i].l)
+      if math.abs((all[i].r - all[i].l) - w0) > 0.5 then widths = false end
+      for j = i + 1, #all do
+        local a, b = all[i], all[j]
+        if a.l < b.r - 0.5 and b.l < a.r - 0.5 and a.b < b.t - 0.5 and b.b < a.t - 0.5 then over = over + 1 end
+      end
+    end
+    check("no tile on another", over == 0, over)
+    check("tiles of one width", widths)
     check("window not taller than the smallest screen", d:GetHeight() <= 640, d:GetHeight())
     clean()
   end)
 end
+
+-- 1.8.0: the four covers in every language: four tiles in two rows of two, every text of a tile inside its tile
+-- (title, poster head, name), no tile on another; the window's text widths measured like the layout guard
+local CODES = { "enUS", "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
+  "fiFI", "nlNL", "plPL", "csCZ", "huHU", "hrHR", "ukUA", "trTR" }
+test("four covers in 21 languages: two rows of two, every text inside its tile", function()
+  local bad = {}
+  for _, code in ipairs(CODES) do
+    local ns = world({ db = NEW, client = code, measure = true })
+    tick(4)
+    if not shown() then bad[#bad + 1] = code .. " not shown" end
+    local list = ns.Theme.List()
+    if #list ~= 4 then bad[#bad + 1] = code .. " covers " .. #list end
+    local tops = {}
+    for _, id in ipairs(list) do
+      local t = tile(id)
+      local l, b, r, top = rect(t)
+      tops[math.floor(top + 0.5)] = (tops[math.floor(top + 0.5)] or 0) + 1
+      for _, k in ipairs({ "title", "head", "name" }) do
+        local fs = t[k]
+        local w = fs and fs.GetStringWidth and fs:GetStringWidth()
+        local fl = fs and select(1, rect(fs))
+        if not (type(w) == "number" and fl) then bad[#bad + 1] = code .. " " .. id .. " " .. k .. " not measured"
+        elseif k == "head" then
+          -- centred on the strip of paper
+          local p1, _, p2 = rect(t.paper)
+          local c = (fl + select(3, rect(fs))) / 2
+          if c - w / 2 < p1 - 0.5 or c + w / 2 > p2 + 0.5 then bad[#bad + 1] = ("%s %s head %.1f wide, strip %.1f"):format(code, id, w, p2 - p1) end
+        elseif fl + w > r - 2 + 0.5 or fl < l then
+          bad[#bad + 1] = ("%s %s %s ends at %.1f, tile at %.1f"):format(code, id, k, fl + w, r)
+        end
+      end
+    end
+    local n = 0
+    for _, c in pairs(tops) do n = n + 1; if c ~= 2 then bad[#bad + 1] = code .. " a row with " .. c .. " tiles" end end
+    if n ~= 2 then bad[#bad + 1] = code .. " rows " .. n end
+    clean()
+  end
+  check("21 languages", #bad == 0, table.concat(bad, " | "))
+end)
+
+-- the rule of Start.TileCols itself
+test("Start.TileCols: 3 per row, two per row for 4 (and 10, 16 ...): never one alone where two per row avoid it", function()
+  local ns = world({ db = NEW })
+  local S = ns.Start
+  local want = { [1] = 3, [2] = 3, [3] = 3, [4] = 2, [5] = 3, [6] = 3, [7] = 3, [8] = 3, [9] = 3, [10] = 2 }
+  for n, c in pairs(want) do check("TileCols(" .. n .. ")", S.TileCols(n) == c, S.TileCols(n)) end
+  clean()
+end)
 
 io.write(("first_start        %d ok, %d red\n"):format(okN, badN))
 os.exit(badN == 0 and 0 or 1)

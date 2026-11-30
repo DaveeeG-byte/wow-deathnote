@@ -1399,7 +1399,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltip-sor, minitérkép-gomb, archiválás, 
 L.MANUAL_RULES_3_HEAD = "TÖBB LAP"
 L.MANUAL_RULES_3 = "{sheet_guild}: megosztás, figyelmeztetések és a(z) {show} gomb a(z) {payback} üzeneten; a ritkán kellő dolgok ez mögött várnak: {more}. {sheet_record}: priusz, áldozatriasztás, {grudge_sec}, a jel a névtáblák fölött."
 L.MANUAL_RULES_4_HEAD = "BORÍTÓK"
-L.MANUAL_RULES_4 = "Három borító: {theme_1}, {theme_2}, {theme_3}. Színeket és néhány szót változtatnak, a gombokat soha. A nyelv és a borító újratöltés után lép életbe; a /dn start újra felteszi az első indítás kérdéseit."
+L.MANUAL_RULES_4 = "Borítók: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Színeket és képeket változtatnak, némelyik szavakat is, a gombokat soha. A nyelv és a borító újratöltés után lép életbe; a /dn start újra felteszi az első indítás kérdéseit."
 L.MANUAL_RULES_5_HEAD = "ÜRÍTÉS"
 L.MANUAL_RULES_5 = "A(z) {guild_clear} és a(z) {friends_clear} ({more} mögött) rákérdezés után kiüríti azt a könyvet a gépeden, a többiek kiírásaival és vérdíjaival együtt; a tieid megmaradnak. A(z) {record_clear} itt: {sheet_record}, kiüríti az áldozatokat és a legutóbbi öléseket; a rang, a pontok és a kitüntetések megmaradnak."
 L.MANUAL_LIMITS_TITLE = "Korlátok és parancsok"
@@ -1414,4 +1414,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "NEVEK"
 L.MANUAL_LIMITS_5 = "Vezetéknév nélkül felvett barát: ha két játékos jelenik meg az ő keresztnevével, a könyv egyiktől sem fogad el semmit. Jobb klikkel itt: {by_mate} ({guild} fül) kiválasztod a megfelelőt; a(z) {tie_loose} visszavonja."
 L.CHAT_NEWS_171 = "Új az 1.7.1-ben: a könyv „?” gombja ({help}) most fejezetről fejezetre elmagyarázza mindazt, amit a könyv tud."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "A régi pergamen"
+L.CHAT_NEWS_180 = "Új az 1.8.0-ban: egy negyedik borító, {theme}, amely a {rules} > {sheet} > {row} alatt vagy a /dn theme paranccsal választható."
 end)

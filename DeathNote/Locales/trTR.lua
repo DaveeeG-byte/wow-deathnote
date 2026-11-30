@@ -1400,7 +1400,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltip satırı, mini harita düğmesi, arşi
 L.MANUAL_RULES_3_HEAD = "DİĞER SAYFALAR"
 L.MANUAL_RULES_3 = "{sheet_guild}: paylaşım, uyarılar ve {payback} bildirimindeki {show} düğmesi; nadiren gereken {more} arkasında bekler. {sheet_record}: sabıka, kurban alarmı, {grudge_sec}, isim plakalarının üstündeki işaret."
 L.MANUAL_RULES_4_HEAD = "KAPAKLAR"
-L.MANUAL_RULES_4 = "Üç kapak: {theme_1}, {theme_2}, {theme_3}. Renkleri ve bazı kelimeleri değiştirirler, düğmeleri asla. Dil ve kapak yeniden yüklemeden sonra geçerli olur; /dn start ilk başlangıcın sorularını yeniden sorar."
+L.MANUAL_RULES_4 = "Kapaklar: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Renkleri ve resimleri, bazıları kelimeleri de değiştirir, düğmeleri asla. Dil ve kapak yeniden yüklemeden sonra geçerli olur; /dn start ilk başlangıcın sorularını yeniden sorar."
 L.MANUAL_RULES_5_HEAD = "BOŞALTMA"
 L.MANUAL_RULES_5 = "{more} arkasındaki {guild_clear} ve {friends_clear}, sorduktan sonra bilgisayarındaki o defteri başkalarının çağrıları ve kelle paralarıyla birlikte boşaltır; seninkiler kalır. {sheet_record} sayfasındaki {record_clear} kurbanları ve son öldürmeleri boşaltır; rütbe, puanlar ve nişanlar kalır."
 L.MANUAL_LIMITS_TITLE = "Sınırlar ve komutlar"
@@ -1415,4 +1415,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "İSİMLER"
 L.MANUAL_LIMITS_5 = "Soyadı olmadan listelenmiş bir arkadaş: onun adıyla iki oyuncu belirirse defter ikisinden de bir şey almaz. {by_mate} içinde ({guild} sekmesi) sağ tık doğrusunu seçer; {tie_loose} bunu geri alır."
 L.CHAT_NEWS_171 = "1.7.1'de yeni: defterdeki \"?\" düğmesi ({help}) artık defterin yapabildiği her şeyi bölüm bölüm anlatır."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Eski Parşömen"
+L.CHAT_NEWS_180 = "1.8.0'da yeni: dördüncü kapak {theme}; {rules} > {sheet} > {row} altından ya da /dn theme ile seçilir."
 end)

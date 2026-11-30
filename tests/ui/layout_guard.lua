@@ -39,7 +39,9 @@ local function world(code)
   G = BM.G
   AM.locale = code
   local FR = { "Fritz Frei" }
-  local ns = AM.Load({ noLogin = true, before = function()
+  -- 1.8.0: DN_THEME=<id> runs every view with that cover as the stored choice (tests/ui/run.sh: parchment)
+  local theme = os.getenv("DN_THEME")
+  local ns = AM.Load({ noLogin = true, db = theme and { settings = { ui = { theme = theme } } } or nil, before = function()
     AM.units.player.guild = "Die Wuchtwaldwallwaechter"
     _G.C_FriendList = {
       GetNumFriends = function() return #FR end,
@@ -52,6 +54,7 @@ local function world(code)
   end
   AM.FireEvent("PLAYER_LOGIN")
   AM.FireEvent("PLAYER_ENTERING_WORLD")
+  if theme and ns.Theme.id ~= theme then error("layout guard: cover " .. theme .. " not active (" .. tostring(ns.Theme.id) .. ")") end
   return ns
 end
 local function tick(s) AM.Advance(s or 0.1); BM.Advance(s or 0.1) end

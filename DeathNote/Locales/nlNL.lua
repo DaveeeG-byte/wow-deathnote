@@ -1390,7 +1390,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltipregel, minimapknop, archiveren, {size},
 L.MANUAL_RULES_3_HEAD = "MEER BLADEN"
 L.MANUAL_RULES_3 = "{sheet_guild}: delen, waarschuwen en de knop {show} aan de melding „{payback}”; wat zelden nodig is, wacht achter {more}. {sheet_record}: strafblad, slachtofferalarm, {grudge_sec}, het teken boven naamplaten."
 L.MANUAL_RULES_4_HEAD = "KAFTEN"
-L.MANUAL_RULES_4 = "Drie kaften: {theme_1}, {theme_2}, {theme_3}. Ze veranderen kleuren en sommige woorden, nooit de knoppen. Taal en kaft gelden na herladen; /dn start stelt de vragen van de eerste start opnieuw."
+L.MANUAL_RULES_4 = "Kaften: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Ze veranderen kleuren en afbeeldingen, sommige ook woorden, nooit de knoppen. Taal en kaft gelden na herladen; /dn start stelt de vragen van de eerste start opnieuw."
 L.MANUAL_RULES_5_HEAD = "LEEGMAKEN"
 L.MANUAL_RULES_5 = "{guild_clear} en {friends_clear} achter {more} maken na een controlevraag dat boek op je computer leeg, met de oproepen en premies van anderen; die van jou blijven. {record_clear} op {sheet_record} maakt slachtoffers en laatste kills leeg; rang, punten en medailles blijven."
 L.MANUAL_LIMITS_TITLE = "Grenzen en commando's"
@@ -1405,4 +1405,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "NAMEN"
 L.MANUAL_LIMITS_5 = "Een vriend zonder achternaam op je vriendenlijst: melden zich twee spelers met zijn voornaam, dan neemt het boek van geen van beiden iets aan. Met rechtsklik in {by_mate} (tabblad {guild}) kies je de juiste; {tie_loose} maakt het weer los."
 L.CHAT_NEWS_171 = "Nieuw in 1.7.1: de knop „?” in het boek ({help}) legt nu alles uit wat het boek kan, hoofdstuk voor hoofdstuk."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Het oude perkament"
+L.CHAT_NEWS_180 = "Nieuw in 1.8.0: een vierde kaft, {theme}, te kiezen onder {rules} > {sheet} > {row} of met /dn theme."
 end)

@@ -1391,7 +1391,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: tooltip-rivi, minikartan nappi, arkistointi, {
 L.MANUAL_RULES_3_HEAD = "LISÄÄ LEHTIÄ"
 L.MANUAL_RULES_3 = "{sheet_guild}: jakaminen, varoitukset ja ilmoituksen {payback} nappi {show}; harvoin tarvittava odottaa kohdan {more} takana. {sheet_record}: rikosrekisteri, uhrihälytys, {grudge_sec}, merkki nimikilpien yllä."
 L.MANUAL_RULES_4_HEAD = "KANNET"
-L.MANUAL_RULES_4 = "Kolme kantta: {theme_1}, {theme_2}, {theme_3}. Ne muuttavat värejä ja joitakin sanoja, eivät koskaan nappeja. Kieli ja kansi tulevat voimaan uudelleenlatauksen jälkeen; /dn start kysyy ensimmäisen käynnistyksen kysymykset uudelleen."
+L.MANUAL_RULES_4 = "Kannet: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Ne muuttavat värejä ja kuvia, jotkin myös sanoja, eivät koskaan nappeja. Kieli ja kansi tulevat voimaan uudelleenlatauksen jälkeen; /dn start kysyy ensimmäisen käynnistyksen kysymykset uudelleen."
 L.MANUAL_RULES_5_HEAD = "TYHJENNYS"
 L.MANUAL_RULES_5 = "{guild_clear} ja {friends_clear} kohdan {more} takana tyhjentävät varmistuksen jälkeen sen kirjan tietokoneeltasi, muiden julistukset ja palkkiot mukaan lukien; omasi jäävät. {record_clear} lehdellä {sheet_record} tyhjentää uhrit ja viimeisimmät tapot; arvo, pisteet ja kunniamerkit jäävät."
 L.MANUAL_LIMITS_TITLE = "Rajat ja komennot"
@@ -1406,4 +1406,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k
 L.MANUAL_LIMITS_5_HEAD = "NIMET"
 L.MANUAL_LIMITS_5 = "Kaveri ilman sukunimeä kaverilistallasi: jos kaksi pelaajaa ilmestyy hänen etunimellään, kirja ei ota kummaltakaan mitään. Oikea klikkaus näkymässä {by_mate} (välilehti {guild}) valitsee oikean; {tie_loose} peruu sen."
 L.CHAT_NEWS_171 = "Uutta 1.7.1:ssä: kirjan ”?”-nappi ({help}) selittää nyt kaiken, mitä kirja osaa, luku luvulta."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Vanha pergamentti"
+L.CHAT_NEWS_180 = "Uutta 1.8.0:ssa: neljäs kansi, {theme}, valittavissa kohdassa {rules} > {sheet} > {row} tai komennolla /dn theme."
 end)

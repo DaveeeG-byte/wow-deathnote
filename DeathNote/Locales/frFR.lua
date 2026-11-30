@@ -1384,7 +1384,7 @@ L.MANUAL_RULES_2 = "{sheet_book} : ligne d'infobulle, bouton de la minicarte, cl
 L.MANUAL_RULES_3_HEAD = "AUTRES PAGES"
 L.MANUAL_RULES_3 = "{sheet_guild} : partage, alertes et le bouton {show} sur le message {payback} ; ce qui sert rarement attend derrière {more}. {sheet_record} : casier, alerte victime, {grudge_sec}, la marque sur les barres de nom."
 L.MANUAL_RULES_4_HEAD = "COUVERTURES"
-L.MANUAL_RULES_4 = "Trois couvertures : {theme_1}, {theme_2}, {theme_3}. Elles changent les couleurs et quelques mots, jamais les boutons. Langue et couverture s'appliquent après un rechargement ; /dn start repose les questions du premier démarrage."
+L.MANUAL_RULES_4 = "Couvertures : {theme_1}, {theme_2}, {theme_3}, {theme_4}. Elles changent les couleurs et les images, certaines aussi des mots, jamais les boutons. Langue et couverture s'appliquent après un rechargement ; /dn start repose les questions du premier démarrage."
 L.MANUAL_RULES_5_HEAD = "VIDER"
 L.MANUAL_RULES_5 = "{guild_clear} et {friends_clear} derrière {more} vident ce carnet sur ton ordinateur après confirmation, avec les chasses et primes des autres ; les tiennes restent. {record_clear} sur {sheet_record} vide victimes et derniers kills ; rang, points et décorations restent."
 L.MANUAL_LIMITS_TITLE = "Limites et commandes"
@@ -1399,4 +1399,7 @@ L.MANUAL_LIMITS_4 = "Échap > Options > Raccourcis > Revenge Book : {k_toggle}, 
 L.MANUAL_LIMITS_5_HEAD = "NOMS"
 L.MANUAL_LIMITS_5 = "Un ami inscrit sans nom de famille : si deux joueurs se présentent avec son prénom, le carnet ne reprend rien d'aucun des deux. Clic droit dans {by_mate} (onglet {guild}) choisit le bon ; {tie_loose} défait le lien."
 L.CHAT_NEWS_171 = "Nouveau en 1.7.1 : le bouton « ? » du carnet ({help}) explique maintenant tout ce que le carnet sait faire, chapitre par chapitre."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Le Vieux Parchemin"
+L.CHAT_NEWS_180 = "Nouveau en 1.8.0 : une quatrième couverture, {theme}, à choisir dans {rules} > {sheet} > {row} ou avec /dn theme."
 end)

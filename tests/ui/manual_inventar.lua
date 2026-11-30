@@ -107,7 +107,8 @@ return {
   -- German and English only, so the chapter does not name it (it names the sheet Book and what is on it in every language)
   { "switch Dry remarks (House Rules, Book; German and English only)", "1.2.0", "rules", "MANUAL_RULES_2" },
   { "sheets Guild (More) and Rap Sheet; button Post on the payback notice", "1.2.0", "rules", "MANUAL_RULES_3" },
-  { "three covers; language and cover after a reload; /dn start: the first-start window again", "1.3.0", "rules", "MANUAL_RULES_4" },
+  { "the covers; language and cover after a reload; /dn start: the first-start window again", "1.3.0", "rules", "MANUAL_RULES_4" },
+  { "a fourth cover, The Old Parchment: every cover by name in the paragraph on covers", "1.8.0", "rules", "MANUAL_RULES_4" },
   { "Empty guild book and Empty friends' book (More): only this computer, own calls stay", "1.2.0", "rules", "MANUAL_RULES_5" },
   { "Clear rap sheet: victims and latest kills, rank, points and awards stay", "1.3.0", "rules", "MANUAL_RULES_5" },
   -- limits and commands

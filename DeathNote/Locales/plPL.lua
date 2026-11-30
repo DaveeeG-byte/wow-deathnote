@@ -1397,7 +1397,7 @@ L.MANUAL_RULES_2 = "„{sheet_book}”: wiersz w podpowiedzi, przycisk przy mini
 L.MANUAL_RULES_3_HEAD = "WIĘCEJ ARKUSZY"
 L.MANUAL_RULES_3 = "„{sheet_guild}”: udostępnianie, ostrzeżenia i przycisk „{show}” na komunikacie „{payback}”; rzadko potrzebne czeka za „{more}”. „{sheet_record}”: kartoteka, alarm ofiar, „{grudge_sec}”, znak nad tabliczkami."
 L.MANUAL_RULES_4_HEAD = "OKŁADKI"
-L.MANUAL_RULES_4 = "Trzy okładki: „{theme_1}”, „{theme_2}”, „{theme_3}”. Zmieniają kolory i niektóre słowa, nigdy przyciski. Język i okładka działają po przeładowaniu; /dn start zadaje ponownie pytania pierwszego uruchomienia."
+L.MANUAL_RULES_4 = "Okładki: „{theme_1}”, „{theme_2}”, „{theme_3}”, „{theme_4}”. Zmieniają kolory i obrazki, niektóre także słowa, nigdy przyciski. Język i okładka działają po przeładowaniu; /dn start zadaje ponownie pytania pierwszego uruchomienia."
 L.MANUAL_RULES_5_HEAD = "CZYSZCZENIE"
 L.MANUAL_RULES_5 = "„{guild_clear}” i „{friends_clear}” za „{more}” po pytaniu czyszczą tę księgę na twoim komputerze, razem ze zgłoszeniami i nagrodami innych; twoje zostają. „{record_clear}” na arkuszu „{sheet_record}” czyści ofiary i ostatnie zabójstwa; ranga, punkty i odznaczenia zostają."
 L.MANUAL_LIMITS_TITLE = "Granice i polecenia"
@@ -1412,4 +1412,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}�
 L.MANUAL_LIMITS_5_HEAD = "IMIONA"
 L.MANUAL_LIMITS_5 = "Znajomy na liście bez nazwiska: jeśli zgłoszą się dwaj gracze z jego imieniem, księga nie przyjmie niczego od żadnego. Prawy klik w „{by_mate}” (karta „{guild}”) wybiera właściwego; „{tie_loose}” to cofa."
 L.CHAT_NEWS_171 = "Nowość w 1.7.1: przycisk „?” w księdze („{help}”) objaśnia teraz wszystko, co potrafi księga, rozdział po rozdziale."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Stary pergamin"
+L.CHAT_NEWS_180 = "Nowość w 1.8.0: czwarta okładka, „{theme}”, do wyboru w „{rules}” > „{sheet}” > „{row}” lub poleceniem /dn theme."
 end)

@@ -1385,7 +1385,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: linha do tooltip, botão do minimapa, arquivam
 L.MANUAL_RULES_3_HEAD = "MAIS FOLHAS"
 L.MANUAL_RULES_3 = "{sheet_guild}: compartilhar, avisos e o botão {show} no aviso \"{payback}\"; o que raramente se usa espera atrás de {more}. {sheet_record}: ficha criminal, alarme de vítima, {grudge_sec}, a marca sobre as placas de nome."
 L.MANUAL_RULES_4_HEAD = "CAPAS"
-L.MANUAL_RULES_4 = "Três capas: {theme_1}, {theme_2}, {theme_3}. Mudam cores e algumas palavras, nunca os botões. Idioma e capa valem após recarregar; /dn start faz de novo as perguntas do primeiro início."
+L.MANUAL_RULES_4 = "Capas: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Mudam cores e imagens, algumas também palavras, nunca os botões. Idioma e capa valem após recarregar; /dn start faz de novo as perguntas do primeiro início."
 L.MANUAL_RULES_5_HEAD = "LIMPAR"
 L.MANUAL_RULES_5 = "{guild_clear} e {friends_clear}, atrás de {more}, limpam esse livro no seu computador após confirmar, com as ordens de caçada e recompensas dos outros; as suas ficam. {record_clear} em {sheet_record} limpa vítimas e últimos abates; patente, pontos e condecorações ficam."
 L.MANUAL_LIMITS_TITLE = "Limites e comandos"
@@ -1400,4 +1400,7 @@ L.MANUAL_LIMITS_4 = "Esc > Opções > Atalhos > Revenge Book: {k_toggle}, {k_add
 L.MANUAL_LIMITS_5_HEAD = "NOMES"
 L.MANUAL_LIMITS_5 = "Um amigo na lista sem sobrenome: se aparecerem dois jogadores com o nome dele, o livro não aceita nada de nenhum. Clique direito em {by_mate} (aba {guild}) escolhe o certo; {tie_loose} desfaz isso."
 L.CHAT_NEWS_171 = "Novo na 1.7.1: o botão \"?\" no livro ({help}) agora explica tudo o que o livro faz, capítulo por capítulo."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "O Velho Pergaminho"
+L.CHAT_NEWS_180 = "Novo na 1.8.0: uma quarta capa, {theme}, para escolher em {rules} > {sheet} > {row} ou com /dn theme."
 end)

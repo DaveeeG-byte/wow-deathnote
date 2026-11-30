@@ -1384,7 +1384,7 @@ L.MANUAL_RULES_2 = "{sheet_book}: riga del tooltip, pulsante della minimappa, ar
 L.MANUAL_RULES_3_HEAD = "ALTRI FOGLI"
 L.MANUAL_RULES_3 = "{sheet_guild}: condivisione, avvisi e il pulsante {show} sull'avviso {payback}; ciò che serve di rado aspetta dietro {more}. {sheet_record}: fedina, allarme vittime, {grudge_sec}, il segno sopra le barre del nome."
 L.MANUAL_RULES_4_HEAD = "COPERTINE"
-L.MANUAL_RULES_4 = "Tre copertine: {theme_1}, {theme_2}, {theme_3}. Cambiano colori e alcune parole, mai i pulsanti. Lingua e copertina valgono dopo un ricaricamento; /dn start rifà le domande del primo avvio."
+L.MANUAL_RULES_4 = "Copertine: {theme_1}, {theme_2}, {theme_3}, {theme_4}. Cambiano colori e immagini, alcune anche parole, mai i pulsanti. Lingua e copertina valgono dopo un ricaricamento; /dn start rifà le domande del primo avvio."
 L.MANUAL_RULES_5_HEAD = "SVUOTARE"
 L.MANUAL_RULES_5 = "{guild_clear} e {friends_clear} dietro {more} svuotano quel libro sul tuo computer dopo una conferma, con gli ordini di caccia e le taglie degli altri; i tuoi restano. {record_clear} su {sheet_record} svuota vittime e ultime uccisioni; rango, punti e onorificenze restano."
 L.MANUAL_LIMITS_TITLE = "Limiti e comandi"
@@ -1399,4 +1399,7 @@ L.MANUAL_LIMITS_4 = "Esc > Opzioni > Assegnazione tasti > Revenge Book: {k_toggl
 L.MANUAL_LIMITS_5_HEAD = "NOMI"
 L.MANUAL_LIMITS_5 = "Un amico in lista senza cognome: se compaiono due giocatori con il suo nome, il libro non prende nulla da nessuno dei due. Clic destro in {by_mate} (scheda {guild}) sceglie quello giusto; {tie_loose} lo annulla."
 L.CHAT_NEWS_171 = "Novità 1.7.1: il pulsante «?» nel libro ({help}) ora spiega tutto ciò che il libro sa fare, capitolo per capitolo."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "La vecchia pergamena"
+L.CHAT_NEWS_180 = "Novità 1.8.0: una quarta copertina, {theme}, da scegliere in {rules} > {sheet} > {row} o con /dn theme."
 end)

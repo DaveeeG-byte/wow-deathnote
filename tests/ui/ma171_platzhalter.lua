@@ -1,4 +1,4 @@
--- 1.7.1 manual: the words of the surface come from the language table. For all 21 languages and the three covers:
+-- 1.7.1 manual: the words of the surface come from the language table. For all 21 languages and every cover (1.8.0: four):
 -- no placeholder stays open in any text of the manual, every placeholder a text uses is a known one, every word it
 -- names is a word the surface really shows (its key is read by the code of the book, not only by the manual) and
 -- equals the word of that language and cover (a cover's tab word follows by itself; {guild} is the label the fourth
@@ -16,7 +16,7 @@ local WT = J.WT
 
 local CODES = { "enUS", "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
   "fiFI", "nlNL", "plPL", "csCZ", "huHU", "hrHR", "ukUA", "trTR" }
-local COVERS = { "notebook", "harbor", "trade" }
+local COVERS = { "notebook", "harbor", "trade", "parchment" }   -- 1.8.0: the fourth cover
 
 -- the code of the book (every .lua of the addon but the language files and the manual's own table)
 local code = {}
@@ -80,7 +80,7 @@ for _, cover in ipairs(COVERS) do
     local UI = ns.UI
     local words = UI.MANUAL_DATA.words
     local name = lang .. "/" .. cover
-    check(name .. " Einband wirklich aktiv", cover == "notebook" or (ns.Locale.themeWords or 0) > 0, ns.Locale.themeWords)
+    check(name .. " Einband wirklich aktiv", ns.Theme.id == cover and (ns.Theme.Words(cover) == nil or (ns.Locale.themeWords or 0) > 0), ns.Locale.themeWords)
     if firstWorld then
       firstWorld = false
       local bad = {}

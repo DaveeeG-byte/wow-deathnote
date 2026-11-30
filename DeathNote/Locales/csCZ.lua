@@ -1397,7 +1397,7 @@ L.MANUAL_RULES_2 = "„{sheet_book}“: řádek v tooltipu, tlačítko u minimap
 L.MANUAL_RULES_3_HEAD = "DALŠÍ LISTY"
 L.MANUAL_RULES_3 = "„{sheet_guild}“: sdílení, upozornění a tlačítko „{show}“ na zprávě „{payback}“; co je třeba zřídka, čeká za „{more}“. „{sheet_record}“: rejstřík, poplach na oběti, „{grudge_sec}“, značka nad jmenovkami."
 L.MANUAL_RULES_4_HEAD = "VAZBY"
-L.MANUAL_RULES_4 = "Tři vazby: „{theme_1}“, „{theme_2}“, „{theme_3}“. Mění barvy a některá slova, nikdy tlačítka. Jazyk a vazba platí po znovunačtení; /dn start znovu položí otázky prvního spuštění."
+L.MANUAL_RULES_4 = "Vazby: „{theme_1}“, „{theme_2}“, „{theme_3}“, „{theme_4}“. Mění barvy a obrázky, některé i slova, nikdy tlačítka. Jazyk a vazba platí po znovunačtení; /dn start znovu položí otázky prvního spuštění."
 L.MANUAL_RULES_5_HEAD = "VYČIŠTĚNÍ"
 L.MANUAL_RULES_5 = "„{guild_clear}“ a „{friends_clear}“ za „{more}“ po dotazu vyčistí tuto knihu ve tvém počítači, i s vyhlášeními a odměnami ostatních; tvé zůstanou. „{record_clear}“ na listu „{sheet_record}“ vyčistí oběti a poslední zabití; hodnost, body a vyznamenání zůstanou."
 L.MANUAL_LIMITS_TITLE = "Hranice a příkazy"
@@ -1412,4 +1412,7 @@ L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}�
 L.MANUAL_LIMITS_5_HEAD = "JMÉNA"
 L.MANUAL_LIMITS_5 = "Přítel na seznamu bez příjmení: když se ozvou dva hráči s jeho jménem, kniha nepřijme nic od žádného. Pravým klikem v „{by_mate}“ (karta „{guild}“) vybereš toho pravého; „{tie_loose}“ to zruší."
 L.CHAT_NEWS_171 = "Novinka 1.7.1: tlačítko „?“ v knize („{help}“) teď vysvětluje vše, co kniha umí, kapitolu po kapitole."
+-- 1.8.0 cover
+L.THEME_PARCHMENT = "Starý pergamen"
+L.CHAT_NEWS_180 = "Novinka 1.8.0: čtvrtá vazba „{theme}“, k výběru v „{rules}“ > „{sheet}“ > „{row}“ nebo příkazem /dn theme."
 end)

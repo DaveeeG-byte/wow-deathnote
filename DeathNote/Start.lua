@@ -29,7 +29,7 @@ Start.DELAY = 3                 -- seconds after entering the world
 Start.SETTING = "firstRun"
 Start.W = 580                   -- width of the window
 Start.COLS = 5                  -- languages per row
-Start.TILE_COLS = 3             -- covers per row (more wrap into the next row)
+Start.TILE_COLS = 3             -- covers per row at most (more wrap into the next row; Start.TileCols)
 Start.TILE_H = 96
 Start.MAX_H = 640               -- taller content scrolls (Look.Page)
 
@@ -155,7 +155,10 @@ end
 -- 1.6.0 and 1.5.0 when those are unseen too), then this one; every older marker is set with it.
 -- 1.7.1 manual: the line of 1.7.1 (the manual in chapters, the "?" button) under settings.news171, after the chain of
 -- 1.7.0 for whoever has not seen that one yet; every older marker is set with it.
-Start.NEWS = "news171"
+-- 1.8.0 cover: the line of 1.8.0 (a fourth cover, where to pick it) under settings.news180, after the chain of 1.7.1
+-- for whoever has not seen that one yet; every older marker is set with it.
+Start.NEWS = "news180"
+Start.NEWS_171 = "news171"
 Start.NEWS_170 = "news170"
 Start.NEWS_164 = "news164"
 Start.NEWS_160 = "news160"
@@ -179,6 +182,14 @@ function Start.NewsLine171()
   local L = ns.L
   return ns.F(L.CHAT_NEWS_171, { help = L.HEAD_HELP })
 end
+-- the words of the surface come from the language table (the House Rules' head follows the cover, as the book shows it)
+function Start.NewsLine180()
+  local L = ns.L
+  local T = ns.Theme
+  local d = T and T.Get and T.Get("parchment")
+  local name = d and type(d.nameKey) == "string" and rawget(L, d.nameKey) or "parchment"
+  return ns.F(L.CHAT_NEWS_180, { theme = name, rules = L.HEAD_RULES, sheet = L.SHEET_BOOK, row = L.SET_THEME })
+end
 function Start.News()
   local st = Settings()
   if not st or st[Start.NEWS] ~= nil then return end
@@ -188,18 +199,22 @@ function Start.News()
     return
   end
   state.newsWait = false
-  if st[Start.NEWS_170] == nil then
-    if st[Start.NEWS_164] == nil then
-      if st[Start.NEWS_160] == nil then
-        if st[Start.NEWS_PREV] == nil then Print(ns.L.CHAT_NEWS_150) end
-        Print(Start.NewsLine())
+  if st[Start.NEWS_171] == nil then
+    if st[Start.NEWS_170] == nil then
+      if st[Start.NEWS_164] == nil then
+        if st[Start.NEWS_160] == nil then
+          if st[Start.NEWS_PREV] == nil then Print(ns.L.CHAT_NEWS_150) end
+          Print(Start.NewsLine())
+        end
+        Print(Start.NewsLine164())
       end
-      Print(Start.NewsLine164())
+      Print(Start.NewsLine170())
     end
-    Print(Start.NewsLine170())
+    Print(Start.NewsLine171())
   end
-  Print(Start.NewsLine171())
+  Print(Start.NewsLine180())
   Set(Start.NEWS, true)
+  if st[Start.NEWS_171] == nil then Set(Start.NEWS_171, true) end
   if st[Start.NEWS_170] == nil then Set(Start.NEWS_170, true) end
   if st[Start.NEWS_164] == nil then Set(Start.NEWS_164, true) end
   if st[Start.NEWS_160] == nil then Set(Start.NEWS_160, true) end
@@ -265,6 +280,7 @@ ns:On("READY", function()
     state.armed = "dialog"
     -- a new installation knows 1.6.0 from the start: no news line, now or later (the first-start window greets)
     if st[Start.NEWS] == nil then st[Start.NEWS] = true end
+    if st[Start.NEWS_171] == nil then st[Start.NEWS_171] = true end
     if st[Start.NEWS_170] == nil then st[Start.NEWS_170] = true end
     if st[Start.NEWS_164] == nil then st[Start.NEWS_164] = true end
     if st[Start.NEWS_160] == nil then st[Start.NEWS_160] = true end
@@ -448,6 +464,16 @@ local function Build()
   frame.go = go
 end
 
+-- 1.8.0: covers per row for n covers. At most Start.TILE_COLS; one cover alone in the last row is avoided by two per
+-- row when that leaves none alone (four covers: two rows of two, the tiles as wide as two of three). Measured in
+-- all 21 languages (report 1.8.0): four in one row leaves 124 units per tile, too narrow for the cover titles.
+function Start.TileCols(n)
+  local c = Start.TILE_COLS
+  if type(n) ~= "number" or n <= c then return c end
+  if n % c == 1 and n % 2 == 0 then return 2 end
+  return c
+end
+
 -- one cover: a piece of the real theme (its cover with the book title, its paper with the poster head)
 local function Tile(i)
   local t = frame.tiles[i]
@@ -571,16 +597,17 @@ function Start.Fill()
   end
   y = y - math.ceil(#frame.cells / Start.COLS) * CELL_H - GAP
   head(frame.themeHead, frame.themeRule, W.SET_THEME)
-  -- covers: one tile per registered theme, Start.TILE_COLS per row
+  -- covers: one tile per registered theme, Start.TileCols per row
   local ids = ns.Theme.List()
   local tg = 14
-  local tw = math.floor((inner - (Start.TILE_COLS - 1) * tg) / Start.TILE_COLS)
+  local cols = Start.TileCols(#ids)
+  local tw = math.floor((inner - (cols - 1) * tg) / cols)
   for i, tid in ipairs(ids) do
     local t = Tile(i)
     t.id = tid
     t:SetSize(tw, Start.TILE_H)
     t:ClearAllPoints()
-    local col, row = (i - 1) % Start.TILE_COLS, math.floor((i - 1) / Start.TILE_COLS)
+    local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
     t:SetPoint("TOPLEFT", PAD + col * (tw + tg), y - row * (Start.TILE_H + 10))
     Skin(t.cover, tid, "cover")
     Skin(t.paper, tid, "paper")
@@ -600,7 +627,7 @@ function Start.Fill()
     t:Show()
   end
   for i = #ids + 1, #frame.tiles do frame.tiles[i]:Hide() end
-  y = y - math.ceil(#ids / Start.TILE_COLS) * (Start.TILE_H + 10) + 10
+  y = y - math.ceil(#ids / cols) * (Start.TILE_H + 10) + 10
 
   -- foot: one hint (where to change it later, or that it takes effect after a reload), the button
   local later = Later()
