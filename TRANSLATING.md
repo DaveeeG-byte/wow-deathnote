@@ -101,7 +101,11 @@ nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
   `CHAT_NEWS_171` (the line after the update). 1.8.0 adds the block `-- 1.8.0 cover`: `THEME_PARCHMENT` (the name of
   the fourth cover) and `CHAT_NEWS_180` (one sentence after the update; `{theme}`, `{rules}`, `{sheet}`, `{row}` are the
   cover's name and the words House Rules, Book and Cover of your table). `MANUAL_RULES_4` names the covers with
-  `{theme_1}` to `{theme_4}` and no number, so it stays true when a cover comes.
+  `{theme_1}` to `{theme_4}` and no number, so it stays true when a cover comes. Write the covers as a plain list
+  with commas (or your script's list sign, such as `、`), each name alone or in your quotes „…“, „…”, «…», never with
+  "and" before the last: a cover the game has not loaded yet (after an update, before the restart) is left out of the
+  sentence together with its comma (`GF.ManualText` in `UI.lua`), and `tests/ui/cover180_news.lua` checks that in all
+  21 languages.
 - **Placeholders.** Words the book shows somewhere else (tabs, buttons, sheets, switches, menu entries, stamps) are
   never typed out: write `{rules}`, `{claims}`, `{keep}` and so on, the list is `UX.MANUAL_WORDS` in `UI.lua` (key of
   the word in the language table). They fill from your own table, so the text names exactly the word the surface

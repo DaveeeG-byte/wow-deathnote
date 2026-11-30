@@ -98,7 +98,7 @@ do
     if type(p) == "string" and p:find("Themes/parchment.lua", 1, true) then return function() end end
     return realLoad(p, ...)
   end end
-  for _, code in ipairs({ "deDE", "enUS", "ruRU", "csCZ", "zhCN", "plPL" }) do
+  for _, code in ipairs(CODES) do   -- second round (N-4): every language (the form of the list of covers)
     without()
     local d = db({ news164 = true, news160 = true, news150 = true, news140 = true, lang = code })
     local W = J.world(code, { db = d })
