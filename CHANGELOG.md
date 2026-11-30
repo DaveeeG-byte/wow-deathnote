@@ -25,8 +25,12 @@
   the book title and the tabs, only in the languages whose words they can write; names and all other text keep the
   game's fonts. In Russian, Ukrainian, Korean and Chinese the tabs (and the localised titles of the Privateer's Ledger
   and The Workshop) keep the game's fonts. The Black Book looks exactly as before.
-- The fonts are new files too: until the game has been restarted once after the update, the bands write in the game's
-  fonts (not measured in the game).
+- The fonts and the pictures of the bands are new files too: until the game has been restarted once after the update,
+  the bands write in the game's fonts and show their tabs and rail as plain areas in the cover's colours, every text
+  readable (not measured in the game).
+- In a band of its own all tabs are written in one size, fixed for the book so that five tabs with three-digit numbers
+  fit, and a tab keeps at least the room it has in The Black Book; a cover's font is used only for a text whose every
+  character it has.
 
 ### Changed
 - The first-start window shows the four covers in two rows of two (three covers would stay in one row); in one row of

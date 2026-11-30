@@ -462,10 +462,13 @@ Pirata One and its tabs in Mate SC on riveted plates (the open tab polished bras
 writes title and tabs in Special Elite on index tabs (the open tab a light card) above the cards' red line; The Old
 Parchment writes its title in Metamorphous and its tabs in Amarante on leather flaps (the open tab a flap of
 parchment) above a stitched strip. The cover's own font is used only for these fixed words, never for player names or
-running text, and only in the languages whose words it covers completely; elsewhere (Russian, Ukrainian, Korean,
-Chinese for the tabs and for the localised titles) the band keeps the client's fonts. The fonts ship unchanged in
-`DeathNote/Media/Fonts/<name>/` with their licence; a client that has not loaded them yet (an update without a restart)
-writes the band in its own fonts until the next start (not measured in the game). Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
+running text, only in the languages whose words it covers completely and only for a text whose every character it
+has; elsewhere (Russian, Ukrainian, Korean, Chinese for the tabs and for the localised titles) the band keeps the
+client's fonts. In a band of its own every tab is written in one size, fixed for the book so that five tabs with
+three-digit numbers fit; it does not change with the numbers. The fonts ship unchanged in
+`DeathNote/Media/Fonts/<name>/` with their licence. A client that has not loaded the new files yet (an update without a
+restart) writes the band in its own fonts and shows the tabs and the rail as plain areas in the cover's colours (each
+cover names them as fallback colours), readable, until the next start (not measured in the game). Choice: House Rules, sheet Book, row "Cover", `/dn theme <name>` or the
 first-start window; stored as `ui.theme` (an id), active after `/reload`. A new cover comes with new files, and 1.8.0
 also with new fonts: after such an update restart the game once (a `/reload` loads no new files), then `/reload` is
 enough (1.8.0; not measured in the game). An unknown or missing id falls back to The
@@ -480,11 +483,14 @@ How a cover is built:
    file is missing), `font` (role → `title`, `hand`, `body` or `type`; 1.8.0 the roles `band` for the book title and
    `tab` for the tabs), `tone` (opacity of ink per role), `words` (id of the words file). 1.8.0: `face` (an own font
    per role of `Theme.FACES`, `band` and `tab`: `{ file = "Fonts\\<folder>\\<file>.ttf", langs = "<codes>",
-   size = { [11] = 13 } }`; `langs` lists exactly the languages whose words of that role the font covers, checked by
-   `tests/ui/band180_schrift.lua`, `size` optionally maps a size of the role onto another of `Look.SIZE`) and `band`
-   (`Theme.BAND`: pictures for an inactive and the open tab, 64 x 32 for a tab 24 high, drawn with their ends kept and
-   the middle stretched; a rail under the band; `cap`, `inset`, `railH`, `mark`); the colour roles `tabOn` and
-   `tabOnAccent` are the text and the red number of the open tab. Anything left out comes from `notebook`;
+   size = { [11] = 13 }, chars = "0021-007E ..." }`; `langs` lists exactly the languages whose words of that role the
+   font covers, `chars` exactly the characters of the file (every text is checked against them before the font is
+   used), both checked by `tests/ui/band180_schrift.lua`; `size` optionally maps a size of the role onto another of
+   `Look.SIZE`) and `band` (`Theme.BAND`: pictures for an inactive and the open tab, 64 x 32 for a tab 24 high, drawn
+   with their ends kept and the middle stretched; a rail under the band; `cap`, `inset`, `railH`, `mark`); the colour
+   roles `tabOn` and `tabOnAccent` are the text and the red number of the open tab. A cover with band pictures also
+   sets `fallback.tab`, `tabOn` and `rail` (the mean of each picture), shown until the client knows the files and
+   checked for contrast by `tests/ui/band180_rueckfall.lua`. Anything left out comes from `notebook`;
    `Themes/trade.lua` is a short example.
 2. Words: `DeathNote/Locales/Themes/<id>.lua`, one `Locale.RegisterWords("<id>", "<code>", function(T) ... end)` per
    language, only keys of `Locale.THEME_KEYS` (see `TRANSLATING.md`). German and English carry the same keys. The name

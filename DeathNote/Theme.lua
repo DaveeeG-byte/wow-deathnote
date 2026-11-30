@@ -110,7 +110,9 @@ Theme.FONT_KINDS = { title = true, hand = true, body = true, type = true }
 --   { file = "Fonts\\<folder>\\<file>.ttf" (under Media\), langs = "deDE enUS ..." (the languages in which the font has
 --     every character of every text this role can show in this theme; tests/ui/band180_schrift.lua checks it against
 --     the font's character table), size = { [11] = 13, ... } (optional: the size this font takes for a size of the role,
---     every value one of Look.SIZE) }
+--     every value one of Look.SIZE), chars = "0021-007E ..." (fixer B-2: every character of the file, hex ranges; a
+--     text with any other character keeps the client fonts, Theme.Face) }
+-- A cover with band pictures sets fallback.tab, tabOn and rail as well (fixer B-1: shown until the client knows them).
 -- In every other language, and whenever the file cannot be loaded (Look.Font tries the next font), the role takes the
 -- client fonts of its kind as before.
 Theme.FACES = { "band", "tab" }
