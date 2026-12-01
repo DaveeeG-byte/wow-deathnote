@@ -473,11 +473,14 @@ function M.Lines(self)
   flushWord()
   return lines, wide
 end
+M.zeroWidth = false       -- second fix round (M-2): the client measures every width as 0 (a font not loaded yet)
 function methods.GetStringWidth(self)
+  if M.zeroWidth then return 0 end
   if not M.measure then return nil end
   return M.Unbounded(self)
 end
 function methods.GetUnboundedStringWidth(self)
+  if M.zeroWidth then return 0 end
   if not M.measure then return nil end
   return M.Unbounded(self)
 end

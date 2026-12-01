@@ -5669,6 +5669,7 @@ end
 function UX.UpdateTabs()
   local guild, record = HasGuild(), RS.On()
   local band = Look.BAND and Look.BAND.tab and true or false
+  local bandSize = band and GF.BandSize() or nil      -- second fix round (M-2): once, before the tabs get their text
   -- 1.3.0: the fifth tab comes with the first own kill; the row is laid out again when the shown tabs change
   local sig, shown = "", 0
   for _, t in ipairs(F.tabs) do
@@ -5683,7 +5684,7 @@ function UX.UpdateTabs()
     if band then
       -- 1.8.0 band (fixer B-5): one fixed size for every tab of a band of its own (GF.BandSize); what does not fit even
       -- so (a four-digit number) is cut with the whole of it in the tab's tooltip
-      local s = GF.BandSize()
+      local s = bandSize
       local o = GF.FIT_AT[s]
       if not o then o = { sizes = { s } }; GF.FIT_AT[s] = o end
       Look.FitText(t.text, text, o)
@@ -7117,23 +7118,33 @@ function GF.BandLine(fs, kind)
   return true
 end
 GF.BAND_PAD = 6          -- the least room around a tab text in a band of its own: the 4 of the field and the fit margin
+-- Second fix round (M-2): a width the client cannot give (nil, 0, not finite) is unknown: then nothing is fixed, the size
+-- last fixed stays (at first the black book's 11), and every tab keeps the text it had (word and number).
+local function knownWidth(w)
+  return type(w) == "number" and not Look.Secret(w) and w == w and w > 0 and w < math.huge
+end
 function GF.BandSize()
   if F.bandSize then return F.bandSize end
   local avail = GF.TAB_X1 - GF.TAB_X0 - GF.TAB_GAP * math.max(0, #F.tabs - 1)
-  local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], false
+  local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], true
+  local saved = {}
+  for i, t in ipairs(F.tabs) do saved[i] = t.text:GetText() end
   for _, s in ipairs(GF.BAND_SIZES) do
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
       local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. "  999"), s)
-      if w and w > 0 then measured = true end
-      local need = math.ceil((w or 0) + GF.BAND_PAD)
+      if not knownWidth(w) then measured = false end
+      local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
       if need > GF.TAB_MAX then wide = true end      -- no tab grows beyond GF.TAB_MAX: this one would be cut
       sum = sum + math.min(GF.TAB_MAX, need)
     end
+    if not measured then break end
     if sum <= avail and not wide then pick = s; break end
   end
-  for _, t in ipairs(F.tabs) do t.text.fitText = nil; t.text:SetText(t.label) end
-  if measured then F.bandSize = pick end      -- a client that cannot measure yet asks again at the next layout
+  -- every tab gets back the text it had (the measuring wrote other texts into it)
+  for i, t in ipairs(F.tabs) do t.text.fitText = nil; t.text:SetText(saved[i] or t.label) end
+  if not measured then return F.bandSizeLast or GF.FIT_TAB.sizes[1] end   -- asks again at the next layout
+  F.bandSize, F.bandSizeLast = pick, pick
   return pick
 end
 function GF.LayoutTabs(withCount)
