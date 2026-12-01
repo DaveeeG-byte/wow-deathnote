@@ -179,4 +179,26 @@ for _, mode in ipairs({ "false", "nothing", "true" }) do
   end
 end
 
+-- second fix round (M-3): Look.FontSet with every way a client may give the path back
+do
+  local ns = K.world("deDE")
+  local Look = ns.Look
+  local path = Look.MEDIA .. "Fonts\\MateSC\\MateSC-Regular.ttf"
+  local function fake(p, s) return { GetFont = function() return p, s, "" end } end
+  local CASES = {
+    { "as set", path, 13, true, true }, { "lower case", path:lower(), 13, true, true }, { "upper case", path:upper(), 13, true, true },
+    { "with /", (path:gsub("\\", "/")), 13, true, true }, { "Interface\\Addons", (path:gsub("AddOns", "Addons")), 13, true, true },
+    { "without Interface\\AddOns\\", (path:gsub("^Interface\\AddOns\\", "")), 13, true, true },
+    { "file name only", "MateSC-Regular.ttf", 13, true, true }, { "a file id", 123456, 13, true, true },
+    { "a file id after SetFont answered nothing", 123456, 13, nil, true },
+    { "a file id after SetFont answered false", 123456, 13, false, false },
+    { "another file", "Fonts\\FRIZQT__.TTF", 13, true, false }, { "nothing", nil, nil, true, false },
+    { "size 0", path, 0, true, false }, { "empty path", "", 13, true, false },
+    { "the right path after SetFont answered false", path, 13, false, false },
+  }
+  for _, c in ipairs(CASES) do
+    K.check("FontSet: " .. c[1], Look.FontSet(fake(c[2], c[3]), path, c[4]) == c[5])
+  end
+end
+
 K.done("band180 rueckfall")

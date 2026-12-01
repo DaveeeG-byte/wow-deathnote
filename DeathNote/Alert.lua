@@ -68,7 +68,7 @@ function Look.Font(fs, kind, size, flags, list)
     local ok = fs:SetFont(list[i], s, flags or "")
     -- fixer B-1: an own font counts only when the string really carries it afterwards (a client that does not know the
     -- file yet may answer true or nothing); else the next font of the list, the client's
-    if ok and Look.OwnFont(list[i]) then ok = Look.FontSet(fs, list[i]) end
+    if Look.OwnFont(list[i]) then ok = Look.FontSet(fs, list[i], ok) end
     if ok then return fs end
   end
   -- the client's standard font (covers its language), then the font object (1.8.0 band: an own font whose file the
@@ -83,13 +83,18 @@ end
 function Look.OwnFont(path)
   return type(path) == "string" and type(Look.MEDIA) == "string" and path:sub(1, #Look.MEDIA + 6) == Look.MEDIA .. "Fonts\\"
 end
--- fixer B-1: does the string carry the font `path` now (GetFont: the same file, a size above 0)? false when it cannot say
-function Look.FontSet(fs, path)
-  if type(fs.GetFont) ~= "function" then return false end
+-- fixer B-1, second round (M-3): does the string carry the font `path` now? `answer` is what SetFont returned. Set when
+-- GetFont gives a size above 0 and either a path whose file name (after the last \ or /, any case) is the shipped
+-- file's, or a number (a file id) after a SetFont that did not answer false. Not set: SetFont answered false, GetFont
+-- gives nothing or size 0, or a path to another file.
+local function fileName(x) return (x:match("([^\\/]+)$") or x):lower() end
+function Look.FontSet(fs, path, answer)
+  if answer == false or type(fs.GetFont) ~= "function" then return false end
   local ok, p, s = pcall(fs.GetFont, fs)
-  if not ok or type(p) ~= "string" or Look.Secret(p) or type(s) ~= "number" or Look.Secret(s) or s <= 0 then return false end
-  local function norm(x) return (x:gsub("/", "\\"):lower()) end
-  return norm(p) == norm(path)
+  if not ok or Look.Secret(p) or type(s) ~= "number" or Look.Secret(s) or s <= 0 then return false end
+  if type(p) == "number" then return true end
+  if type(p) ~= "string" or p == "" then return false end
+  return fileName(p) == fileName(path)
 end
 
 -- 1.6.0: sets the fonts of the script this text needs (Locale.TextScript), back to the language's own fonts when
