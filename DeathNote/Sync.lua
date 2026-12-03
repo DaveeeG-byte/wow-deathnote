@@ -494,12 +494,16 @@ function P.EncodeClaim(key, by, t, owner, g)
 end
 -- 1.7.0 claim: owner's receipt for char's kill of key at t (state 0 open, 1 paid, 2 declined, 3 no bounty)
 -- 1.9.0 overview: char's own standing (Ranking.lua); tier 0 = taken back
-function P.EncodeRank(by, tier, path, total, notch, t)
+-- 1.9.0 fixer (E1): ask = true adds a ninth field "a": the sender has just come and asks the others for their standing
+-- (only the G after the login carries it; a reply never does, so a reply never makes replies)
+function P.EncodeRank(by, tier, path, total, notch, t, ask)
   if not P.PlainField(by) or IsSecret(tier) or IsSecret(total) or IsSecret(notch) or IsSecret(t) then return nil end
   if not (P.Finite(tier) and P.Finite(total) and P.Finite(notch) and P.Finite(t)) then return nil end
   if path ~= nil and path ~= "r" and path ~= "e" and path ~= "j" and path ~= "s" then return nil end
-  local msg = table.concat({ PROTO, "G", P.Escape(by), tostring(math.floor(tier)), path or "-", tostring(math.floor(total)),
-    tostring(math.floor(notch)), tostring(math.floor(t)) }, "\t")
+  local parts = { PROTO, "G", P.Escape(by), tostring(math.floor(tier)), path or "-", tostring(math.floor(total)),
+    tostring(math.floor(notch)), tostring(math.floor(t)) }
+  if ask then parts[#parts + 1] = "a" end
+  local msg = table.concat(parts, "\t")
   if #msg > C.MAX_MSG then return nil end
   return msg
 end
@@ -559,7 +563,7 @@ end
 local FIELDS = { K = 9, R = 9, H = 4, S = 5, J = 9, A = 4, E = 5, Z = 4, B = 6, Y = 4, V = 6, C = 7, Q = 8,
   L = 8, T = 8, W = 6, G = 8, M = 8, X = 4 }
 -- types with one optional last field: GUID of a hello, book id of J, Z, B, Y
-local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true }
+local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true, G = true }   -- G: 1.9.0 fixer E1, the ask mark
 
 -- Parses an incoming text into `out` (a reused table). Returns out or nil, reason.
 -- Never raises for any input.
@@ -599,6 +603,7 @@ function P.Decode(text, now, out)
     if not out.total or not out.notch then return nil, "total" end
     out.t = int(F[8], now - C.MAX_AGE, now + C.FUTURE)
     if not out.t then return nil, "time" end
+    out.ask = n == 9 and F[9] == "a" or nil   -- 1.9.0 fixer E1: a newcomer asks for the others' standing
     return out
   end
   if kind == "Z" or kind == "Y" then

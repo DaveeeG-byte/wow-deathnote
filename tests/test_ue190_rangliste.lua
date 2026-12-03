@@ -23,8 +23,9 @@ H.lauf("(1) Login: jeder sendet einmal G, jeder kennt die anderen; nur Rang, Weg
   H.erwartet("je ein G", #ga == 1 and #gb == 1, #ga .. "/" .. #gb)
   local f = {}
   for x in (ga[1] and ga[1].text or ""):gmatch("[^\t]+") do f[#f + 1] = x end
-  H.erwartet("G: Name, Rang 6, Weg e, 194, 0 Kerben, Zeit; sonst nichts", #f == 8 and f[3] == "Anton Wurst" and f[4] == "6"
-    and f[5] == "e" and f[6] == "194" and f[7] == "0", table.concat(f, "|"))
+  -- fixer E1 (rewritten): the G after the login carries the ask mark "a" as a ninth field, nothing else more
+  H.erwartet("G: Name, Rang 6, Weg e, 194, 0 Kerben, Zeit, Frage-Marke; sonst nichts", #f == 9 and f[3] == "Anton Wurst" and f[4] == "6"
+    and f[5] == "e" and f[6] == "194" and f[7] == "0" and f[9] == "a", table.concat(f, "|"))
   local r = rows(a)["berta senf"]
   H.erwartet("Anton kennt Berta: Rang 10, 1600, 1 Kerbe", r and r.tier == 10 and r.total == 1600 and r.notch == 1 and r.src == "guild")
   local list, place = a.ns.Ranking.List("all")

@@ -5,9 +5,9 @@
 -- What goes out: only the own standing, nothing else of the rap sheet: rank (1..10), path (one of the four or none),
 -- the sum of the points and the notches (Ledger.RankCard). No kills, no victims, no single accounts, nothing passed
 -- on. Message G (Sync.lua P.EncodeRank): to the guild and by whisper to the friends who answered in this session;
--- once a session after the login (SEND_DELAY), again when the rank or a notch changes, and once in reply to a G of
--- somebody this book has not answered yet (at most once per REPLY_GAP on the guild channel). Switch
--- ledger.shareRank (House Rules, sheet Register), on by default; off, or the rap sheet off: nothing is sent, and a
+-- once a session after the login (SEND_DELAY; it asks the others with the mark "a"), again when the rank or a notch
+-- changes, and in reply to a newcomer's question (fixer E1: at most one G per WINDOW, the newest standing; see Rk.Want).
+-- Switch ledger.shareRank (House Rules, sheet Guild, page 1), on by default; off, or the rap sheet off: nothing is sent, and a
 -- withdrawal (tier 0) takes the own row off the others' lists at once (else it falls out after DAYS); a standing
 -- sent in an earlier session is taken back at the next login (ranking.out).
 -- Receiving (Sync.lua apply, sender checked like every message): only from guild or friends, the values in bounds
@@ -34,9 +34,15 @@ Guild.RankExt = Ext
 
 Rk.MAX = 200            -- rows kept
 Rk.DAYS = 30            -- a row not heard for this long goes
-Rk.GAP = 60             -- seconds: one G per sender
+Rk.GAP = 20             -- seconds: one G per sender (fixer E1: shorter than WINDOW, so an honest standing always comes in)
 Rk.SEND_DELAY = 30      -- seconds after the login before the own G goes out
-Rk.REPLY_GAP = 600      -- seconds: a reply on the guild channel at most this often
+-- fixer E1 (1.9.0): the sender sends at most one G per WINDOW (a withdrawal never waits); what comes in between (a new
+-- rank, a reply) waits for the end of the window and goes out once with the newest standing. A newcomer's G asks (the
+-- mark "a"); everybody who has not been heard by him yet answers once, REPLY_MIN to REPLY_MAX seconds later (one
+-- answer covers every newcomer of the window: the guild channel reaches all). A reply never asks: no cascade.
+Rk.WINDOW = 30
+Rk.REPLY_MIN, Rk.REPLY_MAX = 2, 8
+Rk.HEARD = Rk.SEND_DELAY - 5   -- an asker is online since at least this long before his G: a G of mine after that reached him
 Rk.PATHS = { r = true, e = true, j = true, s = true }
 
 local function now() return time() end
@@ -74,8 +80,10 @@ end
 ---------------------------------------------------------------------------
 -- Sending
 ---------------------------------------------------------------------------
-local sent = { sig = nil, guildAt = nil, friends = {} }   -- this session
+local sent = { sig = nil, guildAt = nil, at = nil, friends = {} }   -- this session (at: the last standing sent anywhere)
 Rk.sent = sent
+local pending = { timer = false, all = false, ask = false, onlyChange = nil }   -- fixer E1: what waits for the window
+Rk.pending = pending
 local function sigOf(c) return c and table.concat({ c.tier, c.path or "-", c.notch }, "\1") or "off" end
 
 local function sendGuild(text)
@@ -84,6 +92,7 @@ local function sendGuild(text)
   end
   return false
 end
+
 local function sendFriends(text, only)
   local F = ns.Friends
   if not (F and F.SendTo and F.MemberList) then return 0 end
@@ -110,16 +119,18 @@ local function markOut(me, on)
     if next(d.out) == nil then d.out = nil end
   end
 end
--- the own standing (or the withdrawal) to guild and friends; to = "all" | "guild" | a friend's list name
-function Rk.Send(to)
+-- the own standing (or the withdrawal) to guild and friends; to = "all" | "guild" | a friend's list name; ask: the G
+-- after the login asks the others for theirs (fixer E1)
+function Rk.Send(to, ask)
   local c = Rk.Card()
   local me = B.myFullName()
   if not me then return false end
   local text
   if c then
-    text = P.EncodeRank(me, c.tier, c.path, c.total, c.notch, now())
+    text = P.EncodeRank(me, c.tier, c.path, c.total, c.notch, now(), ask)
   else
-    -- nothing was sent (in this session or before): nothing to take back
+    -- nothing was sent (in this session or before): nothing to take back (a book that does not share asks nothing
+    -- either: it hears the others' G after their login and on their changes)
     if (sent.sig == nil or sent.sig == "off") and not wasOut(me) then return false end
     text = P.EncodeRank(me, 0, nil, 0, 0, now())
   end
@@ -129,15 +140,44 @@ function Rk.Send(to)
   if to == nil or to == "all" or to == "guild" then ok = sendGuild(text) or ok end
   if to == nil or to == "all" then ok = (sendFriends(text) > 0) or ok
   elseif to ~= "guild" then ok = (sendFriends(text, to) > 0) or ok end
-  if c and ok then markOut(me, true) elseif not c and ok then markOut(me, false) end
+  if c and ok then markOut(me, true); sent.at = now() elseif not c and ok then markOut(me, false) end
   return ok
 end
--- a change of rank, notch or switch: out once (the same standing never twice)
+-- fixer E1: the window. A standing waits until WINDOW seconds after the last one (and at least minDelay), then goes out
+-- once with the newest values; a mere change that came back to what was sent is dropped then.
+local function after(sec, fn)
+  local T = _G.C_Timer
+  if sec > 0 and T and T.After then T.After(sec, fn) else fn() end
+end
+function Rk.Flush()
+  pending.timer = false
+  local all, ask, onlyChange = pending.all, pending.ask, pending.onlyChange
+  pending.all, pending.ask, pending.onlyChange = false, false, nil
+  if onlyChange and sigOf(Rk.Card()) == sent.sig then return false end
+  local ok = Rk.Send(all and "all" or "guild", ask)
+  ns:Fire("RANKING_UPDATED")
+  return ok
+end
+function Rk.Want(scope, ask, change, minDelay)
+  pending.all = pending.all or scope == "all"
+  pending.ask = pending.ask or (ask and true or false)
+  if change then
+    if pending.onlyChange == nil then pending.onlyChange = true end
+  else
+    pending.onlyChange = false
+  end
+  if pending.timer then return end
+  local wait = sent.at and math.max(0, sent.at + Rk.WINDOW - now()) or 0
+  wait = math.max(wait, minDelay or 0)
+  pending.timer = true
+  after(wait, function() local ok, err = pcall(Rk.Flush); if not ok and ns.ReportError then ns.ReportError(err) end end)
+end
+-- a change of rank, notch or switch: out once (the same standing never twice), after the window; a withdrawal at once
 function Rk.Changed()
   local c = Rk.Card()
-  if sigOf(c) == sent.sig then return end
-  Rk.Send("all")
-  ns:Fire("RANKING_UPDATED")
+  if sigOf(c) == sent.sig and not pending.timer then return end
+  if not c then Rk.Send("all"); ns:Fire("RANKING_UPDATED"); return end
+  Rk.Want("all", false, true)
 end
 
 ---------------------------------------------------------------------------
@@ -149,6 +189,7 @@ function Ext.apply(ctx, m, short, full, t)
   if not d then return end
   local key = type(m.by) == "string" and m.by:lower() or nil
   if not key then return end
+  local src = ctx and ctx.src == "friends" and "friends" or "guild"
   -- a withdrawal only takes a row away: never throttled (the switch off right after the login G must arrive), no reply
   if m.tier == 0 then
     if d.rows[key] then d.rows[key] = nil; lastFrom[key] = nil; ns:Fire("RANKING_UPDATED") end
@@ -156,7 +197,6 @@ function Ext.apply(ctx, m, short, full, t)
   end
   if lastFrom[key] and t - lastFrom[key] < Rk.GAP then return end
   lastFrom[key] = t
-  local src = ctx and ctx.src == "friends" and "friends" or "guild"
   do
     if not Rk.Consistent(m.tier, m.total, m.notch) then return end
     local row = d.rows[key]
@@ -170,14 +210,21 @@ function Ext.apply(ctx, m, short, full, t)
     row.name, row.tier, row.path, row.total, row.notch, row.t, row.src = m.by, m.tier, m.path, m.total, m.notch, t, src
     ns:Fire("RANKING_UPDATED")
   end
-  -- a reply once to somebody this book has not answered yet (guild: at most every REPLY_GAP)
-  if Rk.Card() then
-    if src == "guild" then
-      if not sent.guildAt or now() - sent.guildAt >= Rk.REPLY_GAP then Rk.Send("guild") end
-    elseif not sent.friends[full] and not sent.friends[short] then
-      for _, mm in ipairs(ns.Friends and ns.Friends.MemberList and ns.Friends.MemberList() or {}) do
-        if mm.full == full or mm.name == short or mm.full == short then sendFriends(P.EncodeRank(B.myFullName(), Rk.Card().tier,
-          Rk.Card().path, Rk.Card().total, Rk.Card().notch, now()), mm.full); break end
+  if m.ask then Rk.Answer(src, short, full, t) end
+end
+-- fixer E1: the answer to a newcomer's question. Guild: once, a few seconds later, after the window, unless a G of mine
+-- went out while he was online already (he has it). Friends: by whisper, once a session per friend (as before).
+function Rk.Answer(src, short, full, t)
+  local c = Rk.Card()
+  if not c then return end
+  if src == "guild" then
+    if sent.guildAt and sent.guildAt > (t or now()) - Rk.HEARD then return end
+    Rk.Want("guild", false, false, Rk.REPLY_MIN + math.random() * (Rk.REPLY_MAX - Rk.REPLY_MIN))
+  elseif not sent.friends[full] and not sent.friends[short] then
+    for _, mm in ipairs(ns.Friends and ns.Friends.MemberList and ns.Friends.MemberList() or {}) do
+      if mm.full == full or mm.name == short or mm.full == short then
+        sendFriends(P.EncodeRank(B.myFullName(), c.tier, c.path, c.total, c.notch, now()), mm.full)
+        break
       end
     end
   end
@@ -242,7 +289,8 @@ end
 ns:On("READY", function()
   pcall(Rk.Prune)
   if C_Timer and C_Timer.After then
-    C_Timer.After(Rk.SEND_DELAY, function() local ok, err = pcall(Rk.Send, "all"); if not ok and ns.ReportError then ns.ReportError(err) end end)
+    -- fixer E1: the G after the login asks the others for theirs (through the window like every standing)
+    C_Timer.After(Rk.SEND_DELAY, function() local ok, err = pcall(Rk.Want, "all", true); if not ok and ns.ReportError then ns.ReportError(err) end end)
   end
 end)
 for _, ev in ipairs({ "REPUTE_RANK", "REPUTE_NOTCH" }) do

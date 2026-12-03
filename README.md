@@ -907,10 +907,16 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     up book". 1.8.0 drops `W` as an unknown kind and keeps its data (mixed-version test `tests/test_kg190_misch.lua`
     with the real code of `v1.8.0`).
 26. (1.9.0) `G` = the sender's own standing (char, tier 1 to 10, path `r` `e` `j` `s` or `-`, sum of points, notches,
-    time; `Ranking.lua`): to the guild and by whisper to the friends of this session, once a session after the login,
-    again on a new rank or notch, once in reply to somebody not yet answered (guild at most every 10 minutes). Nothing
+    time, and after the login the mark `a`; `Ranking.lua`): to the guild and by whisper to the friends of this session,
+    once a session after the login (that one asks: `a`), again on a new rank or notch, and in reply to a question.
+    Each book sends at most one standing per 30 s (a withdrawal never waits); what comes in between waits for the end
+    of the window and goes out once with the newest standing. A question is answered once, 2 to 8 s later (one answer
+    serves every newcomer of the window), not when an own `G` went out while the asker was online already; a reply
+    never asks, so replies make no replies; friends get their answer by whisper once a session. Measured with 40 books
+    on the test clock (all at once, 20 s apart, 15 minutes apart): 40, 519 and 820 `G` (before: 40, 88 and 820, but
+    then 20 s apart the last one knew 2 of 39); everyone knows everyone about a minute after his login. Nothing
     else of the rap sheet: no kills, victims, single accounts or awards. Taken only with the sender's own name, the
-    tier and notches the sum gives, one per sender a minute; `DeathNoteDB.ranking.rows` (200, 30 days, repaired at
+    tier and notches the sum gives, one per sender in 20 s (shorter than the window: an honest standing is never dropped); `DeathNoteDB.ranking.rows` (200, 30 days, repaired at
     login, never passed on, never in "Back up book"). Tier 0 takes the sender's row back (switch "Share my rank" off,
     or the rap sheet off; never held back by the throttle; a standing sent in an earlier session is taken back after the
     next login, once, `DeathNoteDB.ranking.out`). 1.8.0 drops `G` as an unknown kind (`tests/test_ue190_rangliste.lua` with the real code of
