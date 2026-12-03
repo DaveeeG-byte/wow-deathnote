@@ -175,6 +175,8 @@ end
 -- a change of rank, notch or switch: out once (the same standing never twice), after the window; a withdrawal at once
 function Rk.Changed()
   local c = Rk.Card()
+  -- before the G after the login nothing goes (it carries the newest standing anyway); a withdrawal does
+  if c and not Rk.started then return end
   if sigOf(c) == sent.sig and not pending.timer then return end
   if not c then Rk.Send("all"); ns:Fire("RANKING_UPDATED"); return end
   Rk.Want("all", false, true)
@@ -290,7 +292,11 @@ ns:On("READY", function()
   pcall(Rk.Prune)
   if C_Timer and C_Timer.After then
     -- fixer E1: the G after the login asks the others for theirs (through the window like every standing)
-    C_Timer.After(Rk.SEND_DELAY, function() local ok, err = pcall(Rk.Want, "all", true); if not ok and ns.ReportError then ns.ReportError(err) end end)
+    C_Timer.After(Rk.SEND_DELAY, function()
+      Rk.started = true
+      local ok, err = pcall(Rk.Want, "all", true)
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end)
   end
 end)
 for _, ev in ipairs({ "REPUTE_RANK", "REPUTE_NOTCH" }) do

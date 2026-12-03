@@ -38,7 +38,8 @@ for k, v in pairs(EN) do
   end
 end
 local WANT = {
-  enUS = { ACT_TAKE = "Copy to my book", ACT_TAKE_ALL = "Copy all", ROW_TAKE = "copy", TALLY_ADOPTED = "copied from {name}" },
+  -- 1.9.0 fixer D7 (rewritten): the row word says what the button "Into my book" says
+  enUS = { ACT_TAKE = "Copy to my book", ACT_TAKE_ALL = "Copy all", ROW_TAKE = "into my book", TALLY_ADOPTED = "copied from {name}" },
   frFR = { IO_OWNER = "À qui", IO_MINE = "à moi", IO_THEIRS = "à {name}", IO_THEIRS_ANON = "à quelqu’un d’autre", GRUDGE_HEAD = "ATTAQUE" },
   esES = { IO_OWNER = "De quién", IO_MINE = "mío", IO_THEIRS = "de {name}", IO_THEIRS_ANON = "de otra persona", GRUDGE_HEAD = "ATAQUE" },
   ruRU = { FILTER_ATTACK = "Злопамятство", SORT_KILLS = "Убил меня" },
