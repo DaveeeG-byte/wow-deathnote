@@ -3362,6 +3362,18 @@ function RS.RankData()
       out[#out + 1] = r
     end
   end
+  -- fixer D6 (1.9.0): on opening the view (or another source) the list rolls so that the own row is in sight (place
+  -- 25 of 41 stood out of sight below places 1 to 7); the head row with the own place stays the first row of the list
+  if state.rkJump then
+    state.rkJump = nil
+    for i, r in ipairs(out) do
+      if r.me then
+        local vis = ROWS - 1
+        if i > vis then state.offset = math.max(0, math.min(i - math.ceil(vis / 2), #out - vis)) end
+        break
+      end
+    end
+  end
   return out
 end
 function RS.BindRankHead(r, h)
@@ -3404,6 +3416,7 @@ function UI.SetRecordList(v)
   if state.rlist == v then return end
   Look.Sound("click")
   state.rlist, state.offset, state.rsel = v, 0, nil
+  state.rkJump = v == "ranking" or nil   -- fixer D6
   HideMenu()
   Refresh()
 end
@@ -3412,6 +3425,7 @@ function UI.SetRankSource(src)
   if (state.rsrc or "all") == src then return end
   Look.Sound("click")
   state.rsrc, state.offset = src, 0
+  state.rkJump = true   -- fixer D6
   Refresh()
 end
 
