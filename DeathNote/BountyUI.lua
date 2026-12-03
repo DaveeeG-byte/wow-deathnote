@@ -465,7 +465,8 @@ function BU.PostedPage(item)
     e.class and k.ClassName(e) or nil) or ""
   local own = ns.Bounty and ns.Bounty.Own and ns.Bounty.Own(item.key)
   local a, b, c
-  if not Ours(item.key) and not (e and src == "own" and e.status == "pardoned" and not own) then
+  -- fix jk07: never on a pardoned one (the sheet would refuse any amount); "Take yours back" stays
+  if not Ours(item.key) and not (e and src == "own" and e.status == "pardoned") then
     a = { own and L.BU_CHANGE or L.ACT_POST_BOUNTY, function() BU.OpenPost(item.key) end }
   end
   if own then
