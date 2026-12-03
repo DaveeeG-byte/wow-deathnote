@@ -45,6 +45,11 @@
 - One rule in every tab: the words that switch the view stand at the top right, filter, sorting and source at the
   foot. Wanted had "Players · Guilds · Seen" at the bottom left and its filter and sorting at the top; now the other way
   round. The sort word for the last sighting is "Last seen" (it was "Seen", the word of the view).
+- In every list the line under a name stands closer to its own name than to the next one (it sat on the ruled line
+  above the next name). The own file names your place in the ranking ("Place 7 of 13", a click opens it), and the
+  ranking opens with your row in sight. Cashed shows the state of your claim at the right (paid, open, declined) and the
+  balance says what was paid out to you. One word for one thing: "Open in book" on the bounty sheet and on the sheet of
+  a sighting, the row word of the guild tab says "into my book" like its button.
 
 ### Not measured in the game
 - The overview (ranks, notches, notices, ranking, Seen) runs only in the test mock: the gong at a new rank, the ring of
