@@ -116,4 +116,15 @@ test("A broken or too high stored notch is taken back to what the sum gives", fu
   eq(db.ledger.notch, 1, "999 at 1600 -> 1")
 end)
 
+test("Ledger.RankCard (prepared for U16): tier, path, sum, notch only; nil while the rap sheet is off", function()
+  local ns = load(book(2010))
+  local c = ns.Ledger.RankCard()
+  eq(c.tier, 10); eq(c.path, "e"); eq(c.total, 2010); eq(c.notch, 3)
+  local n = 0
+  for _ in pairs(c) do n = n + 1 end
+  eq(n, 4, "four fields")
+  ns.Store.Setting("ledger.enabled", false)
+  eq(ns.Ledger.RankCard(), nil)
+end)
+
 M.done("ue190_kerben")

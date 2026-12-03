@@ -916,6 +916,17 @@ function Ledger.Repute()
   return copyRepute(reputeCache)
 end
 
+-- 1.9.0 overview (prepared for U16, the ranking with guild and friends): only what may be shared of the own standing,
+-- language-neutral and in bounds: { tier = 1..10, path = "r"|"e"|"j"|"s"|nil, total = whole number >= 0, notch >= 0 };
+-- nil while the rap sheet is off. No kills, no victims, no single accounts.
+function Ledger.RankCard()
+  if not enabled() then return nil end
+  local r = Ledger.Repute()
+  local tier = math.max(1, math.min(10, floor(tonumber(r.tier) or 1)))
+  local total = finite(r.total) and r.total >= 0 and floor(r.total) or 0
+  return { tier = tier, path = VALID_PATH[r.path] and r.path or nil, total = total, notch = count(r.notch) }
+end
+
 -- the name of the next rank in the active theme and language (or the given ones), nil at the top or where no
 -- name exists (other languages: Ranks.Title(nextTier, nextPath) gives the line)
 function Ledger.NextRankName(theme, lang)
