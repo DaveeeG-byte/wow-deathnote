@@ -315,6 +315,12 @@ posters of one kill give one slip ("100g from Cora +1") and one chat line each. 
 in 1.6.0. A chat line tells the shooter when the poster marks it paid, declines it, has no such bounty (taken back,
 expired, already paid to someone else, killed before it was posted), or opens it again; unconfirmed to open is silent.
 A slip that a notice without a queue (an own death, a payback) pushes away within two seconds comes back after it.
+(1.9.0) A bounty on half a name (an entry by hand without surname, key `Name-<realm>`) counts for the player with that
+first name by the rule of the book for such entries (`Store.Promote`): also before the poster's own book has seen him.
+When the killer's book knows two or more players of that first name with a surname (own, guild's or friends' book, the
+ring Seen), it is ambiguous and nothing is claimed. A `B` on the full name teaches it to an own entry without surname
+(the same rule), so every bounty on the half name moves there (taken back on the old key, posted on the new); a claim
+made on the half name names the full key when its bounty moved before the claim went out.
 
 One bounty, one paid claim: several claims may stand open on the same bounty (every valid kill, also a later one, also
 on the bounties of several of your characters). The poster decides: marking one paid declines the other open ones on

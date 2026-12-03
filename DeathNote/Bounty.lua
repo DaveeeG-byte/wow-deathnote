@@ -396,6 +396,38 @@ end
 
 local function drop(st, why) st.dropped = st.dropped + 1; st.lastReason = why end
 
+-- fixer E2 (1.9.0): a bounty on half a name ("Name-<own realm>", the key of an entry by hand without surname, Store)
+-- belongs to the player "Name-Surname" by the rule of the book for such entries (Store.Promote): the first name is the
+-- same, and the book can tell no other player of that first name apart. The careful side: when the book knows two or
+-- more players of that first name with a surname (own book, guild's or friends' book, the ring Seen), it is ambiguous:
+-- no claim, no move (README "Claiming a bounty"). Returns the half key or nil.
+function X.HalfOf(full)
+  if type(full) ~= "string" or IsSecret(full) then return nil end
+  local n, s = Util.SplitKey(full)
+  local realm = Util.OwnRealm and Util.OwnRealm() or ""
+  if not (n and s and realm ~= "") or s == realm then return nil end
+  local half = n .. "-" .. realm
+  if not P.ValidKey(half) then return nil end
+  -- every full-named player of this first name the book knows
+  local first, others = n:lower(), {}
+  local function note(k)
+    if type(k) ~= "string" or k == full then return end
+    local a, b = Util.SplitKey(k)
+    if a and b and b ~= realm and a:lower() == first then others[k] = true end
+  end
+  local S = ns.Store
+  for k in pairs(S and S.All and S.All() or {}) do note(k) end
+  local fc = fctx()
+  for pass = 1, 2 do
+    local st = pass == 1 and B.gctx and B.gctx.store or (fc and fc.store)
+    if st and type(st.enemies) == "table" then for k in pairs(st.enemies) do note(k) end end
+  end
+  local T = ns.Tracker
+  for _, x in ipairs(T and T.Seen and T.Seen() or {}) do note(x.key) end
+  if next(others) ~= nil then return nil end
+  return half
+end
+
 local function applyB(ctx, m, short, full, t)
   local st, tb = ctx.stats, ctx.bounty
   if not tb then return end
@@ -447,6 +479,18 @@ local function applyB(ctx, m, short, full, t)
   if replace then x[replace] = nil end
   x[m.by] = { g = m.g, t = m.t, b = m.b, via = via }
   B.updated()
+  X.LearnFull(m.key)
+end
+-- fixer E2: a bounty of guild or friends on "Name-Surname" teaches the full name to an own entry by hand without surname
+-- (the rule of Store.Promote: the only placeholder of that first name); ENEMY_REKEYED then moves the own bounty along
+-- (fix jk02), so a bounty on half a name never stays behind on its own
+function X.LearnFull(key)
+  local S = ns.Store
+  if not (S and S.Promote and S.HasPlaceholders and S.HasPlaceholders()) then return end
+  local half = X.HalfOf(key)
+  if not half or not (S.Get and S.Get(half)) then return end
+  local n, s = Util.SplitKey(key)
+  pcall(S.Promote, n, s)
 end
 
 ---------------------------------------------------------------------------
@@ -650,6 +694,9 @@ local function inBooks(k)
   if B.gctx.store.enemies[k] or (fc and fc.store.enemies[k]) then return k end
   -- 1.6.0 feud: a target with a bounty of others only
   if (B.gctx.bounty and B.gctx.bounty[k]) or (fc and fc.bounty and fc.bounty[k]) then return k end
+  -- fixer E2: or a bounty on half his name (X.HalfOf: the rule of the book, nothing when ambiguous)
+  local half = X.HalfOf(k)
+  if half and ((B.gctx.bounty and B.gctx.bounty[half]) or (fc and fc.bounty and fc.bounty[half])) then return k end
   return nil
 end
 
@@ -722,7 +769,10 @@ function Ext.partyKill(guid, t, mine, bagG, bagF)
   local fe = fc and fc.store.enemies[key]
   -- 1.6.0 feud: also when a guildmate's bounty lies on him, with or without a deed in the guild book (a claim there)
   local gb = B.gctx.bounty and B.gctx.bounty[key]
-  local toGuild = B.inGuild() and B.guildList() ~= nil and ((g ~= nil and othersKilled(g, mine)) or othersBounty(gb, mine))
+  local half = X.HalfOf(key)   -- fixer E2: a bounty on half his name is a bounty on him
+  local gh = half and B.gctx.bounty and B.gctx.bounty[half]
+  local toGuild = B.inGuild() and B.guildList() ~= nil and ((g ~= nil and othersKilled(g, mine)) or othersBounty(gb, mine)
+    or othersBounty(gh, mine))
   -- friends: only those whose death the killed one answers for (never everybody: the addon does not report every kill)
   local F = ns.Friends
   local names

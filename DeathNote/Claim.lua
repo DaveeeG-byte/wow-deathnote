@@ -122,6 +122,7 @@ local function sanitize(list, t)
       if x.name ~= nil and not plainName(x.name) then x.name = nil end
       if x.via ~= "guild" and x.via ~= "friends" then x.via = nil end
       if x.at ~= nil and not finite(x.at) then x.at = nil end
+      if x.full ~= nil and not (type(x.full) == "string" and P.ValidKey(x.full)) then x.full = nil end   -- fixer E2
       -- (fix JN-3) the throttle of the C
       if x.c ~= nil and not (finite(x.c) and x.c <= t + C.FUTURE) then x.c = nil end
       if x.cd ~= nil and not finite(x.cd) then x.cd = nil end
@@ -219,7 +220,22 @@ end
 
 -- one C of record x: on GUILD, or as a whisper to the friend `fname`; once = true: not booked against the throttle (the
 -- poster may be offline: his next message or hello must still bring the C)
+-- fixer E2: a record made on half a name (x.full = the player's full key) follows its bounty when that moved to the full
+-- key meanwhile (the poster's book learned the surname): the C names the key the poster's bounty lies on now
+local function retarget(x)
+  if type(x.full) ~= "string" or x.full == x.key then return end
+  local fc = fctx()
+  for pass = 1, 2 do
+    local tb = pass == 1 and B.gctx.bounty or (fc and fc.bounty)
+    if type(tb) == "table" then
+      local h, f = tb[x.key], tb[x.full]
+      if not (type(h) == "table" and h[x.owner]) and type(f) == "table" and f[x.owner] then x.key = x.full; return end
+    end
+  end
+end
+Claim.Retarget = retarget
 local function sendC(x, fname, once)
+  retarget(x)
   local text = P.EncodeClaim(x.key, x.char, x.t, x.owner, math.max(1, x.g))
   if not text then return false end
   local ok, why
@@ -326,9 +342,15 @@ end
 -- events), or an earlier kill of his (sent, open, paid) on the bounty as he knows it: its last change bt came before
 -- that kill. (Round 2: a waiting record no longer covers a bounty posted anew after it; the killer cannot tell that
 -- from a new amount, which then gives a second record: the poster holds both open, "paid" declines the other.)
-local function covered(list, key, owner, t, bt)
+-- fixer E2: alias = the other key of the same player (half name or full name, Bounty.HalfOf); a record on it covers a
+-- bounty that moved there since (its first posting b0 stayed, the move set a new time)
+local function covered(list, key, owner, t, bt, alias, b0)
   for i = 1, #list do
     local x = list[i]
+    if alias and x.key == alias and x.owner == owner then
+      if math.abs(x.t - t) < C.BAG_DEDUPE then return true end
+      if (OPEN[x.state] or x.state == "paid") and x.t >= (b0 or bt) - C.CLAIM_SKEW then return true end
+    end
     if x.key == key and x.owner == owner then
       if math.abs(x.t - t) < C.BAG_DEDUPE then return true end
       if (OPEN[x.state] or x.state == "paid") and x.t >= bt - C.CLAIM_SKEW then return true end
@@ -345,16 +367,23 @@ function Claim.OnKill(key, sure, t, mine)
   local fc = fctx()
   local gx = gb and gb[key]
   local fx = fc and fc.bounty and fc.bounty[key]
-  if type(gx) ~= "table" and type(fx) ~= "table" then return 0 end
+  -- fixer E2 (1.9.0): bounties of guild or friends on half his name (an entry by hand without surname) count too, by the
+  -- rule of the book for such entries (Bounty.HalfOf; nothing when the book knows another player of that first name).
+  -- The claim names the key its bounty lies on, so the poster's book finds it.
+  local half = ns.Bounty and ns.Bounty.HalfOf and ns.Bounty.HalfOf(key) or nil
+  local hgx = half and gb and gb[half]
+  local hfx = half and fc and fc.bounty and fc.bounty[half]
+  if type(gx) ~= "table" and type(fx) ~= "table" and type(hgx) ~= "table" and type(hfx) ~= "table" then return 0 end
   if not sure then Claim.Count("unsure"); return 0 end
   local list = earnedTable()
   if not list then return 0 end
   t = math.floor(t)
   local t0 = aliveFrom()
   local made, seen = {}, {}
-  for pass = 1, 2 do
-    local x
-    if pass == 1 then x = gx else x = fx end
+  local shown = nameOf(key)
+  for pass = 1, 4 do
+    local x, k = gx, key
+    if pass == 2 then x = fx elseif pass == 3 then x, k = hgx, half elseif pass == 4 then x, k = hfx, half end
     if type(x) == "table" then
       for c, r in pairs(x) do
         if not seen[c] and plainName(c) and c ~= mine and not Guild.IsOwnChar(c) and type(r) == "table"
@@ -362,11 +391,12 @@ function Claim.OnKill(key, sure, t, mine)
           seen[c] = true
           if r.t > t + C.CLAIM_SKEW then
             Claim.Count("early")
-          elseif covered(list, key, c, t, r.t) then
+          elseif covered(list, k, c, t, r.t, half and (k == key and half or key) or nil, finite(r.b) and r.b or nil) then
             Claim.Count("covered")
           else
-            local y = { key = key, name = nameOf(key), owner = c, char = mine, t = t, g = math.floor(r.g),
-              via = pass == 1 and "guild" or "friends", state = "sent", at = now() }
+            local y = { key = k, name = shown or nameOf(k), owner = c, char = mine, t = t, g = math.floor(r.g),
+              via = (pass == 1 or pass == 3) and "guild" or "friends", state = "sent", at = now(),
+              full = k ~= key and key or nil }
             table.insert(list, 1, y)
             made[#made + 1] = y
           end
