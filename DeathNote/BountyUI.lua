@@ -217,7 +217,8 @@ function BU.BindRow(r, item)
     k.SetRow(r, item.name, sub, mark, "normal", true)
   end
   if item.class then Look.ClassIcon(r.icon, item.class); r.icon:Show() else r.icon:Hide() end
-  r.coin:Show()
+  -- F3: in this tab every row has a bounty: the coin tells nothing here
+  r.coin:Hide()
   local selected = (item.buItem == "posted" and BU.sel == item.key) or (item.buItem == "cashed" and BU.csel == item.id)
   r.under:SetShown(selected)
   r.under:SetWidth(k.InkWidth(r.name))
@@ -368,7 +369,17 @@ local function SheetOf()
   S.who:SetJustifyH("LEFT")
   S.who:SetWordWrap(false)
   S.sum = Look.Text(S, "type", 46, Look.RED_INK)   -- the type font: the sum reads right in every script (not a 3 for з)
-  S.sum:SetPoint("TOPLEFT", S.who, "BOTTOMLEFT", 0, -8)
+  -- F3: last seen ("Last seen: 8 min ago · Stranglethorn Vale") under level and class
+  S.seen = Look.Text(S, "type", 11, Look.INK)
+  S.seen:SetTextColor(C(Look.INK, Look.TONE.sub))
+  S.seen:SetPoint("TOPLEFT", S.who, "BOTTOMLEFT", 0, -3)
+  S.seen:SetWidth(304)
+  S.seen:SetJustifyH("LEFT")
+  S.seen:SetWordWrap(false)
+  S.seenHit = CreateFrame("Frame", nil, S)
+  S.seenHit:SetAllPoints(S.seen)
+  Look.TipIfCut(S.seenHit, S.seen)
+  S.sum:SetPoint("TOPLEFT", S.seen, "BOTTOMLEFT", 0, -6)
   S.sum:SetWidth(304)
   S.sum:SetJustifyH("LEFT")
   S.sum:SetWordWrap(false)
@@ -386,16 +397,14 @@ local function SheetOf()
   end
   S.tiny = Look.Text(S, "type", 11, Look.INK)
   S.tiny:SetTextColor(C(Look.INK, Look.TONE.sub))
-  S.tiny:SetPoint("BOTTOMLEFT", 24, 76)
+  S.tiny:SetPoint("BOTTOMLEFT", 24, 106)
   S.tiny:SetWidth(304)
   S.tiny:SetJustifyH("LEFT")
   S.tiny:SetSpacing(2)
-  S.bA = k.InkButton(S, "", BU.BTN_W, 24, nil)
-  S.bB = k.InkButton(S, "", BU.BTN_W, 24, nil)
+  -- F3: the buttons are equally wide and stand in one column (laid out from the bottom in Page)
+  S.bA = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
+  S.bB = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
   S.bC = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
-  S.bA:SetPoint("BOTTOMLEFT", 20, 10)
-  S.bB:SetPoint("LEFT", S.bA, "RIGHT", 8, 0)
-  S.bC:SetPoint("BOTTOMLEFT", 20, 40)
   S:Hide()
   P.bounty = S
   return S, P
@@ -426,6 +435,7 @@ local function Page(o)
   Look.FitText(S.when, o.when or "", BU.FIT_WHEN)
   Look.FitText(S.name, o.name or "", BU.FIT_NAME)
   S.who:SetText(o.who or "")
+  Look.FitText(S.seen, o.seen or "", BU.FIT_WHEN)
   Look.FitText(S.sum, o.sum or "", o.sumFit or BU.FIT_SUM)
   for i, l in ipairs(S.lines) do
     local s = o.lines and o.lines[i]
@@ -437,6 +447,11 @@ local function Page(o)
   SetButton(S.bA, o.a and o.a[1], o.a and o.a[2])
   SetButton(S.bB, o.b and o.b[1], o.b and o.b[2])
   SetButton(S.bC, o.c and o.c[1], o.c and o.c[2])
+  local y = 10
+  for _, b in ipairs({ S.bB, S.bA, S.bC }) do
+    b:ClearAllPoints()
+    if b:IsShown() then b:SetPoint("BOTTOMLEFT", 20, y); y = y + 30 end
+  end
   P:Show()
   S:Show()
 end
@@ -462,7 +477,19 @@ function BU.PostedPage(item)
     lines[#lines + 1] = Fmt(L.BU_POSTER_LINE, { name = x.mine and L.BU_YOU or First(x.char), gold = Gold(x.g) })
   end
   local who = e and Look.Join(Num(e.level) and Fmt(L.POSTER_LEVEL, { level = e.level }) or nil,
-    e.class and k.ClassName(e) or nil) or ""
+    e.class and k.ClassName(e) or nil) or L.BU_NO_BOOK
+  if who == "" then who = nil end
+  -- F3: last seen: the reader of package 2 (ns.Seen.Last) when there is one, else the book's own "last seen"
+  local st, sz
+  local Sn = ns.Seen
+  if Sn and Sn.Last then
+    local ok, r = pcall(Sn.Last, item.key)
+    if ok and type(r) == "table" then st, sz = Num(r.t), Str(r.zone) end
+  end
+  if not st and e and type(e.lastSeen) == "table" then st, sz = Num(e.lastSeen.t), Str(e.lastSeen.zone) end
+  if not st then st = item.seen end
+  local seen = st and (sz and Fmt(L.BU_SEEN_LINE, { time = Look.Ago(st), zone = sz })
+    or Fmt(L.BU_SEEN_LINE_NOZONE, { time = Look.Ago(st) })) or nil
   local own = ns.Bounty and ns.Bounty.Own and ns.Bounty.Own(item.key)
   local a, b, c
   -- fix jk07: never on a pardoned one (the sheet would refuse any amount); "Take yours back" stays
@@ -482,8 +509,8 @@ function BU.PostedPage(item)
   elseif not Ours(item.key) then
     c = { L.ACT_TO_OWN_BOOK, function() BU.ToOwnBook(item.key) end }
   end
-  Page({ head = L.POSTER_BOUNTY, when = item.seen and Fmt(L.ROW_SEEN, { time = Look.Ago(item.seen) }) or "",
-    name = item.name, who = who, sum = Gold(item.sum), lines = lines,
+  Page({ head = L.POSTER_BOUNTY, when = "",
+    name = item.name, who = who, seen = seen, sum = Gold(item.sum), lines = lines,
     tiny = L.BU_NOTE_PAYS .. ((src == "own") and "" or ("\n" .. L.BU_NOTE_ALARM)), a = a, b = b, c = c })
 end
 

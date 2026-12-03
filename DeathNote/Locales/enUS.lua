@@ -1455,7 +1455,7 @@ L.BU_WITH = "With {names}"  -- line on the notice and on sheets: who of the grou
 L.BU_CASHED_BY = "{name} cashed it"  -- big line of the sheet of a cashed bounty; {name} = first name or BU_YOU
 L.BU_POINTS = "Rap sheet: {points}"  -- line on the notice "Bounty cashed": the points of the kill (rap sheet on)
 L.BU_NOTE_PAYS = "The book pays nothing and checks no gold: you settle it among yourselves."  -- small print on a sheet and on "Post a bounty"
-L.BU_NOTE_ALARM = "Into your book, and the alarm knows him."  -- small print on the sheet of a target not in your own book
+L.BU_NOTE_ALARM = "Take him into your own book, and the alarm warns you of him."  -- small print on the sheet of a target not in your own book
 L.BU_NOTE_EARNED = "Your killing blow. The poster decides under Claims; the gold comes by trade or mail."  -- small print, cashed sheet
 L.BU_NOTE_OWED = "Your bounty. Under Claims you mark it paid or decline it."  -- small print, cashed sheet
 L.BU_NOTE_WITH = "You took part. The claim stays with the killing blow; the poster sees who was there."  -- small print, cashed sheet
@@ -1466,9 +1466,9 @@ L.BU_POST_UNIT = "gold, 1 to 99999"  -- next to the gold field
 L.BU_POST_GO = "Post"  -- [max 14] button of the sheet "Post a bounty"
 L.BU_POST_NEW = "{name} is in no book yet: he goes into yours, by hand."  -- hint on "Post a bounty" for a name in no book
 L.BU_SEES_NONE = "Nobody will see it: no guildmate and no friend with Revenge Book heard yet."  -- who sees a bounty
-L.BU_SEES_GUILD = "Seen by {guild} {guild|guildmate|guildmates} with Revenge Book."  -- who sees a bounty
-L.BU_SEES_FRIENDS = "Seen by {friends} {friends|friend|friends} with Revenge Book."  -- who sees a bounty
-L.BU_SEES_BOTH = "Seen by {guild} in the guild and {friends} friends with Revenge Book."  -- who sees a bounty
+L.BU_SEES_GUILD = "{guild} {guild|guildmate|guildmates} with Revenge Book will see it."  -- who sees a bounty
+L.BU_SEES_FRIENDS = "{friends} {friends|friend|friends} with Revenge Book will see it."  -- who sees a bounty
+L.BU_SEES_BOTH = "{guild} {guild|guildmate|guildmates} and {friends} {friends|friend|friends} with Revenge Book will see it."  -- who sees a bounty
 L.BU_ERR_NAME = "Type a name (no digits)."  -- red line on "Post a bounty"
 L.BU_ERR_GOLD = "Whole gold from 1 to 99999."  -- red line on "Post a bounty"
 L.BU_ERR_SELF = "Not on your own characters."  -- red line on "Post a bounty"
@@ -1478,7 +1478,7 @@ L.BU_ERR_CAP = "At most {count} bounties per character. Take one back first."  -
 L.STAMP_PAYDAY = "BOUNTY\nCASHED"  -- [max 20] stamp on the notice "Bounty cashed"
 L.BANNER_PAYDAY_KICKER = "Payday"  -- [max 24] kicker of the notice "Bounty cashed" (letter-spaced)
 L.ACT_PAYDAY_SAY = "Announce in guild chat"  -- [max 26] button on the notice "Bounty cashed": one line into the guild chat
-L.BANNER_WITH = "Bounty shared"  -- [max 24] kicker of the slip for whoever took part in a cashed bounty (letter-spaced)
+L.BANNER_WITH = "Bounty assist"  -- [max 24] kicker of the slip for whoever took part in a cashed bounty (letter-spaced)
 L.BU_WITH_LINE = "Killing blow {name}, {gold} from {owner}"  -- line of that slip
 L.CHAT_BU_WITH = "Bounty taken down with your group: {target}. {line}."  -- chat line for whoever took part
 L.CHAT_BU_HEARD = "{name} cashed the bounty on {target}: {gold} from {owner}."  -- quiet chat line for guild and friends (switch of the news)
@@ -1497,8 +1497,11 @@ L.OPT_BOUNTY_CHAT_TIP = "Your book writes one line into the guild chat after you
 L.EMPTY_BUPOSTED_HEAD = "No bounty stands."  -- right page, Bounties > Posted without any bounty
 L.EMPTY_BUPOSTED_SUB = "Bounties of yours, your guild and friends stand here. Post one with the button at the top left."  -- under it
 L.EMPTY_BUCASHED_HEAD = "Nothing cashed yet."  -- right page, Bounties > Cashed without any entry
-L.EMPTY_BUCASHED_SUB = "When somebody takes down a target of a bounty, it stands here with who was there."  -- under it
+L.EMPTY_BUCASHED_SUB = "When somebody takes down a target of a bounty, it stands here, with the helpers who have the book."  -- under it
 L.CHAT_NEWS_190 = "New in 1.9.0: the tab {tab}. Post bounties there and see who cashed them."  -- chat, once per account after the update to 1.9.0; {tab} = TAB_BOUNTY
 L.BU_POST_HALF = "No surname: the book adds it at the next sighting, the bounty follows."  -- hint on "Post a bounty" for a name without a surname
 L.BU_ERR_ZERO = "0 only takes back a bounty of yours; there is none of yours on him."  -- red line on "Post a bounty"
+L.BU_NO_BOOK = "In no book: class and level unknown."  -- line under the name on a target's sheet when no book knows him
+L.BU_SEEN_LINE = "Last seen: {time} · {zone}"  -- line on a target's sheet; {time} = "8 min ago"
+L.BU_SEEN_LINE_NOZONE = "Last seen: {time}"  -- the same without a place
 end)
