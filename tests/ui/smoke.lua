@@ -629,7 +629,8 @@ step("Rechtsklick in der Gilde", function()
   r._scripts.OnClick(r, "RightButton")
 end)
 -- 1.4.0 overview: take over this one, or all shown
-check("Gilden-Menue: ins eigene Buch und alle (1.9.0)", anyText(menu, "Ins eigene Buch") ~= nil and anyText(menu, "Alle ins eigene Buch …") ~= nil
+-- 1.9.0 (U11): ACT_TO_OWN_BOOK_ALL is short ("Alle ins Buch …") so every poster's buttons keep one width
+check("Gilden-Menue: ins eigene Buch und alle (1.9.0)", anyText(menu, "Ins eigene Buch") ~= nil and anyText(menu, "Alle ins Buch …") ~= nil
   and menu.items[3]:IsShown() == false)
 step("Menue schliessen", function() menu.blocker._scripts.OnClick(menu.blocker) end)
 check("Menue zu", not menu:IsShown())

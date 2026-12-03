@@ -4528,6 +4528,9 @@ GF.RECORD_OPTIONS = {
   { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
   { "alert.victims",  "OPT_VICTIMS", false },
 }
+-- 1.9.0 overview (U16): sheet 4 holds one row more (Share my rank) and still does not scroll: its switches stand 22 apart
+-- (elsewhere OPT_H 24) and its sections 9 below the button before them (elsewhere 14)
+GF.RECORD_STEP, GF.RECORD_GAP = 22, 9
 GF.SETTLED = { { "always", "SET_SETTLED_ALWAYS" }, { "quiet", "SET_SETTLED_QUIET" }, { "off", "SET_SETTLED_OFF" } }
 -- 1.4.0 grudge: the section GRUDGE at the end of sheet 4 (the notice after an attack, Grudge.lua)
 GF.GRUDGE_OPTIONS = {
@@ -5047,7 +5050,8 @@ BuildSettings = function()
   RR:Hide()
   S.pageR = RR
   if GF.SheetOn(4) then
-    y = checks(RR, GF.RECORD_OPTIONS)
+    -- 1.9.0 overview (U16): the row "Share my rank" came in; rows of 22 and gaps of 9 keep the sheet from scrolling
+    y = checks(RR, GF.RECORD_OPTIONS, nil, nil, GF.RECORD_STEP)
     S.settled = Stepper(RR, y, L.SET_SETTLED, function(d)
       local cur, idx = Look.Setting("alert.settled", "always"), 1
       for i, x in ipairs(GF.SETTLED) do if x[1] == cur then idx = i end end
@@ -5062,9 +5066,9 @@ BuildSettings = function()
     -- 1.4.0 grudge: the section GRUDGE (sheets Book and Alarm are full, a row more would make them scroll; revenge
     -- lives here): on/off, battlegrounds and arenas, how long the notice stays, a test notice, its place back
     if ns.Grudge then
-      y = y - 22 - 14
+      y = y - 22 - GF.RECORD_GAP
       y = section(RR, y, L.SET_SEC_GRUDGE)
-      y = checks(RR, GF.GRUDGE_OPTIONS, nil, y)
+      y = checks(RR, GF.GRUDGE_OPTIONS, nil, y, GF.RECORD_STEP)
       S.gsec = Stepper(RR, y, L.SET_GRUDGE_SECONDS, function(d)
         Set("grudge.seconds", Step(GF.GRUDGE_SECONDS, tonumber(Look.Setting("grudge.seconds", 20)) or 20, d))
       end)
@@ -5080,7 +5084,7 @@ BuildSettings = function()
       S.grudgeButtons = { gtest, greset }
       RR.bottom = -(y - 4) + 22
       -- 1.5.0 grip: the section NAMEPLATE (the mark on the plates of the book's enemies: off, small, medium, large)
-      if ns.GripUI then RR.bottom = ns.GripUI.Plate(S, RR, y - 22 - 14, section, Stepper) or RR.bottom end
+      if ns.GripUI then RR.bottom = ns.GripUI.Plate(S, RR, y - 22 - GF.RECORD_GAP, section, Stepper) or RR.bottom end
     end
 
   end

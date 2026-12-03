@@ -82,7 +82,10 @@ K.info(("(1) %d Elemente vermessen, %d gekuerzte Standzeilen (Absicht)"):format(
 
 ------------------------------------------------------------------------ (2)
 do
-  local function st(S) return (S.pageB1:IsVisible() and "1" or "") .. (S.pageB2:IsVisible() and "2" or "") .. (S.gmore.mark:IsShown() and "*" or "") end
+  -- 1.9.0 overview (U10): page 2 is no longer marked by an underline under "More"; the word itself says it: SET_PAGE1
+  -- ("« Page 1") begins with "«" in all 21 languages, SET_MORE ("Page 2 »") never does
+  local function st(S) return (S.pageB1:IsVisible() and "1" or "") .. (S.pageB2:IsVisible() and "2" or "")
+    .. ((S.gmore.text:GetText() or ""):find("^«") and "*" or "") end
   local function copy(t) if type(t) ~= "table" then return t end local o = {} for k, v in pairs(t) do o[k] = copy(v) end return o end
   local W = K.world("deDE"); local S = openSheet(W)
   K.check("2 Standard: Seite 1", st(S) == "1", st(S))
