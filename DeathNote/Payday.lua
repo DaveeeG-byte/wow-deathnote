@@ -51,7 +51,8 @@ Pd.SAME = 120                 -- one kill seen on two clocks (Sync's BAG_DEDUPE)
 Pd.SAY_DELAY = 4              -- seconds the guild chat line waits after the kill (the helpers' W are in by then)
 Pd.WITH_PER_SENDER = 3        -- W taken per sender in BAG_WINDOW (like V)
 Pd.NAME_MAX = 64
-Pd.ECHO_WAIT = 15             -- seconds the own line may take to come back on CHAT_MSG_GUILD
+Pd.ECHO_WAIT = 15
+Pd.HEARD_WAIT = 4             -- fix jk20: seconds a heard payday waits for the own proof of the same group kill             -- seconds the own line may take to come back on CHAT_MSG_GUILD
 
 local EMPTY = {}
 local function now() return time() end
@@ -143,6 +144,7 @@ function Pd.Sanitize(d, t)
       if e.via ~= "guild" and e.via ~= "friends" then e.via = nil end
       if e.at ~= nil and not finite(e.at) then e.at = nil end
       if e.with ~= nil and e.with ~= true then e.with = nil end
+      if e.bt ~= nil and not finite(e.bt) then e.bt = nil end
       return true
     end, Pd.HEARD_MAX, t)
   end
@@ -177,6 +179,7 @@ end
 ---------------------------------------------------------------------------
 -- the bounties of others in one bounty table on key that stood at the kill t: never an own char's, never the
 -- shooter's or the helper's (skip). Returns the sum and rows { char, g } (biggest first) or 0, EMPTY.
+-- fix 1.9.0 (jk22): rows carry the time of their bounty (bt): the identity of a bounty as this book knows it
 local function rowsOf(tb, key, t, skip, out, seen)
   local x = type(tb) == "table" and tb[key]
   if type(x) ~= "table" then return end
@@ -186,7 +189,7 @@ local function rowsOf(tb, key, t, skip, out, seen)
       and type(r) == "table" and finite(r.g) and r.g >= 1 and finite(r.t) and r.t <= t + C.CLAIM_SKEW
       and not (age and r.t < t - age) and not seen[c] then
       seen[c] = true
-      out[#out + 1] = { char = c, g = math.floor(r.g) }
+      out[#out + 1] = { char = c, g = math.floor(r.g), bt = math.floor(r.t) }
     end
   end
 end
@@ -297,7 +300,12 @@ function Pd.OnGroupKill(info, guid, unit, t)
   local x = pdb()
   local e = { key = key, name = nameOf(key), by = shooter, t = t, g = sum, owner = rows[1].char, n = #rows,
     at = now(), with = true }
-  if x then push(x.heard, e, Pd.HEARD_MAX) end
+  -- fix 1.9.0 (jk20): the shooter's V came first: that entry is this kill, marked as mine (one entry, not two)
+  local had
+  for _, h in ipairs(x and x.heard or EMPTY) do
+    if h.key == key and same(h.by, shooter) and math.abs(h.t - t) < Pd.SAME then had = h; break end
+  end
+  if had then had.with = true; e = had elseif x then push(x.heard, e, Pd.HEARD_MAX) end
   Pd.Count("with.made")
   -- W out once: the guild (a guild bounty on him, or the shooter is a guildmate), friends by whisper
   local text = P.EncodeWith(key, me, t, shooter)
@@ -388,25 +396,36 @@ function Pd.OnHeard(ctx, m, name)
   local x = pdb()
   if not x then return nil end
   local via = ctx == B.gctx and "guild" or "friends"
-  -- the same kill heard twice (guild and friends) or already known as one I took part in: one entry
+  local bt = 0
+  for i = 1, #out do if out[i].bt > bt then bt = out[i].bt end end
+  -- the same kill heard twice (guild and friends) or already known as one I took part in: one entry. fix 1.9.0 (jk22):
+  -- a later kill of the same shooter on the same bounty (not changed since) is no second cashing either
   for _, e in ipairs(x.heard) do
-    if e.key == m.key and same(e.by, m.by) and math.abs(e.t - m.t) < Pd.SAME then
+    if e.key == m.key and same(e.by, m.by) and (math.abs(e.t - m.t) < Pd.SAME or (finite(e.bt) and e.bt == bt)) then
       if sum > (e.g or 0) then e.g, e.owner, e.n = sum, out[1].char, #out end
       Pd.Count("heard.same")
       return nil
     end
   end
   local e = { key = m.key, name = (plainName(name) and name) or nameOf(m.key), by = m.by, t = math.floor(m.t), g = sum,
-    owner = out[1].char, n = #out, via = via, at = now() }
+    owner = out[1].char, n = #out, via = via, at = now(), bt = bt }
   push(x.heard, e, Pd.HEARD_MAX)
   Pd.Count("heard")
-  local GL = ns.GuildLog
-  if GL and GL.Add then
-    local ok, err = pcall(GL.Add, "cashed", { key = e.key, name = e.name, by = e.by, owner = e.owner, g = e.g, t = e.t,
-      src = via })
-    if not ok and ns.ReportError then ns.ReportError(err) end
+  -- fix 1.9.0 (jk20): the line, the chronicle and the event wait HEARD_WAIT seconds: the own proof of a group kill comes
+  -- 0.4 to 1 s after it (Ledger.lua) and marks the entry as one I took part in; then it is no "heard" payday
+  local function tell()
+    if e.with then return end
+    local GL = ns.GuildLog
+    if GL and GL.Add then
+      local ok, err = pcall(GL.Add, "cashed", { key = e.key, name = e.name, by = e.by, owner = e.owner, g = e.g, t = e.t,
+        src = via })
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end
+    ns:Fire("PAYDAY_HEARD", e, out)
   end
-  ns:Fire("PAYDAY_HEARD", e, out)
+  local A = _G.C_Timer and _G.C_Timer.After
+  if A then A(Pd.HEARD_WAIT, function() local ok, err = pcall(tell); if not ok and ns.ReportError then ns.ReportError(err) end end)
+  else tell() end
   return e
 end
 
