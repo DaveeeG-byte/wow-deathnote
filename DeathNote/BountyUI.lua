@@ -326,7 +326,8 @@ BU.FIT_HEAD = { sizes = { 26, 22, 19, 16 } }
 BU.FIT_NAME = { sizes = { 22, 19, 16 } }
 BU.FIT_SUM = { sizes = { 46, 26, 22 }, kind = "type" }
 BU.FIT_LINE = { sizes = { 13, 11 } }
-BU.FIT_TINY = { sizes = { 11, 10 }, lines = 3, wrapFirst = true }
+-- fix 1.9.0 (F3 follow-up): four lines, the small print of a target in no own book is two sentences in one paragraph
+BU.FIT_TINY = { sizes = { 11, 10 }, lines = 4, wrapFirst = true }
 BU.FIT_BIG = { sizes = { 19, 16, 13 }, lines = 2, wrapFirst = true }
 BU.FIT_WHEN = { sizes = { 11, 10, 9 } }
 BU.LINES = 6
@@ -522,7 +523,7 @@ function BU.PostedPage(item)
   end
   Page({ head = L.POSTER_BOUNTY, when = "",
     name = item.name, who = who, seen = seen, sum = Gold(item.sum), lines = lines,
-    tiny = L.BU_NOTE_PAYS .. ((src == "own") and "" or ("\n" .. L.BU_NOTE_ALARM)), a = a, b = b, c = c })
+    tiny = L.BU_NOTE_PAYS .. ((src == "own") and "" or (" " .. L.BU_NOTE_ALARM)), a = a, b = b, c = c })
 end
 
 local SIDE_WORD = { earned = "BU_SIDE_EARNED", owed = "BU_SIDE_OWED" }
