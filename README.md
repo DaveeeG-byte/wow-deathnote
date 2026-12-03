@@ -907,7 +907,8 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     else of the rap sheet: no kills, victims, single accounts or awards. Taken only with the sender's own name, the
     tier and notches the sum gives, one per sender a minute; `DeathNoteDB.ranking.rows` (200, 30 days, repaired at
     login, never passed on, never in "Back up book"). Tier 0 takes the sender's row back (switch "Share my rank" off,
-    or the rap sheet off). 1.8.0 drops `G` as an unknown kind (`tests/test_ue190_rangliste.lua` with the real code of
+    or the rap sheet off; never held back by the throttle; a standing sent in an earlier session is taken back after the
+    next login, once, `DeathNoteDB.ranking.out`). 1.8.0 drops `G` as an unknown kind (`tests/test_ue190_rangliste.lua` with the real code of
     `v1.8.0`). The ring "Seen" (`DeathNoteDB.seen`) and `ledger.notch` are never sent.
 
 ## Client limits
