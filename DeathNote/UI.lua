@@ -5727,7 +5727,7 @@ function UX.UpdateTabs()
       GF.BandLine(t.text, "tab")
     elseif shown >= 5 then
       -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip
-      Look.FitText(t.text, text, shown >= 6 and GF.FIT_TAB6 or GF.FIT_TAB)
+      Look.FitText(t.text, text, GF.Six() and GF.FIT_TAB6 or GF.FIT_TAB)
     else
       t.text.fitText = nil      -- written plainly as in 1.2.2 (four tabs always fit)
       t.text:SetText(text)
@@ -7130,7 +7130,7 @@ function GF.Row()
 end
 -- 1.5.0 name: the book title left of the tabs (Skurri 26, 22, 19 of Look.SIZE), from x 22 to 8 before the first tab
 -- 1.8.0 band: the font role "band" (the theme's own font where it has one, Theme.FACES)
-UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19, 16 }, kind = "band" }   -- 1.9.0: and 16
+UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19, 16, 13 }, kind = "band" }   -- 1.9.0: 16, 13 (jk42)
 GF.TAB_PAD = 10          -- the least room around a tab text: 4 px of the text field, 1.5 of the fit margin, air
 GF.FIT_PH = { sizes = { 16, 13, 11 } }
 -- withCount (1.2.2): kept for the callers; the width always comes from the shown text with its number now
@@ -7144,9 +7144,7 @@ GF.tabList = {}
 -- 1.8.0 band: on the active tab the red number takes tabOnAccent (the tab can be a light picture of its own)
 -- 1.9.0 bounty: with six tabs one blank between word and number (GF.TabSep), with fewer two as before
 function GF.TabSep()
-  local n = 0
-  for _, t in ipairs(F and F.tabs or {}) do if t:IsShown() then n = n + 1 end end
-  return n >= 6 and " " or "  "
+  return GF.Six() and " " or "  "
 end
 function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
@@ -7236,9 +7234,10 @@ function GF.LayoutTabs(withCount)
   -- 1.9.0 bounty: the order of the band (pos), the tab Bounties fourth
   table.sort(list, function(a, b) return (a.pos or 0) < (b.pos or 0) end)
   local five = #list >= 5
-  local fit = #list >= 6 and GF.FIT_TAB6 or GF.FIT_TAB
-  local x0, gap, tmax = GF.TAB_X0, GF.TAB_GAP, GF.TAB_MAX
-  if #list >= 6 then x0, gap, tmax = GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 end
+  -- fix jk41: one rule with GF.BandSize and the title: the book with the tab Bounties lays out as a row of six, also
+  -- while only five show (the rap sheet off)
+  local fit = GF.Six() and GF.FIT_TAB6 or GF.FIT_TAB
+  local x0, gap, tmax = GF.Row()
   local small = fit.sizes[#fit.sizes]
   for i, t in ipairs(list) do
     local cur = t.text:GetText()
