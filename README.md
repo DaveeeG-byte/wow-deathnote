@@ -936,7 +936,10 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     Each book sends at most one standing per 30 s (a withdrawal never waits); what comes in between waits for the end
     of the window and goes out once with the newest standing. A question is answered once, 2 to 8 s later (one answer
     serves every newcomer of the window), not when an own `G` went out while the asker was online already; a reply
-    never asks, so replies make no replies; friends get their answer by whisper once a session. Measured with 40 books
+    never asks, so replies make no replies; friends get their answer by whisper once a session. One answer per asker in
+    10 minutes, however often he asks. A friend who answers the hello only after the login's `G` (the hello to friends
+    goes 22 to 40 s after the login) gets that `G` once, with the question, when he becomes live; a whispered answer
+    counts for the 30 s like any standing. Measured with 40 books
     on the test clock (all at once, 20 s apart, 15 minutes apart): 40, 519 and 820 `G` (before: 40, 88 and 820, but
     then 20 s apart the last one knew 2 of 39); everyone knows everyone about a minute after his login. Nothing
     else of the rap sheet: no kills, victims, single accounts or awards. Taken only with the sender's own name, the
