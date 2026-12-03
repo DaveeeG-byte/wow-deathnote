@@ -560,7 +560,7 @@ end
 -- given as { full, short } falls back to the short one (zone left out) before it would be cut;
 -- the stamp text steps 11, 10, 9 pt on up to two lines, then three lines at 9 pt (no tooltip on the stamp:
 -- the notice may come in combat, mouse off; "JAVNI / NEPRIJATELJ / BR. 1" in hrHR)
-Extras.FIT_NAME, Extras.FIT_LINE = { sizes = { 19, 16, 13 } }, { sizes = { 10, 9 } }
+Extras.FIT_NAME, Extras.FIT_LINE = { sizes = { 19, 16, 13 }, kind = "head" }, { sizes = { 10, 9 } }   -- fix jk45: the name's own font, also after the sum of "Bounty cashed"
 Extras.FIT_KICKER = { sizes = { 10, 9 } }
 Extras.FIT_STAMP = { sizes = { 11, 10, 9 }, lines = 2, wrapFirst = true }
 Extras.FIT_STAMP_LAST = { sizes = { 9 }, lines = 3 }
