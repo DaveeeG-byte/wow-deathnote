@@ -306,7 +306,7 @@ L.PROBE_SAVED = "Tallennettu: DeathNoteDB.probe (tiedostossa /reload-komennon j�
 L.SORT_RANK = "Sija"  -- [max 14]
 L.SORT_RECENT = "Uusimmat"  -- [max 14]
 L.SORT_NAME = "Nimi"  -- [max 14]
-L.SORT_SEEN = "Nähty"  -- [max 14]
+L.SORT_SEEN = "Havainto"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Jokainen, joka tappaa sinut avoimessa maailmassa, päätyy tänne. Ihan itsestään."
 L.EMPTY_OPEN_HEAD = "Ei mitään selvitettävää."

@@ -313,7 +313,7 @@ L.PROBE_SAVED = "已保存到DeathNoteDB.probe（/reload后写入文件）。"
 L.SORT_RANK = "排名"  -- [max 14]
 L.SORT_RECENT = "最新"  -- [max 14]
 L.SORT_NAME = "名字"  -- [max 14]
-L.SORT_SEEN = "目击"  -- [max 14]
+L.SORT_SEEN = "最近目击"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "在野外杀死你的人会出现在这里。自动记下，不用你动手。"
 L.EMPTY_OPEN_HEAD = "没有待查的案子。"

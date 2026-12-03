@@ -261,6 +261,30 @@ test("Alle Sprachen: [max N] im Kommentar stimmt mit _limits", function()
   ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
 end)
 
+-- 1.9.0 fixer (D3): the sort word "by last sighting" is not the word of the view "Seen" in the same page of Wanted
+-- (deDE had "Gesehen" for both): the two differ and do not share a stem (the first three letters)
+test("Alle Sprachen: Sortierwort SORT_SEEN ist nicht das Wort der Ansicht VIEW_SEEN", function()
+  local bad = {}
+  local function chars(s)
+    local t = {}
+    for c in s:lower():gmatch("[%z\1-\127\194-\244][\128-\191]*") do t[#t + 1] = c end
+    return t
+  end
+  for _, code in ipairs(CODES) do
+    local src = readFile(DIR .. "Locales/" .. code .. ".lua")
+    local sort = src:match('\nL%.SORT_SEEN = "([^"]*)"')
+    local view = src:match('\nL%.VIEW_SEEN = "([^"]*)"')
+    if not sort or not view then
+      bad[#bad + 1] = code .. ": SORT_SEEN oder VIEW_SEEN fehlt"
+    else
+      local a, b, same = chars(sort), chars(view), 0
+      while same < #a and same < #b and a[same + 1] == b[same + 1] do same = same + 1 end
+      if sort == view or same >= 3 then bad[#bad + 1] = ("%s: %q / %q"):format(code, sort, view) end
+    end
+  end
+  ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
+end)
+
 local fallbackOf = {}
 for _, code in ipairs(CODES) do
   if code ~= "enUS" then

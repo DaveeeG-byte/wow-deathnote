@@ -312,7 +312,7 @@ L.PROBE_SAVED = "Spremljeno u DeathNoteDB.probe (u datoteci nakon /reload)."
 L.SORT_RANK = "Poredak"  -- [max 14]
 L.SORT_RECENT = "Najnovije"  -- [max 14]
 L.SORT_NAME = "Ime"  -- [max 14]
-L.SORT_SEEN = "Viđenja"  -- [max 14]
+L.SORT_SEEN = "Opažanje"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Tko te ubije u otvorenom svijetu, završava ovdje. Samo od sebe."
 L.EMPTY_OPEN_HEAD = "Ništa za razjasniti."

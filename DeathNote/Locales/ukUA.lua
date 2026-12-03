@@ -312,7 +312,7 @@ L.PROBE_SAVED = "Збережено в DeathNoteDB.probe (у файлі післ
 L.SORT_RANK = "Головні вороги"  -- [max 14]
 L.SORT_RECENT = "Нові"  -- [max 14]
 L.SORT_NAME = "Ім'я"  -- [max 14]
-L.SORT_SEEN = "Помічено"  -- [max 14]
+L.SORT_SEEN = "Зустрічі"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Хто вб'є тебе у відкритому світі, опиниться тут. Книга запише сама."
 L.EMPTY_OPEN_HEAD = "Нерозкритих справ немає."

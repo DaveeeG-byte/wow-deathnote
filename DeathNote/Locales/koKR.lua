@@ -313,7 +313,7 @@ L.PROBE_SAVED = "DeathNoteDB.probe에 저장됨 (/reload 후 파일에 기록)."
 L.SORT_RANK = "순위"  -- [max 14]
 L.SORT_RECENT = "최신"  -- [max 14]
 L.SORT_NAME = "이름"  -- [max 14]
-L.SORT_SEEN = "목격"  -- [max 14]
+L.SORT_SEEN = "최근 목격"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "필드에서 너를 죽인 자는 여기에 적힌다. 저절로."
 L.EMPTY_OPEN_HEAD = "미해결 사건 없음."

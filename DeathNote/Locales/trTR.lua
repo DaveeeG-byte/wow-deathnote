@@ -315,7 +315,7 @@ L.PROBE_SAVED = "DeathNoteDB.probe içine kaydedildi (/reload sonrası dosyada).
 L.SORT_RANK = "Sıra"  -- [max 14]
 L.SORT_RECENT = "En yeni"  -- [max 14]
 L.SORT_NAME = "İsim"  -- [max 14]
-L.SORT_SEEN = "Görülme"  -- [max 14]
+L.SORT_SEEN = "Son görülme"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Açık dünyada seni öldüren buraya yazılır. Kendiliğinden."
 L.EMPTY_OPEN_HEAD = "Çözülmemiş bir şey yok."

@@ -305,7 +305,7 @@ L.PROBE_SAVED = "Sparat i DeathNoteDB.probe (i filen efter /reload)."
 L.SORT_RANK = "Mest efterlyst"  -- [max 14]
 L.SORT_RECENT = "Senaste"  -- [max 14]
 L.SORT_NAME = "Namn"  -- [max 14]
-L.SORT_SEEN = "Sedd"  -- [max 14]
+L.SORT_SEEN = "Iakttagelse"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Den som dödar dig i öppna världen hamnar här. Helt av sig själv."
 L.EMPTY_OPEN_HEAD = "Inget olöst."

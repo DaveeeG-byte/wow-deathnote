@@ -320,7 +320,7 @@ L.PROBE_SAVED = "Saved in DeathNoteDB.probe (in the file after /reload)."
 L.SORT_RANK = "Most wanted"  -- [max 14] sort by rank (worst first)
 L.SORT_RECENT = "Newest"  -- [max 14] sort by the newest deed
 L.SORT_NAME = "Name"  -- [max 14] sort by name
-L.SORT_SEEN = "Seen"  -- [max 14] sort by last sighting
+L.SORT_SEEN = "Last seen"  -- [max 14] sort by last sighting; not the word of the view VIEW_SEEN on the same page (1.9.0)
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Whoever kills you in the open world ends up here. All by itself."  -- tab Wanted, empty: third line explains what the book does
 L.EMPTY_OPEN_HEAD = "Nothing unsolved."  -- tab Unsolved, empty

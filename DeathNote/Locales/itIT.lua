@@ -299,7 +299,7 @@ L.PROBE_SAVED = "Salvato in DeathNoteDB.probe (nel file dopo /reload)."
 L.SORT_RANK = "Posizione"  -- [max 14]
 L.SORT_RECENT = "Recenti"  -- [max 14]
 L.SORT_NAME = "Nome"  -- [max 14]
-L.SORT_SEEN = "Avvistati"  -- [max 14]
+L.SORT_SEEN = "Avvistamento"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Chi ti uccide nel mondo aperto finisce qui. Da solo."
 L.EMPTY_OPEN_HEAD = "Niente di irrisolto."

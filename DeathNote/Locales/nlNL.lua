@@ -305,7 +305,7 @@ L.PROBE_SAVED = "Opgeslagen in DeathNoteDB.probe (na /reload in het bestand)."
 L.SORT_RANK = "Meest gezocht"  -- [max 14]
 L.SORT_RECENT = "Nieuwste"  -- [max 14]
 L.SORT_NAME = "Naam"  -- [max 14]
-L.SORT_SEEN = "Gezien"  -- [max 14]
+L.SORT_SEEN = "Waarneming"  -- [max 14]
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Wie jou in de open wereld doodt, komt hier terecht. Helemaal vanzelf."
 L.EMPTY_OPEN_HEAD = "Niets onopgelost."
