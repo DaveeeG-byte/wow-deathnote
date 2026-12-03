@@ -30,7 +30,7 @@ local STAMPS = {
   rache = { img = "rache", key = "STAMP_REVENGE", ang = 9,   rgb = Look.STAMP_INK[1] },
   hunt  = { img = "hunt",  key = "STAMP_HUNT",    ang = 8,   rgb = Look.STAMP_INK[1] },
   -- 1.9.0 bounty: "BOUNTY CASHED" on the empty frame in every language (no picture with burnt-in text)
-  payday = { img = "hunt", key = "STAMP_PAYDAY", ang = -8, rgb = Look.STAMP_INK[1], text = true },
+  payday = { img = "hunt", key = "STAMP_PAYDAY", ang = 8, rgb = Look.STAMP_INK[1], text = true },   -- fix jk40: the angle of its frame
   -- 1.9.0 overview: a new rank and a new notch; the frame of another stamp with the words of the language table in
   -- every language and cover (no picture with burnt-in text exists for them)
   promoted = { img = "nr1",  key = "STAMP_PROMOTED", ang = -9, rgb = Look.STAMP_INK[1], blank = true },
@@ -564,7 +564,7 @@ end
 -- given as { full, short } falls back to the short one (zone left out) before it would be cut;
 -- the stamp text steps 11, 10, 9 pt on up to two lines, then three lines at 9 pt (no tooltip on the stamp:
 -- the notice may come in combat, mouse off; "JAVNI / NEPRIJATELJ / BR. 1" in hrHR)
-Extras.FIT_NAME, Extras.FIT_LINE = { sizes = { 19, 16, 13 } }, { sizes = { 10, 9 } }
+Extras.FIT_NAME, Extras.FIT_LINE = { sizes = { 19, 16, 13 }, kind = "head" }, { sizes = { 10, 9 } }   -- fix jk45: the name's own font, also after the sum of "Bounty cashed"
 Extras.FIT_KICKER = { sizes = { 10, 9 } }
 Extras.FIT_STAMP = { sizes = { 11, 10, 9 }, lines = 2, wrapFirst = true }
 Extras.FIT_STAMP_LAST = { sizes = { 9 }, lines = 3 }
@@ -702,7 +702,10 @@ local function ShowPayday(spec)
   Look.FitText(p, spec.points or "", Extras.FIT_PAY_LINE)
   p:SetShown(spec.points ~= nil and spec.points ~= "")
   local b = banner.dnSay
-  if spec.say and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
+  -- fix jk46: asked again when it shows (the line may have gone out while the notice waited in the queue)
+  local done = false
+  if spec.said then local ok, r = pcall(spec.said); done = ok and r == true end
+  if spec.say and not done and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
     if not b then
       b = ns.UI.Kit.InkButton(banner, "", Extras.SAY_W, Extras.SAY_H)
       b:SetPoint("BOTTOM", 0, 6)

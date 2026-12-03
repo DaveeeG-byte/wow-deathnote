@@ -16,10 +16,11 @@
 - **Who took part**: when your own book proves a group kill on a target with a bounty of others, you get the slip
   "Bounty shared" and your book tells the shooter and the poster silently (new message `W`); they see "With Cora, Dora".
   The book shares no money: the claim stays with the killing blow.
-- Guild and friends hear who cashed a bounty: a quiet chat line, an entry in the guild chronicle and in Cashed.
+- Guild and friends hear who cashed a bounty (friends when it concerns them: their own bounty, or he killed them): a
+  quiet chat line, an entry in the guild chronicle and in Cashed.
 - **Switch "Announce cashed bounties in guild chat"** (House Rules, sheet Guild, off by default): the shooter's book
   writes one line into the guild chat after the kill. Whether the game takes a line without a click is not measured;
-  the button on the notice always works.
+  the button on the notice is the sure way (not in combat, not in instances).
 - A chat line after the update names the new tab (once per account).
 - The manual's chapter Bounty is rewritten for the tab; the chapters Unsolved and First steps follow.
 - **Ranks go on and show the way**: above rank 10 every 250 points cut a notch (notice "New notch"); the file shows the
@@ -34,8 +35,6 @@
   line opens "Who has the book", a gear opens House Rules > Guild, the empty page offers "Recommend to the guild".
 
 ### Changed
-- A killing blow on a target with a bounty of others now reaches every friend with the book (message `V`, as before
-  for the friends it concerned), so they can see who cashed it.
 - The rap sheet's group kill detection follows a mate's killing blow also while the rap sheet is off (it books nothing
   then); the proof is needed for "who took part".
 

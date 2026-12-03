@@ -745,15 +745,11 @@ function Ext.partyKill(guid, t, mine, bagG, bagF)
       end
     end
   end
-  -- 1.9.0 bounty (K8): a target with a bounty of others: every friend with the book hears who cashed it (one whisper
-  -- each, the same V; a friend who knows no bounty on him drops it quietly as before)
-  local all = F and F.Broadcast and (othersBounty(fb, mine) or othersBounty(gb, mine)) or false
-  if not toGuild and not names and not all then return end
+  -- fix 1.9.0 (jk23): friends only hear what concerns them (their own bounty on him, or he killed them), as in 1.8.0
+  if not toGuild and not names then return end
   X.Record(key, mine, t)
   if toGuild and B.canSendGuild() then B.enqueue(P.EncodeAvenged(key, mine, t, bagG), "V") end
-  if all then
-    F.Broadcast(P.EncodeAvenged(key, mine, t, bagF), "V")
-  elseif names then
+  if names then
     local text = P.EncodeAvenged(key, mine, t, bagF)
     for name in pairs(names) do F.SendTo(name, text, "V") end
   end
@@ -855,4 +851,25 @@ end)
 
 ns:On("SETTINGS_CHANGED", function(path)
   if path == "guild.huntExpire" then expire(); B.updated() end
+end)
+
+-- fix 1.9.0 (jk02): an entry learns its full name (a placeholder "Name-<realm>" becomes "Name-Surname"): the own
+-- bounties on it follow it. The logged-in char's goes out anew (the old one taken back, the new posted with the same first
+-- posting, so its claims still find it); another own char's moves quietly (its next answer says it with Y).
+ns:On("ENEMY_REKEYED", function(old, new)
+  if type(old) ~= "string" or type(new) ~= "string" or IsSecret(old) or IsSecret(new) or old == new then return end
+  local own = ownTable()
+  local x = own and own[old]
+  if type(x) ~= "table" or not P.ValidKey(new) then return end
+  local mine, t = B.myFullName(), now()
+  local y = own[new] or {}
+  for c, r in pairs(x) do
+    if type(r) == "table" and not y[c] then
+      y[c] = { g = r.g, t = t, b = r.b, t0 = r.t0 or r.t }
+      if c == mine then share(old, c, 0, t); share(new, c, r.g, t) end
+    end
+  end
+  own[old] = nil
+  if next(y) ~= nil then own[new] = y end
+  B.updated()
 end)

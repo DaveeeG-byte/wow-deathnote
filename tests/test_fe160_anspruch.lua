@@ -64,7 +64,7 @@ H.lauf("(2) Eigener Kill auf das eigene Kopfgeld: kein Anspruch, kein V", functi
   H.erwartet("kein Anspruch", #claims(b) == 0)
 end)
 
-H.lauf("(3) Freunde: alle Freunde bekommen V (1.9.0), nur der Freund mit dem Kopfgeld den Anspruch", function()
+H.lauf("(3) Freunde: nur der Freund mit dem Kopfgeld bekommt V und den Anspruch", function()
   local W = welt()
   local a = W.client("Anton", "Wurst", nil, { friends = { "Berta Senf", "Fritz Frei" }, fullSender = true })
   local b = W.client("Berta", "Senf", nil, { friends = { "Anton Wurst" }, fullSender = true })
@@ -76,9 +76,8 @@ H.lauf("(3) Freunde: alle Freunde bekommen V (1.9.0), nur der Freund mit dem Kop
   toetet(a); W.run(10)
   local an = {}
   for _, m in ipairs(W.sent) do if m.sender == a and m.text:find("^1\tV\t") then an[m.to or "?"] = true end end
-  -- 1.9.0 bounty (K8): a target with a bounty of others: V goes to every friend with the book (who cashed it); a friend
-  -- who knows no bounty on him keeps nothing (below: no claim)
-  H.erwartet("V an Berta und an Fritz (1.9.0: alle Freunde mit Buch)", an["Berta Senf"] and an["Fritz Frei"])
+  -- (1.9.0 fix jk23: again only the friends it concerns, as in 1.8.0)
+  H.erwartet("V nur an Berta", an["Berta Senf"] and not an["Fritz Frei"])
   H.erwartet("Berta: Anspruch ueber 75", #claims(b) == 1 and claims(b)[1].g == 75)
   H.erwartet("Fritz: nichts", #claims(f) == 0)
 end)

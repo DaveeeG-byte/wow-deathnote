@@ -2,7 +2,7 @@
 # Runs syntax checks and all logic tests with luajit. Exit code != 0 if anything is red.
 cd "$(dirname "$0")/.." || exit 2
 status=0
-for f in DeathNote/*.lua DeathNote/Themes/*.lua tests/mock_wow.lua tests/git_base.lua tests/test_*.lua tests/belege/*.lua; do
+for f in DeathNote/*.lua DeathNote/Themes/*.lua tests/mock_wow.lua tests/git_base.lua tests/test_*.lua tests/jk190_*.lua tests/_jk2x.lua tests/belege/*.lua; do
   [ -f "$f" ] || continue
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
@@ -17,5 +17,11 @@ for t in tests/belege/beleg_a0*.lua tests/belege/beleg_b0*.lua tests/belege/bele
   luajit "$t" . || status=1
 done
 luajit tests/belege/fuzz_abschluss.lua . 12 1000 120 || status=1
+# 1.9.0 fix round 1: the proofs of the hunt "Kopfgeld" (copied unchanged; jk190_25 and jk190_26 stay out: decided
+# otherwise, see dev report fixer-kopfgeld)
+for t in tests/jk190_*.lua; do
+  case "$t" in *jk190_25_*|*jk190_26_*) luajit -bl "$t" > /dev/null || status=1; continue ;; esac
+  luajit "$t" . || status=1
+done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"
 exit $status

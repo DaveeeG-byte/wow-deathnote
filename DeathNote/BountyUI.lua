@@ -23,7 +23,8 @@ BU.VIEWS = { { "posted", "VIEW_POSTED" }, { "claims", "VIEW_CLAIMS" }, { "cashed
 BU.sel = nil                 -- Posted: the key of the selected target
 BU.csel = nil                -- Cashed: the id of the selected row
 BU.NAMES_SHOWN = 4           -- helpers named in a line, then "+n"
-BU.POSTERS_SHOWN = 5         -- posters on the target's sheet, then "+n"
+BU.POSTERS_SHOWN = 5
+BU.UNDO_SECONDS = 8          -- fix B3: "Undo" after "Into my book", as after "Take over"         -- posters on the target's sheet, then "+n"
 BU.SHEET_W, BU.BTN_W = 352, 150
 BU.POST_X, BU.POST_MIN, BU.POST_MAX = 16, 96, 150   -- the button "Post a bounty" at the top left of the left page
 
@@ -77,6 +78,9 @@ local function NameOf(key, e)
     local ok, n = pcall(Look.Name, e)
     if ok and Str(n) then return n end
   end
+  -- fix jk03: a placeholder key (first name and the own realm) never shows the realm as a surname
+  local n, sur = ns.Util.SplitKey(tostring(key))
+  if sur and sur == ns.Util.OwnRealm() then return n end
   return (tostring(key):gsub("%-", " "))
 end
 local function SeenOf(e)
@@ -214,7 +218,8 @@ function BU.BindRow(r, item)
     k.SetRow(r, item.name, sub, mark, "normal", true)
   end
   if item.class then Look.ClassIcon(r.icon, item.class); r.icon:Show() else r.icon:Hide() end
-  r.coin:Show()
+  -- F3: in this tab every row has a bounty: the coin tells nothing here
+  r.coin:Hide()
   local selected = (item.buItem == "posted" and BU.sel == item.key) or (item.buItem == "cashed" and BU.csel == item.id)
   r.under:SetShown(selected)
   r.under:SetWidth(k.InkWidth(r.name))
@@ -321,7 +326,8 @@ BU.FIT_HEAD = { sizes = { 26, 22, 19, 16 } }
 BU.FIT_NAME = { sizes = { 22, 19, 16 } }
 BU.FIT_SUM = { sizes = { 46, 26, 22 }, kind = "type" }
 BU.FIT_LINE = { sizes = { 13, 11 } }
-BU.FIT_TINY = { sizes = { 11, 10 }, lines = 3, wrapFirst = true }
+-- fix 1.9.0 (F3 follow-up): four lines, the small print of a target in no own book is two sentences in one paragraph
+BU.FIT_TINY = { sizes = { 11, 10 }, lines = 4, wrapFirst = true }
 BU.FIT_BIG = { sizes = { 19, 16, 13 }, lines = 2, wrapFirst = true }
 BU.FIT_WHEN = { sizes = { 11, 10, 9 } }
 BU.LINES = 6
@@ -365,7 +371,17 @@ local function SheetOf()
   S.who:SetJustifyH("LEFT")
   S.who:SetWordWrap(false)
   S.sum = Look.Text(S, "type", 46, Look.RED_INK)   -- the type font: the sum reads right in every script (not a 3 for з)
-  S.sum:SetPoint("TOPLEFT", S.who, "BOTTOMLEFT", 0, -8)
+  -- F3: last seen ("Last seen: 8 min ago · Stranglethorn Vale") under level and class
+  S.seen = Look.Text(S, "type", 11, Look.INK)
+  S.seen:SetTextColor(C(Look.INK, Look.TONE.sub))
+  S.seen:SetPoint("TOPLEFT", S.who, "BOTTOMLEFT", 0, -3)
+  S.seen:SetWidth(304)
+  S.seen:SetJustifyH("LEFT")
+  S.seen:SetWordWrap(false)
+  S.seenHit = CreateFrame("Frame", nil, S)
+  S.seenHit:SetAllPoints(S.seen)
+  Look.TipIfCut(S.seenHit, S.seen)
+  S.sum:SetPoint("TOPLEFT", S.seen, "BOTTOMLEFT", 0, -6)
   S.sum:SetWidth(304)
   S.sum:SetJustifyH("LEFT")
   S.sum:SetWordWrap(false)
@@ -383,16 +399,14 @@ local function SheetOf()
   end
   S.tiny = Look.Text(S, "type", 11, Look.INK)
   S.tiny:SetTextColor(C(Look.INK, Look.TONE.sub))
-  S.tiny:SetPoint("BOTTOMLEFT", 24, 76)
+  S.tiny:SetPoint("BOTTOMLEFT", 24, 106)
   S.tiny:SetWidth(304)
   S.tiny:SetJustifyH("LEFT")
   S.tiny:SetSpacing(2)
-  S.bA = k.InkButton(S, "", BU.BTN_W, 24, nil)
-  S.bB = k.InkButton(S, "", BU.BTN_W, 24, nil)
+  -- F3: the buttons are equally wide and stand in one column (laid out from the bottom in Page)
+  S.bA = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
+  S.bB = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
   S.bC = k.InkButton(S, "", BU.BTN_W * 2 + 8, 24, nil)
-  S.bA:SetPoint("BOTTOMLEFT", 20, 10)
-  S.bB:SetPoint("LEFT", S.bA, "RIGHT", 8, 0)
-  S.bC:SetPoint("BOTTOMLEFT", 20, 40)
   S:Hide()
   P.bounty = S
   return S, P
@@ -423,6 +437,7 @@ local function Page(o)
   Look.FitText(S.when, o.when or "", BU.FIT_WHEN)
   Look.FitText(S.name, o.name or "", BU.FIT_NAME)
   S.who:SetText(o.who or "")
+  Look.FitText(S.seen, o.seen or "", BU.FIT_WHEN)
   Look.FitText(S.sum, o.sum or "", o.sumFit or BU.FIT_SUM)
   for i, l in ipairs(S.lines) do
     local s = o.lines and o.lines[i]
@@ -434,6 +449,11 @@ local function Page(o)
   SetButton(S.bA, o.a and o.a[1], o.a and o.a[2])
   SetButton(S.bB, o.b and o.b[1], o.b and o.b[2])
   SetButton(S.bC, o.c and o.c[1], o.c and o.c[2])
+  local y = 10
+  for _, b in ipairs({ S.bB, S.bA, S.bC }) do
+    b:ClearAllPoints()
+    if b:IsShown() then b:SetPoint("BOTTOMLEFT", 20, y); y = y + 30 end
+  end
   P:Show()
   S:Show()
 end
@@ -459,10 +479,23 @@ function BU.PostedPage(item)
     lines[#lines + 1] = Fmt(L.BU_POSTER_LINE, { name = x.mine and L.BU_YOU or First(x.char), gold = Gold(x.g) })
   end
   local who = e and Look.Join(Num(e.level) and Fmt(L.POSTER_LEVEL, { level = e.level }) or nil,
-    e.class and k.ClassName(e) or nil) or ""
+    e.class and k.ClassName(e) or nil) or L.BU_NO_BOOK
+  if who == "" then who = nil end
+  -- F3: last seen: the reader of package 2 (ns.Seen.Last) when there is one, else the book's own "last seen"
+  local st, sz
+  local Sn = ns.Seen
+  if Sn and Sn.Last then
+    local ok, r = pcall(Sn.Last, item.key)
+    if ok and type(r) == "table" then st, sz = Num(r.t), Str(r.zone) end
+  end
+  if not st and e and type(e.lastSeen) == "table" then st, sz = Num(e.lastSeen.t), Str(e.lastSeen.zone) end
+  if not st then st = item.seen end
+  local seen = st and (sz and Fmt(L.BU_SEEN_LINE, { time = Look.Ago(st), zone = sz })
+    or Fmt(L.BU_SEEN_LINE_NOZONE, { time = Look.Ago(st) })) or nil
   local own = ns.Bounty and ns.Bounty.Own and ns.Bounty.Own(item.key)
   local a, b, c
-  if not Ours(item.key) and not (e and src == "own" and e.status == "pardoned" and not own) then
+  -- fix jk07: never on a pardoned one (the sheet would refuse any amount); "Take yours back" stays
+  if not Ours(item.key) and not (e and src == "own" and e.status == "pardoned") then
     a = { own and L.BU_CHANGE or L.ACT_POST_BOUNTY, function() BU.OpenPost(item.key) end }
   end
   if own then
@@ -473,14 +506,24 @@ function BU.PostedPage(item)
       k.Refresh()
     end }
   end
-  if src == "own" then
+  local u = BU.undo
+  if src == "own" and u and u.key == item.key and GetTime() - u.at < BU.UNDO_SECONDS then
+    c = { L.ACT_UNDO, function()
+      if GetTime() - u.at < 0.5 then return end      -- the second click of a double click
+      BU.undo = nil
+      local S = ns.Store
+      local x = S and S.Get(u.key)
+      if x and (tonumber(x.kills) or 0) == 0 and #(x.deaths or NONE) == 0 then S.Remove(u.key) end
+      kit().Refresh()
+    end }
+  elseif src == "own" then
     c = { L.BU_IN_BOOK, function() if ns.UI and ns.UI.ShowEnemy then ns.UI.ShowEnemy(item.key) end end }
   elseif not Ours(item.key) then
     c = { L.ACT_TO_OWN_BOOK, function() BU.ToOwnBook(item.key) end }
   end
-  Page({ head = L.POSTER_BOUNTY, when = item.seen and Fmt(L.ROW_SEEN, { time = Look.Ago(item.seen) }) or "",
-    name = item.name, who = who, sum = Gold(item.sum), lines = lines,
-    tiny = L.BU_NOTE_PAYS .. ((src == "own") and "" or ("\n" .. L.BU_NOTE_ALARM)), a = a, b = b, c = c })
+  Page({ head = L.POSTER_BOUNTY, when = "",
+    name = item.name, who = who, seen = seen, sum = Gold(item.sum), lines = lines,
+    tiny = L.BU_NOTE_PAYS .. ((src == "own") and "" or (" " .. L.BU_NOTE_ALARM)), a = a, b = b, c = c })
 end
 
 local SIDE_WORD = { earned = "BU_SIDE_EARNED", owed = "BU_SIDE_OWED" }
@@ -502,9 +545,30 @@ function BU.CashedPage(item)
   else tiny = L.BU_NOTE_HEARD end
   local a
   if item.mine then a = { L.VIEW_CLAIMS, function() BU.SetView("claims") end } end
+  -- fix 1.9.0 (jk25, F2): an own kill not yet announced keeps the button "Announce in guild chat" here (a line planned
+  -- but lost by a reload is never sent by itself; the click is the sure way)
+  local b
+  local Pd = ns.Payday
+  if item.mine == "earned" and Pd and Pd.Said and Pd.Kill and Pd.Say and not Pd.Said(item.key, item.t) and Look.HasGuild() then
+    local Cl = ns.Claim
+    local rec
+    for _, x in ipairs(Cl and Cl.Earned and Cl.Earned() or NONE) do
+      if type(x) == "table" and x.key == item.key and Num(x.t) and math.abs(x.t - item.t) < 120 then rec = x; break end
+    end
+    if rec then
+      b = { L.ACT_PAYDAY_SAY, function()
+        local k = Pd.Kill(rec)
+        if not k then return end
+        local ok, why = Pd.Say(k, "click")
+        if not ok and ns.Util and ns.Util.Print then ns.Util.Print(L[BU.SAY_WHY[why] or "BU_SAY_FAILED"] or L.BU_SAY_FAILED) end
+        local kk = kit()
+        if kk then kk.Refresh() end
+      end }
+    end
+  end
   local by = item.mine == "earned" and L.BU_YOU or First(item.by)
   Page({ head = L.VIEW_CASHED, when = Look.When(item.t), name = Fmt(L.BU_CASHED_BY, { name = by }),
-    who = "", sum = Gold(item.g), lines = lines, tiny = tiny, a = a })
+    who = "", sum = Gold(item.g), lines = lines, tiny = tiny, a = a, b = b })
 end
 
 function BU.ShowRight()
@@ -538,11 +602,18 @@ function BU.ToOwnBook(key)
   if type(k) ~= "string" or not S.Get(k) then
     local n, s = ns.Util.SplitKey(key)
     local e = Info(key)
+    -- fix jk03: the realm part of a placeholder key is no surname (the rule of Guild.Adopt)
+    if s == ns.Util.OwnRealm() then s = nil end
     local surname = e and e.surname or s
     k = S.AddManual(n, surname)
   end
   if type(k) == "string" and S.Get(k) and ns.Util and ns.Util.Print then
     ns.Util.Print(Fmt(L.CHAT_ADDED, { name = ns.Util.Display(S.Get(k)) }))
+    -- fix B3: "Undo" for a few seconds, as after "Take over" (struck only while the entry got nothing of its own)
+    local u = { key = k, at = GetTime() }
+    BU.undo = u
+    local A = _G.C_Timer and _G.C_Timer.After
+    if A then A(BU.UNDO_SECONDS, function() if BU.undo == u then BU.undo = nil; local kk = kit(); if kk then kk.Refresh() end end end) end
   end
   local kk = kit()
   if kk then kk.Refresh() end
@@ -572,7 +643,12 @@ end
 function BU.Audience()
   local g, f = 0, 0
   local GL = ns.GuildLog
-  if GL and GL.Holders then
+  -- fix jk01: only who will really get it: guild holders while the book sends to the guild (sharing on, bound list),
+  -- friends who answered (Friends.Peers is empty while sharing with friends is off)
+  local G = ns.Guild
+  local B = G and G.Bridge
+  local toGuild = B and B.canSendGuild and B.canSendGuild() and B.guildList and B.guildList() ~= nil
+  if toGuild and GL and GL.Holders then
     local ok, list = pcall(GL.Holders)
     if ok and type(list) == "table" then for _, h in ipairs(list) do if not h.me then g = g + 1 end end end
   end
@@ -701,8 +777,15 @@ function BU.FillPost(live)
   local name = Trim(R.name:GetText())
   local key
   if name ~= "" then key = BU.Check(name, "1") end
+  -- fix jk02: a name without a surname: the book adds the surname at the next sighting (the bounty follows the entry)
+  local half = name ~= "" and not name:find("[%s%-]")
   if key == false then
-    Look.FitText(R.new, Fmt(L.BU_POST_NEW, { name = name }), BU.FIT_POST_SMALL)
+    local txt = Fmt(L.BU_POST_NEW, { name = name })
+    if half then txt = txt .. " " .. L.BU_POST_HALF end
+    Look.FitText(R.new, txt, BU.FIT_POST_SMALL)
+  elseif half and key then
+    local e = ns.Store and ns.Store.Get and ns.Store.Get(key)
+    if e and not e.surname then Look.FitText(R.new, L.BU_POST_HALF, BU.FIT_POST_SMALL) else R.new:SetText("") end
   else
     R.new:SetText("")
   end
@@ -742,6 +825,20 @@ function BU.DoPost()
   local R = RP and RP.bountyPost
   if not R then return end
   BU.FillPost()
+  -- fix jk06: 0 or nothing takes an own bounty back (as on the poster and with /dn bounty); without one it says why
+  local gt = Trim(R.gold:GetText())
+  if gt == "" or gt:match("^0+$") then
+    local G = ns.Guild
+    local k0 = Trim(R.name:GetText()) ~= "" and G.FindTarget and G.FindTarget(Trim(R.name:GetText())) or nil
+    if not (k0 and G.OwnBounty and G.OwnBounty(k0)) then R.msg:SetText(L.BU_ERR_ZERO); return false end
+    local ok0, res0 = G.SetBounty(k0, 0)
+    if ns.Util and ns.Util.BountyReport then ns.Util.BountyReport(NameOf(k0, Info(k0)), 0, ok0, res0) end
+    if not ok0 then R.msg:SetText(L.BU_ERR_ZERO); return false end
+    BU.sel = k0
+    k.ClosePanel(true)
+    k.Refresh()
+    return true
+  end
   local key, name, gold, why = BU.Check(R.name:GetText(), R.gold:GetText())
   if why then R.msg:SetText(why); return false end
   local S, G = ns.Store, ns.Guild
@@ -802,7 +899,7 @@ function BU.PaydayNotice(list, sum, top)
   local pts = PointsOf(top.key, t)
   if pts then extra[#extra + 1] = pts end
   local say
-  if Pd and Pd.Say and Pd.Kill and not Pd.Said(top.key, t) and Look.HasGuild() then
+  if Pd and Pd.Say and Pd.Kill and Look.HasGuild() then
     say = function()
       local k = Pd.Kill(top) or { key = top.key, name = top.name, char = top.char, t = t, g = sum, recs = list }
       k.helpers = Pd.Helpers(top.key, top.char, t)
@@ -814,7 +911,8 @@ function BU.PaydayNotice(list, sum, top)
     end
   end
   return X.Payday({ sum = Gold(sum), line = line, points = (#extra > 0) and table.concat(extra, "  \194\183  ") or nil,
-    key = Str(top.key), say = say, open = function() if FD and FD.ShowClaims then FD.ShowClaims(top) end end })
+    key = Str(top.key), say = say, said = function() return Pd and Pd.Said and Pd.Said(top.key, t) or false end,
+    open = function() if FD and FD.ShowClaims then FD.ShowClaims(top) end end })
 end
 BU.SAY_WHY = { combat = "BU_SAY_COMBAT", lockdown = "BU_SAY_COMBAT", cooldown = "BU_SAY_WAIT", instance = "BU_SAY_INSTANCE",
   noguild = "BU_SAY_NOGUILD", said = "BU_SAY_SAID" }

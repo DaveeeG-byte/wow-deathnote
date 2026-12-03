@@ -58,6 +58,12 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": kein Zuruecknehmen (nicht meins)", not S.bB:IsVisible())
   W.click(S.bC); W.tick()
   check(code .. ": jetzt im eigenen Buch", ns.Store.Get(KEY) ~= nil)
+  -- fix B3: "Undo" for a few seconds, then the button says he is in the book
+  check(code .. ": erst Rueckgaengig", S.bC.text._text == L.ACT_UNDO, S.bC.text._text)
+  W.tick(1); W.click(S.bC); W.tick()
+  check(code .. ": Rueckgaengig nimmt ihn wieder heraus", ns.Store.Get(KEY) == nil)
+  W.click(S.bC); W.tick()
+  W.tick(9); ns.UI.Refresh(); W.tick()
   check(code .. ": der Knopf sagt es jetzt", S.bC.text._text == L.BU_IN_BOOK, S.bC.text._text)
 
   -- post on a name in no book
@@ -68,7 +74,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": das Buch zahlt nichts steht da", R.note._text == L.BU_NOTE_PAYS)
   R.name:SetText("Grimm Bart"); R.gold:SetText("0"); W.tick()
   BU.DoPost()
-  check(code .. ": 0 Gold abgelehnt mit Grund", R.msg._text == L.BU_ERR_GOLD, R.msg._text)
+  -- fix jk06: 0 takes back only an own bounty; on a name without one it says so
+  check(code .. ": 0 Gold abgelehnt mit Grund", R.msg._text == L.BU_ERR_ZERO, R.msg._text)
   check(code .. ": unbekannter Name: Hinweis Buch", R.new._text == Fm(L.BU_POST_NEW, { name = "Grimm Bart" }), R.new._text)
   R.gold:SetText("40")
   check(code .. ": ausloben klappt", BU.DoPost() == true)
