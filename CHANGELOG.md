@@ -20,7 +20,7 @@
   quiet chat line, an entry in the guild chronicle and in Cashed.
 - **Switch "Announce cashed bounties in guild chat"** (House Rules, sheet Guild, off by default): the shooter's book
   writes one line into the guild chat after the kill. Whether the game takes a line without a click is not measured;
-  the button on the notice always works.
+  the button on the notice is the sure way (not in combat, not in instances).
 - A chat line after the update names the new tab (once per account).
 - The manual's chapter Bounty is rewritten for the tab; the chapters Unsolved and First steps follow.
 
