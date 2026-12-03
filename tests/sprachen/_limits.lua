@@ -317,7 +317,7 @@ local LIMITS = {
   SET_SETTLED_ALWAYS = { max = 10, field = "stepper value: alarm as for everyone" },
   SET_SETTLED_QUIET = { max = 10, field = "stepper value: the popup with the soft sound, no edge pulse" },
   SET_SETTLED_OFF = { max = 10, field = "stepper value: no alarm" },
-  SHEET_RECORD = { max = 16, field = "word tab of the House Rules (four sheets: 50 to 96 px, Friz 11, 10 when narrower)", grow = true },
+  SHEET_RECORD = { max = 16, field = "word tab of the House Rules (four sheets: 50 to 112 px, all four within 320 px, Friz 11, 10 when narrower)", grow = true },
   -- 1.4.0 grudge
   ROLE_ATTACK = { max = 14, field = "right of a deed line on the poster (like ROLE_ASSIST)" },
   STAMP_GRUDGE = { max = 16, field = "stamp 140x70 px, two lines" },

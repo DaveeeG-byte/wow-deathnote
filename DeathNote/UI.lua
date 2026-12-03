@@ -4739,7 +4739,9 @@ BuildSettings = function()
   local minW, gap = four and 50 or 70, four and 16 or 28
   for i, key in ipairs(SHEETS) do
     local t = WordTab(S, L[key], 70, function(self) state.spage = self.page; UI.FillSettings() end)
-    ws[i] = math.max(minW, math.min(96, TextWidth(t.text, 60) + 6))
+    -- 1.9.0 overview (U13): with four sheets one word may grow to 112 px ("Register & Kampf"); the rule of 320 px for all
+    -- four below still holds (else all get narrower alike)
+    ws[i] = math.max(minW, math.min(four and 112 or 96, TextWidth(t.text, 60) + 6))
     t:SetWidth(ws[i])
     t.page = i
     S.tabs[i] = t
