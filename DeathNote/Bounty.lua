@@ -857,7 +857,7 @@ end)
 -- bounties on it follow it. The logged-in char's goes out anew (the old one taken back, the new posted with the same first
 -- posting, so its claims still find it); another own char's moves quietly (its next answer says it with Y).
 ns:On("ENEMY_REKEYED", function(old, new)
-  if type(old) ~= "string" or type(new) ~= "string" or old == new or IsSecret(old) or IsSecret(new) then return end
+  if type(old) ~= "string" or type(new) ~= "string" or IsSecret(old) or IsSecret(new) or old == new then return end
   local own = ownTable()
   local x = own and own[old]
   if type(x) ~= "table" or not P.ValidKey(new) then return end
