@@ -218,7 +218,8 @@ function Ext.apply(ctx, m, short, full, t)
 end
 -- fixer E1: the answer to a newcomer's question. Guild: once, a few seconds later, after the window, unless a G of mine
 -- went out while he was online already (he has it). Friends: by whisper, once a session per friend (as before).
--- Final fix G5: at most one answer per asker in ASK_EVERY seconds.
+-- Final fix G5: at most one answer per asker in ASK_EVERY seconds. G6: the whispered answer counts for the window, so a
+-- change right after it waits (the friend's throttle GAP would drop it) and goes out once with the newest standing.
 local askedAt = {}
 Rk.askedAt = askedAt
 function Rk.Answer(src, short, full, t)
@@ -235,7 +236,9 @@ function Rk.Answer(src, short, full, t)
     for _, mm in ipairs(ns.Friends and ns.Friends.MemberList and ns.Friends.MemberList() or {}) do
       if mm.full == full or mm.name == short or mm.full == short then
         if who then askedAt[who] = at end
-        sendFriends(P.EncodeRank(B.myFullName(), c.tier, c.path, c.total, c.notch, now()), mm.full)
+        if sendFriends(P.EncodeRank(B.myFullName(), c.tier, c.path, c.total, c.notch, now()), mm.full) > 0 then
+          sent.at = now()
+        end
         break
       end
     end
