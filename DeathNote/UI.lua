@@ -5724,7 +5724,7 @@ function UX.UpdateTabs()
       GF.BandLine(t.text, "tab")
     elseif shown >= 5 then
       -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip
-      Look.FitText(t.text, text, GF.FIT_TAB)
+      Look.FitText(t.text, text, shown >= 6 and GF.FIT_TAB6 or GF.FIT_TAB)
     else
       t.text.fitText = nil      -- written plainly as in 1.2.2 (four tabs always fit)
       t.text:SetText(text)
@@ -7116,7 +7116,7 @@ end
 -- its word; when the row is too wide, every tab first keeps what its shown text (word and number, in the smallest
 -- size of GF.FIT_TAB) needs and only the room above that is shared out. A three-digit number fits in every language
 -- and cover; only when even that is not enough do all get evenly narrower (a four-digit number in a long word).
-GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 184, 704, 4, 150, 34
+GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 156, 704, 3, 175, 34
 -- 1.5.0 name: the book title left of the tabs (Skurri 26, 22, 19 of Look.SIZE), from x 22 to 8 before the first tab
 -- 1.8.0 band: the font role "band" (the theme's own font where it has one, Theme.FACES)
 UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19 }, kind = "band" }
@@ -7125,16 +7125,26 @@ GF.FIT_PH = { sizes = { 16, 13, 11 } }
 -- withCount (1.2.2): kept for the callers; the width always comes from the shown text with its number now
 GF.TAB_BASE5 = 92        -- 1.3.0: with five tabs every tab may be this narrow (repute concept 8.1)
 GF.FIT_TAB = { sizes = { 11, 10 } }
+-- 1.9.0 bounty: six tabs (Bounties is the sixth): down to 9, the smallest size a band of its own could already choose
+-- (GF.BAND_SIZES); the book title steps down earlier (GF.TAB_X0 156, was 184) and the gap is 3 (was 4)
+GF.FIT_TAB6 = { sizes = { 11, 10, 9 } }
 GF.tabList = {}
 -- the text of a tab: its word, and its number when there is something ("Unsolved" in red)
 -- 1.8.0 band: on the active tab the red number takes tabOnAccent (the tab can be a light picture of its own)
+-- 1.9.0 bounty: with six tabs one blank between word and number (GF.TabSep), with fewer two as before
+function GF.TabSep()
+  local n = 0
+  for _, t in ipairs(F and F.tabs or {}) do if t:IsShown() then n = n + 1 end end
+  return n >= 6 and " " or "  "
+end
 function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
   if n <= 0 then return t.label end
+  local sep = GF.TabSep()
   if t.id == "open" or (t.id == "bounty" and UX.BU("Urgent")) then
-    return t.label .. "  " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r"
+    return t.label .. sep .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r"
   end
-  return t.label .. "  " .. n
+  return t.label .. sep .. n
 end
 -- 1.8.0 band: a tab with its own picture keeps its text off the picture's ends (rivets, stitch): up to Look.BAND.inset
 -- more on each side (default cap - 2: the text field, 2 units in from the edge, then starts cap units in); the black
@@ -7179,7 +7189,7 @@ function GF.BandSize()
   for _, s in ipairs(GF.BAND_SIZES) do
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
-      local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. "  999"), s)
+      local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. (#F.tabs >= 6 and " " or "  ") .. "999"), s)
       if not knownWidth(w) then measured = false end
       local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
       if need > GF.TAB_MAX then wide = true end      -- no tab grows beyond GF.TAB_MAX: this one would be cut
@@ -7205,7 +7215,8 @@ function GF.LayoutTabs(withCount)
   -- 1.9.0 bounty: the order of the band (pos), the tab Bounties fourth
   table.sort(list, function(a, b) return (a.pos or 0) < (b.pos or 0) end)
   local five = #list >= 5
-  local small = GF.FIT_TAB.sizes[#GF.FIT_TAB.sizes]
+  local fit = #list >= 6 and GF.FIT_TAB6 or GF.FIT_TAB
+  local small = fit.sizes[#fit.sizes]
   for i, t in ipairs(list) do
     local cur = t.text:GetText()
     -- what the shown text needs: five tabs are fitted down to the smallest size, fewer are written in 11 pt

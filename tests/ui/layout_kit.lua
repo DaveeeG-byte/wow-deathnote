@@ -33,7 +33,8 @@ return function(dir, name)
       }
       if opts.before then opts.before(AM, BM) end
     end })
-    for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "Humor.lua" }) do
+    -- opts.ui (1.9.0): the UI files to load (default the four of 1.2.2)
+    for _, f in ipairs(opts.ui or { "Alert.lua", "UI.lua", "Extras.lua", "Humor.lua" }) do
       if io.open(ADDON .. "/" .. f) then BM.Load(ADDON .. "/" .. f, ns) end
     end
     AM.FireEvent("PLAYER_LOGIN")

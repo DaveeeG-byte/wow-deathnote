@@ -192,7 +192,7 @@ Locale.RegisterWords("harbor", "ptBR", function(T)
   T.TAB_WANTED          = "Recompensas"
   T.TAB_DEATHLOG        = "Diário de bordo"
   T.TAB_GUILD           = "Tripulação"
-  T.TAB_GUILD_FRIENDS   = "Tripulação e cia."
+  T.TAB_GUILD_FRIENDS   = "Marujos e cia."   -- 1.9.0: shorter, six tabs in the band
   T.TAB_RECORD          = "Livro de presas"
   T.HEAD_RULES          = "Regras de bordo"
   T.HEAD_HELP           = "Para gente de terra"

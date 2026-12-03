@@ -127,7 +127,7 @@ Locale.RegisterWords("trade", "esES", function(T)
   T.TAB_WANTED          = "Clientes"
   T.TAB_DEATHLOG        = "Siniestros"
   T.TAB_GUILD           = "Personal"
-  T.TAB_GUILD_FRIENDS   = "Personal y amigos"
+  T.TAB_GUILD_FRIENDS   = "Personal y cía."   -- 1.9.0: shorter, six tabs in the band
   T.TAB_RECORD          = "Trabajos hechos"
   T.HEAD_RULES          = "Normas de la empresa"
   T.HEAD_HELP           = "Manual de instrucciones"
@@ -756,7 +756,7 @@ Locale.RegisterWords("trade", "trTR", function(T)
   T.TAB_WANTED          = "Müşteriler"
   T.TAB_DEATHLOG        = "Hasar Kaydı"
   T.TAB_GUILD           = "Personel"
-  T.TAB_GUILD_FRIENDS   = "Personel & Dostlar"
+  T.TAB_GUILD_FRIENDS   = "Ekip & Dostlar"   -- 1.9.0: shorter, six tabs in the band
   T.TAB_RECORD          = "Yapılan işler"
   T.HEAD_RULES          = "İşyeri Kuralları"
   T.HEAD_HELP           = "Kullanım Kılavuzu"
