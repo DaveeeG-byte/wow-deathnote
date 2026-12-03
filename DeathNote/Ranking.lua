@@ -244,6 +244,19 @@ function Rk.Answer(src, short, full, t)
     end
   end
 end
+-- final fix G4 (1.9.0): a friend who became live after the G of the login (the hello to friends comes 22 to 40 s after
+-- the login, its answer later) gets that G once, with the question, so both sides know each other in this session.
+-- Before the G of the login nothing: that G reaches every friend live by then.
+function Rk.FriendLive(name)
+  if not Rk.started or type(name) ~= "string" or sent.friends[name] then return false end
+  if pending.timer and pending.all then return false end   -- the waiting G goes to every live friend anyway
+  local c = Rk.Card()
+  local me = B.myFullName()
+  if not (c and me) then return false end
+  local text = P.EncodeRank(me, c.tier, c.path, c.total, c.notch, now(), true)
+  if text and sendFriends(text, name) > 0 then sent.at = now(); markOut(me, true); return true end
+  return false
+end
 
 -- drops rows not heard for DAYS days, broken ones, and (force) the oldest beyond MAX
 function Rk.Prune(force)
@@ -311,6 +324,10 @@ ns:On("READY", function()
       if not ok and ns.ReportError then ns.ReportError(err) end
     end)
   end
+end)
+ns:On("FRIEND_LIVE", function(name)
+  local ok, err = pcall(Rk.FriendLive, name)
+  if not ok and ns.ReportError then ns.ReportError(err) end
 end)
 for _, ev in ipairs({ "REPUTE_RANK", "REPUTE_NOTCH" }) do
   ns:On(ev, function() local ok, err = pcall(Rk.Changed); if not ok and ns.ReportError then ns.ReportError(err) end end)

@@ -550,9 +550,11 @@ end
 -- Receiving
 ---------------------------------------------------------------------------
 local function notePeer(x, short, version)
+  local fresh = false
   if not peers[x.name] and peerN < FC.PEERS_MAX then
     peers[x.name] = true
     peerN = peerN + 1
+    fresh = true
   end
   local mem = fdb.members
   local m = mem[x.name]
@@ -566,6 +568,8 @@ local function notePeer(x, short, version)
   m.name, m.lastHeard = short, now()
   if version then m.version = version end
   B.touchMembers()
+  -- final fix G4 (1.9.0): a friend with the book is live now (Ranking.lua sends him the standing of the login once)
+  if fresh then ns:Fire("FRIEND_LIVE", x.name) end
 end
 
 local function sendAnswer(name)
