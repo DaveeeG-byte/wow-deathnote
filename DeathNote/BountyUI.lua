@@ -823,7 +823,7 @@ function BU.PaydayNotice(list, sum, top)
   local pts = PointsOf(top.key, t)
   if pts then extra[#extra + 1] = pts end
   local say
-  if Pd and Pd.Say and Pd.Kill and not Pd.Said(top.key, t) and Look.HasGuild() then
+  if Pd and Pd.Say and Pd.Kill and Look.HasGuild() then
     say = function()
       local k = Pd.Kill(top) or { key = top.key, name = top.name, char = top.char, t = t, g = sum, recs = list }
       k.helpers = Pd.Helpers(top.key, top.char, t)
@@ -835,7 +835,8 @@ function BU.PaydayNotice(list, sum, top)
     end
   end
   return X.Payday({ sum = Gold(sum), line = line, points = (#extra > 0) and table.concat(extra, "  \194\183  ") or nil,
-    key = Str(top.key), say = say, open = function() if FD and FD.ShowClaims then FD.ShowClaims(top) end end })
+    key = Str(top.key), say = say, said = function() return Pd and Pd.Said and Pd.Said(top.key, t) or false end,
+    open = function() if FD and FD.ShowClaims then FD.ShowClaims(top) end end })
 end
 BU.SAY_WHY = { combat = "BU_SAY_COMBAT", lockdown = "BU_SAY_COMBAT", cooldown = "BU_SAY_WAIT", instance = "BU_SAY_INSTANCE",
   noguild = "BU_SAY_NOGUILD", said = "BU_SAY_SAID" }

@@ -698,7 +698,10 @@ local function ShowPayday(spec)
   Look.FitText(p, spec.points or "", Extras.FIT_PAY_LINE)
   p:SetShown(spec.points ~= nil and spec.points ~= "")
   local b = banner.dnSay
-  if spec.say and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
+  -- fix jk46: asked again when it shows (the line may have gone out while the notice waited in the queue)
+  local done = false
+  if spec.said then local ok, r = pcall(spec.said); done = ok and r == true end
+  if spec.say and not done and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
     if not b then
       b = ns.UI.Kit.InkButton(banner, "", Extras.SAY_W, Extras.SAY_H)
       b:SetPoint("BOTTOM", 0, 6)
