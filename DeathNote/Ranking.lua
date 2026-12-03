@@ -43,6 +43,8 @@ Rk.SEND_DELAY = 30      -- seconds after the login before the own G goes out
 Rk.WINDOW = 30
 Rk.REPLY_MIN, Rk.REPLY_MAX = 2, 8
 Rk.HEARD = Rk.SEND_DELAY - 5   -- an asker is online since at least this long before his G: a G of mine after that reached him
+-- final fix G5 (1.9.0): one answer per asker in ASK_EVERY seconds, however often he asks (an honest book asks once a login)
+Rk.ASK_EVERY = 600
 Rk.PATHS = { r = true, e = true, j = true, s = true }
 
 local function now() return time() end
@@ -216,15 +218,23 @@ function Ext.apply(ctx, m, short, full, t)
 end
 -- fixer E1: the answer to a newcomer's question. Guild: once, a few seconds later, after the window, unless a G of mine
 -- went out while he was online already (he has it). Friends: by whisper, once a session per friend (as before).
+-- Final fix G5: at most one answer per asker in ASK_EVERY seconds.
+local askedAt = {}
+Rk.askedAt = askedAt
 function Rk.Answer(src, short, full, t)
   local c = Rk.Card()
   if not c then return end
+  local who = type(full) == "string" and full:lower() or (type(short) == "string" and short:lower()) or nil
+  local at = now()
+  if who and askedAt[who] and at - askedAt[who] < Rk.ASK_EVERY then return end
   if src == "guild" then
     if sent.guildAt and sent.guildAt > (t or now()) - Rk.HEARD then return end
+    if who then askedAt[who] = at end
     Rk.Want("guild", false, false, Rk.REPLY_MIN + math.random() * (Rk.REPLY_MAX - Rk.REPLY_MIN))
   elseif not sent.friends[full] and not sent.friends[short] then
     for _, mm in ipairs(ns.Friends and ns.Friends.MemberList and ns.Friends.MemberList() or {}) do
       if mm.full == full or mm.name == short or mm.full == short then
+        if who then askedAt[who] = at end
         sendFriends(P.EncodeRank(B.myFullName(), c.tier, c.path, c.total, c.notch, now()), mm.full)
         break
       end
