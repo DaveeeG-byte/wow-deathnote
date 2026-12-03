@@ -557,7 +557,7 @@ local function int(s, lo, hi)
 end
 
 local FIELDS = { K = 9, R = 9, H = 4, S = 5, J = 9, A = 4, E = 5, Z = 4, B = 6, Y = 4, V = 6, C = 7, Q = 8,
-  L = 8, T = 8, W = 6, M = 8, X = 4, G = 8 }
+  L = 8, T = 8, W = 6, G = 8, M = 8, X = 4 }
 -- types with one optional last field: GUID of a hello, book id of J, Z, B, Y
 local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true }
 
