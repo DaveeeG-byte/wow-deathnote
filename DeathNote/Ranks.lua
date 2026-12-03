@@ -16,6 +16,9 @@ ns.Ranks = Ranks
 -- Sum of the accounts needed for tier 1..10. The same for every path and every theme; one line to scale.
 Ranks.THRESHOLDS = { 0, 10, 25, 50, 100, 175, 300, 500, 800, 1250 }
 Ranks.MAX_TIER = #Ranks.THRESHOLDS
+-- 1.9.0 overview: above the top tier every further NOTCH points cut a notch (1500 = 1, 1750 = 2, ...). Counted from
+-- the sum alone; the rap sheet stores only the notch it last reported (Ledger: ledger.notch), so each one comes once.
+Ranks.NOTCH = 250
 Ranks.PATHS = { "r", "e", "j", "s" }
 Ranks.PATH_KEY = { r = "PATH_R", e = "PATH_E", j = "PATH_J", s = "PATH_S" }
 Ranks.BASE_THEME = "notebook"
@@ -151,6 +154,17 @@ function Ranks.Name(tier, path, theme, lang)
     if theme == Ranks.BASE_THEME then break end
   end
   return nil
+end
+
+-- 1.9.0 overview: notches of a sum: count (0 below the top tier and between 1250 and 1499), the sum where the
+-- current notch began (nil below the top tier) and the points missing to the next one (nil below the top tier).
+function Ranks.Notch(total)
+  local top = Ranks.THRESHOLDS[Ranks.MAX_TIER]
+  if type(total) ~= "number" or total ~= total or total < top then return 0, nil, nil end
+  if total == math.huge then return 0, nil, nil end
+  local n = math.floor((math.floor(total) - top) / Ranks.NOTCH)
+  local floor0 = top + n * Ranks.NOTCH
+  return n, floor0, floor0 + Ranks.NOTCH - math.floor(total)
 end
 
 -- The word of a path in the active language ("Honour"), or the word for "no path yet".

@@ -5,7 +5,8 @@
 --
 -- Events (ns:Fire), in this order for one kill: AWARD(id) for every new award, OWN_KILL(key, row),
 -- STANDING_CHANGED(key), REPUTE_RANK(tier, path, oldTier, oldPath) only when the tier changed (a banner shows it
--- without a check of its own), REPUTE_PATH(path, oldPath, tier) only when the path changed (also with the tier).
+-- without a check of its own), REPUTE_PATH(path, oldPath, tier) only when the path changed (also with the tier),
+-- REPUTE_NOTCH(notch, oldNotch, path) (1.9.0) only when a new notch above the top tier was cut.
 -- STANDING_CHANGED(key) also for his kills, hand revenge, status, removal, a move (new key only), Ledger.Clear;
 -- never at the start. LEDGER_CLEARED(count) after Ledger.Clear. VICTIM_SPOTTED(key, unit, how) while the victim
 -- alarm is on. Nothing fires at the start, by the migration or by the check at start.
@@ -19,6 +20,8 @@
 --   acc, mood    = { r, e, j, s }       lifetime accounts (never sink) and the sliding values (path and needle)
 --   n, counted   = own kills, kills that earned points
 --   tier, path   = the rank and path last reported (REPUTE_RANK / REPUTE_PATH fire once per change)
+--   notch        = 1.9.0 overview: the notch above the top tier last reported (REPUTE_NOTCH fires once per notch);
+--                  missing (data before 1.9.0): the notches reached so far count as reported, silently
 --   bands, best, cur, awards
 -- The standing itself is never stored. "me" is read as
 --   max(n, recognised revenge of the book + pre) + revenge noted by hand
@@ -410,6 +413,12 @@ local function sanitize(raw)
   d.tier = count(d.tier)
   if d.tier < 1 or d.tier > 10 then d.tier = 1 end
   if not VALID_PATH[d.path] then d.path = nil end
+  -- 1.9.0 overview: never above what the sum gives (Ledger.Init fills a missing one)
+  if d.notch ~= nil then
+    local n = count(d.notch)
+    local real = ns.Ranks and ns.Ranks.Notch and (ns.Ranks.Notch(total(d.acc))) or 0
+    d.notch = math.min(n, real)
+  end
   if type(d.bands) ~= "table" then d.bands = {} end
   for k, v in pairs(d.bands) do if not VALID_BAND[k] then d.bands[k] = nil else d.bands[k] = count(v) end end
   if type(d.best) ~= "table" then d.best = {} end
@@ -768,6 +777,9 @@ function Ledger.Init(saved)
   quiet = false
   if not ok then error(err, 0) end
   capVictims()
+  -- 1.9.0 overview: a book from before the notches (or a player with 5000 points updating) reports none of the notches
+  -- reached so far: they count as reported, without a notice
+  if db.notch == nil then db.notch = ns.Ranks and ns.Ranks.Notch and (ns.Ranks.Notch(total(db.acc))) or 0 end
   standCache, listCache = {}, {}
   local S = ns.Store
   for key in pairs(S and S.All() or {}) do standCache[key] = standCode(key) end
@@ -867,6 +879,8 @@ function Ledger.Log() return db and db.log or {} end
 -- a copy for the caller (also of acc, mood, share, best, awards, bands): changing it changes nothing stored.
 --   next = points missing to the next tier (nil at the top); floor = the sum where this tier began (the rank bar runs
 --   from floor to total + next); nextTier/nextPath = the tier above and the path it would carry now (nil at the top);
+--   notch, notchFloor, notchNext (1.9.0) = notches above the top tier, the sum where the current one began and the
+--   points missing to the next one (Ranks.Notch; 0, nil, nil below the top tier);
 --   share = { r, e, j, s } shares of mood, 0..1 (the "Infamy (90 %)" of the rap sheet; 0 each without points)
 local function copyFlat(t)
   local out = {}
@@ -892,7 +906,10 @@ function Ledger.Repute()
   for _, p in ipairs(PATHS) do share[p] = ms > 0 and db.mood[p] / ms or 0 end
   local path = Ledger.Path(db.mood, db.path, db.counted, tier)
   local nextTier = nxt and tier + 1 or nil
+  local notch, notchFloor, notchNext = 0, nil, nil
+  if ns.Ranks and ns.Ranks.Notch then notch, notchFloor, notchNext = ns.Ranks.Notch(sum) end
   reputeCache = { tier = tier, path = path, total = sum, next = nxt, floor = th[tier] or 0, nextTier = nextTier,
+    notch = notch, notchFloor = notchFloor, notchNext = notchNext,
     nextPath = nextTier and Ledger.Path(db.mood, path, db.counted, nextTier) or nil,
     needle = Ledger.Needle(db.mood), acc = db.acc, mood = db.mood, share = share, n = db.n, counted = db.counted,
     best = db.best, awards = db.awards, bands = db.bands }
@@ -1352,6 +1369,13 @@ local function book(info, opts)
   -- a banner needs no check of its own: REPUTE_RANK only when the tier changes, REPUTE_PATH only for the path
   if tier ~= oldTier then ns:Fire("REPUTE_RANK", tier, path, oldTier, oldPath) end
   if path ~= oldPath then ns:Fire("REPUTE_PATH", path, oldPath, tier) end
+  -- 1.9.0 overview: a new notch above the top tier, once (the sum never sinks; ledger.notch remembers the last one)
+  local notch = ns.Ranks and ns.Ranks.Notch and (ns.Ranks.Notch(total(db.acc))) or 0
+  local oldNotch = count(db.notch)
+  if notch > oldNotch then
+    db.notch = notch
+    ns:Fire("REPUTE_NOTCH", notch, oldNotch, path)
+  end
   updateHook()
   return true, key
 end
