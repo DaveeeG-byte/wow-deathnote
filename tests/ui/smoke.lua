@@ -191,7 +191,8 @@ step("Scrollen per Leiste und Mausrad", function()
   wheel._scripts.OnMouseWheel(wheel, -1)
   wheel._scripts.OnMouseWheel(wheel, 50)
 end)
-check("Rang 40 erreichbar", (function() slider:SetValue(31); return anyText(F, "Feind40 Nach40") ~= nil end)())
+-- 1.9.0 fixer D2 (rewritten): filter and sorting stand at the foot of Wanted, the list shows 8 rows (40 - 8 = 32)
+check("Rang 40 erreichbar", (function() slider:SetValue(32); return anyText(F, "Feind40 Nach40") ~= nil end)())
 
 ------------------------------------------------------------------------
 -- Special cases: without class/lastSeen/deeds, suspicion only, pardoned
@@ -419,7 +420,7 @@ end
 step("Suche filtert", function() tabClick("wanted"); type_("Feind3") end)
 check("Suchfeld da", search ~= nil)
 local vr = visibleRows()
-check("Suche: nur Treffer sichtbar (Feind3, Feind30..39)", #vr == 9 and (function()
+check("Suche: nur Treffer sichtbar (Feind3, Feind30..39)", #vr == 8 and (function()   -- fixer D2: 8 rows in Wanted
   for _, r in ipairs(vr) do if not r.item.name:find("Feind3", 1, true) then return false end end
   return true end)(), #vr .. " Zeilen")
 check("G16 keine Bereichsanzeige mehr (Reiterzahl und Rollbalken sagen es)", anyText(F, "1–9 von") == nil)
@@ -433,7 +434,7 @@ check("AddManual ueber das Suchfeld", ns.db.enemies[newKey] ~= nil and ns.db.ene
 check("Suche danach leer", search._text == "" and search.ph:IsShown())
 check("neuer Eintrag aufgeschlagen", anyText(F, "Zorngrimm Neuling") ~= nil and anyText(F, "von Hand") ~= nil)
 step("Escape leert die Suche", function() type_("xyz"); search._scripts.OnEscapePressed(search) end)
-check("Liste wieder voll", #visibleRows() == 9)
+check("Liste wieder voll", #visibleRows() == 8)   -- fixer D2: 8 rows in Wanted
 
 local scaleSet
 local Fs = F.SetScale
