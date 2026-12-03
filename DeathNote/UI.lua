@@ -4851,7 +4851,8 @@ end
 -- mark: every word in the red ink (paragraphs and the way in); without: plain (titles, keywords, the tests)
 function GF.ManualArgs(mark)
   local a = {}
-  for k, key in pairs(UX.MANUAL_WORDS) do a[k] = L[key] end
+  -- fix jk08: a word of two lines (the stamp) stands on one line in a sentence
+  for k, key in pairs(UX.MANUAL_WORDS) do a[k] = type(L[key]) == "string" and L[key]:gsub("\n", " ") or L[key] end
   a.guild = GF.HasFriends() and L.TAB_GUILD_FRIENDS or L.TAB_GUILD
   for k, key in pairs(UX.MANUAL_CHAPTER_WORDS) do a[k] = Fmt(L[key], a) end
   if mark then for k, v in pairs(a) do a[k] = GF.ManualMark(v) end end
@@ -4914,7 +4915,9 @@ function GF.ManualContext()
   if p == "take" then return id.guild end
   if p then return nil end
   local f, FD = state.filter, ns.FeudUI
-  if f == "open" then return id.unsolved end
+  -- fix jk09: without BountyUI.lua (until the game restarts after the update) the claims are Unsolved > Claims and
+  -- their chapter is Bounty, as in 1.8.0
+  if f == "open" then return (FD and FD.oview == "claims" and not ns.BountyUI) and id.bounty or id.unsolved end
   if f == "bounty" then return id.bounty end      -- 1.9.0 bounty: every view of the tab Bounties
   if f == "journal" then return id.log end
   if f == "record" then return id.record end
