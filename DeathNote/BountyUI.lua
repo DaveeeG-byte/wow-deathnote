@@ -88,6 +88,14 @@ local function SeenOf(e)
   if type(s) == "table" then return Num(s.t) end
   return Num(s)
 end
+-- fixer E6 (1.9.0): the ring "Seen" (ns.Seen.Last) for row and sheet alike: time, place, level, class
+local function Ring(key)
+  local Sn = ns.Seen
+  if not (Sn and Sn.Last) then return nil end
+  local ok, r = pcall(Sn.Last, key)
+  return ok and type(r) == "table" and r or nil
+end
+BU.Ring = Ring
 
 -- every target with a standing bounty: { buItem = "posted", key, name, class, level, sum, rows, mine, own, seen }
 local posted = {}
@@ -114,14 +122,17 @@ function BU.Posted()
     local rows, sum = X.Rows(key)
     if type(rows) == "table" and #rows > 0 and (tonumber(sum) or 0) > 0 then
       local e = Info(key)
+      local ring = Ring(key)
       local mine, own = false, false
       for _, r in ipairs(rows) do
         if r.mine then mine = true end
         if r.own then own = true end
       end
+      local seen, rt = SeenOf(e), ring and Num(ring.t)
+      if rt and (not seen or rt > seen) then seen = rt end
       posted[#posted + 1] = { buItem = "posted", key = key, name = NameOf(key, e), display = NameOf(key, e),
-        class = e and e.class, level = e and Num(e.level), sum = sum, rows = rows, mine = mine, own = own,
-        seen = SeenOf(e) }
+        class = (e and e.class) or (ring and Str(ring.class)), level = (e and Num(e.level)) or (ring and Num(ring.level)),
+        sum = sum, rows = rows, mine = mine, own = own, seen = seen }
     end
   end
   table.sort(posted, function(a, b)
@@ -495,16 +506,15 @@ function BU.PostedPage(item)
     end
     lines[#lines + 1] = Fmt(L.BU_POSTER_LINE, { name = x.mine and L.BU_YOU or First(x.char), gold = Gold(x.g) })
   end
-  local who = e and Look.Join(Num(e.level) and Fmt(L.POSTER_LEVEL, { level = e.level }) or nil,
-    e.class and k.ClassName(e) or nil) or L.BU_NO_BOOK
+  -- fixer E6: level and class from the book, else from the ring "Seen"; "unknown" only when no source has them
+  local ring = Ring(item.key)
+  local lvl = (e and Num(e.level)) or (ring and (ring.skull and "??" or Num(ring.level))) or nil
+  local cls = (e and e.class and k.ClassName(e)) or (ring and Str(ring.class) and k.ClassName(ring)) or nil
+  local who = (lvl or cls) and Look.Join(lvl and Fmt(L.POSTER_LEVEL, { level = lvl }) or nil, cls) or (not e and L.BU_NO_BOOK or nil)
   if who == "" then who = nil end
   -- F3: last seen: the reader of package 2 (ns.Seen.Last) when there is one, else the book's own "last seen"
   local st, sz
-  local Sn = ns.Seen
-  if Sn and Sn.Last then
-    local ok, r = pcall(Sn.Last, item.key)
-    if ok and type(r) == "table" then st, sz = Num(r.t), Str(r.zone) end
-  end
+  if ring then st, sz = Num(ring.t), Str(ring.zone) end
   if not st and e and type(e.lastSeen) == "table" then st, sz = Num(e.lastSeen.t), Str(e.lastSeen.zone) end
   if not st then st = item.seen end
   local seen = st and (sz and Fmt(L.BU_SEEN_LINE, { time = Look.Ago(st), zone = sz })

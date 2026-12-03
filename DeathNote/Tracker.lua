@@ -375,14 +375,16 @@ end
 Tracker.NoteSeen = noteSeen   -- (tests)
 
 -- 1.9.0 overview: a small reader for other parts of the book (the bounty's sheet "last seen"): the latest sighting
--- of a key from the ring, as a copy { t, zone, subzone, mapID, x, y }, or nil. Exact key only (a namesake's
+-- of a key from the ring, as a copy { t, zone, subzone, mapID, x, y, level, class, classLoc, skull }, or nil. Exact key only (a namesake's
 -- "Name-Realm#..." is another player). Read only; nothing of it is sent.
 ns.Seen = ns.Seen or {}
 function ns.Seen.Last(key)
   if type(key) ~= "string" or IsSecret(key) then return nil end
   for _, x in ipairs(Tracker.Seen()) do
     if x.key == key then
-      return { t = x.t, zone = x.zone, subzone = x.subzone, mapID = x.mapID, x = x.x, y = x.y }
+      -- fixer E6 (1.9.0): with level, class and skull, so a sheet need not say "unknown" what the ring knows
+      return { t = x.t, zone = x.zone, subzone = x.subzone, mapID = x.mapID, x = x.x, y = x.y, level = x.level,
+        class = x.class, classLoc = x.classLoc, skull = x.skull }
     end
   end
   return nil
