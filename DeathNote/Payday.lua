@@ -250,7 +250,20 @@ end
 -- Taking part (K6): GROUP_KILL of Ledger.lua
 ---------------------------------------------------------------------------
 local function shooterName(guid, unit)
-  if type(unit) == "string" and not IsSecret(unit) then
+  -- fix 1.9.0 (jk47): the token must still show this GUID (the group may have changed places since the kill); else
+  -- the token that shows it now
+  local ug = type(unit) == "string" and not IsSecret(unit) and Str(Call(_G.UnitGUID, unit)) or nil
+  if ug ~= guid then
+    unit = nil
+    for _, t in ipairs({ "party1", "party2", "party3", "party4" }) do
+      if Str(Call(_G.UnitGUID, t)) == guid then unit = t; break end
+    end
+    if not unit then
+      for i = 1, 40 do if Str(Call(_G.UnitGUID, "raid" .. i)) == guid then unit = "raid" .. i; break end end
+    end
+    ug = unit and guid or nil
+  end
+  if ug and ug == guid then
     local n, s = Call(_G.UnitName, unit)
     n, s = Str(n), Str(s)
     if n and plainName(n) then return s and plainName(n .. " " .. s) and (n .. " " .. s) or n end
