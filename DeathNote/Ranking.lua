@@ -8,13 +8,15 @@
 -- once a session after the login (SEND_DELAY), again when the rank or a notch changes, and once in reply to a G of
 -- somebody this book has not answered yet (at most once per REPLY_GAP on the guild channel). Switch
 -- ledger.shareRank (House Rules, sheet Register), on by default; off, or the rap sheet off: nothing is sent, and a
--- withdrawal (tier 0) takes the own row off the others' lists at once (else it falls out after DAYS).
+-- withdrawal (tier 0) takes the own row off the others' lists at once (else it falls out after DAYS); a standing
+-- sent in an earlier session is taken back at the next login (ranking.out).
 -- Receiving (Sync.lua apply, sender checked like every message): only from guild or friends, the values in bounds
--- (the tier must be the one the sum gives, the notches too), at most one G per sender in GAP seconds, at most MAX
--- rows, a row not heard for DAYS days goes. 1.8.0 drops G as an unknown type, silently.
+-- (the tier must be the one the sum gives, the notches too), at most one G per sender in GAP seconds (a withdrawal
+-- is never held back), at most MAX rows, a row not heard for DAYS days goes. 1.8.0 drops G as an unknown type, silently.
 --
 -- Data, account-wide, additive (older versions keep the unknown table untouched):
---   DeathNoteDB.ranking = { rows = { [lower-case full name] = { name, tier, path, total, notch, t, src } } }
+--   DeathNoteDB.ranking = { rows = { [lower-case full name] = { name, tier, path, total, notch, t, src } },
+--                           out = { [lower-case own full name] = true } or nil }
 -- Never in "Back up book", never in another message of the book.
 
 local ADDON, ns = ...
@@ -91,6 +93,23 @@ local function sendFriends(text, only)
   end
   return n
 end
+-- d.out[lower-case own name] = true while a standing of this char may still stand at the others (sent in this or an
+-- earlier session and not taken back yet): the switch off at the next login still sends the withdrawal, once
+local function wasOut(me)
+  local d = db()
+  return d ~= nil and type(d.out) == "table" and d.out[me:lower()] == true
+end
+local function markOut(me, on)
+  local d = db()
+  if not d then return end
+  if on then
+    if type(d.out) ~= "table" then d.out = {} end
+    d.out[me:lower()] = true
+  elseif type(d.out) == "table" then
+    d.out[me:lower()] = nil
+    if next(d.out) == nil then d.out = nil end
+  end
+end
 -- the own standing (or the withdrawal) to guild and friends; to = "all" | "guild" | a friend's list name
 function Rk.Send(to)
   local c = Rk.Card()
@@ -100,7 +119,8 @@ function Rk.Send(to)
   if c then
     text = P.EncodeRank(me, c.tier, c.path, c.total, c.notch, now())
   else
-    if sent.sig == nil or sent.sig == "off" then return false end   -- nothing was sent: nothing to take back
+    -- nothing was sent (in this session or before): nothing to take back
+    if (sent.sig == nil or sent.sig == "off") and not wasOut(me) then return false end
     text = P.EncodeRank(me, 0, nil, 0, 0, now())
   end
   if not text then return false end
@@ -109,6 +129,7 @@ function Rk.Send(to)
   if to == nil or to == "all" or to == "guild" then ok = sendGuild(text) or ok end
   if to == nil or to == "all" then ok = (sendFriends(text) > 0) or ok
   elseif to ~= "guild" then ok = (sendFriends(text, to) > 0) or ok end
+  if c and ok then markOut(me, true) elseif not c and ok then markOut(me, false) end
   return ok
 end
 -- a change of rank, notch or switch: out once (the same standing never twice)
@@ -128,12 +149,15 @@ function Ext.apply(ctx, m, short, full, t)
   if not d then return end
   local key = type(m.by) == "string" and m.by:lower() or nil
   if not key then return end
+  -- a withdrawal only takes a row away: never throttled (the switch off right after the login G must arrive), no reply
+  if m.tier == 0 then
+    if d.rows[key] then d.rows[key] = nil; lastFrom[key] = nil; ns:Fire("RANKING_UPDATED") end
+    return
+  end
   if lastFrom[key] and t - lastFrom[key] < Rk.GAP then return end
   lastFrom[key] = t
   local src = ctx and ctx.src == "friends" and "friends" or "guild"
-  if m.tier == 0 then
-    if d.rows[key] then d.rows[key] = nil; ns:Fire("RANKING_UPDATED") end
-  else
+  do
     if not Rk.Consistent(m.tier, m.total, m.notch) then return end
     local row = d.rows[key]
     if not row then
@@ -164,6 +188,10 @@ function Rk.Prune(force)
   local d = db()
   if not d then return end
   local t = now()
+  if d.out ~= nil then
+    if type(d.out) ~= "table" then d.out = nil
+    else for k, v in pairs(d.out) do if type(k) ~= "string" or v ~= true then d.out[k] = nil end end end
+  end
   local list = {}
   for k, r in pairs(d.rows) do
     local ok = type(k) == "string" and type(r) == "table" and type(r.name) == "string" and not IsSecret(r.name)

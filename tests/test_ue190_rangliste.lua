@@ -87,6 +87,39 @@ H.lauf("(4) Verfall nach 30 Tagen und Deckel 200", function()
   H.erwartet("hoechstens 200, alt und kaputt fort", n == 200 and rows(a)["alt"] == nil and rows(a)["kaputt"] == nil, n)
 end)
 
+H.lauf("(6) Ruecknahme kurz nach dem eigenen G kommt an (die Drossel haelt nur Staende auf)", function()
+  local W = K.welt()
+  local a = W.client("Anton", "Wurst", G, { fullSender = true, db = book(194) })
+  local b = W.client("Berta", "Senf", G, { fullSender = true, db = book(50) })
+  a.login(); b.login(); W.run(35)
+  H.erwartet("Vorbedingung: Berta kennt Anton", rows(b)["anton wurst"] ~= nil)
+  a.ns.Store.Setting("ledger.shareRank", false)
+  W.run(5)
+  H.erwartet("Ruecknahme binnen 60 s: Berta hat Anton gestrichen", rows(b)["anton wurst"] == nil)
+end)
+
+H.lauf("(7) Schalter in einer frueheren Sitzung gesendet, jetzt aus: Ruecknahme nach dem Login, einmal", function()
+  local W = K.welt()
+  local a = W.client("Anton", "Wurst", G, { fullSender = true, db = book(194) })
+  local b = W.client("Berta", "Senf", G, { fullSender = true, db = book(50) })
+  a.login(); b.login(); W.run(90)
+  H.erwartet("Vorbedingung: Berta kennt Anton", rows(b)["anton wurst"] ~= nil)
+  -- off before the next login (another client of the same account, or the setting right at the start)
+  a.ns.Store.DB().settings.ledger = a.ns.Store.DB().settings.ledger or {}
+  local a2 = H.relog(W, a)
+  a2.env.DeathNoteDB.settings.ledger = a2.env.DeathNoteDB.settings.ledger or {}
+  a2.env.DeathNoteDB.settings.ledger.shareRank = false
+  local n0 = #K.msgs(W, "G", a2)
+  a2.login(); W.run(90)
+  local g = K.msgs(W, "G", a2)
+  H.erwartet("genau eine Ruecknahme", #g == n0 + 1 and g[#g].text:find("\t0\t%-\t0\t0\t") ~= nil, #g - n0)
+  H.erwartet("Berta hat Anton gestrichen", rows(b)["anton wurst"] == nil)
+  local a3 = H.relog(W, a2)
+  local n1 = #K.msgs(W, "G", a3)
+  a3.login(); W.run(90)
+  H.erwartet("naechste Sitzung: keine zweite Ruecknahme", #K.msgs(W, "G", a3) == n1)
+end)
+
 local OLD, why = GitBase.Archive(H.DIR, "v1.8.0")
 if OLD then
   local OLDFILES = {}
@@ -103,6 +136,59 @@ if OLD then
     local st = d.ns.Guild.Bridge.gctx.stats
     H.erwartet("1.8.0: als 'type' verworfen", st.lastReason == "type" or (st.dropped or 0) > 0, st.lastReason)
     H.erwartet("1.8.0: kein Fehler, nichts gespeichert", #M.errors == 0 and d.env.DeathNoteDB.ranking == nil, M.errors[1])
+    -- exactly this message: one G more, one drop more, reason "type"
+    local d0 = st.dropped or 0
+    H.gilde(d, a.ns.Guild.Proto.EncodeRank("Anton Wurst", 6, "e", 194, 0, d.env.time()), "Anton Wurst-Forever")
+    H.erwartet("1.8.0: genau dieses G als 'type' verworfen", (st.dropped or 0) == d0 + 1 and st.lastReason == "type",
+      tostring(st.lastReason) .. " " .. tostring((st.dropped or 0) - d0))
+  end)
+  H.lauf("(5b) andere Richtung: 1.9.0 neben 1.8.0 (Hallo, Antworten, Kopfgeld) ohne Fehler, 1.8.0 nicht in der Rangliste", function()
+    local W = K.welt()
+    local a = W.client("Anton", "Wurst", G, { fullSender = true, db = book(194) })
+    local d = W.client("Dora", "Dill", G, { fullSender = true, dir = OLD, files = OLDFILES, version = "1.8.0" })
+    a.login(); d.login(); W.run(90)
+    H.erwartet("1.8.0 sendet kein G", #K.msgs(W, "G", d) == 0)
+    local list = a.ns.Ranking.List("all")
+    H.erwartet("Rangliste bei 1.9.0: nur Anton", #list == 1 and list[1].me == true, #list)
+    local known = false
+    for _, m in ipairs(a.ns.Guild.Members()) do if m.full == "Dora Dill" or m.name == "Dora" then known = true end end
+    H.erwartet("1.9.0 kennt Dora (1.8.0) als Kollegin mit Buch", known)
+    -- a newcomer of 1.8.0 in the running session of 1.9.0: Anton's reply logic meets no G
+    local d2 = W.client("Emil", "Eiche", G, { fullSender = true, dir = OLD, files = OLDFILES, version = "1.8.0" })
+    d2.login(); W.run(90)
+    H.erwartet("1.8.0 nach Neuanmeldung: weiter kein G, keine Zeile", #K.msgs(W, "G", d2) == 0 and #a.ns.Ranking.List("all") == 1)
+    H.erwartet("kein Fehler", #M.errors == 0, M.errors[1])
+  end)
+  H.lauf("(5c) Buch der 1.9.0 (Rangliste, Gesehen, Kerben, Schalter aus) in 1.8.0 und zurueck: nichts bricht, nichts geht verloren", function()
+    local W = K.welt()
+    local a = W.client("Anton", "Wurst", G, { fullSender = true, db = book(1600) })
+    a.login(); W.run(90)
+    local db0 = a.env.DeathNoteDB
+    db0.ranking.rows["cora klee"] = { name = "Cora Klee", tier = 6, path = "e", total = 194, notch = 0, t = a.env.time(), src = "guild" }
+    db0.seen = { rows = { { key = "Taeter-Lamm", name = "Taeter", surname = "Lamm", class = "ROGUE", level = 40,
+      t = a.env.time(), zone = "Schlingendorntal" } } }
+    a.ns.Store.Setting("ledger.shareRank", false)
+    H.erwartet("Vorbedingung: Kerbe gemerkt", db0.ledger.notch == 1, db0.ledger.notch)
+    a.fire("PLAYER_LOGOUT")
+    local db = H.tiefe_kopie(a.env.DeathNoteDB)
+    local W2 = K.welt()
+    local o = W2.client("Anton", "Wurst", G, { fullSender = true, dir = OLD, files = OLDFILES, version = "1.8.0", db = db })
+    o.login(); W2.run(90)
+    H.erwartet("1.8.0: kein Fehler beim Laden und in 90 s", #M.errors == 0, M.errors[1])
+    H.erwartet("1.8.0: Strafregister liest 1600 Punkte", o.ns.Ledger.Repute().total == 1600)
+    o.fire("PLAYER_LOGOUT")
+    local back = H.tiefe_kopie(o.env.DeathNoteDB)
+    H.erwartet("1.8.0 laesst ranking, seen, notch, Schalter stehen", back.ranking and back.ranking.rows["cora klee"]
+      and back.seen and back.seen.rows and #back.seen.rows == 1 and back.ledger.notch == 1
+      and back.settings.ledger.shareRank == false)
+    local W3 = K.welt()
+    local n = W3.client("Anton", "Wurst", G, { fullSender = true, db = back })
+    n.login(); W3.run(90)
+    local list = n.ns.Ranking.List("all")
+    H.erwartet("zurueck in 1.9.0: Cora in der Rangliste", #list == 2 and list[2].name == "Cora Klee", #list)
+    H.erwartet("zurueck in 1.9.0: Schalter aus, kein Stand gesendet", #K.msgs(W3, "G", n) == 0 or
+      K.msgs(W3, "G", n)[1].text:find("\t0\t%-\t0\t0\t") ~= nil)
+    H.erwartet("kein Fehler", #M.errors == 0, M.errors[1])
   end)
 else
   io.write("  uebersprungen (1.8.0): " .. tostring(why) .. "\n")
