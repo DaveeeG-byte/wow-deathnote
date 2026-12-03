@@ -10,6 +10,7 @@ if not (Locale and Locale.RegisterWords) then return end
 Locale.RegisterWords("harbor", "enUS", function(T)
   T.BOOK_TITLE          = "Privateer"
   T.TAB_WANTED          = "Marked Men"      -- not "Bounties": a tab of that name exists in another addon
+  T.TAB_BOUNTY          = "Doubloons"   -- 1.9.0: the bounties tab in the pirate's words
   T.TAB_DEATHLOG        = "Ship's Log"
   T.TAB_GUILD           = "Crew"
   T.TAB_GUILD_FRIENDS   = "Crew & Friends"
@@ -46,6 +47,7 @@ end)
 Locale.RegisterWords("harbor", "deDE", function(T)
   T.BOOK_TITLE          = "Kaperbuch"
   T.TAB_WANTED          = "Kopfgelder"
+  T.TAB_BOUNTY          = "Prisengold"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Logbuch"
   T.TAB_GUILD           = "Mannschaft"
   T.TAB_GUILD_FRIENDS   = "Mannschaft & Co."
@@ -118,6 +120,7 @@ end)
 Locale.RegisterWords("harbor", "esES", function(T)
   T.BOOK_TITLE          = "Corsario"
   T.TAB_WANTED          = "Recompensas"
+  T.TAB_BOUNTY          = "Oro"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Bitácora"
   T.TAB_GUILD           = "Tripulación"
   T.TAB_GUILD_FRIENDS   = "Tripulación y cía."
@@ -154,6 +157,7 @@ end)
 Locale.RegisterWords("harbor", "itIT", function(T)
   T.BOOK_TITLE          = "Corsaro"
   T.TAB_WANTED          = "Taglie"
+  T.TAB_BOUNTY          = "Oro"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Diario di bordo"
   T.TAB_GUILD           = "Ciurma"
   T.TAB_GUILD_FRIENDS   = "Ciurma e amici"
@@ -190,6 +194,7 @@ end)
 Locale.RegisterWords("harbor", "ptBR", function(T)
   T.BOOK_TITLE          = "Corsário"
   T.TAB_WANTED          = "Recompensas"
+  T.TAB_BOUNTY          = "Ouro"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Diário de bordo"
   T.TAB_GUILD           = "Tripulação"
   T.TAB_GUILD_FRIENDS   = "Marujos e cia."   -- 1.9.0: shorter, six tabs in the band
@@ -226,6 +231,7 @@ end)
 Locale.RegisterWords("harbor", "ruRU", function(T)
   T.BOOK_TITLE          = "Капер"
   T.TAB_WANTED          = "Награды"
+  T.TAB_BOUNTY          = "Золото"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Судовой журнал"
   T.TAB_GUILD           = "Команда"
   T.TAB_GUILD_FRIENDS   = "Команда и друзья"
@@ -262,6 +268,7 @@ end)
 Locale.RegisterWords("harbor", "koKR", function(T)
   T.BOOK_TITLE          = "사략 일지"
   T.TAB_WANTED          = "현상금"
+  T.TAB_BOUNTY          = "금화"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "항해 일지"
   T.TAB_GUILD           = "선원"
   T.TAB_GUILD_FRIENDS   = "선원과 친구"
@@ -370,6 +377,7 @@ end)
 Locale.RegisterWords("harbor", "svSE", function(T)
   T.BOOK_TITLE          = "Kaparbok"
   T.TAB_WANTED          = "Belöningar"
+  T.TAB_BOUNTY          = "Guld"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Loggbok"
   T.TAB_GUILD           = "Manskap"
   T.TAB_GUILD_FRIENDS   = "Manskap & co."
@@ -406,6 +414,7 @@ end)
 Locale.RegisterWords("harbor", "nbNO", function(T)
   T.BOOK_TITLE          = "Kaperbok"
   T.TAB_WANTED          = "Dusører"
+  T.TAB_BOUNTY          = "Gull"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Loggbok"
   T.TAB_GUILD           = "Mannskap"
   T.TAB_GUILD_FRIENDS   = "Mannskap & co."
@@ -442,6 +451,7 @@ end)
 Locale.RegisterWords("harbor", "daDK", function(T)
   T.BOOK_TITLE          = "Kaperbog"
   T.TAB_WANTED          = "Dusører"
+  T.TAB_BOUNTY          = "Guld"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Logbog"
   T.TAB_GUILD           = "Mandskab"
   T.TAB_GUILD_FRIENDS   = "Mandskab & co."
@@ -478,6 +488,7 @@ end)
 Locale.RegisterWords("harbor", "fiFI", function(T)
   T.BOOK_TITLE          = "Kaappari"
   T.TAB_WANTED          = "Palkkiot"
+  T.TAB_BOUNTY          = "Kulta"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Lokikirja"
   T.TAB_GUILD           = "Miehistö"
   T.TAB_GUILD_FRIENDS   = "Miehistö & kaverit"
@@ -514,6 +525,7 @@ end)
 Locale.RegisterWords("harbor", "nlNL", function(T)
   T.BOOK_TITLE          = "Kapersboek"
   T.TAB_WANTED          = "Premies"
+  T.TAB_BOUNTY          = "Goud"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Logboek"
   T.TAB_GUILD           = "Bemanning"
   T.TAB_GUILD_FRIENDS   = "Bemanning & co."
@@ -550,6 +562,7 @@ end)
 Locale.RegisterWords("harbor", "plPL", function(T)
   T.BOOK_TITLE          = "Kaper"
   T.TAB_WANTED          = "Nagrody"
+  T.TAB_BOUNTY          = "Złoto"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Dziennik"
   T.TAB_GUILD           = "Załoga"
   T.TAB_GUILD_FRIENDS   = "Załoga i znajomi"
@@ -586,6 +599,7 @@ end)
 Locale.RegisterWords("harbor", "csCZ", function(T)
   T.BOOK_TITLE          = "Korzár"
   T.TAB_WANTED          = "Odměny"
+  T.TAB_BOUNTY          = "Zlato"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Lodní deník"
   T.TAB_GUILD           = "Posádka"
   T.TAB_GUILD_FRIENDS   = "Posádka a přátelé"
@@ -622,6 +636,7 @@ end)
 Locale.RegisterWords("harbor", "huHU", function(T)
   T.BOOK_TITLE          = "Kalóz"
   T.TAB_WANTED          = "Vérdíjak"
+  T.TAB_BOUNTY          = "Arany"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Hajónapló"
   T.TAB_GUILD           = "Legénység"
   T.TAB_GUILD_FRIENDS   = "Legénység & co."
@@ -658,6 +673,7 @@ end)
 Locale.RegisterWords("harbor", "hrHR", function(T)
   T.BOOK_TITLE          = "Korzar"
   T.TAB_WANTED          = "Ucjene"
+  T.TAB_BOUNTY          = "Zlato"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Brodski dnevnik"
   T.TAB_GUILD           = "Posada"
   T.TAB_GUILD_FRIENDS   = "Posada i društvo"
@@ -694,6 +710,7 @@ end)
 Locale.RegisterWords("harbor", "ukUA", function(T)
   T.BOOK_TITLE          = "Капер"
   T.TAB_WANTED          = "Нагороди"
+  T.TAB_BOUNTY          = "Золото"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Судновий журнал"
   T.TAB_GUILD           = "Команда"
   T.TAB_GUILD_FRIENDS   = "Команда й друзі"
@@ -730,6 +747,7 @@ end)
 Locale.RegisterWords("harbor", "trTR", function(T)
   T.BOOK_TITLE          = "Korsan"
   T.TAB_WANTED          = "Kelleler"
+  T.TAB_BOUNTY          = "Altın"   -- 1.9.0: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Seyir Defteri"
   T.TAB_GUILD           = "Tayfa"
   T.TAB_GUILD_FRIENDS   = "Tayfa & Dostlar"

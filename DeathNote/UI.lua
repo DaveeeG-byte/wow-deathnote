@@ -7116,10 +7116,10 @@ end
 -- its word; when the row is too wide, every tab first keeps what its shown text (word and number, in the smallest
 -- size of GF.FIT_TAB) needs and only the room above that is shared out. A three-digit number fits in every language
 -- and cover; only when even that is not enough do all get evenly narrower (a four-digit number in a long word).
-GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 156, 704, 3, 175, 34
+GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 152, 704, 3, 175, 34
 -- 1.5.0 name: the book title left of the tabs (Skurri 26, 22, 19 of Look.SIZE), from x 22 to 8 before the first tab
 -- 1.8.0 band: the font role "band" (the theme's own font where it has one, Theme.FACES)
-UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19 }, kind = "band" }
+UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19, 16 }, kind = "band" }   -- 1.9.0: and 16
 GF.TAB_PAD = 10          -- the least room around a tab text: 4 px of the text field, 1.5 of the fit margin, air
 GF.FIT_PH = { sizes = { 16, 13, 11 } }
 -- withCount (1.2.2): kept for the callers; the width always comes from the shown text with its number now
