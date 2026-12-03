@@ -404,6 +404,7 @@ local LIMITS = {
   BU_MARK_OWED = { max = 10, field = "small word at the right of a row, Friz 10" },
   BU_MARK_WITH = { max = 10, field = "small word at the right of a row, Friz 10" },
   BU_BALANCE = { max = 50, field = "line 300 px at the bottom left, Friz 11 (10 when longer)" },
+  BU_BALANCE_PAID = { max = 30, field = "second part of the balance line after ' · ' (fixer D8)" },
   BU_POST_GO = { max = 14, field = "button 104 px, Friz 10" },
   STAMP_PAYDAY = { max = 20, field = "stamp on the notice, text area 96 px, two lines" },
   BANNER_PAYDAY_KICKER = { max = 24, field = "message head, spaced, 300 px, Friz 10" },

@@ -182,6 +182,20 @@ end
 local STATE_WORD = { sent = "EARNED_SENT", open = "CLAIM_OPEN", paid = "CLAIM_PAID", declined = "CLAIM_DECLINED",
   gone = "EARNED_GONE" }
 BU.STATE_WORD = STATE_WORD
+-- fixer D8 (1.9.0): the mark of an own row in Cashed is the state of its claim (the question there is "do I have the
+-- gold?", or "did I pay?"), in the words of the claims; with several posters the least settled one counts (not answered
+-- yet, open, paid, declined, no bounty). "earned" and "yours" stay the fallback.
+BU.STATE_ORDER = { "sent", "open", "paid", "declined", "gone" }
+function BU.StateMark(item)
+  local have = {}
+  for _, p in ipairs(type(item.parts) == "table" and item.parts or NONE) do
+    if (p.side == "earned" or p.side == "owed") and type(p.state) == "string" then have[p.state] = true end
+  end
+  for _, st in ipairs(BU.STATE_ORDER) do
+    if have[st] and STATE_WORD[st] and L[STATE_WORD[st]] then return L[STATE_WORD[st]] end
+  end
+  return nil
+end
 
 local function PostersShort(rows)
   if #rows == 0 then return nil end
@@ -210,8 +224,7 @@ function BU.BindRow(r, item)
     end
   else
     local mark
-    if item.mine == "earned" then mark = L.BU_MARK_EARNED
-    elseif item.mine == "owed" then mark = L.BU_MARK_OWED
+    if item.mine then mark = BU.StateMark(item) or (item.mine == "earned" and L.BU_MARK_EARNED or L.BU_MARK_OWED)
     elseif item.with then mark = L.BU_MARK_WITH end
     local by = item.mine == "earned" and L.BU_ROW_MINE or Fmt(L.BU_ROW_BY, { name = First(item.by) })
     local sub = { Look.Join(by, Gold(item.g), Look.Ago(item.t)), Look.Join(by, Gold(item.g)) }
@@ -305,8 +318,12 @@ function BU.Layout(on)
   LP.buPost:SetLabel(L.ACT_POST_BOUNTY)
   if BU.view == "cashed" then
     local bal = BU.balance or { n = 0, g = 0, paid = 0 }
-    Look.FitText(LP.buBal, Fmt(L.BU_BALANCE, { count = bal.n or 0, gold = Gold(bal.g or 0), paid = bal.paid or 0 }),
-      BU.FIT_BAL)
+    -- fixer D8: "1 paid" did not say who paid whom: the payments to you follow as a part of their own, with the gold
+    local text = Fmt(L.BU_BALANCE, { count = bal.n or 0, gold = Gold(bal.g or 0) })
+    if (tonumber(bal.paid) or 0) > 0 and L.BU_BALANCE_PAID then
+      text = Look.Join(text, Fmt(L.BU_BALANCE_PAID, { paid = bal.paid, gold = Gold(bal.paidG or 0) }))
+    end
+    Look.FitText(LP.buBal, text, BU.FIT_BAL)
   end
 end
 BU.FIT_BAL = { sizes = { 11, 10 } }

@@ -624,7 +624,7 @@ function Pd.History()
     elseif not r.name and name then r.name = name end
     return r
   end
-  local bal = { n = 0, g = 0, paid = 0 }
+  local bal = { n = 0, g = 0, paid = 0, paidG = 0 }   -- fixer D8: paidG, the gold paid out to you
   local Cl = ns.Claim
   local seenKill = {}
   for _, x in ipairs(Cl and Cl.Earned and Cl.Earned() or EMPTY) do
@@ -638,7 +638,7 @@ function Pd.History()
         local id = r
         if not seenKill[id] then seenKill[id] = true; bal.n = bal.n + 1 end
         bal.g = bal.g + g
-        if x.state == "paid" then bal.paid = bal.paid + 1 end
+        if x.state == "paid" then bal.paid = bal.paid + 1; bal.paidG = bal.paidG + g end
       end
     end
   end

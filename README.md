@@ -361,10 +361,11 @@ name or digits in it, an amount outside 1 to 99999, your own characters, guildma
 one, more than 20 of your own. The old ways stay (the value on the poster, the row menu, `/dn bounty`).
 
 **Cashed**: the last 50 cashed bounties this book knows, newest first, one row per kill: your own killing blows on
-bounties of others ("earned"), claims on your bounties, and what guild and friends cashed (heard through `V`), with who
-took part. The sheet of a row names the target, every poster with his amount and state, and who of the group was there.
-At the bottom left your balance: "You: 3 cashed, 140g, 1 paid" (your own killing blows; declined and "no bounty" do not
-count). Data: `DeathNoteDB.payday` (see the protocol, item 25).
+bounties of others, claims on your bounties, and what guild and friends cashed (heard through `V`), with who took part.
+The mark at the right of an own row is the state of its claim ("unconfirmed", "open", "paid", "declined", "no bounty";
+with several posters the least settled one). The sheet of a row names the target, every poster with his amount and
+state, and who of the group was there. At the bottom left your balance: "You: 3 cashed, 140g · 1 paid out to you, 50g"
+(your own killing blows; declined and "no bounty" do not count; the second part only when a poster paid you). Data: `DeathNoteDB.payday` (see the protocol, item 25).
 
 **The notice "Bounty cashed"** replaces the slip "Bounty earned" of 1.7.0: the stamp BOUNTY CASHED, the kicker PAYDAY,
 the sum large in red, the target and the posters, who of your group took part, the points of the kill (while the rap
