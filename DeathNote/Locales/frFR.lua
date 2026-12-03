@@ -1512,4 +1512,13 @@ L.RECORD_ACC_S = "tueurs de membres et d'amis"
 L.RECORD_ACC_R = "victimes grises et vertes"
 L.SET_PAGE1 = "« Page 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Tous au carnet …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Classement"  -- [max 13]
+L.VIEW_VICTIMS = "Victimes"  -- [max 13]
+L.RANKING_PLACE = "Place {place} sur {count}"
+L.RANKING_SUB = "Guilde et amis avec Revenge Book qui partagent leur rang."
+L.RANKING_EMPTY = "Ici figurent ceux de ta guilde et de tes amis qui ont le carnet et partagent leur rang. Pour l'instant, toi seul."
+L.RANKING_POINTS = "{points} {points|point|points}"
+L.OPT_SHARE_RANK = "Partager mon rang avec guilde et amis"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Seuls le rang, la voie et la somme des points sont partagés, ni kills ni victimes. Désactivé : rien, et ta place disparaît chez les autres."
 end)

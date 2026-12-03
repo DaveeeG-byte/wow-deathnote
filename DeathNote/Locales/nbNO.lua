@@ -1518,4 +1518,13 @@ L.RECORD_ACC_S = "mordere av medlemmer og venner"
 L.RECORD_ACC_R = "grå og grønne mål"
 L.SET_PAGE1 = "« Side 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Alle i boka …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Rangering"  -- [max 13]
+L.VIEW_VICTIMS = "Ofre"  -- [max 13]
+L.RANKING_PLACE = "Plass {place} av {count}"
+L.RANKING_SUB = "Guild og venner med Revenge Book som deler rangen sin."
+L.RANKING_EMPTY = "Her står de i guilden og blant vennene som har boken og deler rangen sin. Foreløpig bare du."
+L.RANKING_POINTS = "{points} poeng"
+L.OPT_SHARE_RANK = "Del rangen min med guild og venner"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Bare rang, vei og poengsum deles, ingen drap og ingen ofre. Av: ingenting, og plassen din forsvinner hos de andre."
 end)

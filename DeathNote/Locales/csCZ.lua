@@ -1525,4 +1525,13 @@ L.RECORD_ACC_S = "vrazi členů a přátel"
 L.RECORD_ACC_R = "šedé a zelené cíle"
 L.SET_PAGE1 = "« Strana 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Vše do knihy …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Žebříček"  -- [max 13]
+L.VIEW_VICTIMS = "Oběti"  -- [max 13]
+L.RANKING_PLACE = "Místo {place} z {count}"
+L.RANKING_SUB = "Guilda a přátelé s Revenge Book, kteří sdílejí hodnost."
+L.RANKING_EMPTY = "Tady stojí ti z guildy a přátel, kdo mají knihu a sdílejí hodnost. Zatím jen ty."
+L.RANKING_POINTS = "{points} {points|bod|body|bodů}"
+L.OPT_SHARE_RANK = "Sdílet mou hodnost s guildou a přáteli"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Sdílí se jen hodnost, cesta a součet bodů, žádná zabití ani oběti. Vypnuto: nic, a tvé místo u ostatních zmizí."
 end)

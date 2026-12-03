@@ -74,6 +74,8 @@ Feud.lua
 Claim.lua
 # 1.9.0 bounty: who took part in a cashed bounty (W), what guild and friends cashed, the guild chat line; data only
 Payday.lua
+# 1.9.0 overview: the ranking with guild and friends (message G, own rank only); the view is in UI.lua
+Ranking.lua
 # 1.4.0: attacked without dying: the episode and the book entry (role "attack"); the notice is GrudgeCard.lua
 Grudge.lua
 # 1.5.0 share: the shown chat line, the chat filter, the Discord block, the week (data only; the window is ShareUI.lua)

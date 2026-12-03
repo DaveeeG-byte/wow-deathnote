@@ -1513,4 +1513,13 @@ L.RECORD_ACC_S = "assassinos de membros e amigos"
 L.RECORD_ACC_R = "vítimas cinza e verdes"
 L.SET_PAGE1 = "« Página 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Todos no livro …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Classificação"  -- [max 13]
+L.VIEW_VICTIMS = "Vítimas"  -- [max 13]
+L.RANKING_PLACE = "Posição {place} de {count}"
+L.RANKING_SUB = "Guilda e amigos com Revenge Book que compartilham a patente."
+L.RANKING_EMPTY = "Aqui ficam os da guilda e os amigos que têm o livro e compartilham a patente. Por enquanto só você."
+L.RANKING_POINTS = "{points} {points|ponto|pontos}"
+L.OPT_SHARE_RANK = "Compartilhar patente com guilda e amigos"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Só patente, caminho e soma dos pontos são compartilhados, nada de abates ou vítimas. Desligado: nada, e sua posição some nos outros."
 end)

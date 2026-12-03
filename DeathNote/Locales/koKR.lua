@@ -1526,4 +1526,13 @@ L.RECORD_ACC_S = "길드원·친구를 죽인 자"
 L.RECORD_ACC_R = "회색·녹색 대상"
 L.SET_PAGE1 = "« 1쪽"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "모두 수첩에 …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "순위"  -- [max 13]
+L.VIEW_VICTIMS = "피해자"  -- [max 13]
+L.RANKING_PLACE = "{count}명 중 {place}위"
+L.RANKING_SUB = "계급을 공유하는 Revenge Book 길드원과 친구."
+L.RANKING_EMPTY = "길드와 친구 중 수첩을 갖고 계급을 공유하는 사람이 여기에 나온다. 아직은 너뿐이다."
+L.RANKING_POINTS = "{points}점"
+L.OPT_SHARE_RANK = "내 계급을 길드와 친구에게 공유"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "계급, 성향, 점수 합계만 공유하고 처치와 피해자는 보내지 않는다. 끄면 아무것도 보내지 않고 다른 사람 목록에서 네 자리가 사라진다."
 end)

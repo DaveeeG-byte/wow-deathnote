@@ -1513,4 +1513,13 @@ L.RECORD_ACC_S = "asesinos de compañeros y amigos"
 L.RECORD_ACC_R = "víctimas grises y verdes"
 L.SET_PAGE1 = "« Página 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Todos al libro …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Clasificación"  -- [max 13]
+L.VIEW_VICTIMS = "Víctimas"  -- [max 13]
+L.RANKING_PLACE = "Puesto {place} de {count}"
+L.RANKING_SUB = "Hermandad y amigos con Revenge Book que comparten su rango."
+L.RANKING_EMPTY = "Aquí aparecen quienes de tu hermandad y tus amigos tienen el libro y comparten su rango. Por ahora solo tú."
+L.RANKING_POINTS = "{points} {points|punto|puntos}"
+L.OPT_SHARE_RANK = "Compartir mi rango con hermandad y amigos"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Solo se comparten rango, camino y suma de puntos, ni bajas ni víctimas. Desactivado: nada, y tu puesto desaparece en los demás."
 end)

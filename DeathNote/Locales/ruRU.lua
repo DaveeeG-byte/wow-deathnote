@@ -1524,4 +1524,13 @@ L.RECORD_ACC_S = "убийцы своих и друзей"
 L.RECORD_ACC_R = "серые и зелёные"
 L.SET_PAGE1 = "« Стр. 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Всех в книгу …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Рейтинг"  -- [max 13]
+L.VIEW_VICTIMS = "Жертвы"  -- [max 13]
+L.RANKING_PLACE = "Место {place} из {count}"
+L.RANKING_SUB = "Гильдия и друзья с Revenge Book, которые делятся рангом."
+L.RANKING_EMPTY = "Здесь те из гильдии и друзей, у кого есть книга и кто делится рангом. Пока только ты."
+L.RANKING_POINTS = "{points} {points|очко|очка|очков}"
+L.OPT_SHARE_RANK = "Делиться рангом с гильдией и друзьями"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Передаются только ранг, путь и сумма очков, без убийств и жертв. Выкл.: ничего, и твоё место пропадает у других."
 end)

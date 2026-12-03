@@ -1526,4 +1526,13 @@ L.RECORD_ACC_S = "殺過同伴和好友的人"
 L.RECORD_ACC_R = "灰色和綠色目標"
 L.SET_PAGE1 = "« 第1頁"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "全部記入 …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "排行榜"  -- [max 13]
+L.VIEW_VICTIMS = "受害者"  -- [max 13]
+L.RANKING_PLACE = "第{place}名，共{count}人"
+L.RANKING_SUB = "分享等階的公會成員和好友（裝有Revenge Book）。"
+L.RANKING_EMPTY = "這裡列出公會和好友中裝有記仇本並分享等階的人。目前只有你。"
+L.RANKING_POINTS = "{points}點"
+L.OPT_SHARE_RANK = "與公會和好友分享我的等階"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "只分享等階、路線和點數總和，不傳送擊殺和受害者。關閉：什麼都不傳送，你在別人那裡的名次也會消失。"
 end)

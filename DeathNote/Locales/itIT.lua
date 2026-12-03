@@ -1512,4 +1512,13 @@ L.RECORD_ACC_S = "assassini di compagni e amici"
 L.RECORD_ACC_R = "vittime grigie e verdi"
 L.SET_PAGE1 = "« Pagina 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Tutti nel libro …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Classifica"  -- [max 13]
+L.VIEW_VICTIMS = "Vittime"  -- [max 13]
+L.RANKING_PLACE = "Posto {place} di {count}"
+L.RANKING_SUB = "Gilda e amici con Revenge Book che condividono il rango."
+L.RANKING_EMPTY = "Qui compare chi in gilda e tra gli amici ha il libro e condivide il rango. Per ora solo tu."
+L.RANKING_POINTS = "{points} {points|punto|punti}"
+L.OPT_SHARE_RANK = "Condividi il mio rango con gilda e amici"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Si condividono solo rango, via e somma dei punti, niente uccisioni né vittime. Spento: nulla, e il tuo posto sparisce dagli altri."
 end)

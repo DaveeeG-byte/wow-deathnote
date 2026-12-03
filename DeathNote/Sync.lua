@@ -35,6 +35,9 @@
 --   1 W key char t shooter                      1.9.0 bounty: char (the sender) took part in shooter's killing blow on key
 --                                               at t (a group kill the sender's own book proved, Ledger.lua); only for a
 --                                               target with a bounty of others (Payday.lua); 1.8.0 drops W as "type"
+--   1 G char tier path total notch t            1.9.0 overview: char's (the sender's) own rank, path ("-" for none), sum of
+--                                               points and notches at t (Ranking.lua); tier 0 takes his row back;
+--                                               1.8.0 drops G as "type"
 -- book (optional last field of J and Z, 1.2.0): the book id of the SavedVariables the release was made in;
 -- a Z only takes back releases of that char with the same book id (another device or a lost file never does).
 -- B, Y and V are new types: 1.2.0 and 1.1.0 drop them as "type" without touching their data (Bounty.lua).
@@ -490,6 +493,16 @@ function P.EncodeClaim(key, by, t, owner, g)
   return msg
 end
 -- 1.7.0 claim: owner's receipt for char's kill of key at t (state 0 open, 1 paid, 2 declined, 3 no bounty)
+-- 1.9.0 overview: char's own standing (Ranking.lua); tier 0 = taken back
+function P.EncodeRank(by, tier, path, total, notch, t)
+  if not P.PlainField(by) or IsSecret(tier) or IsSecret(total) or IsSecret(notch) or IsSecret(t) then return nil end
+  if not (P.Finite(tier) and P.Finite(total) and P.Finite(notch) and P.Finite(t)) then return nil end
+  if path ~= nil and path ~= "r" and path ~= "e" and path ~= "j" and path ~= "s" then return nil end
+  local msg = table.concat({ PROTO, "G", P.Escape(by), tostring(math.floor(tier)), path or "-", tostring(math.floor(total)),
+    tostring(math.floor(notch)), tostring(math.floor(t)) }, "\t")
+  if #msg > C.MAX_MSG then return nil end
+  return msg
+end
 -- 1.9.0 bounty: char took part in shooter's killing blow on key at t (a group kill, Payday.lua)
 function P.EncodeWith(key, by, t, shooter)
   if IsSecret(t) or not P.PlainField(key) or not P.PlainField(by) or not P.PlainField(shooter) or not P.Finite(t) then
@@ -544,7 +557,7 @@ local function int(s, lo, hi)
 end
 
 local FIELDS = { K = 9, R = 9, H = 4, S = 5, J = 9, A = 4, E = 5, Z = 4, B = 6, Y = 4, V = 6, C = 7, Q = 8,
-  L = 8, T = 8, W = 6, M = 8, X = 4 }
+  L = 8, T = 8, W = 6, M = 8, X = 4, G = 8 }
 -- types with one optional last field: GUID of a hello, book id of J, Z, B, Y
 local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true }
 
@@ -570,6 +583,22 @@ function P.Decode(text, now, out)
     out.version = (#v <= 16 and v:match("^%d+%.%d+[%.%d]*$")) and v or nil
     -- 1.2.0: GUID of a friend's hello (a broken one is ignored, not the hello)
     if n == 5 and P.ValidGUID(F[5]) then out.guid = F[5] end
+    return out
+  end
+  if kind == "G" then
+    -- 1.9.0 overview: a standing in bounds (Ranking.lua checks it against the sum as well)
+    out.by = P.Unescape(F[3])
+    if not out.by or out.by == "" then return nil, "by" end
+    out.tier = int(F[4], 0, 10)
+    if not out.tier then return nil, "tier" end
+    local path = F[5]
+    if path ~= "-" and path ~= "r" and path ~= "e" and path ~= "j" and path ~= "s" then return nil, "path" end
+    out.path = path ~= "-" and path or nil
+    out.total = int(F[6], 0, 10000000)
+    out.notch = int(F[7], 0, 1000000)
+    if not out.total or not out.notch then return nil, "total" end
+    out.t = int(F[8], now - C.MAX_AGE, now + C.FUTURE)
+    if not out.t then return nil, "time" end
     return out
   end
   if kind == "Z" or kind == "Y" then
@@ -2564,6 +2593,14 @@ local function apply(ctx, m, short, full, t, known)
     local cx = Guild.ClaimExt
     if cx and cx.apply then
       local ok, err = pcall(cx.apply, ctx, m, short, full, t)
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end
+  elseif kind == "G" then
+    -- 1.9.0 overview (Ranking.lua): the sender's own standing; an error there never breaks receiving
+    if not owns(m.by, short, known) then st.dropped = st.dropped + 1; st.lastReason = "by"; return end
+    local rx = Guild.RankExt
+    if rx and rx.apply then
+      local ok, err = pcall(rx.apply, ctx, m, short, full, t)
       if not ok and ns.ReportError then ns.ReportError(err) end
     end
   elseif kind == "W" then

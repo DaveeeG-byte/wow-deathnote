@@ -1528,4 +1528,13 @@ L.RECORD_ACC_S = "üye ve dost katilleri"
 L.RECORD_ACC_R = "gri ve yeşil hedefler"
 L.SET_PAGE1 = "« Sayfa 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Hepsi deftere …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Sıralama"  -- [max 13]
+L.VIEW_VICTIMS = "Kurbanlar"  -- [max 13]
+L.RANKING_PLACE = "{count} kişide {place}. sıra"
+L.RANKING_SUB = "Rütbesini paylaşan, Revenge Book'lu lonca ve dostlar."
+L.RANKING_EMPTY = "Burada loncada ve dostlar arasında defteri olup rütbesini paylaşanlar durur. Şimdilik yalnız sen."
+L.RANKING_POINTS = "{points} puan"
+L.OPT_SHARE_RANK = "Rütbemi lonca ve dostlarla paylaş"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Yalnızca rütbe, yol ve puan toplamı paylaşılır, öldürme ve kurban yok. Kapalı: hiçbir şey, ve yerin diğerlerinde kaybolur."
 end)

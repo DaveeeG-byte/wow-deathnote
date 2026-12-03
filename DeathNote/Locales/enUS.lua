@@ -1535,4 +1535,13 @@ L.RECORD_ACC_S = "killers of guildmates and friends"  -- 1.9.0: short line of an
 L.RECORD_ACC_R = "kills of greys and greens"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 L.SET_PAGE1 = "« Page 1"  -- [max 12] 1.9.0: the word at the foot of the House Rules sheet Guild while its second page is open (SET_MORE leads there)
 L.ACT_TO_OWN_BOOK_ALL = "All in my book …"  -- [max 30] 1.9.0: poster button in Guild & Friends: opens the preview of putting all shown into your own book (ACT_TO_OWN_BOOK)
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Ranking"  -- [max 13] 1.9.0: view word at the top of the Rap Sheet: the ranking with guild and friends
+L.VIEW_VICTIMS = "Victims"  -- [max 13] 1.9.0: view word at the top of the Rap Sheet: the list of your victims (as before)
+L.RANKING_PLACE = "Place {place} of {count}"  -- 1.9.0: head row of the ranking (letter-spaced small print)
+L.RANKING_SUB = "Guild and friends with Revenge Book who share their rank."  -- 1.9.0: under the head row: who stands in the ranking
+L.RANKING_EMPTY = "Here stand those in your guild and among your friends who have the book and share their rank. So far only you."  -- 1.9.0: under the head row while nobody else is there
+L.RANKING_POINTS = "{points} {points|point|points}"  -- 1.9.0: a row of the ranking: the sum of points
+L.OPT_SHARE_RANK = "Share my rank with guild and friends"  -- [max 44] 1.9.0: check box, House Rules, sheet Rap Sheet; on by default
+L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills and no victims. Off: nothing, and your place goes from the others' lists."  -- 1.9.0: its tooltip: exactly what goes out
 end)

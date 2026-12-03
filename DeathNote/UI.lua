@@ -1038,6 +1038,7 @@ end
 
 local function RowClick(row, mouse)
   if row.item and row.item.fdHead then UX.FD("HeadClick", row, mouse); return end
+  if row.item and (row.item.rkHead or row.item.rkItem) then return end   -- 1.9.0 (U16): the ranking only shows
   -- 1.9.0 overview (U17): a row of "Seen" opens the poster of the book he stands in, else its sheet (no row menu)
   if row.item and row.item.fdItem == "seen" then
     if not UX.FD("SeenClick", row) then SelectRow(row) end
@@ -1519,7 +1520,8 @@ end
 -- design fix 1.6.0: while a word switch stands at the bottom left (FeudUI: Players | Guilds, Cases | Claims | Filed
 -- away), the list ends one row earlier, so the switch stands free below it
 function UX.VisRows()
-  local on = LP and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top))
+  local on = LP and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top)
+    or (LP.rsrcs and LP.rsrcs:IsShown()))
   return on and ROWS - 1 or ROWS
 end
 
@@ -3299,6 +3301,8 @@ function RS.Sub(v)
   return Look.Join(last, v.zone), last or ""
 end
 function RS.BindRow(r, v)
+  if v.rkHead then return RS.BindRankHead(r, v) end   -- 1.9.0 overview (U16): the ranking
+  if v.rkItem then return RS.BindRankRow(r, v) end
   SetRowMode(r, "normal")
   SetRank(r, nil)
   r.skull:Hide(); r.strike:Hide(); r.coin:Hide()
@@ -3316,6 +3320,74 @@ function RS.BindRow(r, v)
   r.under:SetShown(state.rsel == v.key)
   r.under:SetWidth(InkWidth(r.name))
 end
+------------------------------------------------------------------------
+-- 1.9.0 overview (U16): the ranking with guild and friends (Ranking.lua): a head row "Place 3 of 12" and one row per
+-- player with the book who shares his rank, me among them; the most points first. The right page keeps the own file.
+------------------------------------------------------------------------
+RS.RANK_SOURCES = { { "all", "SRC_ALL" }, { "guild", "SRC_GUILD" }, { "friends", "SRC_FRIENDS" } }
+function RS.RankOn() return ns.Ranking ~= nil and RS.On() end
+function RS.RankingView() return state.filter == "record" and state.rlist == "ranking" and RS.RankOn() end
+function RS.RankData()
+  local list, place = ns.Ranking.List(state.rsrc or "all")
+  local out = {}
+  local head = RS.rankHead or { rkHead = true, key = "rank\0head" }
+  RS.rankHead = head
+  head.n, head.place = #list, place
+  out[1] = head
+  local q = state.query ~= "" and OV.Fold(state.query) or nil
+  for _, r in ipairs(list) do
+    if not q or OV.Fold(tostring(r.name)):find(q, 1, true) then
+      r.rkItem, r.key = true, "rank\0" .. tostring(r.name)
+      out[#out + 1] = r
+    end
+  end
+  return out
+end
+function RS.BindRankHead(r, h)
+  SetRowMode(r, "sect")
+  SetRank(r, nil)
+  r.skull:Hide(); r.strike:Hide(); r.coin:Hide(); r.icon:Hide()
+  r.right:SetText("")
+  local text = h.place and Fmt(L.RANKING_PLACE, { place = h.place, count = h.n }) or L.VIEW_RANKING
+  SetRow(r, Spaced(text), h.n <= 1 and L.RANKING_EMPTY or L.RANKING_SUB, nil, "normal")
+  r.name:SetTextColor(C(Look.INK, TONE.label))
+  r.tri:Hide(); r.under:Hide()
+  r.tipFn = function() return { L.RANKING_SUB, L.RANKING_EMPTY } end
+end
+function RS.BindRankRow(r, x)
+  SetRowMode(r, "normal")
+  SetRank(r, x.place)
+  r.skull:Hide(); r.strike:Hide(); r.coin:Hide(); r.icon:Hide()
+  local Rk = ns.Ranks
+  local title = Rk.Name(x.tier, x.path) or Fmt(L.RECORD_RANK_N, { tier = x.tier })
+  local sub = Look.Join(title, (tonumber(x.notch) or 0) > 0 and Fmt(L.REPUTE_NOTCHES, { count = x.notch }) or nil,
+    Fmt(L.RANKING_POINTS, { points = math.floor(tonumber(x.total) or 0) }))
+  local short = Look.Join(title, Fmt(L.RANKING_POINTS, { points = math.floor(tonumber(x.total) or 0) }))
+  local name = x.me and Fmt(L.GLOG_ME, { name = Look.First(x.name) }) or tostring(x.name)
+  SetRow(r, name, { sub, short }, x.path and Rk.PathWord(x.path) or nil, x.me and "red" or "normal", true)
+  r.tipFn = function()
+    return { tostring(x.name), Fmt(L.REPUTE_LINE, { tier = x.tier, path = Rk.PathWord(x.path) }), sub,
+      (not x.me and x.t) and Fmt(L.POSTER_SEEN, { time = Look.Ago(x.t) }) or nil }
+  end
+  r.under:SetShown(x.me == true)
+  r.under:SetWidth(InkWidth(r.name))
+end
+function UI.SetRecordList(v)
+  if v ~= "victims" and v ~= "ranking" then return end
+  if state.rlist == v then return end
+  Look.Sound("click")
+  state.rlist, state.offset, state.rsel = v, 0, nil
+  HideMenu()
+  Refresh()
+end
+function UI.SetRankSource(src)
+  if src ~= "all" and src ~= "guild" and src ~= "friends" then return end
+  if (state.rsrc or "all") == src then return end
+  Look.Sound("click")
+  state.rsrc, state.offset = src, 0
+  Refresh()
+end
+
 function RS.RowTip(v)
   local t = { RS.Name(v) }
   local who = Look.Join(type(v.level) == "number" and Fmt(L.POSTER_LEVEL, { level = v.level }) or nil, ClassName(v), v.guild)
@@ -4451,6 +4523,8 @@ local SHEETS = { "SHEET_BOOK", "SHEET_ALERT", "SHEET_GUILD", "SHEET_RECORD" }   
 GF.RECORD_OPTIONS = {
   { "ledger.enabled", "OPT_LEDGER", true },
   { "ledger.chat",    "OPT_LEDGER_CHAT", true },
+  -- 1.9.0 overview (U16): the own rank, path and sum of points to guild and friends (Ranking.lua), on by default
+  { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
   { "alert.victims",  "OPT_VICTIMS", false },
 }
 GF.SETTLED = { { "always", "SET_SETTLED_ALWAYS" }, { "quiet", "SET_SETTLED_QUIET" }, { "off", "SET_SETTLED_OFF" } }
@@ -6006,12 +6080,20 @@ function UX.UpdateTabs()
   if srcs then
     for _, b in ipairs(LP.srcs.items) do b:SetOn(b.src == state.gsource) end
   end
+  -- 1.9.0 overview (U16): the Rap Sheet's views and the ranking's source
+  local rkOn = state.filter == "record" and RS.RankOn() and true or false
+  local rkView = rkOn and RS.RankingView() or false
+  LP.rviews:SetShown(rkOn)
+  if rkOn then for _, b in ipairs(LP.rviews.items) do b:SetOn(b.view == (rkView and "ranking" or "victims")) end end
+  LP.rsrcs:SetShown(rkView and GF.HasFriends() and HasGuild() and GCall("Name") ~= nil)
+  if rkView then for _, b in ipairs(LP.rsrcs.items) do b:SetOn(b.src == (state.rsrc or "all")) end end
   -- Morpheus 13 is wider than the estimate in the still image: room for the toggle (search field 80 px with three views, 120 with two, else 200)
   -- 1.9.0: the view words stand always together (hit list, chronicle): the search field takes what is left
   local sw = views and 120 or 200
   -- 1.2.0: never below the view words (their width depends on the language)
   local vw = views and LP.views.width
   if vw then sw = math.max(60, math.min(sw, PAGE_W - 14 - vw - 46 - 8)) end
+  if rkOn then sw = math.max(60, math.min(sw, PAGE_W - 14 - LP.rviews.width - 46 - 8)) end
   -- 1.6.0 deaths: the view words of the journal (FatesUI.lua) at the top right, the search field gives way
   if ns.FatesUI and ns.FatesUI.Layout then
     local ok, w = pcall(ns.FatesUI.Layout, LP, state.filter == "journal", sw, PAGE_W)
@@ -6030,7 +6112,7 @@ function UX.UpdateTabs()
     LP.all.b:SetRotation(LP.all.open and -1.5708 or 0)
   end
   -- sorting: Wanted at the top right, guild by killer at the bottom right, otherwise none
-  local foot = state.filter == "guild"
+  local foot = state.filter == "guild" or rkOn   -- 1.9.0: the Rap Sheet's views stand at the top, its sorting at the foot
   if LP.sort.foot ~= foot then
     LP.sort.foot = foot
     LP.sort:ClearAllPoints()
@@ -6047,7 +6129,7 @@ function UX.UpdateTabs()
     sw = OV.LayoutFilter(LP.sort:GetWidth())
     if LP.search.w ~= sw then LP.search.w = sw; LP.search:SetWidth(sw) end
   end
-  LP.sort:SetShown(wanted or state.filter == "record" or (state.filter == "guild" and not member and not GF.HuntView()))
+  LP.sort:SetShown(wanted or (state.filter == "record" and not rkView) or (state.filter == "guild" and not member and not GF.HuntView()))
   UX.FD("Layout")                -- 1.6.0 feud: the switches at the bottom left of Wanted and Unsolved
   -- 1.9.0 bounty: the view words at the top, the button "Post a bounty" in the place of the search field
   local buTab = state.filter == "bounty"
@@ -6353,6 +6435,8 @@ Refresh = function()
     list = GuildEnemies(state.gsort)
     OV.total = #list
     if state.gnew then list = OV.OnlyNew(list) end      -- 1.4.0 overview: only what is not in the own book
+  elseif state.filter == "record" and RS.RankingView() then
+    list = RS.RankData()                     -- 1.9.0 overview (U16): the ranking (head row first, filtered by name)
   elseif state.filter == "record" then
     list = ns.Ledger.Victims(state.rsort)    -- the rap sheet's own list, read only
   elseif state.filter ~= "guild" then
@@ -6361,6 +6445,9 @@ Refresh = function()
   if MemberView() then
     dataIdx = nil
     data = UX.MemberData()
+  elseif RS.RankingView() then
+    dataIdx = nil
+    data = list
   elseif state.filter == "wanted" and (UX.FD("On") or UX.FD("SeenOn")) then
     dataIdx = nil
     data = list                       -- 1.6.0 feud: the guild page searches itself (guild and member names); 1.9.0: "Seen" too
@@ -7352,6 +7439,47 @@ function UX.BuildLeftPage()
   end
   srcs:Hide()
   LP.srcs = srcs
+
+  -- 1.9.0 overview (U16): the Rap Sheet's views "Victims | Ranking" at the top right, the ranking's source at the
+  -- bottom left (the patterns of Guild & Friends)
+  local rv = CreateFrame("Frame", nil, LP)
+  rv:SetSize(180, 22)
+  rv:SetPoint("TOPRIGHT", -14, -10)
+  rv.items = {}
+  local rprev, rtotal = nil, 0
+  for i, v in ipairs({ { "ranking", "VIEW_RANKING" }, { "victims", "VIEW_VICTIMS" } }) do
+    local b = WordTab(rv, L[v[2]], 78, function(self) UI.SetRecordList(self.view) end)
+    b.view = v[1]
+    local w = math.min(110, math.max(40, TextWidth(b.text, 70) + 6))
+    b:SetSize(w, 20)
+    b.text:SetWidth(w - 4); b.text:SetWordWrap(false)
+    Look.FitText(b.text, L[v[2]], GF.FIT_TAB)
+    Look.TipIfCut(b, b.text)
+    if rprev then b:SetPoint("RIGHT", rprev, "LEFT", -10, 0) else b:SetPoint("RIGHT", 0, 0) end
+    rtotal = rtotal + w + (i > 1 and 10 or 0)
+    rv.items[i] = b
+    rprev = b
+  end
+  rv.width = rtotal
+  rv:Hide()
+  LP.rviews = rv
+  local rs = CreateFrame("Frame", nil, LP)
+  rs:SetSize(200, 18)
+  rs:SetPoint("BOTTOMLEFT", 44, 34)
+  rs.items = {}
+  local sprev
+  for i, v in ipairs(RS.RANK_SOURCES) do
+    local b = WordTab(rs, L[v[2]], 50, function(self) UI.SetRankSource(self.src) end)
+    b.src = v[1]
+    local w = math.min(80, math.max(30, TextWidth(b.text, 40) + 6))
+    b:SetSize(w, 18)
+    b.text:SetWidth(w - 4); b.text:SetWordWrap(false)
+    if sprev then b:SetPoint("LEFT", sprev, "RIGHT", 10, 0) else b:SetPoint("LEFT", 0, 0) end
+    rs.items[i] = b
+    sprev = b
+  end
+  rs:Hide()
+  LP.rsrcs = rs
 
   local LR = CreateFrame("Frame", nil, LP)
   LR:SetAllPoints()

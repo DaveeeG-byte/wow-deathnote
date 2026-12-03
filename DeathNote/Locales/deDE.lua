@@ -1513,4 +1513,13 @@ L.RECORD_ACC_S = "Täter von Kollegen und Freunden"
 L.RECORD_ACC_R = "Kills an Grauen und Grünen"
 L.SET_PAGE1 = "« Seite 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Alle ins Buch …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Rangliste"  -- [max 13]
+L.VIEW_VICTIMS = "Opfer"  -- [max 13]
+L.RANKING_PLACE = "Platz {place} von {count}"
+L.RANKING_SUB = "Gilde und Freunde mit Revenge Book, die ihren Rang teilen."
+L.RANKING_EMPTY = "Hier steht, wer in Gilde und Freundeskreis das Buch hat und seinen Rang teilt. Bisher nur du."
+L.RANKING_POINTS = "{points} {points|Punkt|Punkte}"
+L.OPT_SHARE_RANK = "Meinen Rang mit Gilde und Freunden teilen"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Geteilt werden nur Rang, Weg und Punktesumme, keine Kills und keine Opfer. Aus: nichts, und dein Platz verschwindet bei den anderen."
 end)

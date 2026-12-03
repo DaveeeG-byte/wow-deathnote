@@ -1527,4 +1527,13 @@ L.RECORD_ACC_S = "társak és barátok gyilkosai"
 L.RECORD_ACC_R = "szürke és zöld célpontok"
 L.SET_PAGE1 = "« 1. oldal"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Mind a könyvbe …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Rangsor"  -- [max 13]
+L.VIEW_VICTIMS = "Áldozatok"  -- [max 13]
+L.RANKING_PLACE = "{place}. hely ennyiből: {count}"
+L.RANKING_SUB = "Céh és barátok Revenge Bookkal, akik megosztják a rangjukat."
+L.RANKING_EMPTY = "Itt állnak azok a céhből és a barátok közül, akiknek megvan a könyv és megosztják a rangjukat. Egyelőre csak te."
+L.RANKING_POINTS = "{points} pont"
+L.OPT_SHARE_RANK = "Rangom megosztása céhvel és barátokkal"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Csak a rang, az út és a pontösszeg megy át, ölések és áldozatok nem. Kikapcsolva: semmi, és a helyed eltűnik a többieknél."
 end)

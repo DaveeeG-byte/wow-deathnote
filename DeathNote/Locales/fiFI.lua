@@ -1519,4 +1519,13 @@ L.RECORD_ACC_S = "jäsenten ja ystävien tappajat"
 L.RECORD_ACC_R = "harmaat ja vihreät"
 L.SET_PAGE1 = "« Sivu 1"  -- [max 12]
 L.ACT_TO_OWN_BOOK_ALL = "Kaikki kirjaan …"  -- [max 30]
+-- 1.9.0 overview: ranking
+L.VIEW_RANKING = "Sijoitus"  -- [max 13]
+L.VIEW_VICTIMS = "Uhrit"  -- [max 13]
+L.RANKING_PLACE = "Sija {place}/{count}"
+L.RANKING_SUB = "Kilta ja ystävät, joilla on Revenge Book ja jotka jakavat arvonsa."
+L.RANKING_EMPTY = "Tässä ovat killan ja ystävien joukosta ne, joilla on kirja ja jotka jakavat arvonsa. Toistaiseksi vain sinä."
+L.RANKING_POINTS = "{points} {points|piste|pistettä}"
+L.OPT_SHARE_RANK = "Jaa arvoni killan ja ystävien kanssa"  -- [max 44]
+L.OPT_SHARE_RANK_TIP = "Vain arvo, polku ja pistesumma jaetaan, ei tappoja eikä uhreja. Pois: ei mitään, ja sijasi katoaa muilta."
 end)
