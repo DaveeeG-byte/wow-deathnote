@@ -7116,7 +7116,15 @@ end
 -- its word; when the row is too wide, every tab first keeps what its shown text (word and number, in the smallest
 -- size of GF.FIT_TAB) needs and only the room above that is shared out. A three-digit number fits in every language
 -- and cover; only when even that is not enough do all get evenly narrower (a four-digit number in a long word).
-GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 152, 704, 3, 175, 34
+GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 184, 704, 4, 150, 34
+-- 1.9.0 bounty: with the tab Bounties (six tabs at most) the row starts at 152 with a gap of 3 and a tab may grow to
+-- 175 (the book title steps down earlier, to 16 at the least); without BountyUI.lua everything stays as in 1.8.0
+GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 = 152, 3, 175
+function GF.Six() return ns.BountyUI ~= nil end
+function GF.Row()
+  if GF.Six() then return GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 end
+  return GF.TAB_X0, GF.TAB_GAP, GF.TAB_MAX
+end
 -- 1.5.0 name: the book title left of the tabs (Skurri 26, 22, 19 of Look.SIZE), from x 22 to 8 before the first tab
 -- 1.8.0 band: the font role "band" (the theme's own font where it has one, Theme.FACES)
 UX.FIT_BOOK_TITLE = { width = GF.TAB_X0 - 22 - 8, sizes = { 26, 22, 19, 16 }, kind = "band" }   -- 1.9.0: and 16
@@ -7182,18 +7190,24 @@ local function knownWidth(w)
 end
 function GF.BandSize()
   if F.bandSize then return F.bandSize end
-  local avail = GF.TAB_X1 - GF.TAB_X0 - GF.TAB_GAP * math.max(0, #F.tabs - 1)
+  local x0, gap, tmax = GF.Row()
+  local six = GF.Six()
+  local n = 0
+  for _, t in ipairs(F.tabs) do if t.id ~= "bounty" or six then n = n + 1 end end
+  local avail = GF.TAB_X1 - x0 - gap * math.max(0, n - 1)
   local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], true
   local saved = {}
   for i, t in ipairs(F.tabs) do saved[i] = t.text:GetText() end
   for _, s in ipairs(GF.BAND_SIZES) do
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
-      local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. (#F.tabs >= 6 and " " or "  ") .. "999"), s)
-      if not knownWidth(w) then measured = false end
-      local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
-      if need > GF.TAB_MAX then wide = true end      -- no tab grows beyond GF.TAB_MAX: this one would be cut
-      sum = sum + math.min(GF.TAB_MAX, need)
+      if t.id ~= "bounty" or six then
+        local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. (six and " " or "  ") .. "999"), s)
+        if not knownWidth(w) then measured = false end
+        local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
+        if need > tmax then wide = true end      -- no tab grows beyond the most a tab may have: this one would be cut
+        sum = sum + math.min(tmax, need)
+      end
     end
     if not measured then break end
     if sum <= avail and not wide then pick = s; break end
@@ -7216,6 +7230,8 @@ function GF.LayoutTabs(withCount)
   table.sort(list, function(a, b) return (a.pos or 0) < (b.pos or 0) end)
   local five = #list >= 5
   local fit = #list >= 6 and GF.FIT_TAB6 or GF.FIT_TAB
+  local x0, gap, tmax = GF.TAB_X0, GF.TAB_GAP, GF.TAB_MAX
+  if #list >= 6 then x0, gap, tmax = GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 end
   local small = fit.sizes[#fit.sizes]
   for i, t in ipairs(list) do
     local cur = t.text:GetText()
@@ -7227,12 +7243,12 @@ function GF.LayoutTabs(withCount)
     t.text:SetText(t.label)
     local base = five and math.min(t.base, GF.TAB_BASE5) or t.base
     local room = t.id == "record" and GF.TAB_PAD or GF.TAB_ROOM     -- UX.TabCount: the rap sheet has no number
-    need[i] = math.min(GF.TAB_MAX, math.ceil(tw + (bandSize and GF.BAND_PAD or GF.TAB_PAD)))
-    ws[i] = math.min(GF.TAB_MAX, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + 0.5)))
+    need[i] = math.min(tmax, math.ceil(tw + (bandSize and GF.BAND_PAD or GF.TAB_PAD)))
+    ws[i] = math.min(tmax, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + 0.5)))
     total, needs = total + ws[i], needs + need[i]
     if cur then t.text:SetText(cur) end
   end
-  local avail = GF.TAB_X1 - GF.TAB_X0 - GF.TAB_GAP * math.max(0, #ws - 1)
+  local avail = GF.TAB_X1 - x0 - gap * math.max(0, #ws - 1)
   if total > avail then
     if needs <= avail and total > needs then
       local k = (avail - needs) / (total - needs)
@@ -7242,7 +7258,7 @@ function GF.LayoutTabs(withCount)
       for i = 1, #ws do ws[i] = math.floor(ws[i] * k) end
     end
   end
-  local x = GF.TAB_X0
+  local x = x0
   for i, t in ipairs(list) do
     t:SetWidth(ws[i])
     -- fixer B-3: the inset only from room the shown text does not need (one unit each side kept for the measuring:
@@ -7251,7 +7267,7 @@ function GF.LayoutTabs(withCount)
     t.text:SetWidth(ws[i] - 4 - 2 * pad)
     t:ClearAllPoints()
     t:SetPoint("TOPLEFT", x, -12)
-    x = x + ws[i] + GF.TAB_GAP
+    x = x + ws[i] + gap
   end
 end
 
@@ -7399,6 +7415,7 @@ local function Build()
   title:SetPoint("TOPLEFT", 22, -9)
   -- 1.5.0 name: "Revenge Book" is longer than "DeathNote"; the title steps down a size before it would reach the
   -- first tab (tabs start at GF.TAB_X0), measured by the client, so every cover and scale keeps its gap
+  UX.FIT_BOOK_TITLE.width = GF.Row() - 22 - 8      -- 1.9.0: room up to the first tab (six tabs: earlier)
   Look.FitText(title, L.BOOK_TITLE, UX.FIT_BOOK_TITLE)
   F.bookTitle = title
   -- fixer B-4: in the theme's own font the title stands in a field tall enough for its letters, centred in the band
