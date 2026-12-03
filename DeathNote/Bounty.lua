@@ -479,18 +479,9 @@ local function applyB(ctx, m, short, full, t)
   if replace then x[replace] = nil end
   x[m.by] = { g = m.g, t = m.t, b = m.b, via = via }
   B.updated()
-  X.LearnFull(m.key)
-end
--- fixer E2: a bounty of guild or friends on "Name-Surname" teaches the full name to an own entry by hand without surname
--- (the rule of Store.Promote: the only placeholder of that first name); ENEMY_REKEYED then moves the own bounty along
--- (fix jk02), so a bounty on half a name never stays behind on its own
-function X.LearnFull(key)
-  local S = ns.Store
-  if not (S and S.Promote and S.HasPlaceholders and S.HasPlaceholders()) then return end
-  local half = X.HalfOf(key)
-  if not half or not (S.Get and S.Get(half)) then return end
-  local n, s = Util.SplitKey(key)
-  pcall(S.Promote, n, s)
+  -- final fix 1.9.0 (G1, hunt ja25): a message of another book never renames an own entry. An entry by hand without
+  -- surname learns its full name only from the own sighting (Store.Promote); a bounty of others on a namesake with the
+  -- same first name leaves the own entry and the own bounty where they are (two targets until the own book sees him).
 end
 
 ---------------------------------------------------------------------------

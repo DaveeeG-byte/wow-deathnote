@@ -41,7 +41,9 @@ H.lauf("E2 mehrdeutig: kennt das Buch des Schuetzen einen zweiten Taeter mit Nac
   H.erwartet("kein Anspruch bei Mehrdeutigkeit", #K.earned(a) == 0, #K.earned(a))
 end)
 
-H.lauf("E2 ein Buch lernt den Namen: alle Kopfgelder ziehen um, keins doppelt, keins verwaist; der Anspruch folgt", function()
+H.lauf("E2 ein Buch lernt den Namen: sein Kopfgeld zieht um, fremde Buecher benennen nichts um; beide Kopfgelder werden beansprucht", function()
+  -- final fix 1.9.0 (G1, hunt ja25): only the own sighting teaches the surname. Berta's book sees him, her bounty moves
+  -- to the full key; Cora's entry and bounty stay on the half name (two targets until Cora sees him). The kill claims both.
   local W = K.welt()
   local a = W.client("Anton", "Wurst", G, { fullSender = true })
   local b = W.client("Berta", "Senf", G, { fullSender = true })
@@ -50,13 +52,33 @@ H.lauf("E2 ein Buch lernt den Namen: alle Kopfgelder ziehen um, keins doppelt, k
   local kb = b.ns.Store.AddManual("Taeter"); b.ns.Guild.SetBounty(kb, 50); W.run(10)
   local kc = c.ns.Store.AddManual("Taeter"); c.ns.Guild.SetBounty(kc, 30); W.run(10)
   b.fire("NAME_PLATE_UNIT_ADDED", "nameplate9"); W.run(120)   -- Berta's book learns "Taeter Lamm"
-  for _, cl in ipairs({ a, b, c }) do
-    local gb = cl.ns.Guild.Bridge.gctx.bounty or {}
-    H.erwartet(cl.name .. ": nur noch das volle Ziel", gb[K.KEY] ~= nil and gb[kb] == nil, count(gb))
-  end
-  H.erwartet("Coras eigenes Kopfgeld zog mit (ihr Eintrag hat jetzt den Nachnamen)", c.ns.Store.Get(K.KEY) ~= nil and c.ns.Store.Get(kc) == nil)
+  H.erwartet("Bertas Eintrag und Kopfgeld auf dem vollen Namen", b.ns.Store.Get(K.KEY) ~= nil and K.bountyT(b, K.KEY) ~= nil and K.bountyT(b, kb) == nil)
+  H.erwartet("Coras Eintrag bleibt ohne Nachnamen (keine fremde Nachricht benennt um)", c.ns.Store.Get(kc) ~= nil and c.ns.Store.Get(K.KEY) == nil)
+  H.erwartet("Coras Kopfgeld bleibt auf dem halben Namen", K.bountyT(c, kc) ~= nil and K.bountyT(c, K.KEY) == nil)
+  local gb = a.ns.Guild.Bridge.gctx.bounty or {}
+  H.erwartet("Anton: zwei Ziele (voller und halber Name), keins doppelt", count(gb) == 2 and gb[K.KEY] ~= nil and gb[kb] ~= nil, count(gb))
   K.toetet(a); W.run(200)
   local e = K.earned(a)
-  H.erwartet("zwei Ansprueche auf das volle Ziel", #e == 2 and e[1].key == K.KEY and e[2].key == K.KEY, #e)
+  local full, half = 0, 0
+  for _, x in ipairs(e) do if x.key == K.KEY then full = full + 1 elseif x.key == kc then half = half + 1 end end
+  H.erwartet("zwei Ansprueche: Berta auf dem vollen, Cora auf dem halben Namen", #e == 2 and full == 1 and half == 1, #e)
+  c.fire("NAME_PLATE_UNIT_ADDED", "nameplate9"); W.run(120)   -- now Cora's own book sees him
+  H.erwartet("Coras eigene Sichtung: Eintrag und Kopfgeld ziehen um", c.ns.Store.Get(K.KEY) ~= nil and K.bountyT(c, K.KEY) ~= nil and K.bountyT(c, kc) == nil)
+end)
+
+H.lauf("G1 Kontrolle: ein fremdes B auf den Gemeinten benennt nicht um, der Alarm kommt bei der eigenen Sichtung", function()
+  local W = K.welt()
+  local a = W.client("Anton", "Wurst", G, { fullSender = true })
+  local b = W.client("Berta", "Senf", G, { fullSender = true })
+  a.login(); b.login(); W.run(90)
+  local ka = a.ns.Store.AddManual("Taeter"); a.ns.Guild.SetBounty(ka, 20); W.run(10)
+  local kf = b.ns.Store.AddManual("Taeter", "Lamm"); b.ns.Guild.SetBounty(kf, 50); W.run(30)
+  H.erwartet("Antons Eintrag steht nach Bertas B unveraendert", a.ns.Store.Get(ka) ~= nil and a.ns.Store.Get(K.KEY) == nil)
+  H.erwartet("Antons Kopfgeld bleibt auf dem halben Namen", K.bountyT(a, ka) ~= nil and K.bountyT(a, K.KEY) == nil)
+  local spotted = {}
+  a.ns:On("ENEMY_SPOTTED", function(key) spotted[#spotted + 1] = key end)
+  a.fire("NAME_PLATE_UNIT_ADDED", "nameplate9"); W.run(5)
+  H.erwartet("Taeter Lamm geht vorbei: erkannt (Alarm)", spotted[1] == K.KEY, tostring(spotted[1]))
+  H.erwartet("jetzt traegt Antons Eintrag den Nachnamen, sein Kopfgeld zieht mit", a.ns.Store.Get(K.KEY) ~= nil and K.bountyT(a, K.KEY) ~= nil and K.bountyT(a, ka) == nil)
 end)
 H.fertig()

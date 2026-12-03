@@ -2,7 +2,7 @@
 # Runs syntax checks and all logic tests with luajit. Exit code != 0 if anything is red.
 cd "$(dirname "$0")/.." || exit 2
 status=0
-for f in DeathNote/*.lua DeathNote/Themes/*.lua tests/mock_wow.lua tests/git_base.lua tests/test_*.lua tests/jk190_*.lua tests/jn190_*.lua tests/_jk2x.lua tests/_jn.lua tests/belege/*.lua; do
+for f in DeathNote/*.lua DeathNote/Themes/*.lua tests/mock_wow.lua tests/git_base.lua tests/test_*.lua tests/jk190_*.lua tests/jn190_*.lua tests/ja190_*.lua tests/_jk2x.lua tests/_jn.lua tests/belege/*.lua; do
   [ -f "$f" ] || continue
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
@@ -24,7 +24,14 @@ for t in tests/jk190_*.lua; do
   luajit "$t" . || status=1
 done
 # 1.9.0 fixer of the second review: the proofs of the hunt after the merge (copied unchanged)
+# (jn190_03 part 2 "one target" stays out, syntax only: decided otherwise in the final fix G1, a message of another book
+# never renames an own entry; the new rule is in test_fix190_halbname)
 for t in tests/jn190_*.lua; do
+  case "$t" in *jn190_03_*) luajit -bl "$t" > /dev/null || status=1; continue ;; esac
+  luajit "$t" . || status=1
+done
+# 1.9.0 final fix: the proofs of the final hunt before installing (copied unchanged)
+for t in tests/ja190_*.lua; do
   luajit "$t" . || status=1
 done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"

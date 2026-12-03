@@ -318,9 +318,11 @@ A slip that a notice without a queue (an own death, a payback) pushes away withi
 (1.9.0) A bounty on half a name (an entry by hand without surname, key `Name-<realm>`) counts for the player with that
 first name by the rule of the book for such entries (`Store.Promote`): also before the poster's own book has seen him.
 When the killer's book knows two or more players of that first name with a surname (own, guild's or friends' book, the
-ring Seen), it is ambiguous and nothing is claimed. A `B` on the full name teaches it to an own entry without surname
-(the same rule), so every bounty on the half name moves there (taken back on the old key, posted on the new); a claim
-made on the half name names the full key when its bounty moved before the claim went out.
+ring Seen), it is ambiguous and nothing is claimed. An own entry without surname learns the full name only from your own
+sighting (the same rule); a message of another book never renames it, also not a `B` on a full name with that first
+name (it may mean another player). When your book learns it, your bounties on the half name move there (taken back on
+the old key, posted on the new), and a claim made on the half name follows its bounty. Until then a bounty on the half
+name and one on the full name stand as two targets.
 
 One bounty, one paid claim: several claims may stand open on the same bounty (every valid kill, also a later one, also
 on the bounties of several of your characters). The poster decides: marking one paid declines the other open ones on
