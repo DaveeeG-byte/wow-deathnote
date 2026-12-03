@@ -780,6 +780,20 @@ function BU.DoPost()
   local R = RP and RP.bountyPost
   if not R then return end
   BU.FillPost()
+  -- fix jk06: 0 or nothing takes an own bounty back (as on the poster and with /dn bounty); without one it says why
+  local gt = Trim(R.gold:GetText())
+  if gt == "" or gt:match("^0+$") then
+    local G = ns.Guild
+    local k0 = Trim(R.name:GetText()) ~= "" and G.FindTarget and G.FindTarget(Trim(R.name:GetText())) or nil
+    if not (k0 and G.OwnBounty and G.OwnBounty(k0)) then R.msg:SetText(L.BU_ERR_ZERO); return false end
+    local ok0, res0 = G.SetBounty(k0, 0)
+    if ns.Util and ns.Util.BountyReport then ns.Util.BountyReport(NameOf(k0, Info(k0)), 0, ok0, res0) end
+    if not ok0 then R.msg:SetText(L.BU_ERR_ZERO); return false end
+    BU.sel = k0
+    k.ClosePanel(true)
+    k.Refresh()
+    return true
+  end
   local key, name, gold, why = BU.Check(R.name:GetText(), R.gold:GetText())
   if why then R.msg:SetText(why); return false end
   local S, G = ns.Store, ns.Guild

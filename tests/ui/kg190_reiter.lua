@@ -68,7 +68,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": das Buch zahlt nichts steht da", R.note._text == L.BU_NOTE_PAYS)
   R.name:SetText("Grimm Bart"); R.gold:SetText("0"); W.tick()
   BU.DoPost()
-  check(code .. ": 0 Gold abgelehnt mit Grund", R.msg._text == L.BU_ERR_GOLD, R.msg._text)
+  -- fix jk06: 0 takes back only an own bounty; on a name without one it says so
+  check(code .. ": 0 Gold abgelehnt mit Grund", R.msg._text == L.BU_ERR_ZERO, R.msg._text)
   check(code .. ": unbekannter Name: Hinweis Buch", R.new._text == Fm(L.BU_POST_NEW, { name = "Grimm Bart" }), R.new._text)
   R.gold:SetText("40")
   check(code .. ": ausloben klappt", BU.DoPost() == true)

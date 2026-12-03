@@ -1500,4 +1500,5 @@ L.EMPTY_BUCASHED_HEAD = "Nothing cashed yet."  -- right page, Bounties > Cashed 
 L.EMPTY_BUCASHED_SUB = "When somebody takes down a target of a bounty, it stands here with who was there."  -- under it
 L.CHAT_NEWS_190 = "New in 1.9.0: the tab {tab}. Post bounties there and see who cashed them."  -- chat, once per account after the update to 1.9.0; {tab} = TAB_BOUNTY
 L.BU_POST_HALF = "No surname: the book adds it at the next sighting, the bounty follows."  -- hint on "Post a bounty" for a name without a surname
+L.BU_ERR_ZERO = "0 only takes back a bounty of yours; there is none of yours on him."  -- red line on "Post a bounty"
 end)
