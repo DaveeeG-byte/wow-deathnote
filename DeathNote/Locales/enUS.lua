@@ -317,7 +317,7 @@ L.PROBE_SAVED = "Saved in DeathNoteDB.probe (in the file after /reload)."
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rank"  -- [max 14] sort by rank (worst first)
+L.SORT_RANK = "Most wanted"  -- [max 14] sort by rank (worst first)
 L.SORT_RECENT = "Newest"  -- [max 14] sort by the newest deed
 L.SORT_NAME = "Name"  -- [max 14] sort by name
 L.SORT_SEEN = "Seen"  -- [max 14] sort by last sighting
@@ -519,7 +519,7 @@ L.SET_F_MINKILLS = "Warning at this many deaths"  -- [max 34] stepper label with
 L.SET_SEC_STATUS = "STATUS"  -- [max 24] section label
 L.SET_SEC_SHARING = "SHARING"  -- [max 24] section label, House Rules sheet Guild: the sharing switches (with guild, with friends, sightings)
 L.SET_SEC_WARN = "ALERTS"  -- [max 24] section label, House Rules sheet Guild: the alarm switches
-L.SET_MORE = "More"  -- [max 12] word tab at the foot of the House Rules sheet Guild: shows the remaining, rarely needed settings
+L.SET_MORE = "Page 2 »"  -- [max 12] word tab at the foot of the House Rules sheet Guild: shows the remaining, rarely needed settings
 L.SET_GUILD_CLEAR = "Empty guild book"  -- [max 26] button
 L.BTN_BACK = "Back"  -- [max 17] button at the bottom of the side pages
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -752,7 +752,7 @@ L.SET_SETTLED_ALWAYS = "as usual"  -- [max 10] stepper value: alarm as for every
 L.SET_SETTLED_QUIET = "quiet"  -- [max 10] stepper value: the popup with the soft sound, no edge pulse
 L.SET_SETTLED_OFF = "never"  -- [max 10] stepper value: no alarm
 L.POSTER_LAST_SEEN_IN = "Last seen: {zone}, {time}"  -- fact line; {zone} = zone from the game, {time} = '2 hrs ago' (shorter POSTER_LAST_SEEN when it does not fit)
-L.SHEET_RECORD = "Rap Sheet"  -- [max 14] fourth sheet of the House Rules: the rap sheet's switches
+L.SHEET_RECORD = "Rap Sheet"  -- [max 16] fourth sheet of the House Rules: the rap sheet's switches
 L.EMPTY_RECORD_HEAD = "Nobody yet."  -- 1.3.1: rap sheet tab, no victim yet: big line on the left page
 L.EMPTY_RECORD_SUB = "Your kill on a player of the other faction ends up here."  -- 1.3.1: under it; what puts a name here
 -- <<< RECORD
@@ -1533,4 +1533,6 @@ L.RECORD_ACC_E = "kills at your level, payback"  -- 1.9.0: short line of an acco
 L.RECORD_ACC_J = "higher levels, hit list, bounties"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 L.RECORD_ACC_S = "killers of guildmates and friends"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 L.RECORD_ACC_R = "kills of greys and greens"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
+L.SET_PAGE1 = "« Page 1"  -- [max 12] 1.9.0: the word at the foot of the House Rules sheet Guild while its second page is open (SET_MORE leads there)
+L.ACT_TO_OWN_BOOK_ALL = "All into my book …"  -- [max 30] 1.9.0: poster button in Guild & Friends: opens the preview of putting all shown into your own book (ACT_TO_OWN_BOOK)
 end)

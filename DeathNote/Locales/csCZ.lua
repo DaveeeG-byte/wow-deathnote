@@ -511,7 +511,7 @@ L.SET_F_MINKILLS = "Varování po tolika smrtích"  -- [max 34]
 L.SET_SEC_STATUS = "STAV"  -- [max 24]
 L.SET_SEC_SHARING = "SDÍLENÍ"
 L.SET_SEC_WARN = "POPLACH"
-L.SET_MORE = "Více"
+L.SET_MORE = "Strana 2 »"
 L.SET_GUILD_CLEAR = "Vyčistit knihu guildy"  -- [max 26]
 L.BTN_BACK = "Zpět"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -744,7 +744,7 @@ L.SET_SETTLED_ALWAYS = "jako vždy"  -- [max 10]
 L.SET_SETTLED_QUIET = "potichu"  -- [max 10]
 L.SET_SETTLED_OFF = "nikdy"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Poslední spatření: {zone}, {time}"
-L.SHEET_RECORD = "Rejstřík"  -- [max 14]
+L.SHEET_RECORD = "Rejstřík a boj"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Zatím nikdo."
 L.EMPTY_RECORD_SUB = "Hráč druhé strany, kterého zabiješ, skončí tady."
 -- <<< RECORD
@@ -1523,4 +1523,6 @@ L.RECORD_ACC_E = "tvá úroveň, pomsta"
 L.RECORD_ACC_J = "vyšší úroveň, seznam, odměny"
 L.RECORD_ACC_S = "vrazi členů a přátel"
 L.RECORD_ACC_R = "šedé a zelené cíle"
+L.SET_PAGE1 = "« Strana 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Vše do mé knihy …"  -- [max 30]
 end)

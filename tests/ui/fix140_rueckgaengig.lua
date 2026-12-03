@@ -59,7 +59,7 @@ UI.SetFilter("guild"); tick()
 UI.SetGuildView("enemy"); tick()
 
 -- all four copied; then a note, a pardon and a death of mine at three of them
-click(button(L.ACT_TAKE_ALL))
+click(button(L.ACT_TO_OWN_BOOK_ALL))
 click(button(L.ACT_TAKE))
 check("alle vier im Buch", S.Get("Grimm-Bart") and S.Get("Fies-Ling") and S.Get("Dorn-Fels") and S.Get("Rabe-Ruf") and true)
 S.SetNote("Grimm-Bart", "der mit dem Hut")

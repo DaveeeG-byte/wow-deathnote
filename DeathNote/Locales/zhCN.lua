@@ -512,7 +512,7 @@ L.SET_F_MINKILLS = "警告所需死亡次数"  -- [max 34]
 L.SET_SEC_STATUS = "状态"  -- [max 24]
 L.SET_SEC_SHARING = "共享"
 L.SET_SEC_WARN = "警报"
-L.SET_MORE = "更多"
+L.SET_MORE = "第2页 »"
 L.SET_GUILD_CLEAR = "清空公会记仇本"  -- [max 26]
 L.BTN_BACK = "返回"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -745,7 +745,7 @@ L.SET_SETTLED_ALWAYS = "照常"  -- [max 10]
 L.SET_SETTLED_QUIET = "静音"  -- [max 10]
 L.SET_SETTLED_OFF = "不提醒"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "最后目击：{zone}，{time}"
-L.SHEET_RECORD = "案底"  -- [max 14]
+L.SHEET_RECORD = "案底与战斗"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "还没有人。"
 L.EMPTY_RECORD_SUB = "你杀死的敌对阵营玩家会出现在这里。"
 -- <<< RECORD
@@ -1524,4 +1524,6 @@ L.RECORD_ACC_E = "同等级，复仇"
 L.RECORD_ACC_J = "高等级、名单、赏金"
 L.RECORD_ACC_S = "杀过同伴和好友的人"
 L.RECORD_ACC_R = "灰色和绿色目标"
+L.SET_PAGE1 = "« 第1页"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "全部记入我的记仇本 …"  -- [max 30]
 end)

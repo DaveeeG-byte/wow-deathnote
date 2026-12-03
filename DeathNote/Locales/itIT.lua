@@ -498,7 +498,7 @@ L.SET_F_MINKILLS = "Avviso dopo tante morti"  -- [max 34]
 L.SET_SEC_STATUS = "STATO"  -- [max 24]
 L.SET_SEC_SHARING = "CONDIVISIONE"
 L.SET_SEC_WARN = "ALLARME"
-L.SET_MORE = "Altro"
+L.SET_MORE = "Pagina 2 »"
 L.SET_GUILD_CLEAR = "Svuota libro di gilda"  -- [max 26]
 L.BTN_BACK = "Indietro"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -731,7 +731,7 @@ L.SET_SETTLED_ALWAYS = "normale"  -- [max 10]
 L.SET_SETTLED_QUIET = "silenzioso"  -- [max 10]
 L.SET_SETTLED_OFF = "mai"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Ultimo avvistamento: {zone}, {time}"
-L.SHEET_RECORD = "Fedina"  -- [max 14]
+L.SHEET_RECORD = "Fedina e lotta"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Ancora nessuno."
 L.EMPTY_RECORD_SUB = "Il giocatore della fazione avversaria che uccidi finisce qui."
 -- <<< RECORD
@@ -1510,4 +1510,6 @@ L.RECORD_ACC_E = "tuo livello, vendetta"
 L.RECORD_ACC_J = "livelli alti, lista, taglie"
 L.RECORD_ACC_S = "assassini di compagni e amici"
 L.RECORD_ACC_R = "vittime grigie e verdi"
+L.SET_PAGE1 = "« Pagina 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Tutti nel mio libro …"  -- [max 30]
 end)

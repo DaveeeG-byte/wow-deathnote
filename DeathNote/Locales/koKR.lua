@@ -512,7 +512,7 @@ L.SET_F_MINKILLS = "경고 기준 사망 횟수"  -- [max 34]
 L.SET_SEC_STATUS = "상태"  -- [max 24]
 L.SET_SEC_SHARING = "공유"
 L.SET_SEC_WARN = "경보"
-L.SET_MORE = "더 보기"
+L.SET_MORE = "2쪽 »"
 L.SET_GUILD_CLEAR = "길드 수첩 비우기"  -- [max 26]
 L.BTN_BACK = "뒤로"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -745,7 +745,7 @@ L.SET_SETTLED_ALWAYS = "평소대로"  -- [max 10]
 L.SET_SETTLED_QUIET = "조용히"  -- [max 10]
 L.SET_SETTLED_OFF = "안 함"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "마지막 목격: {zone}, {time}"
-L.SHEET_RECORD = "전과 기록"  -- [max 14]
+L.SHEET_RECORD = "전과·전투"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "아직 아무도 없다."
 L.EMPTY_RECORD_SUB = "네가 죽인 상대 진영 플레이어는 여기에 적힌다."
 -- <<< RECORD
@@ -1524,4 +1524,6 @@ L.RECORD_ACC_E = "비슷한 레벨, 복수"
 L.RECORD_ACC_J = "높은 레벨, 명단, 현상금"
 L.RECORD_ACC_S = "길드원·친구를 죽인 자"
 L.RECORD_ACC_R = "회색·녹색 대상"
+L.SET_PAGE1 = "« 1쪽"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "모두 내 수첩에 …"  -- [max 30]
 end)

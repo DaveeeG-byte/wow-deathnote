@@ -302,7 +302,7 @@ L.PROBE_SAVED = "Gemt i DeathNoteDB.probe (i filen efter /reload)."
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rang"  -- [max 14]
+L.SORT_RANK = "Mest eftersøgt"  -- [max 14]
 L.SORT_RECENT = "Nyeste"  -- [max 14]
 L.SORT_NAME = "Navn"  -- [max 14]
 L.SORT_SEEN = "Set"  -- [max 14]
@@ -504,7 +504,7 @@ L.SET_F_MINKILLS = "Advarsel efter antal drab"  -- [max 34]
 L.SET_SEC_STATUS = "STATUS"  -- [max 24]
 L.SET_SEC_SHARING = "DELING"
 L.SET_SEC_WARN = "ALARM"
-L.SET_MORE = "Mere"
+L.SET_MORE = "Side 2 »"
 L.SET_GUILD_CLEAR = "Tøm guildbogen"  -- [max 26]
 L.BTN_BACK = "Tilbage"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -737,7 +737,7 @@ L.SET_SETTLED_ALWAYS = "som altid"  -- [max 10]
 L.SET_SETTLED_QUIET = "stille"  -- [max 10]
 L.SET_SETTLED_OFF = "aldrig"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Sidst set: {zone}, {time}"
-L.SHEET_RECORD = "Register"  -- [max 14]
+L.SHEET_RECORD = "Register & kamp"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Ingen endnu."
 L.EMPTY_RECORD_SUB = "Den spiller fra den anden side, du dræber, ender her."
 -- <<< RECORD
@@ -1516,4 +1516,6 @@ L.RECORD_ACC_E = "dit niveau, hævn"
 L.RECORD_ACC_J = "højere niveau, liste, dusører"
 L.RECORD_ACC_S = "mordere af medlemmer og venner"
 L.RECORD_ACC_R = "grå og grønne mål"
+L.SET_PAGE1 = "« Side 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Alle ind i min bog …"  -- [max 30]
 end)

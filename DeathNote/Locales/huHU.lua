@@ -311,7 +311,7 @@ L.PROBE_SAVED = "Mentve: DeathNoteDB.probe (/reload után a fájlban)."
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rang"  -- [max 14]
+L.SORT_RANK = "Legkeresettebb"  -- [max 14]
 L.SORT_RECENT = "Legújabb"  -- [max 14]
 L.SORT_NAME = "Név"  -- [max 14]
 L.SORT_SEEN = "Észlelve"  -- [max 14]
@@ -513,7 +513,7 @@ L.SET_F_MINKILLS = "Figyelmeztetés ennyi halálnál"  -- [max 34]
 L.SET_SEC_STATUS = "ÁLLAPOT"  -- [max 24]
 L.SET_SEC_SHARING = "MEGOSZTÁS"
 L.SET_SEC_WARN = "RIASZTÁS"
-L.SET_MORE = "Több"
+L.SET_MORE = "2. oldal »"
 L.SET_GUILD_CLEAR = "Céhkönyv kiürítése"  -- [max 26]
 L.BTN_BACK = "Vissza"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -746,7 +746,7 @@ L.SET_SETTLED_ALWAYS = "mint eddig"  -- [max 10]
 L.SET_SETTLED_QUIET = "halkan"  -- [max 10]
 L.SET_SETTLED_OFF = "soha"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Utoljára észlelve: {zone}, {time}"
-L.SHEET_RECORD = "Priusz"  -- [max 14]
+L.SHEET_RECORD = "Priusz és harc"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Még senki."
 L.EMPTY_RECORD_SUB = "A másik oldal játékosa, akit megölsz, ide kerül."
 -- <<< RECORD
@@ -1525,4 +1525,6 @@ L.RECORD_ACC_E = "a szinted, bosszú"
 L.RECORD_ACC_J = "magasabb szint, lista, vérdíj"
 L.RECORD_ACC_S = "társak és barátok gyilkosai"
 L.RECORD_ACC_R = "szürke és zöld célpontok"
+L.SET_PAGE1 = "« 1. oldal"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Mind a saját könyvembe …"  -- [max 30]
 end)

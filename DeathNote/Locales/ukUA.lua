@@ -309,7 +309,7 @@ L.PROBE_SAVED = "Збережено в DeathNoteDB.probe (у файлі післ
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Ранг"  -- [max 14]
+L.SORT_RANK = "Головні вороги"  -- [max 14]
 L.SORT_RECENT = "Нові"  -- [max 14]
 L.SORT_NAME = "Ім'я"  -- [max 14]
 L.SORT_SEEN = "Помічено"  -- [max 14]
@@ -511,7 +511,7 @@ L.SET_F_MINKILLS = "Смертей до тривоги"  -- [max 34]
 L.SET_SEC_STATUS = "СТАН"  -- [max 24]
 L.SET_SEC_SHARING = "ОБМІН"
 L.SET_SEC_WARN = "ТРИВОГА"
-L.SET_MORE = "Ще"
+L.SET_MORE = "Стор. 2 »"
 L.SET_GUILD_CLEAR = "Очистити книгу гільдії"  -- [max 26]
 L.BTN_BACK = "Назад"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -744,7 +744,7 @@ L.SET_SETTLED_ALWAYS = "як завжди"  -- [max 10]
 L.SET_SETTLED_QUIET = "тихо"  -- [max 10]
 L.SET_SETTLED_OFF = "ніколи"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Востаннє помічено: {zone}, {time}"
-L.SHEET_RECORD = "Картотека"  -- [max 14]
+L.SHEET_RECORD = "Картотека і бій"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Поки нікого."
 L.EMPTY_RECORD_SUB = "Гравець іншої сторони, якого ти вб'єш, опиниться тут."
 -- <<< RECORD
@@ -1523,4 +1523,6 @@ L.RECORD_ACC_E = "твій рівень, помста"
 L.RECORD_ACC_J = "вищі рівнем, список, нагороди"
 L.RECORD_ACC_S = "вбивці своїх і друзів"
 L.RECORD_ACC_R = "сірі й зелені"
+L.SET_PAGE1 = "« Стор. 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Усіх у свою книгу …"  -- [max 30]
 end)

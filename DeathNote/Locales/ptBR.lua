@@ -499,7 +499,7 @@ L.SET_F_MINKILLS = "Aviso após tantas mortes"  -- [max 34]
 L.SET_SEC_STATUS = "ESTADO"  -- [max 24]
 L.SET_SEC_SHARING = "COMPARTILHAR"
 L.SET_SEC_WARN = "ALARME"
-L.SET_MORE = "Mais"
+L.SET_MORE = "Página 2 »"
 L.SET_GUILD_CLEAR = "Limpar livro da guilda"  -- [max 26]
 L.BTN_BACK = "Voltar"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -732,7 +732,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "silencioso"  -- [max 10]
 L.SET_SETTLED_OFF = "nunca"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Último avistamento: {zone}, {time}"
-L.SHEET_RECORD = "Ficha"  -- [max 14]
+L.SHEET_RECORD = "Ficha e combate"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Ninguém ainda."
 L.EMPTY_RECORD_SUB = "O jogador do outro lado que você matar vem parar aqui."
 -- <<< RECORD
@@ -1511,4 +1511,6 @@ L.RECORD_ACC_E = "seu nível, vingança"
 L.RECORD_ACC_J = "níveis altos, lista, recompensas"
 L.RECORD_ACC_S = "assassinos de membros e amigos"
 L.RECORD_ACC_R = "vítimas cinza e verdes"
+L.SET_PAGE1 = "« Página 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Todos no meu livro …"  -- [max 30]
 end)

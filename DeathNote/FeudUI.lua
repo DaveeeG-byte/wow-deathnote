@@ -915,6 +915,14 @@ function FD.Layout()
   if st.filter == "open" and FD.oview ~= "open" and not anyClaim and filed == 0 then FD.oview = "open" end
   local openOn = st.filter == "open" and (anyClaim or filed > 0)
   LP.fdOpen:SetShown(openOn)
+  -- 1.9.0 overview (U12): with the claims in the tab Bounties, "Open · Filed" is a view: it stands at the top next to
+  -- the search field (rule: views at the top, narrowing at the bottom); without BountyUI.lua at the bottom as in 1.8.0
+  local top = moved and true or false
+  if LP.fdOpen.top ~= top then
+    LP.fdOpen.top = top
+    LP.fdOpen:ClearAllPoints()
+    if top then LP.fdOpen:SetPoint("TOPRIGHT", LP, "TOPRIGHT", -14, -11) else LP.fdOpen:SetPoint("BOTTOMLEFT", 44, 34) end
+  end
   if openOn then
     local prev
     for _, b in ipairs(LP.fdOpen.items) do
@@ -927,7 +935,25 @@ function FD.Layout()
         prev = b
       end
     end
+    if top then LP.fdOpen:SetWidth(FD.OpenTopWidth() or 120) end
   end
+end
+
+-- 1.9.0 overview (U12): the width of "Open · Filed" at the top (nil while it does not stand there); UI.lua narrows
+-- the search field by it
+function FD.OpenTopWidth()
+  local k = kit()
+  local _, LP = k.Frames()
+  local Fe = Feud()
+  if not (LP and LP.fdOpen and Fe) or k.state.filter ~= "open" or not Moved() or Fe.ExpiredCount() == 0 then return nil end
+  local w, n = 0, 0
+  for _, b in ipairs(LP.fdOpen.items) do
+    if b.view ~= "claims" then
+      if b.view == "filed" then Count(b, Fe.ExpiredCount()) end
+      w = w + (b:GetWidth() or 60); n = n + 1
+    end
+  end
+  return math.ceil(w + 10 * math.max(0, n - 1))
 end
 
 ---------------------------------------------------------------------------

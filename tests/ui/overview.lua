@@ -108,8 +108,8 @@ check("Rückgängig gemeldet", vis(ns.F(L.TAKE_UNDONE, { count = 1 })) ~= nil)
 clean("eine Zeile")
 
 -- all: preview (2 new, 1 already there), result, undo once
-check("Plakat: Alle übernehmen", button(L.ACT_TAKE_ALL) ~= nil)
-click(button(L.ACT_TAKE_ALL))
+check("Plakat: Alle übernehmen", button(L.ACT_TO_OWN_BOOK_ALL) ~= nil)
+click(button(L.ACT_TO_OWN_BOOK_ALL))
 check("Vorschau: Zahlen", vis(ns.F(L.TAKE_COUNT, { new = 2, have = 1 })) ~= nil)
 check("Vorschau: neue Namen", vis("Grimm Bart") and vis("Fies Ling, ") ~= nil or vis("Grimm Bart, Fies Ling") ~= nil)
 check("Vorschau: was von Freunden kommt", vis(L.TAKE_HINT_FRIENDS) ~= nil)

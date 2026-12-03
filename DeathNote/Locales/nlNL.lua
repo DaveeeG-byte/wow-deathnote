@@ -302,7 +302,7 @@ L.PROBE_SAVED = "Opgeslagen in DeathNoteDB.probe (na /reload in het bestand)."
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rang"  -- [max 14]
+L.SORT_RANK = "Meest gezocht"  -- [max 14]
 L.SORT_RECENT = "Nieuwste"  -- [max 14]
 L.SORT_NAME = "Naam"  -- [max 14]
 L.SORT_SEEN = "Gezien"  -- [max 14]
@@ -504,7 +504,7 @@ L.SET_F_MINKILLS = "Waarschuwing na zoveel doden"  -- [max 34]
 L.SET_SEC_STATUS = "STATUS"  -- [max 24]
 L.SET_SEC_SHARING = "DELEN"
 L.SET_SEC_WARN = "ALARM"
-L.SET_MORE = "Meer"
+L.SET_MORE = "Pagina 2 »"
 L.SET_GUILD_CLEAR = "Guildboek leegmaken"  -- [max 26]
 L.BTN_BACK = "Terug"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -1516,4 +1516,6 @@ L.RECORD_ACC_E = "jouw level, wraak"
 L.RECORD_ACC_J = "hogere levels, lijst, premies"
 L.RECORD_ACC_S = "daders van leden en vrienden"
 L.RECORD_ACC_R = "grijze en groene doelen"
+L.SET_PAGE1 = "« Pagina 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Alles in mijn boek …"  -- [max 30]
 end)

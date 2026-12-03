@@ -511,7 +511,7 @@ L.SET_F_MINKILLS = "Upozorenje od toliko smrti"  -- [max 34]
 L.SET_SEC_STATUS = "STANJE"  -- [max 24]
 L.SET_SEC_SHARING = "DIJELJENJE"
 L.SET_SEC_WARN = "UZBUNA"
-L.SET_MORE = "Više"
+L.SET_MORE = "Stranica 2 »"
 L.SET_GUILD_CLEAR = "Isprazni knjigu ceha"  -- [max 26]
 L.BTN_BACK = "Natrag"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -1523,4 +1523,6 @@ L.RECORD_ACC_E = "tvoja razina, osveta"
 L.RECORD_ACC_J = "više razine, popis, ucjene"
 L.RECORD_ACC_S = "ubojice članova i prijatelja"
 L.RECORD_ACC_R = "sive i zelene mete"
+L.SET_PAGE1 = "« Stranica 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Sve u moju knjigu …"  -- [max 30]
 end)

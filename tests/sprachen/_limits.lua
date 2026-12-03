@@ -197,6 +197,7 @@ local LIMITS = {
   SET_SEC_SHARING = { max = 24, field = "section label, Friz 10, letter-spaced" },
   SET_SEC_WARN = { max = 24, field = "section label, Friz 10, letter-spaced" },
   SET_MORE = { max = 12, field = "word tab, grows from 50 px, Friz 11, bottom right of the sheet", grow = true },
+  SET_PAGE1 = { max = 12, field = "word tab, grows from 50 px, Friz 11, bottom right of the sheet", grow = true },
   SET_GUILD_CLEAR = { max = 26, field = "button 132 px, Friz 10 (9 when longer)" },
   BTN_BACK = { max = 17, field = "button 104 px, Friz 10" },
   -- Sync button and guild tooltip (left page, bottom)
@@ -316,7 +317,7 @@ local LIMITS = {
   SET_SETTLED_ALWAYS = { max = 10, field = "stepper value: alarm as for everyone" },
   SET_SETTLED_QUIET = { max = 10, field = "stepper value: the popup with the soft sound, no edge pulse" },
   SET_SETTLED_OFF = { max = 10, field = "stepper value: no alarm" },
-  SHEET_RECORD = { max = 14, field = "word tab of the House Rules (four sheets: 50 to 96 px, Friz 11, 10 when narrower)", grow = true },
+  SHEET_RECORD = { max = 16, field = "word tab of the House Rules (four sheets: 50 to 96 px, Friz 11, 10 when narrower)", grow = true },
   -- 1.4.0 grudge
   ROLE_ATTACK = { max = 14, field = "right of a deed line on the poster (like ROLE_ASSIST)" },
   STAMP_GRUDGE = { max = 16, field = "stamp 140x70 px, two lines" },
@@ -392,6 +393,7 @@ local LIMITS = {
   VIEW_CASHED = { max = 14, field = "word switch at the top right of the tab Bounties, Friz 11, shares 168 px with two more" },
   ACT_POST_BOUNTY = { max = 24, field = "button 150 px, Friz 10 (9 when longer, tooltip when cut); head of its sheet" },
   ACT_TO_OWN_BOOK = { max = 30, field = "button 308 px, Friz 10" },
+  ACT_TO_OWN_BOOK_ALL = { max = 30, field = "poster button, Friz 10, grows with the row (GF.POSTER_LABELS)" },
   BU_IN_BOOK = { max = 30, field = "button 308 px, Friz 10" },
   BU_CHANGE = { max = 24, field = "button 150 px, Friz 10" },
   BU_TAKEBACK = { max = 24, field = "button 150 px, Friz 10" },

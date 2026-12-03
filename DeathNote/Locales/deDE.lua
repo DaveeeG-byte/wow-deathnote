@@ -297,7 +297,7 @@ L.PROBE_SAVED = "Gespeichert in DeathNoteDB.probe (nach /reload in der Datei)."
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rang"  -- [max 14]
+L.SORT_RANK = "Meistgesucht"  -- [max 14]
 L.SORT_RECENT = "Neueste"  -- [max 14]
 L.SORT_NAME = "Name"  -- [max 14]
 L.SORT_SEEN = "Gesehen"  -- [max 14]
@@ -499,7 +499,7 @@ L.SET_F_MINKILLS = "Warnung ab so vielen Toden"  -- [max 34]
 L.SET_SEC_STATUS = "STAND"  -- [max 24]
 L.SET_SEC_SHARING = "TEILEN"  -- [max 24]
 L.SET_SEC_WARN = "WARNEN"  -- [max 24]
-L.SET_MORE = "Mehr"  -- [max 12]
+L.SET_MORE = "Seite 2 »"  -- [max 12]
 L.SET_GUILD_CLEAR = "Gildenbuch leeren"  -- [max 26]
 L.BTN_BACK = "Zurück"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -732,7 +732,7 @@ L.SET_SETTLED_ALWAYS = "wie immer"  -- [max 10]
 L.SET_SETTLED_QUIET = "leise"  -- [max 10] the popup with the soft sound, no edge pulse (not silent)
 L.SET_SETTLED_OFF = "gar nicht"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Zuletzt gesehen: {zone}, {time}"
-L.SHEET_RECORD = "Register"  -- [max 14]
+L.SHEET_RECORD = "Register & Kampf"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Noch niemand."
 L.EMPTY_RECORD_SUB = "Dein Kill an einem Spieler der Gegenseite steht danach hier."
 -- <<< RECORD
@@ -1511,4 +1511,6 @@ L.RECORD_ACC_E = "Kills auf deiner Stufe, Rache"
 L.RECORD_ACC_J = "Höhere, Abschussliste, Kopfgeld"
 L.RECORD_ACC_S = "Täter von Kollegen und Freunden"
 L.RECORD_ACC_R = "Kills an Grauen und Grünen"
+L.SET_PAGE1 = "« Seite 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Alle ins eigene Buch …"  -- [max 30]
 end)

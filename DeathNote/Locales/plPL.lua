@@ -511,7 +511,7 @@ L.SET_F_MINKILLS = "Ostrzeżenie od tylu zgonów"  -- [max 34]
 L.SET_SEC_STATUS = "STAN"  -- [max 24]
 L.SET_SEC_SHARING = "UDOSTĘPNIANIE"
 L.SET_SEC_WARN = "ALARM"
-L.SET_MORE = "Więcej"
+L.SET_MORE = "Strona 2 »"
 L.SET_GUILD_CLEAR = "Wyczyść księgę gildii"  -- [max 26]
 L.BTN_BACK = "Wstecz"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -1523,4 +1523,6 @@ L.RECORD_ACC_E = "twój poziom, zemsta"
 L.RECORD_ACC_J = "wyższy poziom, lista, nagrody"
 L.RECORD_ACC_S = "zabójcy członków i przyjaciół"
 L.RECORD_ACC_R = "szare i zielone cele"
+L.SET_PAGE1 = "« Strona 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Wszystkich do mojej księgi …"  -- [max 30]
 end)

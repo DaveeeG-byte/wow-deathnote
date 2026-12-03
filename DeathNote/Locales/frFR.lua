@@ -296,7 +296,7 @@ L.PROBE_SAVED = "Enregistré dans DeathNoteDB.probe (dans le fichier après /rel
 
 -- >>> BOOK (UI.lua) -------------------------------------------------------------------------------
 -- Sorting (word button top right of the list, and the sort menu) ----------------------------------
-L.SORT_RANK = "Rang"  -- [max 14]
+L.SORT_RANK = "Plus recherché"  -- [max 14]
 L.SORT_RECENT = "Récents"  -- [max 14]
 L.SORT_NAME = "Nom"  -- [max 14]
 L.SORT_SEEN = "Repérage"  -- [max 14]
@@ -498,7 +498,7 @@ L.SET_F_MINKILLS = "Alerte dès tant de morts"  -- [max 34]
 L.SET_SEC_STATUS = "ÉTAT"  -- [max 24]
 L.SET_SEC_SHARING = "PARTAGE"
 L.SET_SEC_WARN = "ALERTE"
-L.SET_MORE = "Plus"
+L.SET_MORE = "Page 2 »"
 L.SET_GUILD_CLEAR = "Vider carnet de guilde"  -- [max 26]
 L.BTN_BACK = "Retour"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -731,7 +731,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "silencieux"  -- [max 10]
 L.SET_SETTLED_OFF = "jamais"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Dernier repérage : {zone}, {time}"
-L.SHEET_RECORD = "Casier"  -- [max 14]
+L.SHEET_RECORD = "Casier & combat"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Personne pour l'instant."
 L.EMPTY_RECORD_SUB = "Le joueur du camp adverse que tu tues atterrit ici."
 -- <<< RECORD
@@ -1510,4 +1510,6 @@ L.RECORD_ACC_E = "ton niveau, vengeance"
 L.RECORD_ACC_J = "plus forts, liste, primes"
 L.RECORD_ACC_S = "tueurs de membres et d'amis"
 L.RECORD_ACC_R = "victimes grises et vertes"
+L.SET_PAGE1 = "« Page 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Tous dans mon carnet …"  -- [max 30]
 end)

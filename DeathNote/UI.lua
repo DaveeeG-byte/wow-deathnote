@@ -152,7 +152,7 @@ UX.MANUAL_WORDS = {
   banner_rank = "BANNER_RANK", banner_award = "BANNER_AWARD", banner_claim = "BANNER_CLAIM",
   gchat = "CALL_GCHAT_LINK", map_link = "CALL_MAP", recommend = "GLOG_RECOMMEND",
   src_all = "SRC_ALL", src_guild = "SRC_GUILD", src_friends = "SRC_FRIENDS", sync = "SYNC_BUTTON",
-  take = "ACT_TAKE", take_all = "ACT_TAKE_ALL", only_new = "SORT_ONLY_NEW", tie_loose = "ACT_TIE_LOOSE",
+  take = "ACT_TO_OWN_BOOK", take_all = "ACT_TO_OWN_BOOK_ALL", only_new = "SORT_ONLY_NEW", tie_loose = "ACT_TIE_LOOSE",
   reopen = "ACT_REOPEN", earned_remove = "ACT_EARNED_REMOVE", record_clear = "RECORD_CLEAR",
   guild_clear = "SET_GUILD_CLEAR", friends_clear = "SET_FRIENDS_CLEAR",
   -- 1.9.0 bounty: the tab Bounties, its views and buttons, the notice, the switch of the guild chat line
@@ -852,9 +852,10 @@ local function GuildSpec(g)
   elseif Store().Get(key) then
     first = { L.ACT_OPEN_OWN, function() UI.ShowEnemy(key) end }
   else
-    first = { L.ACT_TAKE, function() OV.TakeOne(g, MemberView() and state.gmember or nil) end }
+    -- 1.9.0 overview (U11): one word for one thing, the word of the tab Bounties
+    first = { L.ACT_TO_OWN_BOOK, function() OV.TakeOne(g, MemberView() and state.gmember or nil) end }
   end
-  if OV.ScopeNew() > 0 then return { first, { L.ACT_TAKE_ALL, function() OV.OpenTake() end } } end
+  if OV.ScopeNew() > 0 then return { first, { L.ACT_TO_OWN_BOOK_ALL, function() OV.OpenTake() end } } end
   return { first }
 end
 
@@ -1518,7 +1519,7 @@ end
 -- design fix 1.6.0: while a word switch stands at the bottom left (FeudUI: Players | Guilds, Cases | Claims | Filed
 -- away), the list ends one row earlier, so the switch stands free below it
 function UX.VisRows()
-  local on = LP and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.fdOpen and LP.fdOpen:IsShown()))
+  local on = LP and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top))
   return on and ROWS - 1 or ROWS
 end
 
@@ -2330,7 +2331,8 @@ end
 -- two buttons side by side at the bottom left (the word "Strike out" stands to their right)
 -- every label they can carry (EnemySpec, GF.RevengeAct, GuildSpec, GF.HuntSpec): the foot row is measured on them
 GF.POSTER_LABELS = { "ACT_CONFIRM", "ACT_DISMISS", "ACT_HUNT_AGAIN", "ACT_REVENGE", "ACT_UNDO", "ACT_PARDON",
-                     "ACT_OPEN_OWN", "ACT_ADOPT", "ACT_CALLOFF", "ACT_RELEASE", "ACT_TAKE", "ACT_TAKE_ALL" }
+                     "ACT_OPEN_OWN", "ACT_ADOPT", "ACT_CALLOFF", "ACT_RELEASE", "ACT_TAKE", "ACT_TAKE_ALL",
+                     "ACT_TO_OWN_BOOK", "ACT_TO_OWN_BOOK_ALL" }   -- 1.9.0 overview (U11)
 GF.FOOT_ROOM = 352 - 40 - 16
 -- width of text in fs at one size, only to measure (the field is fitted again by its owner afterwards)
 GF.FIT_AT = {}
@@ -2934,7 +2936,7 @@ function GF.HuntSpec(h)
   if Store().Get(key) then
     second = { L.ACT_OPEN_OWN, function() UI.ShowEnemy(key) end }
   else
-    second = { L.ACT_TAKE, function()
+    second = { L.ACT_TO_OWN_BOOK, function()
       local k = GCall("Adopt", key)
       if type(k) ~= "string" and Store().AddManual then
         k = Store().AddManual(h.name, h.surname, { fromGuild = true })
@@ -4402,8 +4404,8 @@ local ALERT_OPTIONS = {
 }
 local GUILD_OPTIONS = {
   { "share",       "OPT_G_SHARE" },
+  { "receive",     "OPT_G_RECEIVE" },     -- 1.9.0 overview (U10): sending and receiving as a pair
   { "shareManual", "OPT_G_SHAREMANUAL" },
-  { "receive",     "OPT_G_RECEIVE" },
   { "alert",       "OPT_G_ALERT" },
   { "alertListed", "OPT_G_ALERTLISTED" },
   { "announce",    "OPT_G_ANNOUNCE" },
@@ -4417,6 +4419,7 @@ local GUILD_OPTIONS = {
 -- page of the sheet. Grid 24 px as 1.1.0. No setting is lost, none changes its value.
 GF.FRIEND_SHARE = {
   { "share",       "OPT_F_SHARE" },
+  { "receive",     "OPT_G_RECEIVE" },     -- 1.9.0 overview (U10): from page 2, right below sharing
   { "friends",     "OPT_F_FRIENDS" },
   { "sendPlace",   "OPT_G_SENDPLACE" },   -- 1.5.0 scene: the spot of my death goes with it (message L)
   -- 1.6.0 fix: one switch for sightings (T and the old S, sent and received), its tooltip says what goes out
@@ -4428,7 +4431,6 @@ GF.FRIEND_WARN = {
 }
 GF.MORE_SHARE = {
   { "shareManual", "OPT_G_SHAREMANUAL" },
-  { "receive",     "OPT_G_RECEIVE" },
 }
 -- 1.5.0 scene: section MAP on sheet Book (crime scenes on the world map; period as a row below; the rest of the
 -- filter, only open debts and which kinds, is in the map's own switch, SceneMap.lua)
@@ -4462,6 +4464,9 @@ GF.GRUDGE_SECONDS = { 10, 20, 30, 60 }
 GF.SHARE_OPTIONS = { { "share.revengeButton", "OPT_SHARE_REVENGE", false },
   -- 1.9.0 bounty (K7): a cashed bounty as one line in the guild chat, off by default; the tip says it is not sure
   { "guild.bountyChat", "OPT_BOUNTY_CHAT", false, tip = "OPT_BOUNTY_CHAT_TIP" } }
+-- 1.9.0 overview (U10): with two pages the bounty's line stays on page 1, the button on the payback notice goes to page 2
+GF.SHARE_PAGE1 = { GF.SHARE_OPTIONS[2] }
+GF.SHARE_PAGE2 = { GF.SHARE_OPTIONS[1] }
 function GF.SheetOn(i)
   if i == 3 then return HasGuild() end
   if i == 4 then return type(ns.Ledger) == "table" and type(ns.Ledger.Enabled) == "function" end
@@ -4905,13 +4910,15 @@ BuildSettings = function()
     y = checks(B1, GF.FRIEND_WARN, "guild.", y)
     -- 1.5.0 share: the section SHOW (the button on the payback notice; off by default)
     y = section(B1, y - 6, L.SET_SEC_SHOW)
-    B1.bottom = -checks(B1, GF.SHARE_OPTIONS, nil, y)
+    B1.bottom = -checks(B1, GF.SHARE_PAGE1, nil, y)
     y = section(B2, ROW_Y0 + 6, L.SET_SEC_SHARING)
     y = checks(B2, GF.MORE_SHARE, "guild.", y)
     y = expireRow(B2, y)
     y = section(B2, y - 6, L.SET_SEC_WARN)
     y = checks(B2, GF.MORE_WARN, "guild.", y)
-    y = minKillsRow(B2, y, L.SET_F_MINKILLS) - 10
+    y = minKillsRow(B2, y, L.SET_F_MINKILLS) - 4
+    y = section(B2, y - 6, L.SET_SEC_SHOW)
+    y = checks(B2, GF.SHARE_PAGE2, nil, y) - 10
     -- "More": word at the bottom right on both pages, underlined while the second page is open
     S.gmore = WordTab(S.page.foot, L.SET_MORE, 50, function()
       Set("ui.guildMore", Look.Setting("ui.guildMore", false) ~= true)
@@ -5673,7 +5680,13 @@ function UI.FillSettings()
     -- 1.2.0: second page of the guild sheet ("More"), state remembered, closed by default
     local more = Look.Setting("ui.guildMore", false) == true
     S.gmore:SetShown(state.spage == 3)
-    S.gmore:SetOn(more)
+    -- 1.9.0 overview (U10): the word says where it leads ("Page 2 »", on page 2 "« Page 1"); no underline
+    S.gmore:SetOn(false)
+    local word = more and L.SET_PAGE1 or L.SET_MORE
+    if S.gmore.text:GetText() ~= word then
+      S.gmore.text:SetText(word)
+      S.gmore:SetSize(math.max(50, math.min(110, TextWidth(S.gmore.text, 46) + 6)), 20)
+    end
     S.pageB1:SetShown(not more)
     S.pageB2:SetShown(more)
   end
@@ -6004,6 +6017,9 @@ function UX.UpdateTabs()
     local ok, w = pcall(ns.FatesUI.Layout, LP, state.filter == "journal", sw, PAGE_W)
     if ok and type(w) == "number" then sw = w end
   end
+  -- 1.9.0 overview (U12): "Open · Filed" of Unsolved at the top right: the search field gives way
+  local ow = UX.FD("OpenTopWidth")
+  if type(ow) == "number" then sw = math.max(60, math.min(sw, PAGE_W - 14 - ow - 46 - 8)) end
   if LP.search.w ~= sw then LP.search.w = sw; LP.search:SetWidth(sw) end
   -- all open/closed: double triangle left of the search field
   local member = MemberView()

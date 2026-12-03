@@ -79,7 +79,8 @@ do
   local f = assert(io.open(DIR .. "/UI.lua"))
   local src = f:read("*a"); f:close()
   local body = src:match("function GF%.HuntSpec%(h%)(.-)\nend")
-  check("Abschussliste: Uebernehmen statt Ins eigene Buch", body and body:find("L.ACT_TAKE", 1, true) and not body:find("ACT_ADOPT", 1, true))
+  -- 1.9.0 overview (U11): the same word as everywhere else is now "Ins eigene Buch" (ACT_TO_OWN_BOOK of the tab Bounties)
+  check("Abschussliste: dasselbe Wort wie ueberall (1.9.0: Ins eigene Buch)", body and body:find("L.ACT_TO_OWN_BOOK", 1, true) and not body:find("ACT_ADOPT", 1, true))
 end
 check("keine Fehler", #AM.errors == 0, AM.errors[#AM.errors])
 print(("fix140 klein UI: %d gruen, %d rot"):format(pass, fail))

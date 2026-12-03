@@ -514,7 +514,7 @@ L.SET_F_MINKILLS = "Kaç ölümden sonra uyarı"  -- [max 34]
 L.SET_SEC_STATUS = "DURUM"  -- [max 24]
 L.SET_SEC_SHARING = "PAYLAŞIM"
 L.SET_SEC_WARN = "ALARM"
-L.SET_MORE = "Daha fazla"
+L.SET_MORE = "Sayfa 2 »"
 L.SET_GUILD_CLEAR = "Lonca defterini boşalt"  -- [max 26]
 L.BTN_BACK = "Geri"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -747,7 +747,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "sessiz"  -- [max 10]
 L.SET_SETTLED_OFF = "kapalı"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Son görülme: {zone}, {time}"
-L.SHEET_RECORD = "Sabıka"  -- [max 14]
+L.SHEET_RECORD = "Sabıka & savaş"  -- [max 14]
 L.EMPTY_RECORD_HEAD = "Henüz kimse yok."
 L.EMPTY_RECORD_SUB = "Öldürdüğün karşı taraf oyuncusu buraya yazılır."
 -- <<< RECORD
@@ -1526,4 +1526,6 @@ L.RECORD_ACC_E = "senin seviyen, intikam"
 L.RECORD_ACC_J = "yüksek seviye, liste, ödül"
 L.RECORD_ACC_S = "üye ve dost katilleri"
 L.RECORD_ACC_R = "gri ve yeşil hedefler"
+L.SET_PAGE1 = "« Sayfa 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Hepsini kendi defterime …"  -- [max 30]
 end)

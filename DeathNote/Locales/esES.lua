@@ -499,7 +499,7 @@ L.SET_F_MINKILLS = "Aviso tras tantas muertes"  -- [max 34]
 L.SET_SEC_STATUS = "ESTADO"  -- [max 24]
 L.SET_SEC_SHARING = "COMPARTIR"
 L.SET_SEC_WARN = "ALARMA"
-L.SET_MORE = "Más"
+L.SET_MORE = "Página 2 »"
 L.SET_GUILD_CLEAR = "Vaciar libro hermandad"  -- [max 26]
 L.BTN_BACK = "Volver"  -- [max 17]
 -- Sync button and guild tooltip (left page, bottom) -----------------------------------------------
@@ -1511,4 +1511,6 @@ L.RECORD_ACC_E = "tu nivel, venganza"
 L.RECORD_ACC_J = "más nivel, lista, recompensas"
 L.RECORD_ACC_S = "asesinos de compañeros y amigos"
 L.RECORD_ACC_R = "víctimas grises y verdes"
+L.SET_PAGE1 = "« Página 1"  -- [max 12]
+L.ACT_TO_OWN_BOOK_ALL = "Todos a mi libro …"  -- [max 30]
 end)

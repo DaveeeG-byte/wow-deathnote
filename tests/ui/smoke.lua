@@ -572,7 +572,7 @@ check("Plakat: Gildenfahndung", anyText(F, "G I L D E N B U C H") ~= nil and any
 -- fix-3: victim count without a role (guildmate or friend), the VICTIMS label only once (before the names)
 check("Opferzahl statt Kopfgeld", anyText(F, "O P F E R") ~= nil and anyText(F, "2 Opfer") ~= nil and anyText(F, "2 KOLLEGEN") == nil)
 check("Tat: Datum · Ort · Opfer", anyText(F, " · Nesingwarys Expedition · ") ~= nil)
-check("Knopf Uebernehmen", anyText(F, "Übernehmen") ~= nil)
+check("Knopf Ins eigene Buch (1.9.0, vorher Uebernehmen)", anyText(F, "Ins eigene Buch") ~= nil)
 check("nichts Zerstoerendes", (function()
   for _, f in ipairs(M.frames) do
     if f.text and f._shown and f.fn and under(f, F) and (f.text._text == "Streichen" or f.text._text == "Begnadigen") then
@@ -584,7 +584,7 @@ local gstampShown = find(function(f) return f._kind == "Texture" and f._tex and 
 check("Stempel GILDENFEIND Nr. 1", gstampShown ~= nil)
 check("Gildenliste nicht veraendert", #GG.list == 1 and GG.list[1].key == "Gilde1-Feind1")
 step("Uebernehmen (Adopt)", function()
-  local b = find(function(f) return f.text and f.text._text == "Übernehmen" and f.fn and f:IsVisible() end)
+  local b = find(function(f) return f.text and f.text._text == "Ins eigene Buch" and f.fn and f:IsVisible() end)
   b._scripts.OnClick(b, "LeftButton")
 end)
 check("Adopt aufgerufen", GG.adopted[1] == "Gilde1-Feind1")
@@ -608,11 +608,11 @@ local function sortPick(label)
 end
 step("Gilde scrollen, sortieren, suchen", function()
   slider:SetValue(31)
-  sortPick("Neueste"); sortPick("Name"); sortPick("Rang")
+  sortPick("Neueste"); sortPick("Name"); sortPick("Meistgesucht")   -- 1.9.0 (U13): SORT_RANK
   type_("Gilde4")
   search._scripts.OnEnterPressed(search)
 end)
-check("Gilde: Sortierung zurueck auf Rang", find(function(f) return f.arrow and f.text and f.text._text == "Rang" and f:IsVisible() end) ~= nil)
+check("Gilde: Sortierung zurueck auf Meistgesucht (1.9.0, vorher Rang)", find(function(f) return f.arrow and f.text and f.text._text == "Meistgesucht" and f:IsVisible() end) ~= nil)
 check("Gilde: Suche ohne Eintragen", ns.db.enemies["Gilde4-X"] == nil and anyText(F, "Gilde40 Feind40") ~= nil)
 type_("")
 step("Abgleichen", function()
@@ -629,7 +629,7 @@ step("Rechtsklick in der Gilde", function()
   r._scripts.OnClick(r, "RightButton")
 end)
 -- 1.4.0 overview: take over this one, or all shown
-check("Gilden-Menue: uebernehmen und alle uebernehmen", anyText(menu, "Übernehmen") ~= nil and anyText(menu, "Alle übernehmen") ~= nil
+check("Gilden-Menue: ins eigene Buch und alle (1.9.0)", anyText(menu, "Ins eigene Buch") ~= nil and anyText(menu, "Alle ins eigene Buch …") ~= nil
   and menu.items[3]:IsShown() == false)
 step("Menue schliessen", function() menu.blocker._scripts.OnClick(menu.blocker) end)
 check("Menue zu", not menu:IsShown())
@@ -1047,7 +1047,7 @@ step("1.1 alte Logik ohne ByMember", function() tabClick("wanted"); guildTab._sc
 local VW = views()
 check("1.1 Umschalter-Frame gebaut", VW ~= nil)
 check("1.1 ohne ByMember kein Umschalter", VW and not VW:IsShown())
-check("1.1 Sortierung unten rechts", find(function(f) return f.arrow and f.text._text == "Rang" and f:IsVisible() and f._points[1][1] == "BOTTOMRIGHT" end) ~= nil)
+check("1.1 Sortierung unten rechts", find(function(f) return f.arrow and f.text._text == "Meistgesucht" and f:IsVisible() and f._points[1][1] == "BOTTOMRIGHT" end) ~= nil)
 
 -- 0 members (ByMember empty)
 GG = ns.MakeGuild(0, { members = 0 })
@@ -1165,7 +1165,7 @@ check("1.1 geschlossen: kein Neuaufbau", ns.UI.mv.builds == builds)
 step("1.1 wieder auf", function() F:Show(); settle() end)
 check("1.1 beim Oeffnen einmal neu", ns.UI.mv.builds == builds + 1, ns.UI.mv.builds - builds)
 step("1.1 zurueck nach Feind", function() VW.items[2]._scripts.OnClick(VW.items[2]); settle() end)
-check("1.1 Nach Feind: Sortierung unten", find(function(f) return f.arrow and f.text._text == "Rang" and f:IsVisible() end) ~= nil and flatCount() == 400)
+check("1.1 Nach Feind: Sortierung unten", find(function(f) return f.arrow and f.text._text == "Meistgesucht" and f:IsVisible() end) ~= nil and flatCount() == 400)
 
 -- manual entries in both views and on the poster
 GG = ns.MakeGuild(10, { listed = 3, listedFirst = true, members = 3, mixedListed = true })
