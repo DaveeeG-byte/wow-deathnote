@@ -333,7 +333,7 @@ check("Vorbedingung: zwei Ziele im Freundesbuch", ns.Guild.HuntCount("friends") 
 ns.UI.OpenPanel("settings")
 local sheet = frameWith(function(f) return f.page == 3 and f._scripts.OnClick end)
 click(sheet)
-local more = word("Mehr")             -- fix-3: Empty sits behind "More"
+local more = word("Seite 2 »")        -- fix-3: Empty sits behind "More" (1.9.0: the word says "Seite 2 »")
 if more and not ns.Store.Setting("ui.guildMore") then click(more) end
 local fc = word("Freundesbuch leeren")
 check("Knopf Freundesbuch leeren", fc ~= nil)

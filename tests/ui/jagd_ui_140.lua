@@ -60,7 +60,10 @@ pick(L.FILTER_CLASS)
 local cls = (rawget(G, "LOCALIZED_CLASS_NAMES_MALE") or {}).PALADIN or "PALADIN"
 pick(cls)
 local word = fb.text._text or ""
-check("J1 Filterwort nennt bei Rolle + Klasse auch die Rolle", word:find(L.FILTER_KILL, 1, true) ~= nil, "Filterwort: " .. word)
+-- 1.9.0 overview (U13): next to the wider sort word "Meistgesucht" the word may say "2 Filter"; the role must then stand
+-- in its tooltip (it never vanishes)
+check("J1 Filterwort nennt bei Rolle + Klasse auch die Rolle (Wort oder Tooltip)", word:find(L.FILTER_KILL, 1, true) ~= nil
+  or (fb.tip and fb.tip[2] == L.FILTER_KILL), "Filterwort: " .. word)
 
 -- J2: the filter hides the warlock; search "Velk" + Enter must not add a new entry "Velk"
 local before = 0

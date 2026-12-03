@@ -4913,12 +4913,12 @@ BuildSettings = function()
     B1.bottom = -checks(B1, GF.SHARE_PAGE1, nil, y)
     y = section(B2, ROW_Y0 + 6, L.SET_SEC_SHARING)
     y = checks(B2, GF.MORE_SHARE, "guild.", y)
+    -- 1.9.0 overview (U10): the button "Post" on the payback notice is sharing too (a line in the chat), one row here
+    y = checks(B2, GF.SHARE_PAGE2, nil, y)
     y = expireRow(B2, y)
     y = section(B2, y - 6, L.SET_SEC_WARN)
     y = checks(B2, GF.MORE_WARN, "guild.", y)
-    y = minKillsRow(B2, y, L.SET_F_MINKILLS) - 4
-    y = section(B2, y - 6, L.SET_SEC_SHOW)
-    y = checks(B2, GF.SHARE_PAGE2, nil, y) - 10
+    y = minKillsRow(B2, y, L.SET_F_MINKILLS) - 10
     -- "More": word at the bottom right on both pages, underlined while the second page is open
     S.gmore = WordTab(S.page.foot, L.SET_MORE, 50, function()
       Set("ui.guildMore", Look.Setting("ui.guildMore", false) ~= true)

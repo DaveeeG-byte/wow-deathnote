@@ -1527,5 +1527,5 @@ L.RECORD_ACC_J = "yüksek seviye, liste, ödül"
 L.RECORD_ACC_S = "üye ve dost katilleri"
 L.RECORD_ACC_R = "gri ve yeşil hedefler"
 L.SET_PAGE1 = "« Sayfa 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Hepsini kendi defterime …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Hepsi deftere …"  -- [max 30]
 end)

@@ -1511,5 +1511,5 @@ L.RECORD_ACC_J = "plus forts, liste, primes"
 L.RECORD_ACC_S = "tueurs de membres et d'amis"
 L.RECORD_ACC_R = "victimes grises et vertes"
 L.SET_PAGE1 = "« Page 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Tous dans mon carnet …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Tous au carnet …"  -- [max 30]
 end)

@@ -1524,5 +1524,5 @@ L.RECORD_ACC_J = "vyšší úroveň, seznam, odměny"
 L.RECORD_ACC_S = "vrazi členů a přátel"
 L.RECORD_ACC_R = "šedé a zelené cíle"
 L.SET_PAGE1 = "« Strana 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Vše do mé knihy …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Vše do knihy …"  -- [max 30]
 end)

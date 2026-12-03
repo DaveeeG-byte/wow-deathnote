@@ -1525,5 +1525,5 @@ L.RECORD_ACC_J = "高等級、名單、賞金"
 L.RECORD_ACC_S = "殺過同伴和好友的人"
 L.RECORD_ACC_R = "灰色和綠色目標"
 L.SET_PAGE1 = "« 第1頁"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "全部記入我的記仇本 …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "全部記入 …"  -- [max 30]
 end)

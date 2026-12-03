@@ -1517,5 +1517,5 @@ L.RECORD_ACC_J = "hogere levels, lijst, premies"
 L.RECORD_ACC_S = "daders van leden en vrienden"
 L.RECORD_ACC_R = "grijze en groene doelen"
 L.SET_PAGE1 = "« Pagina 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Alles in mijn boek …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Alles in boek …"  -- [max 30]
 end)

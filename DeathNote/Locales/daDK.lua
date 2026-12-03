@@ -1517,5 +1517,5 @@ L.RECORD_ACC_J = "højere niveau, liste, dusører"
 L.RECORD_ACC_S = "mordere af medlemmer og venner"
 L.RECORD_ACC_R = "grå og grønne mål"
 L.SET_PAGE1 = "« Side 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Alle ind i min bog …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Alle i bogen …"  -- [max 30]
 end)

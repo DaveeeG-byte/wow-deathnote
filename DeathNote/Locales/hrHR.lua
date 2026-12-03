@@ -1524,5 +1524,5 @@ L.RECORD_ACC_J = "više razine, popis, ucjene"
 L.RECORD_ACC_S = "ubojice članova i prijatelja"
 L.RECORD_ACC_R = "sive i zelene mete"
 L.SET_PAGE1 = "« Stranica 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Sve u moju knjigu …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Sve u knjigu …"  -- [max 30]
 end)

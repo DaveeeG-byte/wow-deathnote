@@ -249,16 +249,18 @@ local names1 = {}
 for i, c in ipairs(checks) do names1[i] = c.opt.guild end
 -- 1.5.0 scene: sixth check "Send the spot of my death" at the end of SHARE
 -- 1.6.0 call: "Share sightings of my killers" at the end of SHARE; fixer 1.6.0 (ju05): it is the only sightings switch
-check("Blatt Gilde: sechs Haken", #checks == 6, #checks)
-check("Die sechs, die man braucht", table.concat(names1, ",") == "share,friends,sendPlace,layerSight,alert,alertHunt", table.concat(names1, ","))
+-- 1.9.0 overview (U10): "Receive the guild book" moved to page 1, right below sharing: seven
+check("Blatt Gilde: sieben Haken (1.9.0: Empfangen auf Seite 1)", #checks == 7, #checks)
+check("Die sieben, die man braucht", table.concat(names1, ",") == "share,receive,friends,sendPlace,layerSight,alert,alertHunt", table.concat(names1, ","))
 check("Ueberschriften TEILEN und WARNEN", vis("T E I L E N") ~= nil and vis("W A R N E N") ~= nil)
 check("Raster 24 px in jeder Gruppe", checks[1]._points[1][3] - checks[2]._points[1][3] == 24
       and checks[2]._points[1][3] - checks[3]._points[1][3] == 24 and checks[3]._points[1][3] - checks[4]._points[1][3] == 24
-      and checks[5]._points[1][3] - checks[6]._points[1][3] == 24)
+      and checks[6]._points[1][3] - checks[7]._points[1][3] == 24)
 check("Zugeklappt: kein Stand, kein Leeren, keine Stufen-Reihe", word("Gildenbuch leeren") == nil and vis("S T A N D") == nil
       and vis("Freigaben gelten") == nil)
-local more = word("Mehr")
-check("Wort Mehr unten, nicht unterstrichen", more ~= nil and not more.mark:IsShown())
+-- 1.9.0 overview (U10): the word says where it leads: "Seite 2 »", on page 2 "« Seite 1"
+local more = word("Seite 2 »")
+check("Wort Seite 2 unten, nicht unterstrichen", more ~= nil and not more.mark:IsShown())
 check("Mit Freunden teilen", vis("Mit Freunden teilen") ~= nil)
 check("Schalter Abschussliste", vis("Bei Zielen der Abschussliste warnen") ~= nil)
 check("Alarm-Schalter heisst fuer beide", vis("Bei Tätern von Gilde und Freunden warnen") ~= nil)
@@ -269,11 +271,11 @@ local function toggle(cb) cb:SetChecked(not cb:GetChecked()); click(cb) end
 toggle(fcb)
 check("Haken schaltet die Einstellung", ns.Store.Setting("guild.friends") == false)
 click(more)
-check("Mehr: zweite Seite, gemerkt", ns.Store.Setting("ui.guildMore") == true and more.mark:IsShown())
+check("Seite 2, gemerkt, das Wort heisst jetzt Seite 1", ns.Store.Setting("ui.guildMore") == true and more.text._text == "« Seite 1")
 local checks2 = visibleChecks()
 local names2 = {}
 for i, c in ipairs(checks2) do names2[i] = c.opt.guild end
-check("Mehr: die uebrigen fuenf Haken", table.concat(names2, ",") == "shareManual,receive,alertListed,announce,announceHunt",
+check("Seite 2: die uebrigen vier Haken", table.concat(names2, ",") == "shareManual,alertListed,announce,announceHunt",
       table.concat(names2, ","))
 local all = {}
 for _, f in ipairs(BM.frames) do if f._kind == "CheckButton" and f.opt and f.opt.guild then all[f.opt.guild] = true end end
@@ -312,9 +314,9 @@ for _ = 1, 4 do if expV and expV.minus then click(expV.minus) end end
 check("zurueck auf immer", ns.Store.Setting("guild.huntExpire") == 0 and vis("immer") ~= nil)
 ns.UI.ClosePanel()
 ns.UI.OpenPanel("settings")
-check("Mehr bleibt offen nach Schliessen und Oeffnen", word("Gildenbuch leeren") ~= nil and #visibleChecks() == 5
+check("Seite 2 bleibt offen nach Schliessen und Oeffnen", word("Gildenbuch leeren") ~= nil and #visibleChecks() == 4
       and visibleChecks()[1].opt.guild == "shareManual")
-click(word("Mehr"))
+click(word("« Seite 1"))
 check("Mehr zu: wieder die fuenf", ns.Store.Setting("ui.guildMore") == false and visibleChecks()[1].opt.guild == "share")
 ns.UI.ClosePanel()
 clean("Hausordnung")

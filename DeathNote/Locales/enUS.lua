@@ -1534,5 +1534,5 @@ L.RECORD_ACC_J = "higher levels, hit list, bounties"  -- 1.9.0: short line of an
 L.RECORD_ACC_S = "killers of guildmates and friends"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 L.RECORD_ACC_R = "kills of greys and greens"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 L.SET_PAGE1 = "« Page 1"  -- [max 12] 1.9.0: the word at the foot of the House Rules sheet Guild while its second page is open (SET_MORE leads there)
-L.ACT_TO_OWN_BOOK_ALL = "All into my book …"  -- [max 30] 1.9.0: poster button in Guild & Friends: opens the preview of putting all shown into your own book (ACT_TO_OWN_BOOK)
+L.ACT_TO_OWN_BOOK_ALL = "All in my book …"  -- [max 30] 1.9.0: poster button in Guild & Friends: opens the preview of putting all shown into your own book (ACT_TO_OWN_BOOK)
 end)

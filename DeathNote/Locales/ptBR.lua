@@ -1512,5 +1512,5 @@ L.RECORD_ACC_J = "níveis altos, lista, recompensas"
 L.RECORD_ACC_S = "assassinos de membros e amigos"
 L.RECORD_ACC_R = "vítimas cinza e verdes"
 L.SET_PAGE1 = "« Página 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Todos no meu livro …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Todos no livro …"  -- [max 30]
 end)

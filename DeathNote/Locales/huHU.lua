@@ -1526,5 +1526,5 @@ L.RECORD_ACC_J = "magasabb szint, lista, vérdíj"
 L.RECORD_ACC_S = "társak és barátok gyilkosai"
 L.RECORD_ACC_R = "szürke és zöld célpontok"
 L.SET_PAGE1 = "« 1. oldal"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Mind a saját könyvembe …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Mind a könyvbe …"  -- [max 30]
 end)

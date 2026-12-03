@@ -1525,5 +1525,5 @@ L.RECORD_ACC_J = "높은 레벨, 명단, 현상금"
 L.RECORD_ACC_S = "길드원·친구를 죽인 자"
 L.RECORD_ACC_R = "회색·녹색 대상"
 L.SET_PAGE1 = "« 1쪽"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "모두 내 수첩에 …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "모두 수첩에 …"  -- [max 30]
 end)

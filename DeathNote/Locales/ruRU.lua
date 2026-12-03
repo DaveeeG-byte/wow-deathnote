@@ -1523,5 +1523,5 @@ L.RECORD_ACC_J = "выше уровнем, список, награды"
 L.RECORD_ACC_S = "убийцы своих и друзей"
 L.RECORD_ACC_R = "серые и зелёные"
 L.SET_PAGE1 = "« Стр. 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Всех в свою книгу …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Всех в книгу …"  -- [max 30]
 end)

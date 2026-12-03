@@ -1512,5 +1512,5 @@ L.RECORD_ACC_J = "Höhere, Abschussliste, Kopfgeld"
 L.RECORD_ACC_S = "Täter von Kollegen und Freunden"
 L.RECORD_ACC_R = "Kills an Grauen und Grünen"
 L.SET_PAGE1 = "« Seite 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Alle ins eigene Buch …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Alle ins Buch …"  -- [max 30]
 end)

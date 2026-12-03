@@ -1518,5 +1518,5 @@ L.RECORD_ACC_J = "korkeammat, lista, palkkiot"
 L.RECORD_ACC_S = "jäsenten ja ystävien tappajat"
 L.RECORD_ACC_R = "harmaat ja vihreät"
 L.SET_PAGE1 = "« Sivu 1"  -- [max 12]
-L.ACT_TO_OWN_BOOK_ALL = "Kaikki omaan kirjaani …"  -- [max 30]
+L.ACT_TO_OWN_BOOK_ALL = "Kaikki kirjaan …"  -- [max 30]
 end)

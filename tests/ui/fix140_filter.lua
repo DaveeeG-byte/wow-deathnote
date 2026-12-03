@@ -55,7 +55,10 @@ fb._scripts.OnClick(fb, "LeftButton"); tick(); pick(L.FILTER_KILL)
 fb._scripts.OnClick(fb, "LeftButton"); tick(); pick(L.FILTER_CLASS)
 local cls = (rawget(G, "LOCALIZED_CLASS_NAMES_MALE") or {}).PALADIN or "PALADIN"
 pick(cls)
-check("Filterwort: Rolle und Klasse", fb.text._text == L.FILTER_KILL .. " · " .. cls, fb.text._text)
+-- 1.9.0 overview (U13): the sort word "Meistgesucht" is wider than "Rang"; when both names no longer fit next to it,
+-- the word says "2 Filter" (the fallback of this fix) and the tooltip names both
+check("Filterwort: Rolle und Klasse, oder 2 Filter neben Meistgesucht", fb.text._text == L.FILTER_KILL .. " · " .. cls
+  or (fb.text._text == F(L.FILTER_TWO, { count = 2 }) and L.SORT_RANK == "Meistgesucht"), fb.text._text)
 check("Tooltip nennt beide", fb.tip and fb.tip[2] == L.FILTER_KILL and fb.tip[3] == cls)
 local search = G.DeathNoteSearch
 check("Suchfeld behaelt Platz", (search:GetWidth() or 0) >= ns.UI.OV.SEARCH_MIN, search:GetWidth())
