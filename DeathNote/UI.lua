@@ -510,12 +510,18 @@ function GF.InkLink(b, tipFn, right)
   b.ul:SetPoint(right and "TOPRIGHT" or "TOPLEFT", b.text, right and "BOTTOMRIGHT" or "BOTTOMLEFT", 0, -1)
   b.ul:SetWidth(math.max(8, math.min(b.text:GetWidth() or 120, math.ceil(Look.TextW(b.text) or 40))))
   b.ul:Show()
+  b.ul.dnLinkLine = true   -- (tests: the underline of a link, U14)
   b.linkTip = tipFn
+  Look.TipShows(b, b.text)
   b:SetScript("OnEnter", function(self)
     self.text:SetTextColor(C(Look.RED))
     local t = self.linkTip and self.linkTip(self)
     -- a cut word shows whole in the tooltip
-    if self.text.full and self.text.full ~= self.text:GetText() then t = t or {}; table.insert(t, 1, self.text.full) end
+    local fs = self.text
+    if fs.cut or Look.IsCut(fs) then
+      local full = fs.full or fs:GetText()
+      if type(full) == "string" and full ~= "" and not Look.Secret(full) then t = t or {}; table.insert(t, 1, full) end
+    end
     if t and t[1] then Tip(self, t) end
   end)
   b:SetScript("OnLeave", function(self)

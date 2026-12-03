@@ -105,6 +105,8 @@ local function run(addon, code)
           if txt:find(seenPrefix, 1, true) == 1 or (seenPrefix2 and txt:find(seenPrefix2, 1, true) == 1) then txt = "(last seen)"; rect = "-" end
           if valueWord[txt] then txt = "(value label)"; rect = "-" end
           list[#list + 1] = ("T %s|%s|%s"):format(txt, rect, tostring(f._fontSize))
+        -- 1.9.0 overview (U14): the underline that marks the release word under the photo as a link is new on purpose
+        elseif f._kind == "Texture" and rawget(f, "dnLinkLine") then
         elseif f._kind == "Texture" and (f._tex or f._color) then
           list[#list + 1] = ("X %s|%s"):format(tostring(f._tex), rect)
         end

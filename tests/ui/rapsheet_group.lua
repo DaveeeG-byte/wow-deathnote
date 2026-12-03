@@ -53,9 +53,12 @@ for _, code in ipairs({ "deDE", "enUS", "zhCN", "zhTW", "koKR" }) do   -- 1.3.1 
   local line
   for _, c in ipairs(chat) do if c:find("Grimm", 1, true) then line = c end end
   check(code .. ": chat line after the group kill", line and line:find(L.BAND_GELB, 1, true), table.concat(chat, " / "))
-  check(code .. ": ...with the group", line and line:sub(-#L.KILL_WITH_GROUP) == L.KILL_WITH_GROUP, line)
+  -- 1.9.0 overview (U5): the way to the next rank follows the group's sentence (CHAT_KILL_NEXT); before, the line ended there
+  local _, kwgEnd = (line or ""):find(L.KILL_WITH_GROUP, 1, true)
+  check(code .. ": ...with the group, then the way to the next rank", kwgEnd ~= nil and kwgEnd < #line, line)
+  local core = kwgEnd and line:sub(1, kwgEnd) or ""
   -- hunt N9: no half-width blank after a full-width full stop (Chinese), one blank after "." (all others, Korean too)
-  local before = line and line:sub(1, -#L.KILL_WITH_GROUP - 1) or ""
+  local before = core:sub(1, -#L.KILL_WITH_GROUP - 1)
   if before:sub(-3) == "\227\128\130" then
     check(code .. ": no blank after the full-width full stop", true)
   else

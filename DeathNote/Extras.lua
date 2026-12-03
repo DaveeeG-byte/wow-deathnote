@@ -1038,7 +1038,7 @@ function Extras.NextLine(r)
   r = r or Lg.Repute()
   if type(r) ~= "table" then return nil end
   if r.next and r.nextTier then
-    local name = Lg.NextRankName() or Rk.Title(r.nextTier, r.nextPath)
+    local name = Lg.NextRankName() or Fmt(L.RECORD_RANK_N, { tier = r.nextTier })
     return Fmt(L.RECORD_NEXT, { points = math.floor(r.next), rank = name })
   end
   if r.notchNext then return Fmt(L.RECORD_NEXT_NOTCH, { points = math.floor(r.notchNext) }) end
@@ -1050,7 +1050,8 @@ function Extras.NextChat(line)
   if not (Lg and Rk and Lg.Enabled and Lg.Enabled()) then return line end
   local r = Lg.Repute()
   if r.next and r.nextTier then
-    local name = Lg.NextRankName() or Rk.Title(r.nextTier, r.nextPath)
+    -- a language without rank names says "Rank 2" (the line "Rank 2 · Path: none" would stand in the sentence)
+    local name = Lg.NextRankName() or Fmt(L.RECORD_RANK_N, { tier = r.nextTier })
     return Fmt(L.CHAT_KILL_NEXT, { line = line, points = math.floor(r.next), rank = name })
   elseif r.notchNext then
     return Fmt(L.CHAT_KILL_NEXT_NOTCH, { line = line, points = math.floor(r.notchNext) })
