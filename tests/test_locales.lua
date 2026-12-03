@@ -244,6 +244,23 @@ test("Englisch: Texte sauber, Hoechstlaengen und [max N] stimmen ueberein", func
   ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
 end)
 
+-- 1.9.0 fixer (D10): a [max N] in any language's comment is the number of _limits.lua (it was [max 14] for
+-- SHEET_RECORD in 20 languages after the limit had grown to 16)
+test("Alle Sprachen: [max N] im Kommentar stimmt mit _limits", function()
+  local bad = {}
+  for _, code in ipairs(CODES) do
+    for line in readFile(DIR .. "Locales/" .. code .. ".lua"):gmatch("[^\n]+") do
+      local key = line:match("^%s*L%.([%w_]+)%s*=")
+      local m = key and line:match("%-%-.-%[max (%d+)%]")
+      if m and (not LIMITS[key] or LIMITS[key].max ~= tonumber(m)) then
+        bad[#bad + 1] = ("%s %s: [max %s], _limits %s"):format(code, key, m, LIMITS[key] and LIMITS[key].max or "-")
+      end
+    end
+  end
+  table.sort(bad)
+  ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
+end)
+
 local fallbackOf = {}
 for _, code in ipairs(CODES) do
   if code ~= "enUS" then

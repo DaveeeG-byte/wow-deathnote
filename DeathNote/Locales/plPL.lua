@@ -744,7 +744,7 @@ L.SET_SETTLED_ALWAYS = "jak zwykle"  -- [max 10]
 L.SET_SETTLED_QUIET = "cicho"  -- [max 10]
 L.SET_SETTLED_OFF = "nigdy"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Ostatnio widziano: {zone}, {time}"
-L.SHEET_RECORD = "Kartoteka"  -- [max 14]
+L.SHEET_RECORD = "Kartoteka"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Na razie nikt."
 L.EMPTY_RECORD_SUB = "Gracz drugiej strony, którego zabijesz, trafi tutaj."
 -- <<< RECORD

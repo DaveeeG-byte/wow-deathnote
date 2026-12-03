@@ -731,7 +731,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "silencieux"  -- [max 10]
 L.SET_SETTLED_OFF = "jamais"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Dernier repérage : {zone}, {time}"
-L.SHEET_RECORD = "Casier & combat"  -- [max 14]
+L.SHEET_RECORD = "Casier & combat"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Personne pour l'instant."
 L.EMPTY_RECORD_SUB = "Le joueur du camp adverse que tu tues atterrit ici."
 -- <<< RECORD

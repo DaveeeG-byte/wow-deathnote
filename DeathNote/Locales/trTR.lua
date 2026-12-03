@@ -747,7 +747,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "sessiz"  -- [max 10]
 L.SET_SETTLED_OFF = "kapalı"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Son görülme: {zone}, {time}"
-L.SHEET_RECORD = "Sabıka & savaş"  -- [max 14]
+L.SHEET_RECORD = "Sabıka & savaş"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Henüz kimse yok."
 L.EMPTY_RECORD_SUB = "Öldürdüğün karşı taraf oyuncusu buraya yazılır."
 -- <<< RECORD

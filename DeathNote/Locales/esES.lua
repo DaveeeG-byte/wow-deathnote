@@ -732,7 +732,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "silencioso"  -- [max 10]
 L.SET_SETTLED_OFF = "nunca"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Último avistamiento: {zone}, {time}"
-L.SHEET_RECORD = "Antecedentes"  -- [max 14]
+L.SHEET_RECORD = "Antecedentes"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Nadie todavía."
 L.EMPTY_RECORD_SUB = "El jugador del otro bando que mates acaba aquí."
 -- <<< RECORD

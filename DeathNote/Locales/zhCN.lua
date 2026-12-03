@@ -745,7 +745,7 @@ L.SET_SETTLED_ALWAYS = "照常"  -- [max 10]
 L.SET_SETTLED_QUIET = "静音"  -- [max 10]
 L.SET_SETTLED_OFF = "不提醒"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "最后目击：{zone}，{time}"
-L.SHEET_RECORD = "案底与战斗"  -- [max 14]
+L.SHEET_RECORD = "案底与战斗"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "还没有人。"
 L.EMPTY_RECORD_SUB = "你杀死的敌对阵营玩家会出现在这里。"
 -- <<< RECORD

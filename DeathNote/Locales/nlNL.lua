@@ -737,7 +737,7 @@ L.SET_SETTLED_ALWAYS = "normaal"  -- [max 10]
 L.SET_SETTLED_QUIET = "stil"  -- [max 10]
 L.SET_SETTLED_OFF = "nooit"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Laatst gezien: {zone}, {time}"
-L.SHEET_RECORD = "Strafblad"  -- [max 14]
+L.SHEET_RECORD = "Strafblad"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Nog niemand."
 L.EMPTY_RECORD_SUB = "Een speler van de andere kant die jij doodt, komt hier terecht."
 -- <<< RECORD

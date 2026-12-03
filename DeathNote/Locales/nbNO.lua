@@ -737,7 +737,7 @@ L.SET_SETTLED_ALWAYS = "som vanlig"  -- [max 10]
 L.SET_SETTLED_QUIET = "stille"  -- [max 10]
 L.SET_SETTLED_OFF = "aldri"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Sist sett: {zone}, {time}"
-L.SHEET_RECORD = "Rulleblad & kamp"  -- [max 14]
+L.SHEET_RECORD = "Rulleblad & kamp"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Ingen ennå."
 L.EMPTY_RECORD_SUB = "Spilleren fra den andre siden som du dreper, havner her."
 -- <<< RECORD

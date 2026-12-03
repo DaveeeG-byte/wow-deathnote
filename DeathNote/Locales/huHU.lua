@@ -746,7 +746,7 @@ L.SET_SETTLED_ALWAYS = "mint eddig"  -- [max 10]
 L.SET_SETTLED_QUIET = "halkan"  -- [max 10]
 L.SET_SETTLED_OFF = "soha"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Utoljára észlelve: {zone}, {time}"
-L.SHEET_RECORD = "Priusz és harc"  -- [max 14]
+L.SHEET_RECORD = "Priusz és harc"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Még senki."
 L.EMPTY_RECORD_SUB = "A másik oldal játékosa, akit megölsz, ide kerül."
 -- <<< RECORD

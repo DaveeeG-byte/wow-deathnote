@@ -738,7 +738,7 @@ L.SET_SETTLED_ALWAYS = "kuten aina"  -- [max 10]
 L.SET_SETTLED_QUIET = "hiljaa"  -- [max 10]
 L.SET_SETTLED_OFF = "ei koskaan"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Viimeksi nähty: {zone}, {time}"
-L.SHEET_RECORD = "Rekisteri"  -- [max 14]
+L.SHEET_RECORD = "Rekisteri"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Ei vielä ketään."
 L.EMPTY_RECORD_SUB = "Toisen puolen pelaaja, jonka tapat, päätyy tänne."
 -- <<< RECORD

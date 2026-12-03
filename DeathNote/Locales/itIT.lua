@@ -731,7 +731,7 @@ L.SET_SETTLED_ALWAYS = "normale"  -- [max 10]
 L.SET_SETTLED_QUIET = "silenzioso"  -- [max 10]
 L.SET_SETTLED_OFF = "mai"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Ultimo avvistamento: {zone}, {time}"
-L.SHEET_RECORD = "Fedina e lotta"  -- [max 14]
+L.SHEET_RECORD = "Fedina e lotta"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Ancora nessuno."
 L.EMPTY_RECORD_SUB = "Il giocatore della fazione avversaria che uccidi finisce qui."
 -- <<< RECORD

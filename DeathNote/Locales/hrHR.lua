@@ -744,7 +744,7 @@ L.SET_SETTLED_ALWAYS = "kao uvijek"  -- [max 10]
 L.SET_SETTLED_QUIET = "tiho"  -- [max 10]
 L.SET_SETTLED_OFF = "nikad"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Zadnje viđenje: {zone}, {time}"
-L.SHEET_RECORD = "Kartoteka"  -- [max 14]
+L.SHEET_RECORD = "Kartoteka"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Još nitko."
 L.EMPTY_RECORD_SUB = "Igrač druge strane kojeg ubiješ završava ovdje."
 -- <<< RECORD

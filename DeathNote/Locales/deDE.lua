@@ -732,7 +732,7 @@ L.SET_SETTLED_ALWAYS = "wie immer"  -- [max 10]
 L.SET_SETTLED_QUIET = "leise"  -- [max 10] the popup with the soft sound, no edge pulse (not silent)
 L.SET_SETTLED_OFF = "gar nicht"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Zuletzt gesehen: {zone}, {time}"
-L.SHEET_RECORD = "Register & Kampf"  -- [max 14]
+L.SHEET_RECORD = "Register & Kampf"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Noch niemand."
 L.EMPTY_RECORD_SUB = "Dein Kill an einem Spieler der Gegenseite steht danach hier."
 -- <<< RECORD

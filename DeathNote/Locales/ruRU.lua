@@ -743,7 +743,7 @@ L.SET_SETTLED_ALWAYS = "как всегда"  -- [max 10]
 L.SET_SETTLED_QUIET = "тихо"  -- [max 10]
 L.SET_SETTLED_OFF = "никогда"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Последняя встреча: {zone}, {time}"
-L.SHEET_RECORD = "Картотека и бой"  -- [max 14]
+L.SHEET_RECORD = "Картотека и бой"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Пока никого."
 L.EMPTY_RECORD_SUB = "Игрок другой стороны, которого ты убьёшь, окажется здесь."
 -- <<< RECORD

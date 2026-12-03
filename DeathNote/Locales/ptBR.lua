@@ -732,7 +732,7 @@ L.SET_SETTLED_ALWAYS = "normal"  -- [max 10]
 L.SET_SETTLED_QUIET = "silencioso"  -- [max 10]
 L.SET_SETTLED_OFF = "nunca"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Último avistamento: {zone}, {time}"
-L.SHEET_RECORD = "Ficha e combate"  -- [max 14]
+L.SHEET_RECORD = "Ficha e combate"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Ninguém ainda."
 L.EMPTY_RECORD_SUB = "O jogador do outro lado que você matar vem parar aqui."
 -- <<< RECORD

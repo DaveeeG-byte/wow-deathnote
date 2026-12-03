@@ -745,7 +745,7 @@ L.SET_SETTLED_ALWAYS = "평소대로"  -- [max 10]
 L.SET_SETTLED_QUIET = "조용히"  -- [max 10]
 L.SET_SETTLED_OFF = "안 함"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "마지막 목격: {zone}, {time}"
-L.SHEET_RECORD = "전과·전투"  -- [max 14]
+L.SHEET_RECORD = "전과·전투"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "아직 아무도 없다."
 L.EMPTY_RECORD_SUB = "네가 죽인 상대 진영 플레이어는 여기에 적힌다."
 -- <<< RECORD

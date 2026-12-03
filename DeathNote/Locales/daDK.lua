@@ -737,7 +737,7 @@ L.SET_SETTLED_ALWAYS = "som altid"  -- [max 10]
 L.SET_SETTLED_QUIET = "stille"  -- [max 10]
 L.SET_SETTLED_OFF = "aldrig"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Sidst set: {zone}, {time}"
-L.SHEET_RECORD = "Register & kamp"  -- [max 14]
+L.SHEET_RECORD = "Register & kamp"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Ingen endnu."
 L.EMPTY_RECORD_SUB = "Den spiller fra den anden side, du dræber, ender her."
 -- <<< RECORD

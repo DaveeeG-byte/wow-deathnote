@@ -744,7 +744,7 @@ L.SET_SETTLED_ALWAYS = "jako vždy"  -- [max 10]
 L.SET_SETTLED_QUIET = "potichu"  -- [max 10]
 L.SET_SETTLED_OFF = "nikdy"  -- [max 10]
 L.POSTER_LAST_SEEN_IN = "Poslední spatření: {zone}, {time}"
-L.SHEET_RECORD = "Rejstřík a boj"  -- [max 14]
+L.SHEET_RECORD = "Rejstřík a boj"  -- [max 16]
 L.EMPTY_RECORD_HEAD = "Zatím nikdo."
 L.EMPTY_RECORD_SUB = "Hráč druhé strany, kterého zabiješ, skončí tady."
 -- <<< RECORD
