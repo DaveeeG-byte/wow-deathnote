@@ -134,8 +134,9 @@ if [ -z "$1" ] && [ -f "$adir/Core.lua" ] && [ -f tests/mock_wow.lua ]; then
     # 1.8.0 cover: the manual names every registered cover, the line news180; 1.8.0 band: fonts, fallback, contrast
     # 1.9.0 bounty: the tab Bounties (posted, claims, cashed, post a bounty, the notice), the line news190
     for t in tests/ui/fix150_*.lua tests/ui/fix160_*.lua tests/ui/fix161_*.lua tests/ui/fix162_*.lua tests/ui/fix163_*.lua tests/ui/fe160_*.lua tests/ui/fd160_*.lua tests/ui/mv164_*.lua tests/ui/cu170_*.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua tests/ui/kg190_*.lua tests/ui/jk190_*.lua; do
-      # 1.9.0 fix round 1: the proofs of the hunt; jk190_43 (taste) stays out: decided otherwise, see fixer-kopfgeld
-      case "$t" in *jk190_43_*) continue ;; esac
+      # 1.9.0 fix round 1: the proofs of the hunt (copied unchanged); jk190_43 (taste) stays out, syntax only:
+      # decided otherwise, see dev report fixer-kopfgeld
+      case "$t" in *jk190_43_*) luajit -bl "$t" > /dev/null || status=1; continue ;; esac
       out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
       printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
     done
