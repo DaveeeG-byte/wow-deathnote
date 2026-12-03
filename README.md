@@ -379,7 +379,7 @@ without a guild, never twice for one kill); it goes once the kill was announced.
 
 **Who took part**: a group kill your own book proves (a mate's killing blow plus your proof, as for the rap sheet:
 `PLAYER_PVP_KILLS_CHANGED` or an honour line; also while the rap sheet is off, which then books nothing) on a target with
-a bounty of others gives you the slip "Bounty shared" ("Killing blow Anna, 50g from Bert") and a chat line, and goes out
+a bounty of others gives you the slip "Bounty assist" ("Killing blow Anna, 50g from Bert") and a chat line, and goes out
 once as `W`. The shooter (notice, Cashed) and the poster (the claim's sheet) then see "With Cora, Dora" (four names, then
 "+n"). The book shares no money: the claim stays the shooter's, the poster sees who was there and settles it himself.
 Without a killing blow of somebody with the book there is no claim, as before.

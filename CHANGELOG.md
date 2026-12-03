@@ -14,7 +14,7 @@
   posters, who of your group took part, the points of the kill, a sound of coins, a dry remark (German and English) and a
   button "Announce in guild chat". It replaces the slip "Bounty earned".
 - **Who took part**: when your own book proves a group kill on a target with a bounty of others, you get the slip
-  "Bounty shared" and your book tells the shooter and the poster silently (new message `W`); they see "With Cora, Dora".
+  "Bounty assist" and your book tells the shooter and the poster silently (new message `W`); they see "With Cora, Dora".
   The book shares no money: the claim stays with the killing blow.
 - Guild and friends hear who cashed a bounty (friends when it concerns them: their own bounty, or he killed them): a
   quiet chat line, an entry in the guild chronicle and in Cashed.
