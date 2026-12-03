@@ -346,6 +346,17 @@ local function known(key)
   return false
 end
 
+-- did `who` post a bounty on key (guild, friends' or own book)?
+function Pd.Posted(key, who)
+  local d = db()
+  local fc = fctx()
+  for _, tb in ipairs({ B.gctx.bounty or EMPTY, fc and fc.bounty or EMPTY, d and type(d.bounty) == "table" and d.bounty or EMPTY }) do
+    local x = type(tb) == "table" and tb[key]
+    if type(x) == "table" then for c in pairs(x) do if same(c, who) then return true end end end
+  end
+  return false
+end
+
 function Ext.apply(ctx, m, short, full, t)
   Pd.Count("recv.W")
   local st = ctx.stats
@@ -355,6 +366,8 @@ function Ext.apply(ctx, m, short, full, t)
     return
   end
   if mine(m.by) then Pd.Count("drop.own"); return end
+  -- fix 1.9.0 (jk24): a poster of a bounty on him, or the shooter himself, never takes part in that sense
+  if same(m.by, m.shooter) or Pd.Posted(m.key, m.by) then Pd.Count("drop.poster"); return end
   local f = ctx.fresh
   if type(f) == "table" then
     local s = f[full]
