@@ -392,7 +392,8 @@ Bart: 50g. Posted by Bert. With Cora." in the plain words of the language (poste
 guildmates; a friend outside the guild is never named there), several posters of one kill as one line with the sum; in
 combat it waits for the end of the fight, then tries up to three times. Whether the client takes a chat line without a
 click is unmeasured: `/dn probe` counts the lines sent and whether the own line came back (`probe.payday`, auto and click
-apart). The button on the notice is the sure way.
+apart). The button on the notice is the sure way; a line still waiting when you reload or log out is not sent
+later by itself, the sheet of that kill in Bounties > Cashed keeps the button until something went out.
 
 Without the new files (after an update while the game ran: the client loads new files only after a restart) the tab is
 missing, the claims stay under Unsolved > Claims as in 1.8.0 and the line about 1.9.0 waits for the restart.

@@ -502,9 +502,30 @@ function BU.CashedPage(item)
   else tiny = L.BU_NOTE_HEARD end
   local a
   if item.mine then a = { L.VIEW_CLAIMS, function() BU.SetView("claims") end } end
+  -- fix 1.9.0 (jk25, F2): an own kill not yet announced keeps the button "Announce in guild chat" here (a line planned
+  -- but lost by a reload is never sent by itself; the click is the sure way)
+  local b
+  local Pd = ns.Payday
+  if item.mine == "earned" and Pd and Pd.Said and Pd.Kill and Pd.Say and not Pd.Said(item.key, item.t) and Look.HasGuild() then
+    local Cl = ns.Claim
+    local rec
+    for _, x in ipairs(Cl and Cl.Earned and Cl.Earned() or NONE) do
+      if type(x) == "table" and x.key == item.key and Num(x.t) and math.abs(x.t - item.t) < 120 then rec = x; break end
+    end
+    if rec then
+      b = { L.ACT_PAYDAY_SAY, function()
+        local k = Pd.Kill(rec)
+        if not k then return end
+        local ok, why = Pd.Say(k, "click")
+        if not ok and ns.Util and ns.Util.Print then ns.Util.Print(L[BU.SAY_WHY[why] or "BU_SAY_FAILED"] or L.BU_SAY_FAILED) end
+        local kk = kit()
+        if kk then kk.Refresh() end
+      end }
+    end
+  end
   local by = item.mine == "earned" and L.BU_YOU or First(item.by)
   Page({ head = L.VIEW_CASHED, when = Look.When(item.t), name = Fmt(L.BU_CASHED_BY, { name = by }),
-    who = "", sum = Gold(item.g), lines = lines, tiny = tiny, a = a })
+    who = "", sum = Gold(item.g), lines = lines, tiny = tiny, a = a, b = b })
 end
 
 function BU.ShowRight()
