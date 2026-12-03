@@ -84,6 +84,7 @@ end)
 Locale.RegisterWords("harbor", "frFR", function(T)
   T.BOOK_TITLE          = "Corsaire"
   T.TAB_WANTED          = "Mises à prix"
+  T.TAB_BOUNTY          = "Doublons"   -- fix jk44: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "Journal de bord"
   T.TAB_GUILD           = "Équipage"
   T.TAB_GUILD_FRIENDS   = "Équipage & amis"
@@ -305,6 +306,7 @@ end)
 Locale.RegisterWords("harbor", "zhCN", function(T)
   T.BOOK_TITLE          = "私掠日志"
   T.TAB_WANTED          = "悬赏"
+  T.TAB_BOUNTY          = "金币"   -- fix jk44: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "航海日志"
   T.TAB_GUILD           = "船员"
   T.TAB_GUILD_FRIENDS   = "船员与好友"
@@ -341,6 +343,7 @@ end)
 Locale.RegisterWords("harbor", "zhTW", function(T)
   T.BOOK_TITLE          = "私掠日誌"
   T.TAB_WANTED          = "懸賞"
+  T.TAB_BOUNTY          = "金幣"   -- fix jk44: TAB_WANTED is the bounty word here
   T.TAB_DEATHLOG        = "航海日誌"
   T.TAB_GUILD           = "船員"
   T.TAB_GUILD_FRIENDS   = "船員與好友"
