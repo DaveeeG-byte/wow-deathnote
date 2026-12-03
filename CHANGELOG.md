@@ -39,7 +39,7 @@
   1.8.0 again. At the top right of the Death Log: **Deaths · Unsolved · Filed away** (Filed away only while something
   is filed); "Players · All · Causes" narrow the deaths at the bottom left. The open cases (suspects and deaths with an
   unclear killer) count in red on the tab Death Log, in the place of its deaths (its tooltip says both), and on the
-  word Unsolved. A death with an open case leads to its case with one click; the empty view says what lands there and
+  word Unsolved. A death with an unclear killer leads to its case with one click (a death by a suspect opens its own sheet, his name there leads to his case); the empty view says what lands there and
   what you do then. Everything that opened Unsolved (the notice after a death, the map's pin, chat lines, the claims
   before the restart) opens Death Log > Unsolved; the minimap's tooltip keeps "3 unsolved"; nothing in the saved book changes.
 - The rap sheet's group kill detection follows a mate's killing blow also while the rap sheet is off (it books nothing

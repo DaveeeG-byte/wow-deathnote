@@ -990,11 +990,10 @@ local function SelectRow(row)
     if row.item.head then return end               -- a head row is not a killer
     state.gselected, state.gmember = row.item.r.key, row.item.m.name
   elseif state.filter == "journal" then
-    -- 1.9.0 package 3: a death with an open case (killer unclear, or a killer only under suspicion) leads to its case
-    -- in the view Unsolved: one place to settle it, one way there (as the death's notice and the map's pin)
-    local case = GF.CaseOf(row.item)
-    if case == true then UI.ShowCase(row.item); return end
-    if case then UI.ShowEnemy(case); return end
+    -- 1.9.0 package 3: a death with an unclear killer leads to its case in the view Unsolved: one place to settle it,
+    -- one way there (as the death's notice and the map's pin). Final fix G8 (hunt ja02): a death by a suspect opens its
+    -- own sheet (place, victim, cause); the suspect's name on it leads to his case under Unsolved.
+    if GF.CaseOf(row.item) == true then UI.ShowCase(row.item); return end
     state.death, state.deathRef = row.index, row.item
   elseif state.filter == "record" then
     -- a click on the selected victim goes back to the own file

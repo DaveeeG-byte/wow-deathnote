@@ -682,8 +682,9 @@ its top right: **Deaths** (every death, the list of 1.6.0), **Unsolved** (the op
 and suspects, as the tab was) and **Filed away** (only while something is filed). The words "Players · All · Causes"
 narrow the list of deaths at the bottom left. The open cases count in red on the tab Death Log, in the place of its
 deaths (as Bounties shows its open claims; the tab's tooltip says "3 unsolved" and the deaths), and on the word
-Unsolved. In Deaths a death with an open case keeps its red "Killer unclear" or its mark "suspicion"; a click on it
-opens its case under Unsolved (the death's notice and the map's pin lead there too). The empty view says what lands
+Unsolved. In Deaths a death with an open case keeps its red "Killer unclear" or its mark "suspicion"; a click on a death
+with an unclear killer opens its case under Unsolved (the death's notice and the map's pin lead there too), a click on a
+death by a suspect opens the death's own sheet, where his name leads to his case. A right-click on a death opens no menu. The empty view says what lands
 there and what you do then. Internally the filter keeps its id `open`: `UI.SetFilter("open")` and every old way in
 open Death Log > Unsolved; its tab button is built and never shown. Nothing in `DeathNoteDB` changes; the book does not
 store the last tab. Without `BountyUI.lua` the claims are under Death Log > Unsolved, "Cases · Claims" at the bottom left.

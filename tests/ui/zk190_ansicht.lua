@@ -152,7 +152,13 @@ for _, without in ipairs({ false, true }) do each(function()
   UI.SetFilter("journal"); W.tick(); W.settle()
   for _, r in ipairs(rows(W)) do if r.item.killerKey == "Verd-Acht" then suspect = r end end
   if suspect then suspect._scripts.OnClick(suspect, "LeftButton"); W.tick(); W.settle() end
-  check(tag .. ": Klick auf den Verdachts-Tod fuehrt zum Verdacht", st.filter == "open" and st.osel == "Verd-Acht", tostring(st.osel))
+  -- final fix G8 (hunt ja02): a death by a suspect opens its own sheet; the suspect's name there leads to his case
+  check(tag .. ": Klick auf den Verdachts-Tod zeigt sein Todesblatt", st.filter == "journal" and suspect and st.deathRef == suspect.item,
+    st.filter)
+  local DS
+  for _, f in ipairs(W.BM.frames) do if f.cands and f.killLabel and f:IsVisible() then DS = f end end
+  if DS then DS.killer._scripts.OnClick(DS.killer, "LeftButton"); W.tick(); W.settle() end
+  check(tag .. ": der Name im Todesblatt fuehrt zum Verdacht", st.filter == "open" and st.osel == "Verd-Acht", tostring(st.osel))
   check(tag .. ": Spieler · Alles · Ursachen nur in Tode", not ns.FatesUI.views:IsVisible())
   -- Filed away, then an outside way in (the death's notice) leads to the view Unsolved
   v.items[3]._scripts.OnClick(v.items[3], "LeftButton"); W.tick(); W.settle()
