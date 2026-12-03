@@ -517,7 +517,8 @@ function BU.PostedPage(item)
       kit().Refresh()
     end }
   elseif src == "own" then
-    c = { L.BU_IN_BOOK, function() if ns.UI and ns.UI.ShowEnemy then ns.UI.ShowEnemy(item.key) end end }
+    c = { L.ACT_OPEN_OWN, function()   -- fixer D7: one word for one thing (Wanted, guild)
+      if ns.UI and ns.UI.ShowEnemy then ns.UI.ShowEnemy(item.key) end end }
   elseif not Ours(item.key) then
     c = { L.ACT_TO_OWN_BOOK, function() BU.ToOwnBook(item.key) end }
   end

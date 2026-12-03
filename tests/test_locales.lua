@@ -285,6 +285,21 @@ test("Alle Sprachen: Sortierwort SORT_SEEN ist nicht das Wort der Ansicht VIEW_S
   ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
 end)
 
+-- 1.9.0 fixer (D7): one word for one thing. The row word of Guild & Friends says what its button says (ACT_TO_OWN_BOOK,
+-- only the first letter may be small); "open his poster in my book" is ACT_OPEN_OWN alone (BU_IN_BOOK is gone)
+test("Alle Sprachen: Zeilenwort ROW_TAKE = Knopf ACT_TO_OWN_BOOK, kein BU_IN_BOOK", function()
+  local bad = {}
+  for _, code in ipairs(CODES) do
+    local src = readFile(DIR .. "Locales/" .. code .. ".lua")
+    local row = src:match('\nL%.ROW_TAKE = "([^"]*)"')
+    local btn = src:match('\nL%.ACT_TO_OWN_BOOK = "([^"]*)"')
+    local rest = function(s) return (s or ""):gsub("^[%z\1-\127\194-\244][\128-\191]*", "") end
+    if not row or not btn or rest(row) ~= rest(btn) then bad[#bad + 1] = ("%s: %q / %q"):format(code, tostring(row), tostring(btn)) end
+    if src:find("\nL%.BU_IN_BOOK") then bad[#bad + 1] = code .. ": BU_IN_BOOK noch da" end
+  end
+  ok(#bad == 0, "\n    " .. table.concat(bad, "\n    "))
+end)
+
 local fallbackOf = {}
 for _, code in ipairs(CODES) do
   if code ~= "enUS" then

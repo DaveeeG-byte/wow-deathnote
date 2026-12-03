@@ -64,7 +64,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": Rueckgaengig nimmt ihn wieder heraus", ns.Store.Get(KEY) == nil)
   W.click(S.bC); W.tick()
   W.tick(9); ns.UI.Refresh(); W.tick()
-  check(code .. ": der Knopf sagt es jetzt", S.bC.text._text == L.BU_IN_BOOK, S.bC.text._text)
+  check(code .. ": der Knopf sagt es jetzt", S.bC.text._text == L.ACT_OPEN_OWN, S.bC.text._text)
 
   -- post on a name in no book
   BU.OpenPost(); W.tick()

@@ -397,7 +397,6 @@ local LIMITS = {
   ACT_POST_BOUNTY = { max = 24, field = "button 150 px, Friz 10 (9 when longer, tooltip when cut); head of its sheet" },
   ACT_TO_OWN_BOOK = { max = 30, field = "button 308 px, Friz 10" },
   ACT_TO_OWN_BOOK_ALL = { max = 30, field = "poster button, Friz 10, grows with the row (GF.POSTER_LABELS)" },
-  BU_IN_BOOK = { max = 30, field = "button 308 px, Friz 10" },
   BU_CHANGE = { max = 24, field = "button 150 px, Friz 10" },
   BU_TAKEBACK = { max = 24, field = "button 150 px, Friz 10" },
   BU_MARK_MINE = { max = 10, field = "small word at the right of a row, Friz 10" },
