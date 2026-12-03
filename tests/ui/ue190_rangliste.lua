@@ -53,7 +53,8 @@ ns.UI.SetRecordList("victims"); W.tick(); W.settle()
 check("zurueck zu Opfer: Sortierung wieder da", sortB and sortB:IsVisible())
 -- the switch in the House Rules
 ns.UI.OpenPanel("settings"); W.tick()
-local sheet = find(function(f) return f.page == 4 and f._scripts.OnClick end)
+-- fixer D4 (rewritten): the switch stands on the sheet Guild (3), page 1, under SHARING
+local sheet = find(function(f) return f.page == 3 and f._scripts.OnClick end)
 if sheet then sheet._scripts.OnClick(sheet); W.tick(); W.settle() end
 local cb = find(function(f) return f._kind == "CheckButton" and f.opt and f.opt.path == "ledger.shareRank" and f:IsVisible() end)
 check("Schalter Rang teilen, Standard an", cb ~= nil and cb:GetChecked())

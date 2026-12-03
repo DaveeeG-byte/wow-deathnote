@@ -44,6 +44,12 @@ function J.world(code, opt)
     end
     files = have
   end
+  -- opt.drop (1.9.0 fixer): logic files left out (an update without a client restart lacks the new ones)
+  if opt.drop then
+    local keep = {}
+    for _, f in ipairs(files) do if not opt.drop[f] then keep[#keep + 1] = f end end
+    files = keep
+  end
   rawset(BM.G, "time", function() return math.floor(AM.epoch + AM.now) end)
   _G.DeathNoteDB = opt.db   -- without saved data: a new installation (never the data of the world before)
   local ns

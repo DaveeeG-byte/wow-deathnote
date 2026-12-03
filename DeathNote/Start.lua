@@ -200,7 +200,7 @@ end
 function Start.NewsLine190()
   local L = ns.L
   return ns.F(L.CHAT_NEWS_190, { tab = L.TAB_BOUNTY, record = L.TAB_RECORD, ranking = L.VIEW_RANKING,   -- 1.9.0 overview: the ranking
-    rules = L.HEAD_RULES, sheet = L.SHEET_RECORD })
+    rules = L.HEAD_RULES, sheet = L.SHEET_GUILD })   -- fixer D4: "Share my rank" stands on the sheet Guild
 end
 function Start.News()
   local st = Settings()

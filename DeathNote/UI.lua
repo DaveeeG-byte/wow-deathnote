@@ -4550,13 +4550,18 @@ local SHEETS = { "SHEET_BOOK", "SHEET_ALERT", "SHEET_GUILD", "SHEET_RECORD" }   
 GF.RECORD_OPTIONS = {
   { "ledger.enabled", "OPT_LEDGER", true },
   { "ledger.chat",    "OPT_LEDGER_CHAT", true },
-  -- 1.9.0 overview (U16): the own rank, path and sum of points to guild and friends (Ranking.lua), on by default
-  { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
   { "alert.victims",  "OPT_VICTIMS", false },
 }
--- 1.9.0 overview (U16): sheet 4 holds one row more (Share my rank) and still does not scroll: its switches stand 22 apart
--- (elsewhere OPT_H 24) and its sections 9 below the button before them (elsewhere 14)
-GF.RECORD_STEP, GF.RECORD_GAP = 22, 9
+-- 1.9.0 overview (U16): the own rank, path and sum of points to guild and friends (Ranking.lua), on by default.
+-- Fixer D4: it sends something to the guild, so it stands on the sheet Guild, page 1, under SHARING (the cog of the
+-- guild tab opens it), the stored value is the same (ledger.shareRank). Only with Ranking.lua (fixer E3: after an
+-- update without a client restart the file is missing and nothing would be shared).
+GF.RANK_SHARE = {
+  { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
+}
+function GF.RankShareOn() return type(ns.Ranking) == "table" end
+-- fixer D4: with the row gone sheet 4 has the spacing of 1.8.0 again (rows of OPT_H 24, sections 14 below)
+GF.RECORD_STEP, GF.RECORD_GAP = 24, 14
 GF.SETTLED = { { "always", "SET_SETTLED_ALWAYS" }, { "quiet", "SET_SETTLED_QUIET" }, { "off", "SET_SETTLED_OFF" } }
 -- 1.4.0 grudge: the section GRUDGE at the end of sheet 4 (the notice after an attack, Grudge.lua)
 GF.GRUDGE_OPTIONS = {
@@ -5012,6 +5017,7 @@ BuildSettings = function()
     S.pageB1, S.pageB2 = B1, B2
     y = section(B1, ROW_Y0 + 6, L.SET_SEC_SHARING)
     y = checks(B1, GF.FRIEND_SHARE, "guild.", y)
+    if GF.RankShareOn() then y = checks(B1, GF.RANK_SHARE, nil, y + 4) end   -- fixer D4: the next row of the same group
     y = section(B1, y - 6, L.SET_SEC_WARN)
     y = checks(B1, GF.FRIEND_WARN, "guild.", y)
     -- 1.5.0 share: the section SHOW (the button on the payback notice; off by default)
@@ -5034,6 +5040,7 @@ BuildSettings = function()
     S.gmore:SetPoint("BOTTOMRIGHT", -30, 13)
   else
     y = checks(B, GUILD_OPTIONS, "guild.")
+    if GF.RankShareOn() then y = checks(B, GF.RANK_SHARE, nil, y + 4) end   -- fixer D4: the next row of the same group
     y = minKillsRow(B, y, L.SET_G_MINKILLS)
     y = expireRow(B, y)
     y = section(B, y - 6, L.SET_SEC_SHOW)   -- 1.5.0 share
@@ -5078,8 +5085,14 @@ BuildSettings = function()
   RR:Hide()
   S.pageR = RR
   if GF.SheetOn(4) then
-    -- 1.9.0 overview (U16): the row "Share my rank" came in; rows of 22 and gaps of 9 keep the sheet from scrolling
-    y = checks(RR, GF.RECORD_OPTIONS, nil, nil, GF.RECORD_STEP)
+    -- fixer D4: "Share my rank" stands on the sheet Guild; without a guild there is no such sheet and it stays here
+    -- (as U16 built it: rows of 22 and gaps of 9 keep the sheet with the row more from scrolling)
+    local recList, step, gap = GF.RECORD_OPTIONS, GF.RECORD_STEP, GF.RECORD_GAP
+    if GF.RankShareOn() and not GF.SheetOn(3) then
+      recList = { GF.RECORD_OPTIONS[1], GF.RECORD_OPTIONS[2], GF.RANK_SHARE[1], GF.RECORD_OPTIONS[3] }
+      step, gap = 22, 9
+    end
+    y = checks(RR, recList, nil, nil, step)
     S.settled = Stepper(RR, y, L.SET_SETTLED, function(d)
       local cur, idx = Look.Setting("alert.settled", "always"), 1
       for i, x in ipairs(GF.SETTLED) do if x[1] == cur then idx = i end end
@@ -5094,9 +5107,9 @@ BuildSettings = function()
     -- 1.4.0 grudge: the section GRUDGE (sheets Book and Alarm are full, a row more would make them scroll; revenge
     -- lives here): on/off, battlegrounds and arenas, how long the notice stays, a test notice, its place back
     if ns.Grudge then
-      y = y - 22 - GF.RECORD_GAP
+      y = y - 22 - gap
       y = section(RR, y, L.SET_SEC_GRUDGE)
-      y = checks(RR, GF.GRUDGE_OPTIONS, nil, y, GF.RECORD_STEP)
+      y = checks(RR, GF.GRUDGE_OPTIONS, nil, y, step)
       S.gsec = Stepper(RR, y, L.SET_GRUDGE_SECONDS, function(d)
         Set("grudge.seconds", Step(GF.GRUDGE_SECONDS, tonumber(Look.Setting("grudge.seconds", 20)) or 20, d))
       end)
@@ -5112,7 +5125,7 @@ BuildSettings = function()
       S.grudgeButtons = { gtest, greset }
       RR.bottom = -(y - 4) + 22
       -- 1.5.0 grip: the section NAMEPLATE (the mark on the plates of the book's enemies: off, small, medium, large)
-      if ns.GripUI then RR.bottom = ns.GripUI.Plate(S, RR, y - 22 - GF.RECORD_GAP, section, Stepper) or RR.bottom end
+      if ns.GripUI then RR.bottom = ns.GripUI.Plate(S, RR, y - 22 - gap, section, Stepper) or RR.bottom end
     end
 
   end

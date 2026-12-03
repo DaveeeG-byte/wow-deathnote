@@ -423,7 +423,7 @@ stays reserved for your own revenge. Switch: "Report hit list news: new, taken d
 ## Rap sheet and repute (1.3.0)
 Your own killing blows on players and, since 1.3.1, kills of your group you took part in, kept account-wide in
 `DeathNoteDB.ledger` (`Ledger.lua`, rank data in `Ranks.lua`). Since 1.9.0 only your own rank, path, sum of points and
-notches are shared (the ranking below, switch "Share my rank", on by default); with the switch off nothing of it is.
+notches are shared (the ranking below, switch "Share my rank" on the House Rules sheet Guild, page 1, on by default); with the switch off nothing of it is.
 
 **Detection.** `PARTY_KILL` with your GUID or your pet's as the attacker. Since 1.3.1 also a group kill: a
 `PARTY_KILL` by a member of your party or raid (or their pet) on an enemy player counts for you when a proof that you

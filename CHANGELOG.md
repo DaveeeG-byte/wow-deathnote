@@ -27,7 +27,7 @@
   ladder of the ten ranks, four account lines with what earns them, the award given last, "Latest kills" by name. A new
   rank is a notice with a stamp, the gong and a chat line; the minimap tooltip and the kill's chat line name the way on.
 - **Ranking with guild and friends** (Rap Sheet, view "Ranking"): who has the book and shares his rank, and you. Only
-  rank, path, sum of points and notches go out (new message `G`); switch "Share my rank" (House Rules, sheet Register),
+  rank, path, sum of points and notches go out (new message `G`); switch "Share my rank" (House Rules, sheet Guild, page 1, under SHARING),
   on by default.
 - **Seen** (Wanted, third view): the enemy players you had in sight in the last day, with zone and time, kept only in
   your book; a click opens the poster, "Add to book" or "Post a bounty" for a stranger.
