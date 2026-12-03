@@ -1563,6 +1563,14 @@ BindRows = function()
     if on then RE.big:SetText(L.EMPTY_RECORD_HEAD); RE.small:SetText(L.EMPTY_RECORD_SUB) end
     RE:SetShown(on)
   end
+  -- 1.9.0 overview (U16): the ranking with only me says below my row, whole, what will stand here
+  local RN = LP.rkNote
+  if RN then
+    local h = RS.rankHead
+    local on = RS.RankingView() and h ~= nil and (h.n or 0) <= 1 and state.query == "" and state.offset == 0
+    if on then RN:SetText(L.RANKING_EMPTY) end
+    RN:SetShown(on and true or false)
+  end
 end
 
 ------------------------------------------------------------------------
@@ -3350,7 +3358,7 @@ function RS.BindRankHead(r, h)
   r.skull:Hide(); r.strike:Hide(); r.coin:Hide(); r.icon:Hide()
   r.right:SetText("")
   local text = h.place and Fmt(L.RANKING_PLACE, { place = h.place, count = h.n }) or L.VIEW_RANKING
-  SetRow(r, Spaced(text), h.n <= 1 and L.RANKING_EMPTY or L.RANKING_SUB, nil, "normal")
+  SetRow(r, Spaced(text), L.RANKING_SUB, nil, "normal")   -- with only me the whole sentence stands below (LP.rkNote)
   r.name:SetTextColor(C(Look.INK, TONE.label))
   r.tri:Hide(); r.under:Hide()
   r.tipFn = function() return { L.RANKING_SUB, L.RANKING_EMPTY } end
@@ -3361,13 +3369,19 @@ function RS.BindRankRow(r, x)
   r.skull:Hide(); r.strike:Hide(); r.coin:Hide(); r.icon:Hide()
   local Rk = ns.Ranks
   local title = Rk.Name(x.tier, x.path) or Fmt(L.RECORD_RANK_N, { tier = x.tier })
-  local sub = Look.Join(title, (tonumber(x.notch) or 0) > 0 and Fmt(L.REPUTE_NOTCHES, { count = x.notch }) or nil,
-    Fmt(L.RANKING_POINTS, { points = math.floor(tonumber(x.total) or 0) }))
-  local short = Look.Join(title, Fmt(L.RANKING_POINTS, { points = math.floor(tonumber(x.total) or 0) }))
+  -- section B acceptance: the points stand in the row's right column (the number the list is sorted by is never cut),
+  -- the sub line carries rank name, notches and path and gives up the path, then the notches when it is too long
+  local way = x.path and Rk.PathWord(x.path) or nil
+  local notches = (tonumber(x.notch) or 0) > 0 and Fmt(L.REPUTE_NOTCHES, { count = x.notch }) or nil
+  local sub = Look.Join(title, notches, way)
+  local points = Fmt(L.RANKING_POINTS, { points = math.floor(tonumber(x.total) or 0) })
   local name = x.me and Fmt(L.GLOG_ME, { name = Look.First(x.name) }) or tostring(x.name)
-  SetRow(r, name, { sub, short }, x.path and Rk.PathWord(x.path) or nil, x.me and "red" or "normal", true)
+  -- a rank name too long for the line falls back to "Rank 10" (the name stays in the tooltip)
+  local rankN = Fmt(L.RECORD_RANK_N, { tier = x.tier })
+  SetRow(r, name, { sub, Look.Join(title, notches), title, Look.Join(rankN, notches, way), Look.Join(rankN, notches) }, points,
+    x.me and "red" or "normal", true)
   r.tipFn = function()
-    return { tostring(x.name), Fmt(L.REPUTE_LINE, { tier = x.tier, path = Rk.PathWord(x.path) }), sub,
+    return { tostring(x.name), Fmt(L.REPUTE_LINE, { tier = x.tier, path = Rk.PathWord(x.path) }), Look.Join(title, notches, points),
       (not x.me and x.t) and Fmt(L.POSTER_SEEN, { time = Look.Ago(x.t) }) or nil }
   end
   r.under:SetShown(x.me == true)
@@ -7507,6 +7521,13 @@ function UX.BuildLeftPage()
   RE.small:SetPoint("TOP", RE.big, "BOTTOM", 0, -12)
   RE.small:SetWidth(PAGE_W - 60)
   LP.rsEmpty = RE
+  -- 1.9.0 overview (U16): the sentence of the ranking with nobody else, below the head row and my row (written by hand)
+  local RN = Look.Text(LR, "hand", 16, Look.INK)
+  RN:SetTextColor(C(Look.INK, TONE.sub))
+  RN:SetPoint("TOP", 0, ROW_TOP - 2 * ROW_H - 24)
+  RN:SetWidth(PAGE_W - 60)
+  RN:Hide()
+  LP.rkNote = RN
 
   -- scroll bar: 14 px grip area, 5 px visible
   local sc = CreateFrame("Slider", nil, LP)

@@ -27,8 +27,9 @@ check("Anna vor mir, Berta hinter mir", text("Anna Ast") and text("Berta Senf") 
 local rowOf = function(s) local fs = text(s); return fs and fs._parent end
 local ra, rm = rowOf("Anna Ast"), rowOf("Varorak (du)")
 check("Reihenfolge nach Punkten", ra and rm and (select(2, W.BM.RectUI(ra))) > (select(2, W.BM.RectUI(rm))))
-check("Zeile: Rangname, Kerbe, Punkte", find(function(f) return type(f._text) == "string" and f._text:find("1 Kerbe", 1, true)
-  and f._text:find("1600 Punkte", 1, true) and f:IsVisible() end) ~= nil)
+-- section B acceptance (rewritten): the points stand whole in the right column, rank name, notch and path in the sub line
+check("Zeile: Rangname und Kerbe unten, Punkte rechts ganz", ra and ra.sub._text and ra.sub._text:find("1 Kerbe", 1, true)
+  and ra.mark._text == "1600 Punkte" and not ra.mark:IsTruncated(), ra and ra.sub._text)
 local sortB = find(function(f) return f.arrow and f._scripts.OnClick end)
 check("in der Rangliste keine Sortierung", sortB and not sortB:IsVisible())
 if ra then ra._scripts.OnClick(ra, "LeftButton"); W.tick(); W.settle() end
@@ -40,6 +41,14 @@ ns.UI.SetRankSource("all"); W.tick(); W.settle()
 ns.Store.DB().ranking.rows = {}
 ns.UI.Refresh(); W.tick(); W.settle()
 check("leer: Satz, was hier stehen wird", find(function(f) return type(f._text) == "string" and f._text:find("Bisher nur du", 1, true) end) ~= nil)
+-- 1.9.0 overview, section B acceptance: the sentence stands whole (before: cut in the head row's sub line)
+check("leer: der Satz steht ganz, nicht abgeschnitten", find(function(f) return type(f._text) == "string"
+  and f._text:find("Bisher nur du", 1, true) and f:IsVisible() and not f:IsTruncated() end) ~= nil
+  and find(function(f) return type(f._text) == "string" and f._text:find("Bisher nur du", 1, true) and f:IsVisible()
+  and f:IsTruncated() end) == nil)
+ns.UI.SetRankSource("friends"); W.tick(); W.settle()
+check("leer mit Quelle Freunde: derselbe Satz", find(function(f) return f._text == ns.L.RANKING_EMPTY and f:IsVisible() end) ~= nil)
+ns.UI.SetRankSource("all"); W.tick(); W.settle()
 ns.UI.SetRecordList("victims"); W.tick(); W.settle()
 check("zurueck zu Opfer: Sortierung wieder da", sortB and sortB:IsVisible())
 -- the switch in the House Rules
