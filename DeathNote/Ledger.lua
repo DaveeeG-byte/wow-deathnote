@@ -1434,9 +1434,21 @@ local quietUntil        -- GetTime until which a proof no claim takes is dropped
 -- 1.9.0 bounty (K6): a mate's killing blow that my proof made a group kill: GROUP_KILL(info, shooter GUID, shooter's
 -- unit token, time). Fired also while the rap sheet is off (it books nothing then) and never for a kill that is my own
 -- (the dedupe below); a listener's error never reaches the rap sheet (ns:Fire runs each listener under pcall).
+-- fix 1.9.0 (jk21): a mate's pet killed: the killing blow is its owner's (as on the rap sheet); the owner's token
+-- (partypetN -> partyN, raidpetN -> raidN) must still show a GUID, else no GROUP_KILL (a pet's name is never the shooter)
 local function assisted(x)
   if type(x.att) ~= "string" then return end
-  ns:Fire("GROUP_KILL", x.info, x.att, roster[x.att], nowT())
+  local guid, unit = x.att, roster[x.att]
+  if type(unit) == "string" then
+    local n = unit:match("^partypet(%d+)$")
+    local r = unit:match("^raidpet(%d+)$")
+    if n or r then
+      unit = n and ("party" .. n) or ("raid" .. r)
+      guid = Str(Call(_G.UnitGUID, unit))
+      if not guid then return end
+    end
+  end
+  ns:Fire("GROUP_KILL", x.info, guid, unit, nowT())
 end
 
 local function bookClaim(x, kind, dt)
