@@ -77,6 +77,9 @@ local function NameOf(key, e)
     local ok, n = pcall(Look.Name, e)
     if ok and Str(n) then return n end
   end
+  -- fix jk03: a placeholder key (first name and the own realm) never shows the realm as a surname
+  local n, sur = ns.Util.SplitKey(tostring(key))
+  if sur and sur == ns.Util.OwnRealm() then return n end
   return (tostring(key):gsub("%-", " "))
 end
 local function SeenOf(e)
@@ -559,6 +562,8 @@ function BU.ToOwnBook(key)
   if type(k) ~= "string" or not S.Get(k) then
     local n, s = ns.Util.SplitKey(key)
     local e = Info(key)
+    -- fix jk03: the realm part of a placeholder key is no surname (the rule of Guild.Adopt)
+    if s == ns.Util.OwnRealm() then s = nil end
     local surname = e and e.surname or s
     k = S.AddManual(n, surname)
   end
@@ -727,8 +732,15 @@ function BU.FillPost(live)
   local name = Trim(R.name:GetText())
   local key
   if name ~= "" then key = BU.Check(name, "1") end
+  -- fix jk02: a name without a surname: the book adds the surname at the next sighting (the bounty follows the entry)
+  local half = name ~= "" and not name:find("[%s%-]")
   if key == false then
-    Look.FitText(R.new, Fmt(L.BU_POST_NEW, { name = name }), BU.FIT_POST_SMALL)
+    local txt = Fmt(L.BU_POST_NEW, { name = name })
+    if half then txt = txt .. " " .. L.BU_POST_HALF end
+    Look.FitText(R.new, txt, BU.FIT_POST_SMALL)
+  elseif half and key then
+    local e = ns.Store and ns.Store.Get and ns.Store.Get(key)
+    if e and not e.surname then Look.FitText(R.new, L.BU_POST_HALF, BU.FIT_POST_SMALL) else R.new:SetText("") end
   else
     R.new:SetText("")
   end

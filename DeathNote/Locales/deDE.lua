@@ -1477,4 +1477,5 @@ L.EMPTY_BUPOSTED_SUB = "Hier stehen Kopfgelder von dir, deiner Gilde und deinen 
 L.EMPTY_BUCASHED_HEAD = "Noch nichts kassiert."
 L.EMPTY_BUCASHED_SUB = "Erlegt jemand ein Ziel mit Kopfgeld, steht es hier, mit allen, die dabei waren."
 L.CHAT_NEWS_190 = "Neu in 1.9.0: der Reiter {tab}. Dort lobst du Kopfgeld aus und siehst, wer es kassiert hat."
+L.BU_POST_HALF = "Ohne Nachnamen: das Buch trägt ihn bei der nächsten Sichtung nach, das Kopfgeld folgt."
 end)

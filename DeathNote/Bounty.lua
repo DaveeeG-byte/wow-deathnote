@@ -852,3 +852,24 @@ end)
 ns:On("SETTINGS_CHANGED", function(path)
   if path == "guild.huntExpire" then expire(); B.updated() end
 end)
+
+-- fix 1.9.0 (jk02): an entry learns its full name (a placeholder "Name-<realm>" becomes "Name-Surname"): the own
+-- bounties on it follow it. The logged-in char's goes out anew (the old one taken back, the new posted with the same first
+-- posting, so its claims still find it); another own char's moves quietly (its next answer says it with Y).
+ns:On("ENEMY_REKEYED", function(old, new)
+  if type(old) ~= "string" or type(new) ~= "string" or old == new or IsSecret(old) or IsSecret(new) then return end
+  local own = ownTable()
+  local x = own and own[old]
+  if type(x) ~= "table" or not P.ValidKey(new) then return end
+  local mine, t = B.myFullName(), now()
+  local y = own[new] or {}
+  for c, r in pairs(x) do
+    if type(r) == "table" and not y[c] then
+      y[c] = { g = r.g, t = t, b = r.b, t0 = r.t0 or r.t }
+      if c == mine then share(old, c, 0, t); share(new, c, r.g, t) end
+    end
+  end
+  own[old] = nil
+  if next(y) ~= nil then own[new] = y end
+  B.updated()
+end)
