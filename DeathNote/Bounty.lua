@@ -745,15 +745,11 @@ function Ext.partyKill(guid, t, mine, bagG, bagF)
       end
     end
   end
-  -- 1.9.0 bounty (K8): a target with a bounty of others: every friend with the book hears who cashed it (one whisper
-  -- each, the same V; a friend who knows no bounty on him drops it quietly as before)
-  local all = F and F.Broadcast and (othersBounty(fb, mine) or othersBounty(gb, mine)) or false
-  if not toGuild and not names and not all then return end
+  -- fix 1.9.0 (jk23): friends only hear what concerns them (their own bounty on him, or he killed them), as in 1.8.0
+  if not toGuild and not names then return end
   X.Record(key, mine, t)
   if toGuild and B.canSendGuild() then B.enqueue(P.EncodeAvenged(key, mine, t, bagG), "V") end
-  if all then
-    F.Broadcast(P.EncodeAvenged(key, mine, t, bagF), "V")
-  elseif names then
+  if names then
     local text = P.EncodeAvenged(key, mine, t, bagF)
     for name in pairs(names) do F.SendTo(name, text, "V") end
   end

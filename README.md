@@ -382,7 +382,7 @@ once as `W`. The shooter (notice, Cashed) and the poster (the claim's sheet) the
 "+n"). The book shares no money: the claim stays the shooter's, the poster sees who was there and settles it himself.
 Without a killing blow of somebody with the book there is no claim, as before.
 
-**Guild and friends** hear it: a quiet chat line "Anna cashed the bounty on Grimm: 50g from Bert" (switch "Report hit
+**Guild and friends** hear it (friends only when it concerns them: their own bounty, or he killed them): a quiet chat line "Anna cashed the bounty on Grimm: 50g from Bert" (switch "Report hit
 list news", never for a kill you took part in), an entry in the guild chronicle (kind "cashed", it stands for the
 revenge line of the same kill) and in Cashed.
 
@@ -875,9 +875,9 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     on him or the shooter is a guildmate, by whisper to the friends among the posters and to the shooter when he is a
     friend. The sender must be the one who took part (same check as for every message); taken only live (`BAG_FRESH`,
     10 minutes), at most 3 per sender in 10 minutes, only for a target this book knows a bounty on (own, guild, friends,
-    an earned record); never passed on. `V` of a killing blow on a target with a bounty of others also goes to every
-    friend with the book (before: only to the friends it concerned); a receiver keeps it when a bounty of others in his
-    book of that channel stood at the kill (heard payday). Data: `DeathNoteDB.payday` = `heard` (50, 30 days: target,
+    an earned record); never passed on. `V` goes out as in item 19 (to the guild, or by whisper only to the friends it
+    concerns: their own bounty lies on him or he killed them); a receiver keeps it when a bounty of others in his book of
+    that channel stood at the kill (heard payday). Data: `DeathNoteDB.payday` = `heard` (50, 30 days: target,
     shooter, time, sum, biggest poster, posters, guild or friends, took part myself), `help` (100, 30 days: who took part
     in which kill), `said` (50, 30 days: kills announced in the guild chat); repaired at login, never sent, never in "Back
     up book". 1.8.0 drops `W` as an unknown kind and keeps its data (mixed-version test `tests/test_kg190_misch.lua`
