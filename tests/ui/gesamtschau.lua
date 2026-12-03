@@ -84,11 +84,12 @@ local labels = {}
 for _, t in ipairs(F.tabs) do labels[#labels + 1] = t.label end
 -- 1.9.0 bounty: the sixth tab Kopfgeld is built last (F.tabs[6]) and stands fourth in the band (pos), always shown
 -- with BountyUI.lua (this overview loads the UI files without it: then hidden)
-check("IA vier Reiter: Gesucht, Zu klären, Todesjournal, Gilde (1.3.0: der fuenfte, Strafregister, erst mit dem ersten eigenen Kill; 1.9.0: Kopfgeld)", table.concat(labels, "|") == "Gesucht|Zu klären|Todesjournal|Gilde|Strafregister|Kopfgeld" and not F.tabs[5]:IsShown() and F.tabs[6]:IsShown() == (ns.BountyUI ~= nil), table.concat(labels, "|"))
+-- 1.9.0 package 3: Zu klären is a view of the Death Log; its tab button stays built in F.tabs[2] and is never shown
+check("IA Reiter: Gesucht, Todesjournal, Gilde (1.3.0: Strafregister erst mit dem ersten eigenen Kill; 1.9.0: Kopfgeld; Paket 3: Zu klären nie als Reiter)", table.concat(labels, "|") == "Gesucht|Zu klären|Todesjournal|Gilde|Strafregister|Kopfgeld" and not F.tabs[2]:IsShown() and not F.tabs[5]:IsShown() and F.tabs[6]:IsShown() == (ns.BountyUI ~= nil), table.concat(labels, "|"))
 check("IA kein Reiter Verdächtig/Begnadigt", not W.text("Verdächtig") and not W.text("Begnadigt  "))
 -- Scenario a / G26: the empty first tab says what the book does
 check("a/G26 Leerzustand erklaert das Buch", W.text("Wer dich in der offenen Welt tötet, steht danach hier. Von selbst.", true) ~= nil)
-check("a Reiter ohne Zahl, wenn leer", F.tabs[1].text._text == "Gesucht" and F.tabs[2].text._text == "Zu klären")
+check("a Reiter ohne Zahl, wenn leer", F.tabs[1].text._text == "Gesucht" and F.tabs[3].text._text == "Todesjournal")
 check("G4 Knopf ? links neben dem Zahnrad", F.help and F.help.text._text == "?" and F.help._points[1][3] == "LEFT")
 W.step("G4 ? oeffnet die Gebrauchsanweisung", function() W.click(F.help) end)
 local UI = ns.UI
@@ -189,11 +190,12 @@ ns.db.deaths = {
   { t = NOW - 30, zone = "Strathholme", kind = "pvp", killerKey = yac.key, sure = true, counted = false },
 }
 W.step("Zu klaeren zaehlt", function() ns:Fire("DEATH_RECORDED", ns.db.deaths[1], nil); W.settle() end)
-check("G2 Reiter Zu klären mit roter Zahl 2", F.tabs[2].text._text:find("Zu klären  |cff", 1, true) == 1 and F.tabs[2].text._text:find("2|r$") ~= nil, F.tabs[2].text._text)
-check("G12 Meldung Täter unklar anklickbar", G.DeathNoteBanner._mouse == true and W.text("Klick: unter Zu klären den Täter festlegen", true))
+-- 1.9.0 package 3: the red number of the open cases stands on the tab Death Log (in the place of its deaths)
+check("G2 Reiter Todesjournal mit roter Zahl 2", F.tabs[3].text._text:find("Todesjournal  |cff", 1, true) == 1 and F.tabs[3].text._text:find("2|r$") ~= nil, F.tabs[3].text._text)
+check("G12 Meldung Täter unklar anklickbar", G.DeathNoteBanner._mouse == true and W.text("Klick: den Täter festlegen (Todesjournal, Zu klären)", true))
 -- scenario c: notice -> case -> candidate
 W.step("c Klick auf die Meldung oeffnet den Fall", function() G.DeathNoteBanner._scripts.OnMouseUp(G.DeathNoteBanner, "LeftButton"); W.settle() end)
-check("c Reiter Zu klären aktiv, Fall aufgeschlagen", F.tabs[2].mark:IsShown() and W.text("U N K L A R", true) and W.text("Todesfall", true))
+check("c Todesjournal > Zu klären aktiv, Fall aufgeschlagen", F.tabs[3].mark:IsShown() and ns.UI.JK.state.filter == "open" and W.text("U N K L A R", true) and W.text("Todesfall", true))
 check("G30 Karteikarte: Klebestreifen statt Reisszwecke", W.find(function(f) return f._kind == "Texture" and f._tex and f._tex:find("pin.tga") and f:IsVisible() end) == nil)
 -- fixer 1.6.0: a no-break space inside the coordinates
 check("G19 Ort mit Koordinaten in Klammern, kein Etikett", W.text("Schlingendorntal, Die ungezähmte Küste (24,\194\16018)", true) and not W.text("Koordinaten", true))
@@ -206,10 +208,10 @@ end)())
 W.step("c Kandidat festlegen", function() W.click(W.btn("Yoron Pvp")) end)
 check("c Fall geklaert, verlaesst die Liste", ns.db.deaths[1].killerKey == yoron.key and not W.row(function(i) return i == ns.db.deaths[1] end))
 check("c danach der naechste offene Punkt gewaehlt", W.row(function(i) return i == sus end).under:IsShown())
-check("G2 Zahl sinkt auf 1", F.tabs[2].text._text:find("1|r$") ~= nil, F.tabs[2].text._text)
+check("G2 Zahl sinkt auf 1", F.tabs[3].text._text:find("1|r$") ~= nil, F.tabs[3].text._text)
 check("G5 echter Verdacht: Stempel VERDACHT", W.find(function(f) return f._kind == "Texture" and f._tex and f._tex:find("stamp_suspect") and f:IsVisible() end) ~= nil)
 W.step("Verdacht verwerfen", function() W.click(W.btn("Verwerfen")) end)
-check("IA leer: Nichts zu klären. (ruhig, ohne Zahl)", W.text("Nichts zu klären.", true) and F.tabs[2].text._text == "Zu klären")
+check("IA leer: Nichts zu klären. (ruhig, ohne rote Zahl, mit zwei Saetzen)", W.text("Nichts zu klären.", true) and W.text(ns.L.EMPTY_OPEN_SUB, true) and not F.tabs[3].text._text:find("|cff", 1, true), F.tabs[3].text._text)
 
 ------------------------------------------------------------------------
 -- death journal (G10, G11, G19)
@@ -729,7 +731,7 @@ do
   local tabs = W.all(function(f) return f._kind == "Button" and f.id and f.mark and f.text and f._parent == W.G.DeathNoteFrame and f:IsShown() end)   -- 1.3.0: the fifth tab only with own kills
   table.sort(tabs, function(a, b) return L1(a) < L1(b) end)
   local Fx = W.G.DeathNoteFrame
-  local ok, last = #tabs >= 4, nil
+  local ok, last = #tabs >= 3, nil   -- 1.9.0 package 3: Zu klären is a view (here: Gesucht, Todesjournal, Gilde)
   for i, t in ipairs(tabs) do
     if last and L1(t) < R1(last) then ok = false end
     last = t

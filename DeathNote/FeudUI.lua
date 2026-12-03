@@ -5,7 +5,9 @@ local ADDON, ns = ...
 --   guild (deaths by them, the standing "you : them", members in the book, last seen), a click opens its members (the
 --   rows of the player list), the word on the head row declares or ends a feud.
 --   Unsolved: a word switch "Open | Claims | Filed" at the bottom left (only while there are claims or filed entries):
---   the claims on own bounties (Paid, Decline) and the old suspicions filed away (Take back).
+--   the claims on own bounties (Paid, Decline) and the old suspicions filed away (Take back). 1.9.0 package 3:
+--   Unsolved and Filed away are views of the Death Log (UI.lua); the claims are in the tab Bounties (BountyUI.lua),
+--   without that file "Cases · Claims" at the bottom left of Death Log > Unsolved.
 --   1.7.0 claim: Claims shows both ways, each under its own head: what I owe (claims on my bounties, as before) and
 --   what is owed to me (bounties I earned, from Claim.lua of the wire package: Claim.Earned, Claim.Dismiss). The
 --   notice and chat lines of the shooter ("Bounty earned", paid, declined, no bounty) and of the poster after "Paid".
@@ -53,7 +55,11 @@ local function ClaimsView()
 end
 FD.ClaimsView = ClaimsView
 -- where the claims are, in the words of the surface ("Bounties > Claims")
-function FD.Where() return (Moved() and L.TAB_BOUNTY or L.TAB_UNSOLVED) .. " > " .. L.VIEW_CLAIMS end
+-- 1.9.0 package 3: without BountyUI.lua they are in the Death Log, view Unsolved ("Death Log > Unsolved > Claims")
+function FD.Where()
+  if Moved() then return L.TAB_BOUNTY .. " > " .. L.VIEW_CLAIMS end
+  return L.TAB_DEATHLOG .. " > " .. L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS
+end
 local function OpenView()
   local k = kit()
   if k == nil or Feud() == nil then return false end
@@ -921,35 +927,36 @@ function FD.Layout()
     LP.fdWanted:SetWidth(FD.WantedTopWidth() or 120)
   end
   LP.fdSeenClear:SetShown(FD.SeenOn() and #ns.Tracker.Seen() > 0)
-  -- 1.9.0 bounty: Unsolved shows Open | Filed only (the claims are in the tab Bounties); without BountyUI.lua as 1.8.0
+  -- 1.9.0 package 3: Unsolved is a view of the Death Log; its views "Deaths · Unsolved · Filed away" stand at the top
+  -- (UI.lua, GF.LayoutJournalViews). With BountyUI.lua the claims are in the tab Bounties: no switch here. Without it
+  -- (an update while the game ran, until the restart) the claims stay in Unsolved: "Cases · Claims" at the bottom
+  -- left of the view Unsolved while there are claims (they narrow its list), as in 1.8.0.
   local moved = Moved()
-  local claims, filed = Fe.OpenClaims(), Fe.ExpiredCount()
+  local claims = Fe.OpenClaims()
   local anyClaim = not moved and (#Fe.Claims() > 0 or FD.EarnedCount() > 0)
   if moved and FD.oview == "claims" then FD.oview = "open" end
-  if st.filter == "open" and FD.oview ~= "open" and not anyClaim and filed == 0 then FD.oview = "open" end
-  local openOn = st.filter == "open" and (anyClaim or filed > 0)
-  LP.fdOpen:SetShown(openOn)
-  -- 1.9.0 overview (U12): with the claims in the tab Bounties, "Open · Filed" is a view: it stands at the top next to
-  -- the search field (rule: views at the top, narrowing at the bottom); without BountyUI.lua at the bottom as in 1.8.0
-  local top = moved and true or false
-  if LP.fdOpen.top ~= top then
-    LP.fdOpen.top = top
+  if st.filter == "open" and FD.oview == "claims" and not anyClaim then FD.oview = "open" end
+  if st.filter == "open" and FD.oview == "filed" and Fe.ExpiredCount() == 0 then FD.oview = "open" end
+  local openOn = st.filter == "open" and FD.oview ~= "filed" and anyClaim
+  LP.fdOpen:SetShown(openOn and true or false)
+  if LP.fdOpen.top ~= false then
+    LP.fdOpen.top = false
     LP.fdOpen:ClearAllPoints()
-    if top then LP.fdOpen:SetPoint("TOPRIGHT", LP, "TOPRIGHT", -14, -11) else LP.fdOpen:SetPoint("BOTTOMLEFT", 44, 34) end
+    LP.fdOpen:SetPoint("BOTTOMLEFT", 44, 34)
   end
   if openOn then
     local prev
     for _, b in ipairs(LP.fdOpen.items) do
-      b:SetShown(b.view ~= "claims" or not moved)
+      local show = b.view ~= "filed"
+      b:SetShown(show)
       b:SetOn(b.view == FD.oview)
-      if b.view == "claims" then Count(b, claims) elseif b.view == "filed" then Count(b, filed) end
+      if b.view == "claims" then Count(b, claims) end
       b:ClearAllPoints()
-      if b.view ~= "claims" or not moved then
+      if show then
         if prev then b:SetPoint("LEFT", prev, "RIGHT", 10, 0) else b:SetPoint("LEFT", 0, 0) end
         prev = b
       end
     end
-    if top then LP.fdOpen:SetWidth(FD.OpenTopWidth() or 120) end
   end
 end
 
@@ -973,22 +980,9 @@ function FD.WantedTopWidth()
   return math.ceil(w + 10 * math.max(0, n - 1))
 end
 
--- 1.9.0 overview (U12): the width of "Open · Filed" at the top (nil while it does not stand there); UI.lua narrows
--- the search field by it
-function FD.OpenTopWidth()
-  local k = kit()
-  local _, LP = k.Frames()
-  local Fe = Feud()
-  if not (LP and LP.fdOpen and Fe) or k.state.filter ~= "open" or not Moved() or Fe.ExpiredCount() == 0 then return nil end
-  local w, n = 0, 0
-  for _, b in ipairs(LP.fdOpen.items) do
-    if b.view ~= "claims" then
-      if b.view == "filed" then Count(b, Fe.ExpiredCount()) end
-      w = w + (b:GetWidth() or 60); n = n + 1
-    end
-  end
-  return math.ceil(w + 10 * math.max(0, n - 1))
-end
+-- 1.9.0 overview (U12): the width of "Open · Filed" at the top; 1.9.0 package 3: those views stand in the switch of the
+-- Death Log (UI.lua), nothing here narrows the search field any more
+function FD.OpenTopWidth() return nil end
 
 ---------------------------------------------------------------------------
 -- Alarm, notice, chat

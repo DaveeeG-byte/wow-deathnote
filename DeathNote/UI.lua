@@ -48,7 +48,11 @@ local TONE = Look.TONE
 
 UX.FILTERS = {
   { id = "wanted",  key = "TAB_WANTED" },
-  { id = "open",    key = "TAB_UNSOLVED" },
+  -- 1.9.0 (package 3): Unsolved is no tab of its own any more but a view of the Death Log ("Deaths · Unsolved ·
+  -- Filed away" at the top of the journal, GF.LayoutJournalViews). The filter "open" stays (its list, its right page, every
+  -- way in: UI.SetFilter("open") opens Death Log > Unsolved); its tab button is built (F.tabs keeps its places) and never
+  -- shown, the band counts it nowhere (GF.InBand)
+  { id = "open",    key = "TAB_UNSOLVED", tab = "journal" },
   { id = "journal", key = "TAB_DEATHLOG" },
   { id = "guild",   key = "TAB_GUILD" },
   { id = "record",  key = "TAB_RECORD" },   -- 1.3.1: there from the start while the rap sheet is kept (RS.On)
@@ -56,6 +60,8 @@ UX.FILTERS = {
   -- places in F.tabs), shown fourth: pos is the place in the band (GF.LayoutTabs)
   { id = "bounty",  key = "TAB_BOUNTY", pos = 3.5 },
 }
+UX.FILTER_BY = {}
+for _, f in ipairs(UX.FILTERS) do UX.FILTER_BY[f.id] = f end
 -- 1.4.0 overview: Wanted sorts by rank (default), kills on me, last seen, latest deed, name, level, class, bounty
 UX.SORTS = { "rank", "kills", "seen", "recent", "name", "level", "class", "bounty" }
 UX.GSORTS = { "rank", "recent", "name" }
@@ -65,7 +71,7 @@ local SORT_LABEL = { rank = "SORT_RANK", recent = "SORT_RECENT", name = "SORT_NA
 -- Empty states: large, small, very small (only the first tab explains what the book does)
 -- per state: key stem and number of lines (STEM_HEAD, _SUB, _HINT in the locale table)
 local EMPTY = {
-  wanted = { "EMPTY_WANTED", 3 }, open = { "EMPTY_OPEN", 1 }, journal = { "EMPTY_JOURNAL", 2 },
+  wanted = { "EMPTY_WANTED", 3 }, open = { "EMPTY_OPEN", 2 }, journal = { "EMPTY_JOURNAL", 2 },
   noguild = { "EMPTY_NOGUILD", 2 }, guildoff = { "EMPTY_GUILDOFF", 2 }, guildnil = { "EMPTY_GUILDNIL", 2 },
   guildquiet = { "EMPTY_GUILDQUIET", 2 },
   -- 1.2.0: friends, both sources together, hit list
@@ -162,6 +168,7 @@ UX.MANUAL_WORDS = {
   chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
+  deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
 UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL_HUNT_TITLE" }
@@ -983,6 +990,11 @@ local function SelectRow(row)
     if row.item.head then return end               -- a head row is not a killer
     state.gselected, state.gmember = row.item.r.key, row.item.m.name
   elseif state.filter == "journal" then
+    -- 1.9.0 package 3: a death with an open case (killer unclear, or a killer only under suspicion) leads to its case
+    -- in the view Unsolved: one place to settle it, one way there (as the death's notice and the map's pin)
+    local case = GF.CaseOf(row.item)
+    if case == true then UI.ShowCase(row.item); return end
+    if case then UI.ShowEnemy(case); return end
     state.death, state.deathRef = row.index, row.item
   elseif state.filter == "record" then
     -- a click on the selected victim goes back to the own file
@@ -1533,7 +1545,10 @@ end
 -- the top now and its filter, sorting and "Clear list" at the foot: the same room below the list
 function UX.VisRows()
   local wantedFoot = state.filter == "wanted" and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.sort and LP.sort.foot and LP.sort:IsShown()))
-  local on = LP and (wantedFoot or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top)
+  -- 1.9.0 package 3: the journal's "Players · All · Causes" at the foot (FatesUI.lua)
+  local FU = ns.FatesUI
+  local fates = state.filter == "journal" and FU and FU.views and FU.views:IsShown()
+  local on = LP and (wantedFoot or fates or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top)
     or (LP.rsrcs and LP.rsrcs:IsShown()))
   return on and ROWS - 1 or ROWS
 end
@@ -6110,7 +6125,7 @@ end -- house rules
 -- Main window
 ------------------------------------------------------------------------
 
--- number on the tab: only when there is something; "Unsolved" in red
+-- number on the tab: only when there is something; the open cases in red (1.9.0 package 3: on the Death Log)
 function UX.TabCount(id)
   if id == "record" then return 0 end     -- 1.3.0: the rap sheet's tab carries no number (it stays calm and narrow)
   if id == "journal" then return #UX.Journal(true) end
@@ -6129,14 +6144,15 @@ function UX.UpdateTabs()
   local sig, shown = "", 0
   for _, t in ipairs(F.tabs) do
     -- 1.9.0 bounty: the tab Bounties needs BountyUI.lua (a new file: after an update while the game ran, only after a
-    -- restart of the game; until then the claims stay in Unsolved as in 1.8.0)
-    local show = (t.id ~= "guild" or guild) and (t.id ~= "record" or record) and (t.id ~= "bounty" or ns.BountyUI ~= nil)
+    -- restart of the game; until then the claims stay in Death Log > Unsolved, as in 1.8.0 one view further in)
+    -- 1.9.0 (package 3): Unsolved never (a view of the Death Log, GF.InBand)
+    local show = GF.InBand(t) and (t.id ~= "guild" or guild) and (t.id ~= "record" or record)
     t:SetShown(show)
     if show then sig = sig .. t.id; shown = shown + 1 end
   end
   if F.tabSig ~= sig then F.tabSig = sig; GF.LayoutTabs() end
   for _, t in ipairs(F.tabs) do
-    local on = t.id == state.filter
+    local on = t.id == GF.TabOf(state.filter)
     local text = GF.TabText(t, on)
     if band then
       -- 1.8.0 band (fixer B-5): one fixed size for every tab of a band of its own (GF.BandSize); what does not fit even
@@ -6148,6 +6164,7 @@ function UX.UpdateTabs()
       GF.BandLine(t.text, "tab")
     elseif shown >= 5 then
       -- five tabs: a label that does not fit gets 10 pt, then the whole of it in the tab's tooltip
+      -- (GF.Six: a row of six, the 9 pt of 1.9.0 before package 3; the band has five tabs at most now)
       Look.FitText(t.text, text, GF.Six() and GF.FIT_TAB6 or GF.FIT_TAB)
     else
       t.text.fitText = nil      -- written plainly as in 1.2.2 (four tabs always fit)
@@ -6194,14 +6211,15 @@ function UX.UpdateTabs()
   local vw = views and LP.views.width
   if vw then sw = math.max(60, math.min(sw, PAGE_W - 14 - vw - 46 - 8)) end
   if rkOn then sw = math.max(60, math.min(sw, PAGE_W - 14 - LP.rviews.width - 46 - 8)) end
-  -- 1.6.0 deaths: the view words of the journal (FatesUI.lua) at the top right, the search field gives way
+  -- 1.6.0 deaths: the words "Players · All · Causes" of the journal (FatesUI.lua); 1.9.0 package 3: at the foot (they
+  -- narrow the list of deaths), the views of the tab stand at the top
   if ns.FatesUI and ns.FatesUI.Layout then
     local ok, w = pcall(ns.FatesUI.Layout, LP, state.filter == "journal", sw, PAGE_W)
     if ok and type(w) == "number" then sw = w end
   end
-  -- 1.9.0 overview (U12): "Open · Filed" of Unsolved at the top right: the search field gives way
-  local ow = UX.FD("OpenTopWidth")
-  if type(ow) == "number" then sw = math.max(60, math.min(sw, PAGE_W - 14 - ow - 46 - 8)) end
+  -- 1.9.0 package 3: "Deaths · Unsolved · Filed away" of the Death Log at the top right: the search field gives way
+  local jw = GF.LayoutJournalViews()
+  if jw then sw = math.max(60, math.min(sw, PAGE_W - 14 - jw - 46 - 8)) end
   -- fixer D2 (1.9.0): "Players · Guilds · Seen" of Wanted at the top right too
   local ww = UX.FD("WantedTopWidth")
   if type(ww) == "number" then sw = math.max(60, math.min(sw, PAGE_W - 14 - ww - 46 - 8)) end
@@ -6241,7 +6259,7 @@ function UX.UpdateTabs()
   -- 1.2.2: the placeholder stays inside the field (smaller, then truncated)
   LP.search.ph:SetWidth(sw - 4)
   Look.FitText(LP.search.ph, (state.filter == "guild" and ((views or GF.HuntView()) and L.SEARCH_SHORT or L.SEARCH_KILLER))
-                       or (state.filter == "journal" and L.SEARCH_JOURNAL)
+                       or (state.filter == "journal" and sw >= 150 and L.SEARCH_JOURNAL)   -- package 3: short when narrow
                        or ((state.filter == "open" or state.filter == "record" or fdOn or sw < 150) and L.SEARCH_SHORT) or L.SEARCH_ADD, GF.FIT_PH)
   -- 1.6.0 guildlog: the ribbon only in the guild tab, the dot on it, the chronicle steps aside for another selection
   if ns.GuildLogUI and ns.GuildLogUI.Update then
@@ -7728,7 +7746,158 @@ GF.TAB_X0, GF.TAB_X1, GF.TAB_GAP, GF.TAB_MAX, GF.TAB_ROOM = 184, 704, 4, 150, 34
 -- 1.9.0 bounty: with the tab Bounties (six tabs at most) the row starts at 152 with a gap of 3 and a tab may grow to
 -- 175 (the book title steps down earlier, to 16 at the least); without BountyUI.lua everything stays as in 1.8.0
 GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 = 152, 3, 175
-function GF.Six() return ns.BountyUI ~= nil end
+-- 1.9.0 package 3: one rule for the band (GF.BandSize, GF.LayoutTabs, GF.TabSep, the title): it carries the tabs
+-- GF.InBand lets in, so it counts what really stands there. Unsolved is a view of the Death Log (never a tab);
+-- Bounties needs BountyUI.lua (a new file of 1.9.0: after an update while the game ran only after a restart). That
+-- is five tabs at the most, four without BountyUI.lua: the row of 1.8.0 (GF.TAB_X0, 11 and 10 pt) again; the row of
+-- six (GF.TAB_X0_6, down to 9 pt) stays for a band that would carry six.
+function GF.InBand(t)
+  local f = UX.FILTER_BY[t.id]
+  if f and f.tab then return false end
+  return t.id ~= "bounty" or ns.BountyUI ~= nil
+end
+function GF.BandN()
+  local n = 0
+  for _, f in ipairs(UX.FILTERS) do if GF.InBand(f) then n = n + 1 end end
+  return n
+end
+function GF.Six() return GF.BandN() >= 6 end
+-- the tab a filter stands under (Unsolved: the Death Log)
+function GF.TabOf(id)
+  local f = UX.FILTER_BY[id]
+  return f and f.tab or id
+end
+
+-- 1.9.0 package 3: the open case of a death in the list of deaths: true (it stands in Unsolved itself), the key of its
+-- killer while he is only a suspect (his entry stands in Unsolved), nil otherwise
+function GF.CaseOf(d)
+  if type(d) ~= "table" or d.kind ~= "pvp" then return nil end
+  if d.killerKey == nil then
+    for _, x in ipairs((OpenCases())) do if x == d then return true end end
+    return nil
+  end
+  local e = Store().Get(d.killerKey)
+  return (e and e.status == "suspect") and d.killerKey or nil
+end
+
+-- 1.9.0 package 3: the views of the Death Log at the top right, "Deaths · Unsolved · Filed away" (rule of the round:
+-- views at the top, narrowing at the bottom). Deaths = the list of 1.6.0 (its "Players · All · Causes" stand at the
+-- foot now, FatesUI.lua), Unsolved = the open cases and suspects (filter "open", as the tab was), Filed away = the old
+-- suspicions filed away (FeudUI.lua, only while there are any, as before). Unsolved carries the red number of the
+-- tab, Filed away its count. Built in UI.lua (no new file: works after an update while the game ran, /reload only).
+GF.JVIEWS = { { "deaths", "VIEW_DEATHS" }, { "open", "TAB_UNSOLVED" }, { "filed", "VIEW_FILED" } }
+GF.JVIEW_GAP, GF.JVIEW_KEEP = 10, 92        -- gap between the words; the search field keeps at least this much
+function GF.JournalView()
+  if state.filter == "journal" then return "deaths" end
+  if state.filter ~= "open" then return nil end
+  local FD = ns.FeudUI
+  return (FD and FD.oview == "filed") and "filed" or "open"
+end
+function UX.SetJournalView(v)
+  local FD = ns.FeudUI
+  if v == "deaths" then SetFilter("journal"); return end
+  if v ~= "open" and v ~= "filed" then return end
+  if FD then
+    if FD.oview ~= v and not (v == "open" and FD.oview == "claims") then state.osel = nil end
+    FD.oview = (v == "open" and FD.oview == "claims") and "claims" or v
+  end
+  state.offset = 0
+  if state.filter ~= "open" then SetFilter("open") else HideMenu(); Refresh() end
+end
+function GF.FiledCount()
+  local Fe = ns.Feud
+  if not (Fe and type(Fe.ExpiredCount) == "function") then return 0 end
+  local ok, n = pcall(Fe.ExpiredCount)
+  return ok and tonumber(n) or 0
+end
+function GF.BuildJournalViews()
+  local v = CreateFrame("Frame", nil, LP)
+  v:SetSize(200, 22)
+  v:SetPoint("TOPRIGHT", -14, -10)
+  v.items = {}
+  for i, w in ipairs(GF.JVIEWS) do
+    local b = WordTab(v, L[w[2]], 70, function(self) UX.SetJournalView(self.view) end)
+    b.view, b.label = w[1], L[w[2]]
+    b.text:SetWordWrap(false)
+    Look.TipIfCut(b, b.text)
+    v.items[i] = b
+  end
+  v:Hide()
+  LP.jviews = v
+  return v
+end
+-- shows the words on the Death Log (both its views); returns their width (the search field gives way), nil elsewhere
+function GF.LayoutJournalViews()
+  local view = GF.JournalView()
+  local v = LP.jviews
+  if not v then
+    if not view then return nil end
+    v = GF.BuildJournalViews()
+  end
+  v:SetShown(view ~= nil)
+  if not view then return nil end
+  local cases, filed = UX.TabCount("open"), GF.FiledCount()
+  local shown = {}
+  for _, b in ipairs(v.items) do
+    local on = b.view ~= "filed" or filed > 0 or view == "filed"
+    b:SetShown(on)
+    if on then
+      local text = b.label
+      if b.view == "open" and cases > 0 then
+        text = b.label .. "  " .. (Look.HEX.accentSmall or "|cffa01010") .. cases .. "|r"
+      elseif b.view == "filed" and filed > 0 then
+        text = b.label .. "  " .. filed
+      end
+      b.full = text
+      b.text.fitText, b.text.cut = nil, nil
+      b.text:SetWidth(300)
+      shown[#shown + 1] = b
+    end
+    b:SetOn(b.view == view)
+  end
+  local gap = GF.JVIEW_GAP
+  -- the words keep one size together: 11 pt while the search field keeps GF.JVIEW_KEEP, then 10 pt, then the search
+  -- field gives way down to 60 (11, then 10 pt); only past that every word gets narrower, cut with its tooltip (no
+  -- language needs that today: tests/ui/zk190_ansicht.lua)
+  local ws, total, size, room = {}, 0, nil, nil
+  for _, keep in ipairs({ GF.JVIEW_KEEP, 60 }) do
+    for _, sz in ipairs(GF.FIT_TAB.sizes) do
+      if not size then
+        local sum = gap * math.max(0, #shown - 1)
+        for i, b in ipairs(shown) do
+          ws[i] = math.max(30, math.ceil((GF.MeasureAt(b.text, b.full, sz) or 60) + 6))
+          sum = sum + ws[i]
+        end
+        local r = PAGE_W - 14 - 46 - 8 - keep
+        if sum <= r then size, total, room = sz, sum, r end
+      end
+    end
+  end
+  local k = 1
+  if not size then
+    size, room = GF.FIT_TAB.sizes[#GF.FIT_TAB.sizes], PAGE_W - 14 - 46 - 8 - 60
+    total = room
+    local sum = 0
+    for i = 1, #shown do sum = sum + ws[i] end
+    k = (room - gap * (#shown - 1)) / sum
+  end
+  GF.FIT_JVIEW = GF.FIT_AT[size] or { sizes = { size } }
+  GF.FIT_AT[size] = GF.FIT_JVIEW
+  local prev
+  for i = #shown, 1, -1 do
+    local b = shown[i]
+    local w = math.floor(ws[i] * k)
+    b:SetSize(w, 20)
+    b.text:SetWidth(w - 4)
+    Look.FitText(b.text, b.full, GF.FIT_JVIEW)
+    b:ClearAllPoints()
+    if prev then b:SetPoint("RIGHT", prev, "LEFT", -gap, 0) else b:SetPoint("RIGHT", 0, 0) end
+    prev = b
+  end
+  v.width = math.min(total, room)
+  v:SetWidth(v.width)
+  return v.width
+end
 function GF.Row()
   if GF.Six() then return GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 end
   return GF.TAB_X0, GF.TAB_GAP, GF.TAB_MAX
@@ -7748,6 +7917,18 @@ GF.tabList = {}
 -- the text of a tab: its word, and its number when there is something ("Unsolved" in red)
 -- 1.8.0 band: on the active tab the red number takes tabOnAccent (the tab can be a light picture of its own)
 -- 1.9.0 bounty: with six tabs one blank between word and number (GF.TabSep), with fewer two as before
+-- 1.9.0 package 3: the tooltip of the Death Log while cases are open: the red number is the cases, not the deaths
+function GF.JournalTabTip(self)
+  local cases = UX.TabCount("open")
+  if cases <= 0 then return end
+  GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+  GameTooltip:SetText(self.label, Look.BONE[1], Look.BONE[2], Look.BONE[3])
+  local red = Look.RED_ON_BLACK
+  GameTooltip:AddLine(Fmt(L.MM_UNSOLVED, { count = cases }), red[1], red[2], red[3])
+  local n = UX.TabCount("journal")
+  if n > 0 then GameTooltip:AddLine(Look.Count(n, L.MEMBER_DEATHS), 1, 1, 1) end
+  GameTooltip:Show()
+end
 function GF.TabSep()
   return GF.Six() and " " or "  "
 end
@@ -7757,6 +7938,10 @@ function GF.TabText(t, on)
   -- for a decision), also when no bounty stands any more; otherwise the standing bounties in plain ink
   local urgent = t.id == "bounty" and UX.BU("Urgent")
   if urgent then n = tonumber(UX.BU("OpenClaims")) or n end
+  -- 1.9.0 package 3: the Death Log carries the red number of the open cases (cases and suspects, the view Unsolved)
+  -- in the place of its deaths, as Bounties does with its claims: red asks for a hand; the tab's tooltip says both
+  local cases = t.id == "journal" and UX.TabCount("open") or 0
+  if cases > 0 then n, urgent = cases, true end
   if n <= 0 then return t.label end
   local sep = GF.TabSep()
   if t.id == "open" or urgent then
@@ -7802,8 +7987,7 @@ function GF.BandSize()
   if F.bandSize then return F.bandSize end
   local x0, gap, tmax = GF.Row()
   local six = GF.Six()
-  local n = 0
-  for _, t in ipairs(F.tabs) do if t.id ~= "bounty" or six then n = n + 1 end end
+  local n = GF.BandN()
   local avail = GF.TAB_X1 - x0 - gap * math.max(0, n - 1)
   local pick, measured = GF.BAND_SIZES[#GF.BAND_SIZES], true
   local saved = {}
@@ -7811,7 +7995,7 @@ function GF.BandSize()
   for _, s in ipairs(GF.BAND_SIZES) do
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
-      if t.id ~= "bounty" or six then
+      if GF.InBand(t) then
         local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. (six and " " or "  ") .. "999"), s)
         if not knownWidth(w) then measured = false end
         local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
@@ -8101,6 +8285,8 @@ local function Build()
     t:SetScript("OnClick", function(self) Look.Sound("click"); SetFilter(self.id) end)
     Look.TipIfCut(t, t.text)
     if f.id == "record" then t:Hide() end      -- 1.3.0: shown by UX.UpdateTabs from the first own kill on
+    if f.tab then t:Hide() end                 -- 1.9.0 package 3: Unsolved is a view of the Death Log, never a tab
+    if f.id == "journal" then t:HookScript("OnEnter", GF.JournalTabTip) end
     F.tabs[#F.tabs + 1] = t
   end
   GF.LayoutTabs()
@@ -8185,7 +8371,9 @@ function UI.ShowEnemy(key)
   UI.Open()
   UI.ClearSearch()
   HideMenu()
-  if e.status == "suspect" then state.filter, state.osel = "open", key
+  if e.status == "suspect" then
+    state.filter, state.osel = "open", key
+    if ns.FeudUI and ns.FeudUI.oview ~= "open" then ns.FeudUI.oview = "open" end   -- package 3: the view Unsolved
   else state.filter, state.selected = "wanted", key end
   state.offset = 0
   if state.panel then UI.ClosePanel(true) end
@@ -8201,7 +8389,9 @@ function UI.ShowCase(d)
   HideMenu()
   local open = false
   for _, x in ipairs((OpenCases())) do if x == d then open = true; break end end
-  if open then state.filter, state.osel = "open", d
+  if open then
+    state.filter, state.osel = "open", d
+    if ns.FeudUI and ns.FeudUI.oview ~= "open" then ns.FeudUI.oview = "open" end   -- package 3: the view Unsolved
   else state.filter, state.deathRef, state.death = "journal", d, nil end
   state.offset = 0
   if state.panel then UI.ClosePanel(true) end

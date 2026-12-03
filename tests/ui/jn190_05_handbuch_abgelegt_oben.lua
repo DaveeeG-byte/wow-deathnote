@@ -16,7 +16,9 @@ for _, code in ipairs({ "deDE", "enUS", "frFR" }) do
   W.kill("Grimm", "Bart", nil, time() - 500)
   W.open(); W.tab("open")
   local _, LP = W.frames()
-  local sw = LP.fdOpen
+  -- 1.9.0 package 3 (rewritten): "Open · Filed" became the views of the Death Log, "Deaths · Unsolved · Filed away" at its
+  -- top right (LP.jviews); the old switch stays only for the claims before the restart
+  local sw = LP.jviews
   J.check(code .. ": Vorbedingung: Umschalter Offen · Abgelegt steht", sw and sw:IsVisible())
   local _, sb, _, sh = W.BM.RectUI(sw)
   local _, pb, _, ph = W.BM.RectUI(LP)

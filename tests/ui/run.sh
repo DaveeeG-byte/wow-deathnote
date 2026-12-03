@@ -25,7 +25,7 @@ for f in "$src"/Alert.lua "$src"/UI.lua "$src"/Extras.lua "$adir"/Humor.lua test
          "$adir"/FeudUI.lua tests/ui/_fe160.lua tests/ui/fe160_*.lua tests/ui/dr160_*.lua tests/ui/fd160_*.lua tests/ui/_fdwelt.lua \
          tests/ui/_cu170.lua tests/ui/cu170_*.lua tests/ui/_fx170.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/manual_inventar.lua \
          tests/ui/_j180.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua tests/ui/_band180_kaputt.lua \
-         "$adir"/BountyUI.lua tests/ui/kg190_*.lua tests/ui/_jk.lua tests/ui/_jk4x.lua tests/ui/jk190_*.lua tests/ui/ue190_*.lua tests/ui/fix190_*.lua tests/ui/jn190_*.lua \
+         "$adir"/BountyUI.lua tests/ui/kg190_*.lua tests/ui/_jk.lua tests/ui/_jk4x.lua tests/ui/jk190_*.lua tests/ui/ue190_*.lua tests/ui/fix190_*.lua tests/ui/jn190_*.lua tests/ui/zk190_*.lua \
          tests/belege/_kopf_ui.lua tests/belege/_kopf_hu.lua tests/belege/beleg_ui_*.lua tests/belege/beleg_hu_*.lua; do
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
@@ -135,7 +135,8 @@ if [ -z "$1" ] && [ -f "$adir/Core.lua" ] && [ -f tests/mock_wow.lua ]; then
     # 1.9.0 overview: the file of the Rap Sheet (ladder, accounts, notches), rank and notch notices, the guild tab's ways
     # 1.9.0 bounty: the tab Bounties (posted, claims, cashed, post a bounty, the notice), the line news190
     # 1.9.0 fixer of the second review (fix190_*) and the proofs of the last hunt (jn190_*, copied unchanged)
-    for t in tests/ui/fix150_*.lua tests/ui/fix160_*.lua tests/ui/fix161_*.lua tests/ui/fix162_*.lua tests/ui/fix163_*.lua tests/ui/fe160_*.lua tests/ui/fd160_*.lua tests/ui/mv164_*.lua tests/ui/cu170_*.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua tests/ui/kg190_*.lua tests/ui/jk190_*.lua tests/ui/ue190_*.lua tests/ui/fix190_*.lua tests/ui/jn190_*.lua; do
+    # 1.9.0 package 3: Unsolved as a view of the Death Log (zk190_*)
+    for t in tests/ui/fix150_*.lua tests/ui/fix160_*.lua tests/ui/fix161_*.lua tests/ui/fix162_*.lua tests/ui/fix163_*.lua tests/ui/fe160_*.lua tests/ui/fd160_*.lua tests/ui/mv164_*.lua tests/ui/cu170_*.lua tests/ui/fx170_*.lua tests/ui/ma171_*.lua tests/ui/cover180_*.lua tests/ui/band180_*.lua tests/ui/kg190_*.lua tests/ui/jk190_*.lua tests/ui/ue190_*.lua tests/ui/fix190_*.lua tests/ui/jn190_*.lua tests/ui/zk190_*.lua; do
       # 1.9.0 fix round 1: the proofs of the hunt (copied unchanged); jk190_43 (taste) stays out, syntax only:
       # decided otherwise, see dev report fixer-kopfgeld
       case "$t" in *jk190_43_*) luajit -bl "$t" > /dev/null || status=1; continue ;; esac

@@ -22,7 +22,7 @@ Locale.Register("enUS", function(L)
 -- Tabs on the black cover ------------------------------------------------------------------------
 -- (the number of entries is added by the code: "Wanted  3"; the tab grows with the text)
 L.TAB_WANTED   = "Wanted"        -- [max 16] tab 1: everyone who killed you, ranked
-L.TAB_UNSOLVED = "Unsolved"      -- [max 16] tab 2: deaths where the killer is not clear yet
+L.TAB_UNSOLVED = "Unsolved"  -- [max 16] 1.9.0: no tab any more: the view of the Death Log with the open cases (deaths where the killer is not clear yet, suspects); the word of that view
 L.TAB_DEATHLOG = "Death Log"     -- [max 16] tab 3: your deaths by players (not monsters), newest first
 L.TAB_GUILD    = "Guild"         -- [max 16] tab 4 when only the guild is shared: the shared guild book
 
@@ -234,7 +234,7 @@ L.BANNER_SUSPECT      = "SUSPECT"              -- [max 24] not proven who it was
 L.BANNER_SUSPECT_LINE = "is under suspicion, sort it out in the book"
 L.BANNER_UNCLEAR      = "KILLER UNCLEAR"       -- [max 24] several candidates
 L.BANNER_CANDIDATES   = "{count} {count|candidate|candidates}"  -- big line instead of a name
-L.BANNER_UNCLEAR_LINE = "Click: pick the killer under Unsolved"
+L.BANNER_UNCLEAR_LINE = "Click: pick the killer (Death Log, Unsolved)"  -- line of the notice after a death with several candidates; the click opens the case: (tab TAB_DEATHLOG, view TAB_UNSOLVED), both words exactly as your language file has them
 L.BANNER_REVENGE      = "PAYBACK"              -- [max 24] you killed one of your killers
 L.BANNER_REVENGE_LINE = "Revenge taken ({count}×)"   -- {count} = revenge count
 L.BANNER_GUILD        = "GUILD"                -- [max 24] a guildmate died (name of the guildmate below)
@@ -323,7 +323,7 @@ L.SORT_NAME = "Name"  -- [max 14] sort by name
 L.SORT_SEEN = "Last seen"  -- [max 14] sort by last sighting; not the word of the view VIEW_SEEN on the same page (1.9.0)
 -- Empty pages (right page when there is nothing to show: big line, small line, tiny hint) ---------
 L.EMPTY_WANTED_HINT = "Whoever kills you in the open world ends up here. All by itself."  -- tab Wanted, empty: third line explains what the book does
-L.EMPTY_OPEN_HEAD = "Nothing unsolved."  -- tab Unsolved, empty
+L.EMPTY_OPEN_HEAD = "Nothing unsolved."  -- Death Log, view Unsolved, empty: big line
 L.EMPTY_JOURNAL_HEAD = "Never died yet."  -- tab Death Log, empty
 L.EMPTY_JOURNAL_SUB = "Respect. Or a lie."  -- under it, dry joke
 L.EMPTY_NOGUILD_HEAD = "No guild."  -- fourth tab, you are in no guild
@@ -1142,12 +1142,12 @@ L.OPT_FATES = "Also record deaths by creatures and the world"  -- check box in t
 L.SHARE_WEEK_OTHERS = "other deaths: {count}"  -- week line: deaths by creatures and the world this week
 L.SHARE_WEEK_BEAST = "deadliest creature: {name} {times}"  -- week line: the creature that killed you most this week; {name} = its name, {times} = '3x'
 -- 1.6.0 feud
-L.FEUD_EXPIRED_CHAT = "{count} old suspicions filed away (Unsolved, Filed away)."  -- chat, once after login: entries with only suspicions or only attacks and no news for 30 play days were filed away; {count} = how many; where to find them (tab Unsolved, view Filed away = VIEW_FILED)
+L.FEUD_EXPIRED_CHAT = "{count} old suspicions filed away (Death Log, Filed away)."  -- chat, once after login: entries with only suspicions or only attacks and no news for 30 play days were filed away; {count} = how many; where to find them (tab Death Log = TAB_DEATHLOG, view Filed away = VIEW_FILED)
 L.VIEW_PLAYERS = "Players"  -- word switch at the bottom left of Wanted: the list of players (as before)
 L.VIEW_GUILDS = "Guilds"  -- word switch at the bottom left of Wanted: the page 'Which guilds kill you'
-L.VIEW_OPEN = "Cases"  -- word switch at the bottom left of Unsolved: open cases and suspects (as before)
-L.VIEW_CLAIMS = "Claims"  -- word switch at the bottom left of Unsolved: claims on your own bounties (a number may follow)
-L.VIEW_FILED = "Filed away"  -- word switch at the bottom left of Unsolved: old suspicions filed away (a number may follow)
+L.VIEW_OPEN = "Cases"  -- word switch at the bottom left of Death Log > Unsolved while the claims are there (without BountyUI.lua, until the game restarts after the update): open cases and suspects
+L.VIEW_CLAIMS = "Claims"  -- word switch: claims on your own bounties (tab Bounties; until the game restarts after the update at the bottom left of Death Log > Unsolved); a number may follow
+L.VIEW_FILED = "Filed away"  -- 1.9.0: view word at the top right of the Death Log: old suspicions filed away (a number may follow)
 L.FEUD_MEMBERS = "{count} in book"  -- guild row, right, and tooltip: how many of this guild are in your book; {count} = number
 L.FEUD_KILLED_YOU = "killed you {times}"  -- guild row sub line: how often players of this guild killed you; {times} = '3×'
 L.FEUD_DECLARE = "Declare feud"  -- small word on a guild row and button: declare a feud on this guild (quiet alarm when its members show up)
@@ -1209,7 +1209,7 @@ L.FATE_LAST = "last {time}"  -- date at the top right of a cause's file: the lat
 L.VICTIM_DEEDS_LABEL = "THEIR DEEDS"  -- [max 14] small label on the sheet of one of your victims (rap sheet), over the list of what HE did: whom he killed and when (you, your other characters, guildmates, friends); letter-spaced, below the label VICTIM_KILLS_LABEL
 L.VICTIM_DEED_TIP = "Their last victim: {name}, {time}"  -- tooltip line of a victim's row in the rap sheet: his newest killing blow; {name} = first name of the one he killed, {time} = date and time
 -- 1.6.3 keep
-L.OPT_BOOK_EXPIRE_TIP = "Suspicions and attacks with no news for 30 play days move to Unsolved, \"Filed away\". Right-click an entry and choose \"Keep\": it is never filed away."  -- tooltip of the check box OPT_BOOK_EXPIRE (House Rules, sheet Book): what is filed away and where it goes (tab Unsolved, view VIEW_FILED), and how to hold an entry back: the menu word ACT_KEEP; quote both words exactly as your language file has them
+L.OPT_BOOK_EXPIRE_TIP = "Suspicions and attacks with no news for 30 play days move to Death Log, \"Filed away\". Right-click an entry and choose \"Keep\": it is never filed away."  -- tooltip of the check box OPT_BOOK_EXPIRE (House Rules, sheet Book): what is filed away and where it goes (tab Death Log = TAB_DEATHLOG, view VIEW_FILED), and how to hold an entry back: the menu word ACT_KEEP; quote the words exactly as your language file has them
 -- 1.6.4 move
 L.HELP_MOVE = "/dn move  move the alarm and the notices (/dn move reset: default places)"  -- /dn help line after HELP_TEST: the placing mode; "/dn move reset" puts every place back
 L.SET_MOVE = "Move alarm"  -- [max 24] button on the House Rules, sheet Alert, next to SET_TEST_ALERT (132 to 180 px): starts the placing mode, the book closes
@@ -1234,7 +1234,7 @@ L.ALERT_LINE_BOUNTY = "{text} · {bounty}"  -- alarm line: the line as before ({
 L.ALERT_TITLE_BOUNTY = "BOUNTY ON HIM"  -- [max 30] alarm title: a player you know only from somebody else's bounty (not in any book, not on the hit list)
 L.BANNER_EARNED = "Bounty earned"  -- [max 24] kicker of the notice (letter-spaced): your killing blow earned a bounty a guildmate or friend posted
 L.EARNED_SLIP_LINE = "{gold} from {name}"  -- line of that notice under the target's name; {gold} = '50g', {name} = first name of the poster ('Anna +1' with several)
-L.CHAT_EARNED = "Bounty earned: {gold} from {name} for {target}. You find it under {where}."  -- chat after your killing blow on a target with a bounty of somebody else; {where} = 'Unsolved > Claims' (TAB_UNSOLVED > VIEW_CLAIMS)
+L.CHAT_EARNED = "Bounty earned: {gold} from {name} for {target}. You find it under {where}."  -- chat after your killing blow on a target with a bounty of somebody else; {where} = 'Bounties > Claims' (TAB_BOUNTY > VIEW_CLAIMS; before the restart after the update 'Death Log > Unsolved > Claims')
 L.CHAT_EARNED_PAID = "{name} marked your bounty for {target} as paid ({gold})."  -- chat: the poster ticked your claim off as paid; {name} = his first name, {target} = the target, {gold} = '50g'
 L.CHAT_EARNED_DECLINED = "{name} declined your claim to the bounty for {target}."  -- chat: the poster declined your claim
 L.CHAT_EARNED_GONE = "{name} has no bounty for {target} (any more): taken back, expired, earned by someone else first, or killed before it was posted."  -- chat: the poster has no such bounty (taken back, expired, somebody else's claim came first, or the kill came before the bounty)
@@ -1279,7 +1279,7 @@ L.MANUAL_START_1 = "/dn, the minimap button or a key of your own opens the book.
 L.MANUAL_START_2_HEAD = "AFTER A DEATH"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_START_2 = "After a death by a player a notice shows up. A click opens the book there, a right click sends it away."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_START_3_HEAD = "TABS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_START_3 = "{wanted} holds your killers, {unsolved} the open cases, {log} every death, {tab_bounty} the bounties, {guild} what befalls guildmates and friends. {record} lists your own kills while you keep a rap sheet."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_START_3 = "{wanted} holds your killers, {log} every death (open cases under {unsolved}), {tab_bounty} the bounties, {guild} what befalls guildmates and friends. {record} lists your own kills while you keep a rap sheet."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_START_4_HEAD = "ROWS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_START_4 = "A click on a killer shows his poster on the right, a right click opens his menu, a shift-click puts his name into the chat."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_START_5_HEAD = "NOTICES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
@@ -1301,9 +1301,9 @@ L.MANUAL_UNSOLVED_TITLE = "{unsolved}"  -- [max 24] manual chapter: page head (3
 L.MANUAL_UNSOLVED_1_HEAD = "CASES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_UNSOLVED_1 = "When it was not clear who killed you, or there is only a suspicion, the case waits here. A click on a candidate settles the killer."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_UNSOLVED_2_HEAD = "SUSPICION"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_UNSOLVED_2 = "{confirm} turns a suspicion into a kill, {dismiss} drops it. The red number on the tab counts suspicions and open cases."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_UNSOLVED_2 = "{confirm} turns a suspicion into a kill, {dismiss} drops it. The red number on the tab {log} and on {unsolved} counts suspicions and open cases."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_UNSOLVED_3_HEAD = "VIEWS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_UNSOLVED_3 = "Once there are filed entries, {open} · {filed} shows at the top right. Claims on bounties are in tab {tab_bounty}, chapter {ch_bounty}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_UNSOLVED_3 = "{unsolved} is a view of {log}: at the top right {deaths} · {unsolved}, plus {filed} once there are filed entries. Claims on bounties are in tab {tab_bounty}, chapter {ch_bounty}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_UNSOLVED_4_HEAD = "FILED AWAY"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_UNSOLVED_4 = "Entries with only suspicions or attacks, not by hand, go to {filed} at login after 30 play days without news; it keeps at most 200, the oldest go. {restore} brings one back for good; right-click, {keep}, holds it back before."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_ALARM_TITLE = "Alarm"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
@@ -1332,9 +1332,9 @@ L.MANUAL_GRUDGE_5_HEAD = "CHAT LINKS"  -- [max 14] keyword of a manual paragraph
 L.MANUAL_GRUDGE_5 = "In a guild and out of combat, a sent call's chat line carries {gchat}: a click posts your place in guild chat, readable without the book. Received calls and sightings carry {map_link}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_LOG_TITLE = "{log}"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_LOG_1_HEAD = "VIEWS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_LOG_1 = "Every death of yours, newest first. At the top right: {f_players}, {f_all} (a sign for each kind of death) and {f_causes}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_LOG_1 = "Every death of yours, newest first: the view {deaths} at the top right. At the bottom left: {f_players}, {f_all} (a sign for each kind of death) and {f_causes}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_LOG_2_HEAD = "FILE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_LOG_2 = "A click opens the death's file: killer, helpers, how it happened, the place as a link to the map. A click on the killer opens his poster."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_LOG_2 = "A click opens the death's file: killer, helpers, how it happened, the place as a link to the map. A click on the killer opens his poster. A death with an open case leads to {unsolved}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_LOG_3_HEAD = "CAUSES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_LOG_3 = "{f_causes} ranks creatures and the world by your deaths; from three deaths the first wears {nemesis}. They never ring the alarm and are never shared; the switch for them stands in the foot of such a file."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_LOG_4_HEAD = "AWARDS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
@@ -1498,7 +1498,7 @@ L.EMPTY_BUPOSTED_HEAD = "No bounty stands."  -- right page, Bounties > Posted wi
 L.EMPTY_BUPOSTED_SUB = "Bounties of yours, your guild and friends stand here. Post one with the button at the top left."  -- under it
 L.EMPTY_BUCASHED_HEAD = "Nothing cashed yet."  -- right page, Bounties > Cashed without any entry
 L.EMPTY_BUCASHED_SUB = "When somebody takes down a target of a bounty, it stands here, with the helpers who have the book."  -- under it
-L.CHAT_NEWS_190 = "New in 1.9.0: the tab {tab}. Post bounties there and see who cashed them. {record} now has a {ranking} with guild and friends; whether your rank is in it: {rules} > {sheet}."  -- chat, once per account after the update to 1.9.0; {tab} = TAB_BOUNTY
+L.CHAT_NEWS_190 = "New in 1.9.0: the tab {tab}. Post bounties there and see who cashed them. {record} now has a {ranking} with guild and friends; whether your rank is in it: {rules} > {sheet}. {unsolved} now sits in {log}."  -- chat, once per account after the update to 1.9.0; {tab} = TAB_BOUNTY
 L.BU_POST_HALF = "No surname: the book adds it at the next sighting, the bounty follows."  -- hint on "Post a bounty" for a name without a surname
 L.BU_ERR_ZERO = "0 only takes back a bounty of yours; there is none of yours on him."  -- red line on "Post a bounty"
 L.BU_NO_BOOK = "In no book: class and level unknown."  -- line under the name on a target's sheet when no book knows him
@@ -1549,4 +1549,8 @@ L.RANKING_EMPTY = "Here stand those in your guild and among your friends who hav
 L.RANKING_POINTS = "{points} {points|point|points}"  -- 1.9.0: a row of the ranking: the sum of points
 L.OPT_SHARE_RANK = "Share my rank with guild and friends"  -- [max 44] 1.9.0: check box, House Rules, sheet Rap Sheet; on by default
 L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills and no victims. Off: nothing, and your place goes from the others' lists."  -- 1.9.0: its tooltip: exactly what goes out
+
+-- 1.9.0 unsolved: Unsolved is a view of the Death Log ("Deaths · Unsolved · Filed away" at its top right)
+L.VIEW_DEATHS = "Deaths"  -- [max 13] 1.9.0: first view word at the top right of the Death Log: every death (the list of before, with Players · All · Causes at the bottom left)
+L.EMPTY_OPEN_SUB = "Deaths where it is unclear who killed you land here, and suspicions. One click then settles the killer."  -- 1.9.0: Death Log, view Unsolved, empty: under EMPTY_OPEN_HEAD, two sentences: what lands here and what you do then
 end)

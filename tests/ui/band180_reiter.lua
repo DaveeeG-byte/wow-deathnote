@@ -31,7 +31,8 @@ local function run(code, theme, five, strip)
   for _, n in ipairs({ 0, 15, 123 }) do
     GF.TabText = function(t, on)
       if n == 0 or t.id == "record" then return t.label end
-      if t.id == "open" then return t.label .. "  " .. (on and ns.Look.HEX.tabOnAccent or ns.Look.HEX.accentOnCover) .. n .. "|r" end
+      -- 1.9.0 package 3: the red number of the open cases stands on the Death Log (Unsolved is a view there)
+      if t.id == "journal" then return t.label .. "  " .. (on and ns.Look.HEX.tabOnAccent or ns.Look.HEX.accentOnCover) .. n .. "|r" end
       return t.label .. "  " .. n
     end
     F.tabSig = nil
@@ -47,6 +48,7 @@ local function run(code, theme, five, strip)
     out[n] = r
   end
   GF.TabText = plain
+  out.bandN = GF.BandN and GF.BandN() or 5
   return out
 end
 local sizes = {}
@@ -58,7 +60,8 @@ for _, theme in ipairs(THEMES) do
       local new, old = run(code, theme, five, false), run(code, theme, five, true)
       for _, n in ipairs({ 0, 15, 123 }) do
         local tag = ("%s %s %s tabs n=%d"):format(theme, code, five and "five" or "four", n)
-        K.check(tag .. ": tabs shown", new[n].shown == (five and 5 or 4) and old[n].shown == new[n].shown, new[n].shown)
+        -- 1.9.0 package 3: the band carries GF.BandN tabs (Unsolved none), one fewer without the rap sheet
+        K.check(tag .. ": tabs shown", new[n].shown == (five and new.bandN or new.bandN - 1) and old[n].shown == new[n].shown, new[n].shown)
         local one = {}
         for id, a in pairs(new[n]) do
           if type(a) == "table" then

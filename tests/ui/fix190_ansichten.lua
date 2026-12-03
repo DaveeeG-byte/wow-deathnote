@@ -1,7 +1,8 @@
 -- 1.9.0 fixer (D2): one rule in every tab: the words that switch the view stand at the top of the left page, the words
 -- that narrow the list (filter, sorting, source) at its foot. Wanted had its views "Players · Guilds · Seen" at the
 -- bottom left (the least visible place of the book) and its filter and sorting at the top right. Every tab with its
--- views and narrowing words; nothing overlaps the search field; "Clear list" stays under the view Seen.
+-- views and narrowing words; nothing overlaps the search field; "Clear list" stays under the view Seen. 1.9.0 package 3:
+-- Unsolved and Filed away are views of the Death Log, its "Players · All · Causes" stand at the foot.
 -- Usage: luajit tests/ui/fix190_ansichten.lua <project>. Names made up.
 local DIR = ((arg and arg[1]) or "."):gsub("/+$", "")
 package.path = DIR .. "/tests/ui/?.lua;" .. DIR .. "/tests/?.lua;" .. package.path
@@ -98,8 +99,14 @@ for _, code in ipairs({ "deDE", "enUS", "ruRU", "frFR", "koKR" }) do
   S.DB().expired = { ["Konst-Abend"] = { name = "Konst", surname = "Abend", display = "Konst Abend", suspected = 2,
     status = "suspect", deaths = {}, expiredAt = t - 86400 } }
   S.RecordDeath({ t = t - 20, zone = "Z", kind = "pvp", me = "Ich", counted = true, candidates = { "Maximilianus-Wunderkammer" } })
-  go("Zu klaeren", function() FD.SetView("players"); UI.SetFilter("open") end, function() return LP.fdOpen end)
-  go("Todesjournal", function() UI.SetFilter("journal") end, function() return ns.FatesUI.views end)
+  -- 1.9.0 package 3: Zu klären is a view of the Death Log: "Deaths · Unsolved · Filed away" at its top; "Players · All
+  -- · Causes" narrow the deaths at the foot
+  go("Todesjournal > Zu klaeren", function() FD.SetView("players"); UI.SetFilter("open") end, function() return LP.jviews end)
+  go("Todesjournal > Abgelegt", function() FD.SetOpenView("filed") end, function() return LP.jviews end)
+  go("Todesjournal > Tode", function() UI.SetFilter("journal") end, function() return LP.jviews end, function()
+    check(code .. " Tode: Spieler · Alles · Ursachen da", ns.FatesUI.views and ns.FatesUI.views:IsVisible())
+    narrow("Todesjournal > Tode", ns.FatesUI.views, "Spieler · Alles · Ursachen")
+  end)
   go("Kopfgeld", function() UI.SetFilter("bounty") end, function() return LP.buViews end)
   go("Gilde", function() UI.SetFilter("guild"); UI.SetGuildView("enemy") end, function() return LP.views end)
   go("Strafregister", function() UI.ShowRecord() end, function() return LP.rviews end)

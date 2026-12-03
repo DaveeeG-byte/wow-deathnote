@@ -86,6 +86,9 @@ local function run(addon, code)
     while o do
       -- 1.5.0 scene: the word "Chronicle" and the small map pins of places are new parts too (scenePart)
       if o.ovPart or o.scenePart or (o.arrow and o.ul) or o == rawget(G, "DeathNoteSearch") then return true end
+      -- 1.9.0 package 3: the band changed on purpose (Unsolved is a view of the Death Log, five tabs in the row of
+      -- 1.8.0); the tabs are measured by tabs_five, band180_reiter, kg190_band and zk190_ansicht: left out here
+      if o.base and o.id and o.mark and o.label then return true end
       o = o._parent
     end
     return false

@@ -181,8 +181,11 @@ function Start.NewsLine164()
 end
 function Start.NewsLine170()
   local L = ns.L
-  -- 1.9.0: the claims are where the book has them now
-  local where = (ns.BountyUI and L.TAB_BOUNTY or L.TAB_UNSOLVED) .. " > " .. L.VIEW_CLAIMS
+  -- 1.9.0: the claims are where the book has them now (package 3: without BountyUI.lua Death Log > Unsolved > Claims)
+  local FD = ns.FeudUI
+  local where = (FD and FD.Where and FD.Where())
+    or (ns.BountyUI and (L.TAB_BOUNTY .. " > " .. L.VIEW_CLAIMS))
+    or (L.TAB_DEATHLOG .. " > " .. L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS)
   return ns.F(L.CHAT_NEWS_170, { where = where, value = L.POSTER_BOOK_VALUE })
 end
 function Start.NewsLine171()
@@ -200,7 +203,8 @@ end
 function Start.NewsLine190()
   local L = ns.L
   return ns.F(L.CHAT_NEWS_190, { tab = L.TAB_BOUNTY, record = L.TAB_RECORD, ranking = L.VIEW_RANKING,   -- 1.9.0 overview: the ranking
-    rules = L.HEAD_RULES, sheet = L.SHEET_GUILD })   -- fixer D4: "Share my rank" stands on the sheet Guild
+    rules = L.HEAD_RULES, sheet = L.SHEET_GUILD,   -- fixer D4: "Share my rank" stands on the sheet Guild
+    unsolved = L.TAB_UNSOLVED, log = L.TAB_DEATHLOG })   -- package 3: Unsolved is a view of the Death Log
 end
 function Start.News()
   local st = Settings()

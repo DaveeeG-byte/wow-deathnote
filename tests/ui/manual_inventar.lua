@@ -10,6 +10,7 @@ return {
   { "notice after a death by a player; click opens the book there, right click away", "1.0", "start", "MANUAL_START_2" },
   { "tabs Wanted, Unsolved, Death Log, Guild (Guild & Friends), Rap Sheet", "1.3.0", "start", "MANUAL_START_3" },
   { "tab Bounties between Death Log and Guild", "1.9.0", "start", "MANUAL_START_3" },
+  { "Unsolved is a view of the Death Log, no tab (five tabs)", "1.9.0", "start", "MANUAL_START_3" },
   { "click a row: poster; right click: menu; shift-click: name into the chat", "1.0", "start", "MANUAL_START_4" },
   { "entered by itself after a death in the open world", "1.0", "start", "MANUAL_INTRO" },
   { "notices by themselves: when guildmates or friends die, hit list taken down and new targets, new rank, award, bounty due", "1.2.0", "start", "MANUAL_START_5" },
@@ -35,6 +36,8 @@ return {
   { "Confirm and Dismiss of a suspicion", "1.1.0", "unsolved", "MANUAL_UNSOLVED_2" },
   { "red number on the tab counts suspicions and open cases", "1.0", "unsolved", "MANUAL_UNSOLVED_2" },
   { "switch Cases | Filed away (1.9.0: the claims moved to the tab Bounties)", "1.9.0", "unsolved", "MANUAL_UNSOLVED_3" },
+  { "Death Log views Deaths · Unsolved · Filed away at the top right; red number on the tab Death Log and on Unsolved", "1.9.0", "unsolved", "MANUAL_UNSOLVED_3" },
+  { "red number of suspicions and open cases on the tab Death Log and the word Unsolved", "1.9.0", "unsolved", "MANUAL_UNSOLVED_2" },
   { "old suspicions filed away at login after 30 play days, at most 200; Take back; Keep", "1.6.3", "unsolved", "MANUAL_UNSOLVED_4" },
   -- alarm
   { "alarm on nameplate, target, focus, mouseover, group target; red screen edge", "1.0", "alert", "MANUAL_ALARM_1" },
@@ -60,6 +63,8 @@ return {
   { "death file: killer, helpers, how, place as a link", "1.2.0", "log", "MANUAL_LOG_2" },
   { "causes ranked, NEMESIS stamp, switch for deaths by creatures and the world", "1.6.0", "log", "MANUAL_LOG_3" },
   { "awards for dying", "1.6.0", "log", "MANUAL_LOG_4" },
+  { "view Deaths at the top right; Players, All, Causes at the bottom left", "1.9.0", "log", "MANUAL_LOG_1" },
+  { "a death with an open case leads to its case under Unsolved", "1.9.0", "log", "MANUAL_LOG_2" },
   -- map
   { "crime scenes on the world map: pins of deaths, kills, guildmates, friends", "1.5.0", "map", "MANUAL_MAP_1" },
   { "pins of a call for help and of a sighting; bundles with a number", "1.6.0", "map", "MANUAL_MAP_2" },

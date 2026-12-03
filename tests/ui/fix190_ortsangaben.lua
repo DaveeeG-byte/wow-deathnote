@@ -90,8 +90,10 @@ for code, words in pairs(PLACE) do
   local UI, FD = ns.UI, ns.FeudUI
   local cases = {
     { "MANUAL_WANTED_5", function() UI.SetFilter("wanted"); FD.SetView("guilds") end, function() return LP.fdWanted end },
-    { "MANUAL_UNSOLVED_3", function() UI.SetFilter("open") end, function() return LP.fdOpen end },
-    { "MANUAL_LOG_1", function() UI.SetFilter("journal") end, function() return ns.FatesUI.views end },
+    -- 1.9.0 package 3: Unsolved is a view of the Death Log ("Deaths · Unsolved · Filed away" at its top right); the
+    -- chapter Death Log names both places: the views at the top right, "Players · All · Causes" at the bottom left
+    { "MANUAL_UNSOLVED_3", function() UI.SetFilter("open") end, function() return LP.jviews end },
+    { "MANUAL_LOG_1", function() UI.SetFilter("journal") end, function() return LP.jviews end, function() return ns.FatesUI.views end },
     { "MANUAL_GUILD_4", function() UI.SetFilter("guild"); UI.SetGuildView("enemy") end, function() return LP.srcs end },
   }
   for _, c in ipairs(cases) do
@@ -103,6 +105,12 @@ for code, words in pairs(PLACE) do
     if not want then
       unchecked[#unchecked + 1] = code .. " " .. c[1]
       check(code .. " " .. c[1] .. ": deDE und enUS nennen den Ort", code ~= "deDE" and code ~= "enUS", text)
+    elseif c[4] then
+      -- a paragraph with two places (package 3): both must be named, each where its switch stands
+      local g = c[4]()
+      check(code .. " " .. c[1] .. ": nennt oben rechts und unten links", tr and bl, text)
+      check(code .. " " .. c[1] .. ": oben rechts ist der Ort der Ansichten", f and where(f) == "top right", f and where(f) or "nicht sichtbar")
+      check(code .. " " .. c[1] .. ": unten links ist der Ort der Einschraenkung", g and where(g) == "bottom left", g and where(g) or "nicht sichtbar")
     else
       check(code .. " " .. c[1] .. ": der Ort im Text ist der Ort im Buch (" .. want .. ")", f and where(f) == want,
         f and where(f) or "nicht sichtbar")

@@ -1,5 +1,6 @@
 -- DeathNote - FatesUI.lua (1.6.0 deaths)
--- The death log's views (tab 3): "Players | All | Causes" at the top right (default: All). All = the deaths by
+-- The death log's views (tab 3): "Players | All | Causes" (default: All; 1.9.0 package 3: at the bottom left, in the
+-- view Deaths of the tab). All = the deaths by
 -- players and the deaths by creatures and the world, mixed by time, each with a small sign of its kind (the skull for
 -- players; FatesUI draws the others from Media/fates.tga). Causes = "What else kills you": the creatures and the
 -- world ranked by deaths, last place, last spell; number one carries a stamp from NEMESIS deaths on. No alarm, no
@@ -62,44 +63,40 @@ function FU.Journal(list, count)
 end
 
 ------------------------------------------------------------------------
--- The view words (top right of the left page, pattern of the guild's views)
+-- The words "Players | All | Causes" (1.6.0: top right; 1.9.0 package 3: at the bottom left, the pattern of the
+-- guild's source "All · Guild · Friends"). The views of the tab stand at the top now ("Deaths · Unsolved · Filed
+-- away", UI.lua); these words narrow or group the list of deaths and only stand in the view Deaths.
 ------------------------------------------------------------------------
+FU.FOOT_MAX = 110           -- one word at most this wide (then 10 pt, then cut with a tooltip)
 local function build(LP, PAGE_W)
   local k = K()
   local views = CreateFrame("Frame", nil, LP)
-  views:SetSize(180, 22)
-  views:SetPoint("TOPRIGHT", -14, -10)
+  views:SetSize(260, 18)
+  views:SetPoint("BOTTOMLEFT", 44, 34)
   views.items = {}
-  local gap, ws, total = 8, {}, 0
+  local gap, total = 10, 0
+  local prev
   for i, v in ipairs(FU.VIEWS) do
-    local b = k.WordTab(views, L[v[2]], 70, function(self) FU.SetMode(self.view) end)
+    local b = k.WordTab(views, L[v[2]], 60, function(self) FU.SetMode(self.view) end)
     b.view = v[1]
     b.fateView = true
-    ws[i] = math.max(36, k.TextWidth(b.text, 60) + 6)
-    total = total + ws[i] + (i > 1 and gap or 0)
+    local w = math.min(FU.FOOT_MAX, math.max(30, k.TextWidth(b.text, 50) + 6))
+    b:SetSize(w, 18)
+    b.text:SetWidth(w - 4); b.text:SetWordWrap(false)
+    Look.FitText(b.text, L[v[2]], { sizes = { 11, 10 } })
+    Look.TipIfCut(b, b.text)
+    if prev then b:SetPoint("LEFT", prev, "RIGHT", gap, 0) else b:SetPoint("LEFT", 0, 0) end
+    total = total + w + (i > 1 and gap or 0)
     views.items[i] = b
-  end
-  local room = PAGE_W - 14 - 46 - 8 - 70
-  local f = total > room and (room - gap * (#ws - 1)) / (total - gap * (#ws - 1)) or 1
-  local prev
-  for i = #views.items, 1, -1 do
-    local b = views.items[i]
-    local w = math.floor(ws[i] * f)
-    b:SetSize(w, 20)
-    if f < 1 then
-      b.text:SetWidth(w - 4); b.text:SetWordWrap(false)
-      Look.FitText(b.text, L[FU.VIEWS[i][2]], { sizes = { 11, 10 } })
-      Look.TipIfCut(b, b.text)
-    end
-    if prev then b:SetPoint("RIGHT", prev, "LEFT", -gap, 0) else b:SetPoint("RIGHT", 0, 0) end
     prev = b
   end
-  views.width = math.min(total, room)
+  views.width = total
+  views:SetWidth(total)
   views:Hide()
   return views
 end
 
--- shows the words on the death log; returns the search field's width (it gives way), nil elsewhere
+-- shows the words on the death log (view Deaths); nil: the search field keeps its width (they stand at the foot)
 function FU.Layout(LP, journal, sw, PAGE_W)
   if not (K() and ns.Fates) then return nil end
   local v = FU.views
@@ -112,7 +109,7 @@ function FU.Layout(LP, journal, sw, PAGE_W)
   if not journal then return nil end
   local m = FU.Mode()
   for _, b in ipairs(v.items) do b:SetOn(b.view == m) end
-  return math.max(60, math.min(sw or 200, (PAGE_W or 380) - 14 - v.width - 46 - 8))
+  return nil
 end
 
 ------------------------------------------------------------------------

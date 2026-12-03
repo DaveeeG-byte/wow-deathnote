@@ -17,7 +17,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   W.open()
   W.tab("open")
   local _, LP, RP = W.frames()
-  J.check(code .. ": Umschalter da (ein abgelegter Eintrag)", LP.fdOpen and LP.fdOpen:IsVisible())
+  -- 1.9.0 package 3: the views of the Death Log at its top ("Deaths · Unsolved · Filed away"): Filed away with its count
+  J.check(code .. ": Umschalter da (ein abgelegter Eintrag)", LP.jviews and LP.jviews:IsVisible() and W.find(L.VIEW_FILED .. "  1") ~= nil)
   -- a claim comes in while the book is open
   W.AM.chat = {}
   local c = ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Anna Alt", time(), 50, "Ich Selbst")
@@ -60,8 +61,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   W.click(rows[1].take)
   J.check(code .. ": zurueckgeholt", ns.Store.Get("Alt-Ling") ~= nil and ns.Store.Get("Alt-Ling").keep == true)
   J.check(code .. ": Archiv leer", ns.Feud.ExpiredCount() == 0)
-  -- back to Open: the old list
-  W.click(W.find(L.VIEW_OPEN))
+  -- back to Unsolved (1.9.0 package 3: the view word of the Death Log): the old list
+  W.click(LP.jviews.items[2])
   rows = W.rows()
   local has = false
   for _, r in ipairs(rows) do if r.item.key == "Verd-Acht" then has = true end end
@@ -82,7 +83,9 @@ do
   W.kill("Grimm", "Bart", nil, time() - 500)
   W.open(); W.tab("open")
   local _, LP = W.frames()
-  J.check("ohne Ansprueche und Abgelegtes: kein Umschalter", not (LP.fdOpen and LP.fdOpen:IsVisible()))
+  -- 1.9.0 package 3: the views of the Death Log stand always ("Deaths · Unsolved"), Filed away and the claims' switch not
+  J.check("ohne Ansprueche und Abgelegtes: kein Umschalter", not (LP.fdOpen and LP.fdOpen:IsVisible())
+    and LP.jviews.items[2]:IsVisible() and not LP.jviews.items[3]:IsVisible())
 end
 
 J.done()

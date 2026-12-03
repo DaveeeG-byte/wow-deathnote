@@ -27,7 +27,10 @@ for _, theme in ipairs({ "notebook", "harbor", "trade", "parchment" }) do   -- 1
         end
       end
       local id = ("%s %s n=%d"):format(theme, lang, n)
-      K.check(id .. ": five tabs", shown == 5, shown)
+      -- 1.9.0 package 3: Unsolved is a view of the Death Log; every tab the band carries is shown (GF.BandN: four
+      -- without BountyUI.lua, five with it), none of them Unsolved
+      local GF = ns.UI.JK.GF
+      K.check(id .. ": five tabs (package 3: every tab of the band, Unsolved none)", shown == GF.BandN() and not F.tabs[2]:IsVisible(), shown)
       K.check(id .. ": the count is shown", count)
       K.check(id .. ": every tab text fits its field", worst <= 0.5, ("%.1f px over: %s"):format(worst, tostring(what)))
     end

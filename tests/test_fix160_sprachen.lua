@@ -18,7 +18,10 @@ test("Abgelegt-Zeile nennt Reiter und Ansicht der Sprache", function()
   local bad = {}
   for _, c in ipairs(CODES) do
     local L = Ls[c]
-    if not (L.FEUD_EXPIRED_CHAT:find(L.TAB_UNSOLVED, 1, true) and L.FEUD_EXPIRED_CHAT:find(L.VIEW_FILED, 1, true)) then
+    -- 1.9.0 package 3: Filed away is a view of the Death Log (Unsolved is no tab any more): the line names the tab Death
+    -- Log and the view, never the old tab
+    if not (L.FEUD_EXPIRED_CHAT:find(L.TAB_DEATHLOG, 1, true) and L.FEUD_EXPIRED_CHAT:find(L.VIEW_FILED, 1, true)
+        and not L.FEUD_EXPIRED_CHAT:find(L.TAB_UNSOLVED, 1, true)) then
       bad[#bad + 1] = c
     end
   end

@@ -179,7 +179,9 @@ local function run(code)
   do
     local tabs = {}
     for _, f in ipairs(BM.frames) do
-      if (f.id == "wanted" or f.id == "open" or f.id == "journal" or f.id == "guild") and f.label and f._kind == "Button" then tabs[#tabs + 1] = f end
+      -- 1.9.0 package 3: only the tabs the band shows (Unsolved is a view of the Death Log, its button never laid out)
+      if (f.id == "wanted" or f.id == "open" or f.id == "journal" or f.id == "guild") and f.label and f._kind == "Button"
+         and f:IsShown() then tabs[#tabs + 1] = f end
     end
     table.sort(tabs, function(a, b) return (a._points[1][2] or 0) < (b._points[1][2] or 0) end)
     local line = {}

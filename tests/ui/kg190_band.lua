@@ -2,6 +2,8 @@
 -- open cases in red) in 4 covers x 21 languages: no tab text is cut (the fitted size counts, an ellipsis with tooltip
 -- does not pass), no tab overlaps the next or reaches the "?", and the font is never smaller than the smallest size the
 -- band could choose before (GF.FIT_TAB / GF.BAND_SIZES). Call from the project root: luajit tests/ui/kg190_band.lua .
+-- 1.9.0 package 3 (rewritten): Unsolved is a view of the Death Log, the band carries five tabs (Bounties third), the red
+-- number stands on the Death Log.
 local DIR = (arg[1] or "."):gsub("/+$", "")
 local K = dofile(DIR .. "/tests/ui/layout_kit.lua")(DIR, "kg190_band")
 local LANGS = { "deDE", "enUS", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW", "svSE", "nbNO", "daDK",
@@ -23,7 +25,7 @@ for _, theme in ipairs({ "notebook", "harbor", "trade", "parchment" }) do
     GF.TabText = function(t, on)
       if t.id == "record" then return t.label end
       local sep = GF.TabSep and GF.TabSep() or "  "
-      if t.id == "open" then return t.label .. sep .. (on and ns.Look.HEX.tabOnAccent or ns.Look.HEX.accentOnCover) .. "999|r" end
+      if t.id == "journal" then return t.label .. sep .. (on and ns.Look.HEX.tabOnAccent or ns.Look.HEX.accentOnCover) .. "999|r" end
       return t.label .. sep .. "999"
     end
     local F = rawget(G, "DeathNoteFrame")
@@ -56,12 +58,12 @@ for _, theme in ipairs({ "notebook", "harbor", "trade", "parchment" }) do
       if nx and x + tb:GetWidth() > nx then overlap = true end
       if i == #list and x + tb:GetWidth() > GF.TAB_X1 then overlap = true end
     end
-    K.check(id .. ": six tabs", shown == 6, shown)
-    K.check(id .. ": Bounties fourth", order[4] == "bounty", table.concat(order, ","))
+    K.check(id .. ": five tabs (package 3: Unsolved is a view)", shown == 5, shown)
+    K.check(id .. ": Bounties after the Death Log", order[2] == "journal" and order[3] == "bounty", table.concat(order, ","))
     K.check(id .. ": no overlap, not beyond the ?", not overlap)
     K.check(id .. ": every tab text with 999 fits its field", worst <= 0.5, ("%.1f px over: %s"):format(worst, tostring(what)))
     local min = math.min(GF.FIT_TAB.sizes[#GF.FIT_TAB.sizes], GF.BAND_SIZES[#GF.BAND_SIZES])
     K.check(id .. ": font not below the smallest size of 1.8.0 (" .. min .. ")", (smallest[id] or 99) >= min, smallest[id])
   end
 end
-K.done("six tabs with three-digit counts, 4 covers x 21 languages")
+K.done("five tabs with three-digit counts, 4 covers x 21 languages")

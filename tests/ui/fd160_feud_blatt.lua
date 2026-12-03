@@ -44,7 +44,8 @@ for _, code in ipairs(LANGS) do
     J.check(code .. ": Abgelegt auf dem Blatt", S and S:IsVisible() and S.head._text == L.VIEW_FILED and not RP.empty:IsVisible())
   end
   -- back to the open list: the file of a death or the poster, the sheet gone
-  W.click(W.find(L.VIEW_OPEN))
+  local _, LPv = W.frames()
+  W.click(LPv.jviews.items[2])   -- 1.9.0 package 3: the view word Unsolved at the top of the Death Log
   if main then
     J.check(code .. ": zurueck: Blatt weg", S and not S:IsVisible())
     local ok, err = W.errors()

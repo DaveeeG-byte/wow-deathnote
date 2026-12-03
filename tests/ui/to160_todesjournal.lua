@@ -197,10 +197,12 @@ for _, code in ipairs({ "deDE", "enUS", "frFR" }) do
   J.check(code .. ": Sturz gewonnen", won == 1)
   J.check(code .. ": Ueberschrift der Muenzen", visibleText(W, ns.UI.JK.Spaced(L.FATE_AWARDS)) ~= nil)
 
-  -- still five tabs
-  local tabs = 0
-  for _, t in ipairs(W.G.DeathNoteFrame and W.G.DeathNoteFrame.tabs or {}) do if t:IsShown() then tabs = tabs + 1 end end
-  J.check(code .. ": fuenf Reiter", tabs == 5, tabs)
+  -- still the same tabs (1.9.0 package 3: Zu klären is a view of the Death Log, no tab: four here, five with Kopfgeld)
+  local tabs, open = 0, false
+  for _, t in ipairs(W.G.DeathNoteFrame and W.G.DeathNoteFrame.tabs or {}) do
+    if t:IsShown() then tabs = tabs + 1; if t.id == "open" then open = true end end
+  end
+  J.check(code .. ": vier Reiter (fuenf mit Kopfgeld), keiner Zu klären", tabs == (ns.BountyUI and 5 or 4) and not open, tabs)
 
   -- the dry remark per kind: German and English only
   for k in pairs(ns.Humor.CHANCE) do ns.Humor.CHANCE[k] = 1 end

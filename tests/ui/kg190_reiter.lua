@@ -28,13 +28,13 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   local F, LP, RP, P = W.frames()
   local t = tabOf(W, "bounty")
   check(code .. ": Reiter da, auch leer", t and t:IsShown())
-  -- the band order: Wanted, Unsolved, Death Log, Bounties, Guild (& Friends)
+  -- the band order: Wanted, Death Log, Bounties, Guild (& Friends) (1.9.0 package 3: Unsolved is a view of the Death Log)
   local order = {}
   local shown = {}
   for _, x in ipairs(F.tabs) do if x:IsShown() then shown[#shown + 1] = x end end
   table.sort(shown, function(a, b) return select(4, a:GetPoint(1)) < select(4, b:GetPoint(1)) end)
   for _, x in ipairs(shown) do order[#order + 1] = x.id end
-  check(code .. ": Reihenfolge im Band", table.concat(order, ","):sub(1, 32) == "wanted,open,journal,bounty,guild", table.concat(order, ","))
+  check(code .. ": Reihenfolge im Band", table.concat(order, ","):sub(1, 27) == "wanted,journal,bounty,guild", table.concat(order, ","))
   check(code .. ": leer: Zahl 0", Kit.UX.TabCount("bounty") == 0)
   W.tab("bounty"); W.settle()
   check(code .. ": leer: die leere Seite sagt, was hier steht", W.find(L.EMPTY_BUPOSTED_HEAD) ~= nil)

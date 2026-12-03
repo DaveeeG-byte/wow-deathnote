@@ -376,6 +376,7 @@ local LIMITS = {
   VIEW_VICTIMS = { max = 13, field = "view word at the top of the Rap Sheet, 40..110 px, Friz 11, 10 when cut", grow = true },
   OPT_SHARE_RANK = { max = 44, field = "check box" },
   VIEW_SEEN = { max = 13, field = "view word at the bottom left of Wanted, grows 30..110 px, Friz 11", grow = true },
+  VIEW_DEATHS = { max = 13, field = "1.9.0: view word at the top right of the Death Log, grows 30..110 px, Friz 11", grow = true },
   ACT_SEEN_ADD = { max = 19, field = "button on the sheet of a sighting, 150 px, Friz 10" },
   SEEN_CLEAR = { max = 16, field = "word under the list Seen, 110 px, Friz 11/10, tooltip when cut" },
   -- 1.6.4 move: the placing mode
