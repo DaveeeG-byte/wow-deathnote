@@ -28,6 +28,7 @@ local lastPrune = 0
 local recall, recallN = {}, 0  -- guid -> record that left the buffer
 local seenDB                   -- 1.9.0 overview (U17): DeathNoteDB.seen = { rows = { ... } } (Tracker.SeenInit)
 local noteSeen                 -- (defined with the ring further down)
+local seenW = {}               -- key -> GetTime of its last look for the ring (written or skipped: instance, own faction)
 Tracker.active = true
 
 local function now() return GetTime() end
@@ -270,8 +271,10 @@ function Tracker.OnUnit(unit, how)
   end
   if targetsMe(unit) then r.targetedMe = t end
   if unit == "target" then r.iTargeted = t end
-  -- 1.9.0 overview (U17): the ring "Seen" (one compare per call; writes at most once per SEEN_GAP and player)
-  if hostile and seenDB and not (r.seenAt and t - r.seenAt < Tracker.SEEN_GAP) then
+  -- 1.9.0 overview (U17): the ring "Seen" (one lookup per call; writes at most once per SEEN_GAP and player, also when
+  -- his record left the buffer and came back)
+  local sw = hostile and seenDB and seenW[key]
+  if hostile and seenDB and not (sw and t - sw < Tracker.SEEN_GAP) then
     local ok, err = pcall(noteSeen, r, t)
     if not ok and ns.ReportError then ns.ReportError(err) end
   end
@@ -337,22 +340,25 @@ function Tracker.SeenInit(saved)
   table.sort(out, function(a, b) return a.t > b.t end)
   saved.seen = { rows = out }
   seenDB = saved.seen
+  seenW = {}
 end
 -- the rows, newest first (read only; nothing of them is ever sent)
 function Tracker.Seen()
   if not seenDB then return {} end
   local rows, at = seenDB.rows, time()
-  while #rows > 0 and at - rows[#rows].t > Tracker.SEEN_TTL do table.remove(rows) end
+  while #rows > 0 and at - rows[#rows].t > Tracker.SEEN_TTL do seenW[table.remove(rows).key] = nil end
   return rows
 end
 function Tracker.SeenClear()
   if seenDB then seenDB.rows = {} end
+  seenW = {}
   ns:Fire("SEEN_UPDATED")
 end
 local myFaction
 noteSeen = function(r, t)
-  if not seenDB or (r.seenAt and t - r.seenAt < Tracker.SEEN_GAP) then return end
-  r.seenAt = t
+  local w = seenW[r.key]
+  if not seenDB or (w and t - w < Tracker.SEEN_GAP) then return end
+  seenW[r.key] = t
   if not Util.IsOpenWorld() then return end
   myFaction = myFaction or Str(Call(UnitFactionGroup, "player"))
   if r.faction and myFaction and r.faction == myFaction then return end
@@ -363,7 +369,7 @@ noteSeen = function(r, t)
   local rows = seenDB.rows
   for i = 1, #rows do if rows[i].key == row.key then table.remove(rows, i); break end end
   table.insert(rows, 1, row)
-  while #rows > Tracker.SEEN_MAX do table.remove(rows) end
+  while #rows > Tracker.SEEN_MAX do seenW[table.remove(rows).key] = nil end
   ns:Fire("SEEN_UPDATED")
 end
 Tracker.NoteSeen = noteSeen   -- (tests)
