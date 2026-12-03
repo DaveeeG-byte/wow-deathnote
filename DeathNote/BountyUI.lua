@@ -319,7 +319,7 @@ end
 ---------------------------------------------------------------------------
 BU.FIT_HEAD = { sizes = { 26, 22, 19, 16 } }
 BU.FIT_NAME = { sizes = { 22, 19, 16 } }
-BU.FIT_SUM = { sizes = { 46, 26, 22 } }
+BU.FIT_SUM = { sizes = { 46, 26, 22 }, kind = "type" }
 BU.FIT_LINE = { sizes = { 13, 11 } }
 BU.FIT_TINY = { sizes = { 11, 10 }, lines = 3, wrapFirst = true }
 BU.FIT_BIG = { sizes = { 19, 16, 13 }, lines = 2, wrapFirst = true }
@@ -364,7 +364,7 @@ local function SheetOf()
   S.who:SetWidth(304)
   S.who:SetJustifyH("LEFT")
   S.who:SetWordWrap(false)
-  S.sum = Look.Text(S, "head", 46, Look.RED_INK)
+  S.sum = Look.Text(S, "type", 46, Look.RED_INK)   -- the type font: the sum reads right in every script (not a 3 for з)
   S.sum:SetPoint("TOPLEFT", S.who, "BOTTOMLEFT", 0, -8)
   S.sum:SetWidth(304)
   S.sum:SetJustifyH("LEFT")

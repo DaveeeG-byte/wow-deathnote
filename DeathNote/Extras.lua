@@ -652,7 +652,7 @@ end
 -- which refuses in combat and says so.
 ------------------------------------------------------------------------
 Extras.PAY_H = PAY_H
-Extras.FIT_SUM = { sizes = { 26, 22, 19 } }
+Extras.FIT_SUM = { sizes = { 26, 22, 19 }, kind = "type" }   -- the type font: "100 249з" reads right in every script
 Extras.FIT_PAY_LINE = { sizes = { 10, 9 } }
 Extras.SAY_W, Extras.SAY_H = 150, 18
 function Extras.PlainMode()
