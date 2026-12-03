@@ -489,10 +489,12 @@ local lastPlay, previewHandle
 -- file at level 1 on the chosen channel, whatever sound and volume the player chose for the alarm
 Look.QUIET_SOUND, Look.QUIET_LEVEL = "feder", 1
 Look.PAYDAY_SOUND = "muenzen"     -- 1.9.0 bounty: the coins of "Bounty cashed" (muenzen_1..5.ogg)
+-- 1.9.0 overview: the sound of a new rank or notch (Look.Alarm("rank")): a file of the stock, no new one
+Look.RANK_SOUND, Look.RANK_LEVEL = "gong", 3
 
 -- kind: "alert" (alarm, guild alarm), "revenge" (own sound of the revenge notice), "preview" (sample in the
 -- house rules, not throttled, also with the main switch off), "quiet" (1.3.0: Look.QUIET_SOUND; never the loud
--- built-in sound instead). Returns what was played.
+-- built-in sound instead), "rank" (1.9.0: Look.RANK_SOUND, the same rule). Returns what was played.
 function Look.Alarm(kind)
   local preview = kind == "preview"
   if not preview then
@@ -512,6 +514,13 @@ function Look.Alarm(kind)
     local ok, will = pcall(PlaySoundFile, Look.SoundFile(Look.PAYDAY_SOUND, vol), ch)
     if ok and not Look.Secret(will) and will ~= false then return Look.PAYDAY_SOUND end
     return PlayBuiltin("revenge", ch) and "revenge" or nil
+  end
+  -- 1.9.0 overview: a new rank or notch: the stock's gong at its middle level on the chosen channel; a file that does
+  -- not play leaves it silent (never the loud built-in alarm)
+  if kind == "rank" then
+    local ok, will = pcall(PlaySoundFile, Look.SoundFile(Look.RANK_SOUND, Look.RANK_LEVEL), ch)
+    if ok and not Look.Secret(will) and will ~= false then return Look.RANK_SOUND end
+    return nil
   end
   if kind == "quiet" then
     local ok, will = pcall(PlaySoundFile, Look.SoundFile(Look.QUIET_SOUND, Look.QUIET_LEVEL), ch)

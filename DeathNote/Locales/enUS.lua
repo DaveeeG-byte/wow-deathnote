@@ -564,8 +564,8 @@ L.SET_HINT_LEVELS = "Five levels from soft to loud. The channel slider in the ga
 L.TAB_GUILD_FRIENDS = "Guild & Friends"  -- [max 18] tab 4 when friends are shared too; also the first choice on the sheet Put on the hit list
 L.TIP_HELP_BUTTON = "How the book works"  -- tooltip of the "?" button
 L.VIEW_HUNT = "Hit List"  -- [max 13] word toggle at the top of the fourth tab (first view)
-L.VIEW_BY_KILLER = "By killer"  -- [max 13] word toggle: list by killer
-L.VIEW_BY_MATE = "By guildmate"  -- [max 13] word toggle: list by guildmate (and friend)
+L.VIEW_BY_KILLER = "Killers"  -- [max 13] word toggle: list by killer
+L.VIEW_BY_MATE = "Guildmates"  -- [max 13] word toggle: list by guildmate (and friend)
 L.SRC_ALL = "All"  -- [max 12] word toggle bottom left of the fourth tab: guild and friends
 L.SRC_GUILD = "Guild"  -- [max 12] word toggle: only the guild; also a choice on the sheet Put on the hit list
 L.SRC_FRIENDS = "Friends"  -- [max 12] word toggle: only friends; also a choice on the sheet Put on the hit list
@@ -690,7 +690,7 @@ L.TIP_IN_RECORD = "RAP SHEET:"  -- game tooltip label over a player you killed (
 L.TIP_RECORD_LINE = "killed by you {times}, last {time}"  -- game tooltip; {times} = '3×', {time} = '2 days ago'
 L.RECORD_HEAD = "Your File"  -- [max 20] head of the index card with your rank (big handwriting, 26 pt)
 L.RECORD_LOG_HEAD = "Latest Kills"  -- [max 20] head of the list of your latest kills
-L.RECORD_NEXT = "{points} more to {rank}"  -- under the rank bar; {points} = number, {rank} = name or line of the next rank
+L.RECORD_NEXT = "{points} {points|point|points} to {rank}"  -- under the rank bar; {points} = number, {rank} = name or line of the next rank
 L.RECORD_TOP = "Top rank reached."  -- under the rank bar at rank 10
 L.RECORD_BAR_TIP = "{total} of {goal} points"  -- tooltip of the rank bar
 L.RECORD_NEEDLE_LOW = "ruthless"  -- [max 12] left end of the needle scale
@@ -1354,16 +1354,16 @@ L.MANUAL_GUILD_TITLE = "Guild and friends"  -- [max 24] manual chapter: page hea
 L.MANUAL_GUILD_1_HEAD = "SHARED"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_GUILD_1 = "Guildmates and friends from your friend list who have Revenge Book too silently get your confirmed deaths and their spot, entries by hand (both with a switch of their own), hit list calls and bounties. Never: notes, suspicions, assists, attacks, copied or imported entries."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_GUILD_2_HEAD = "TAB"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_GUILD_2 = "Tab {guild} shows what befalls them, {by_killer} or {by_mate}. Their killers stay out of your book until you copy them."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_GUILD_2 = "Tab {guild} shows what befalls them, by {by_killer} or {by_mate}. Their killers stay out of your book until you copy them."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_GUILD_3_HEAD = "CHRONICLE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_GUILD_3 = "The red ribbon on the fold opens the {chron_guild}: what happened, {holders}, {avengers}, {card}. A red dot on the tab means news."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_GUILD_3 = "{chron_view} or the red ribbon on the fold opens the {chron_guild}: what happened, {holders}, {avengers}, {card}. A red dot on the tab means news."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_GUILD_4_HEAD = "SOURCE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_GUILD_4 = "If your guild and friends have the book, {src_all} · {src_guild} · {src_friends} at the bottom left picks whose book you see; {sync} or /dn sync asks at once. On the poster {take} copies one killer, {take_all} all shown after a preview; the sort menu has {only_new}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_HUNT_TITLE = "Hit list"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_HUNT_1_HEAD = "CALL"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_HUNT_1 = "{release} on the poster or by right click puts a killer on the hit list for guild, friends or both, with a short reason; /dn hunt Name for both, without one. Whoever there has the book sees it and gets the alarm."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_HUNT_2_HEAD = "VIEW"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_HUNT_2 = "In tab {guild}, {hunt} is the first view as soon as there is a call. Whoever with the book takes the target down with his own killing blow, everyone sees it."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_HUNT_2 = "In tab {guild}, {hunt} is always there, the first view once there is a call. Whoever with the book takes the target down with his own killing blow, everyone sees it."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_HUNT_3_HEAD = "YOURS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_HUNT_3 = "Everyone calls off only his own call: {calloff}. {hide} takes a target out of your alarm alone. Calls and bounties last forever or 30, 90, 180 days ({rules}, {sheet_guild}, {more})."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_HUNT_4_HEAD = "AVENGED"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
@@ -1385,13 +1385,13 @@ L.MANUAL_BOUNTY_7_HEAD = "GUILD CHAT"  -- [max 14] keyword of a manual paragraph
 L.MANUAL_BOUNTY_7 = "{bounty_chat} is off at first, not sure to work; {payday_say} on the notice always works."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_RECORD_TITLE = "{record}"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_RECORD_1_HEAD = "KILLS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_RECORD_1 = "Your killing blows on players and the group kills you took part in, outside instances. The rap sheet stays with you; a killing blow of yours on a killer of guild or friends, a hit list target or a bounty reaches them as avenged or taken down."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_RECORD_1 = "Your killing blows on players and group kills you took part in, outside instances. It stays with you; your killing blow on a killer of guild or friends, a hit list target or a bounty reaches them as avenged or taken down."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_RECORD_2_HEAD = "SCORE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_RECORD_2 = "List and poster show \"you : them\": {state_open}, {state_even} or {state_ahead}. Rank 1 is always an open case."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_RECORD_3_HEAD = "RANK"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_RECORD_3 = "Kills earn points on four paths ({path_r}, {path_e}, {path_j}, {path_s}) for your rank and the needle. {awards} and bests come on top."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_RECORD_3 = "Kills earn points on four paths ({path_r}, {path_e}, {path_j}, {path_s}) for rank and needle; your file says what each pays for. Ten ranks are dots; above rank 10, every 250 points cut a notch. Plus {awards} and bests."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_RECORD_4_HEAD = "TAB"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_RECORD_4 = "Tab {record}: your file, the latest kills and a sheet per victim with his deeds."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_RECORD_4 = "Tab {record}: your file, {log_head} and a sheet per victim. The minimap button names your rank."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_RECORD_5_HEAD = "SWITCHES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_RECORD_5 = "{rules}, {sheet_record}: keep it or not, the chat line after own kills, a quiet alarm for a victim you killed more often than he killed you, {settled}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_POST_TITLE = "Post and back up"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
@@ -1499,4 +1499,26 @@ L.EMPTY_BUPOSTED_SUB = "Bounties of yours, your guild and friends stand here. Po
 L.EMPTY_BUCASHED_HEAD = "Nothing cashed yet."  -- right page, Bounties > Cashed without any entry
 L.EMPTY_BUCASHED_SUB = "When somebody takes down a target of a bounty, it stands here with who was there."  -- under it
 L.CHAT_NEWS_190 = "New in 1.9.0: the tab {tab}. Post bounties there and see who cashed them."  -- chat, once per account after the update to 1.9.0; {tab} = TAB_BOUNTY
+-- 1.9.0 overview
+L.REPUTE_NOTCHES = "{count} {count|notch|notches}"  -- [max 16] 1.9.0: notches above rank 10 (every 250 points one), after the rank line of the Rap Sheet: "Rank 10 · Path: Hunt · 3 notches"
+L.RECORD_NEXT_NOTCH = "{points} {points|point|points} to the next notch"  -- 1.9.0: line under the bar above rank 10; the word for points as in SORT_POINTS
+L.BANNER_NOTCH = "NEW NOTCH"  -- [max 24] 1.9.0: head of the notice for a new notch (as BANNER_RANK)
+L.STAMP_PROMOTED = "PROMOTED"  -- [max 16] 1.9.0: stamp on the notice of a new rank
+L.STAMP_NOTCH = "NOTCHED"  -- [max 16] 1.9.0: stamp on the notice of a new notch
+L.CHAT_RANK = "New rank: {rank} ({line})."  -- 1.9.0: chat line for a new rank (switch Report own kills in chat); {rank} = rank name, {line} = REPUTE_LINE
+L.CHAT_RANK_PLAIN = "New rank: {line}."  -- 1.9.0: the same where there are no rank names; {line} = REPUTE_LINE
+L.CHAT_NOTCH = "New notch: {rank} ({line})."  -- 1.9.0: chat line for a new notch; {line} = REPUTE_LINE with REPUTE_NOTCHES
+L.CHAT_NOTCH_PLAIN = "New notch: {line}."  -- 1.9.0: the same where there are no rank names
+L.CHAT_KILL_NEXT = "{line} {points} more to {rank}."  -- 1.9.0: the chat line after an own kill ({line} = CHAT_OWN_KILL) with the way to the next rank; the gap between the sentences belongs to the language
+L.CHAT_KILL_NEXT_NOTCH = "{line} {points} more to the next notch."  -- 1.9.0: the same above rank 10
+L.RECORD_RANKS = "RANKS"  -- [max 14] 1.9.0: small label over the row of the ten ranks (letter-spaced, like RECORD_AWARDS)
+L.RECORD_RANK_N = "Rank {tier}"  -- 1.9.0: a rank by its number (tooltip of the ladder, where no name exists)
+L.RECORD_RANK_FROM = "from {points} {points|point|points}"  -- 1.9.0: tooltip of the ladder: the sum a rank begins at
+L.RECORD_RANK_GOT = "reached"  -- 1.9.0: tooltip of the ladder: rank reached
+L.RECORD_RANK_MISSING = "{points} {points|point|points} to go"  -- 1.9.0: tooltip of the ladder: points still missing
+L.RECORD_AWARD_LAST = "latest: {name}"  -- 1.9.0: line under a row of awards: the award given last
+L.RECORD_AWARD_HOVER = "Point at an award to see what for."  -- 1.9.0: the same line without any award yet
+L.VIEW_CHRONICLE = "Chronicle"  -- [max 13] 1.9.0: fourth view word in Guild & Friends, opens the guild chronicle (like the ribbon)
+L.SEARCH_TIP = "Type a name; Enter adds it."  -- 1.9.0: tooltip of the search field of Wanted
+L.TIP_STATUS_CLICK = "Click: {chronicle} > {holders}"  -- 1.9.0: last line of the tooltip of the status line in Guild & Friends; {chronicle} = GLOG_HEAD, {holders} = GLOG_VIEW_HOLDERS
 end)

@@ -31,6 +31,10 @@ local STAMPS = {
   hunt  = { img = "hunt",  key = "STAMP_HUNT",    ang = 8,   rgb = Look.STAMP_INK[1] },
   -- 1.9.0 bounty: "BOUNTY CASHED" on the empty frame in every language (no picture with burnt-in text)
   payday = { img = "hunt", key = "STAMP_PAYDAY", ang = -8, rgb = Look.STAMP_INK[1], text = true },
+  -- 1.9.0 overview: a new rank and a new notch; the frame of another stamp with the words of the language table in
+  -- every language and cover (no picture with burnt-in text exists for them)
+  promoted = { img = "nr1",  key = "STAMP_PROMOTED", ang = -9, rgb = Look.STAMP_INK[1], blank = true },
+  notch    = { img = "hunt", key = "STAMP_NOTCH",    ang = 7,  rgb = Look.STAMP_INK[1], blank = true },
 }
 Extras.STAMPS = STAMPS
 local function StampImage(kind)
@@ -38,7 +42,7 @@ local function StampImage(kind)
   if not st then return nil end
   -- 1.3.0: the picture with burnt-in text only where the theme has one (the black book, German)
   local baked = Look.StampTex(st.img)
-  if baked and not st.text and (not ns.Locale or ns.Locale.code == "deDE") then return baked, nil, st end
+  if baked and not st.text and not st.blank and (not ns.Locale or ns.Locale.code == "deDE") then return baked, nil, st end
   return Look.StampTex(st.img, true), L[st.key], st
 end
 
@@ -842,7 +846,9 @@ local function Busy() return banner ~= nil and banner:IsShown() and not banner.s
 local function NextSheet()
   if #sheetQueue == 0 or Busy() or SheetHeld() then return end
   local n = table.remove(sheetQueue, 1)
-  Banner(n[1], n[2], nil, n[3] or "", nil, false, nil, nil)
+  -- 1.9.0 overview: a rank or notch notice carries its stamp, a click (open) and a sound of the stock
+  Banner(n[1], n[2], nil, n[3] or "", n[4], false, nil, n[5])
+  if n[6] then Look.Alarm(n[6]) end
 end
 
 -- waiting notices: { function, arguments ... }; guild notices first, then the rap sheet's
@@ -957,9 +963,10 @@ end
 -- One kill gives at most two notices: the new rank, and the awards (one award: its name and condition; several: one
 -- notice "n awards" naming them in its line, and a chat line naming them all).
 ------------------------------------------------------------------------
-function Extras.Notice(kicker, name, line)
+-- 1.9.0 overview: stamp (a kind of STAMPS), open (function for the click) and sound (a kind for Look.Alarm) are optional
+function Extras.Notice(kicker, name, line, stamp, open, sound)
   if type(name) ~= "string" or name == "" then return end
-  sheetQueue[#sheetQueue + 1] = { kicker, name, line }
+  sheetQueue[#sheetQueue + 1] = { kicker, name, line, stamp, open, sound }
   NextSheet()
 end
 local function FlushNotices()
@@ -980,7 +987,7 @@ local function SendBatch()
   local b = batch
   batch = nil
   if not b then return end
-  if b.rank then Extras.Notice(b.rank[1], b.rank[2], b.rank[3]) end
+  if b.rank then Extras.Notice(b.rank[1], b.rank[2], b.rank[3], b.rank[4], b.rank[5], b.rank[6]) end
   local n = #b.awards
   if n == 1 then
     Extras.Notice(L.BANNER_AWARD, b.awards[1][1], b.awards[1][2])
@@ -1013,7 +1020,58 @@ local function OnOwnKill(key, row)
   if type(row.f) == "string" and row.f:find("o", 1, true) then
     line = Fmt(L.CHAT_KILL_WITH_GROUP, { line = line, group = L.KILL_WITH_GROUP })
   end
+  -- 1.9.0 overview: the way to the next rank (or notch) at the end of the line
+  local okNext, nxt = pcall(Extras.NextChat, line)
+  if okNext and type(nxt) == "string" then line = nxt end
   ns.Util.Print(line)
+end
+
+------------------------------------------------------------------------
+-- 1.9.0 overview: the rank as an event (stamp PROMOTED, the gong of the stock, a click opens the Rap Sheet, a chat
+-- line), the notches above the top tier, and the way to the next step in the kill's chat line and the minimap tooltip
+------------------------------------------------------------------------
+Extras.RANK_SOUND = "rank"      -- Look.Alarm kind: the stock's gong, else silent
+-- "noch 125 Punkte bis Streiter" / "noch 101 Punkte bis zur nächsten Kerbe" for the repute now; nil without the rap sheet
+function Extras.NextLine(r)
+  local Lg, Rk = ns.Ledger, ns.Ranks
+  if not (Lg and Rk) then return nil end
+  r = r or Lg.Repute()
+  if type(r) ~= "table" then return nil end
+  if r.next and r.nextTier then
+    local name = Lg.NextRankName() or Rk.Title(r.nextTier, r.nextPath)
+    return Fmt(L.RECORD_NEXT, { points = math.floor(r.next), rank = name })
+  end
+  if r.notchNext then return Fmt(L.RECORD_NEXT_NOTCH, { points = math.floor(r.notchNext) }) end
+  return nil
+end
+-- the kill's chat line with "Noch 103 bis Streiter." at its end (the gap comes from the language file)
+function Extras.NextChat(line)
+  local Lg, Rk = ns.Ledger, ns.Ranks
+  if not (Lg and Rk and Lg.Enabled and Lg.Enabled()) then return line end
+  local r = Lg.Repute()
+  if r.next and r.nextTier then
+    local name = Lg.NextRankName() or Rk.Title(r.nextTier, r.nextPath)
+    return Fmt(L.CHAT_KILL_NEXT, { line = line, points = math.floor(r.next), rank = name })
+  elseif r.notchNext then
+    return Fmt(L.CHAT_KILL_NEXT_NOTCH, { line = line, points = math.floor(r.notchNext) })
+  end
+  return line
+end
+-- "Rang 10 · Weg: Jagd · 3 Kerben" (the notches only above the top tier, from the first on)
+function Extras.RankLine(tier, path, notch)
+  local Rk = ns.Ranks
+  local line = Fmt(L.REPUTE_LINE, { tier = tier, path = Rk.PathWord(path) })
+  if type(notch) == "number" and notch > 0 then line = Look.Join(line, Fmt(L.REPUTE_NOTCHES, { count = notch })) end
+  return line
+end
+local function OpenRecord()
+  if ns.UI and ns.UI.ShowRecord then ns.UI.ShowRecord() end
+end
+-- "Neuer Rang: Duellant (Rang 6 · Weg: Ehre)."; a language without rank names: "Neuer Rang: Rang 6 · Weg: Ehre."
+local function RankChat(key, keyPlain, named, title, line)
+  if Look.Setting("ledger.chat", true) == false or not (ns.Util and ns.Util.Print) then return end
+  if named then ns.Util.Print(Fmt(L[key], { rank = title, line = line }))
+  else ns.Util.Print(Fmt(L[keyPlain], { line = line })) end
 end
 
 local rankAt
@@ -1021,8 +1079,30 @@ local function OnRank(tier, path)
   if not ready or not ns.Ranks then return end
   rankAt = GetTime()
   local Rk = ns.Ranks
+  local title = Rk.Title(tier, path)
+  local line = Extras.RankLine(tier, path)
+  local nxt = Extras.NextLine()
   local named = Rk.Name(tier, path) ~= nil
-  Batch().rank = { L.BANNER_RANK, Rk.Title(tier, path), named and Fmt(L.REPUTE_LINE, { tier = tier, path = Rk.PathWord(path) }) or nil }
+  -- the third line says the way on; the rank line before it where there is room (a name stands above it)
+  local third = nxt and (named and { Look.Join(line, nxt), nxt } or nxt) or (named and line or nil)
+  Batch().rank = { L.BANNER_RANK, title, third, "promoted", OpenRecord, Extras.RANK_SOUND }
+  RankChat("CHAT_RANK", "CHAT_RANK_PLAIN", named, title, line)
+end
+
+-- a new notch above the top tier: the same look as a new rank, its own stamp
+local function OnNotch(notch, oldNotch, path)
+  if not ready or not ns.Ranks or type(notch) ~= "number" then return end
+  local Rk = ns.Ranks
+  local r = ns.Ledger and ns.Ledger.Repute() or {}
+  local tier = tonumber(r.tier) or Rk.MAX_TIER
+  path = r.path or path
+  local title = Rk.Title(tier, path)
+  local line = Extras.RankLine(tier, path, notch)
+  local nxt = Extras.NextLine(r)
+  local named = Rk.Name(tier, path) ~= nil
+  local third = named and { Look.Join(line, nxt), line } or { Look.Join(Fmt(L.REPUTE_NOTCHES, { count = notch }), nxt), Fmt(L.REPUTE_NOTCHES, { count = notch }) }
+  Batch().rank = { L.BANNER_NOTCH, title, third, "notch", OpenRecord, Extras.RANK_SOUND }
+  RankChat("CHAT_NOTCH", "CHAT_NOTCH_PLAIN", named, title, line)
 end
 
 -- a new path without a new rank: a chat line (the rank's name changes with it from rank 3 on)
@@ -1046,6 +1126,7 @@ end
 ns:On("OWN_KILL", OnOwnKill)
 ns:On("REPUTE_RANK", OnRank)
 ns:On("REPUTE_PATH", OnPath)
+ns:On("REPUTE_NOTCH", OnNotch)
 ns:On("AWARD", OnAward)
 
 ns:On("READY", function()

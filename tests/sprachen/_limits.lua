@@ -364,6 +364,13 @@ local LIMITS = {
   FATE_ART_PET = { max = 14, field = "row mark (Nimrod 10) and letter-spaced label above the name" },
   FATE_ART_ENV = { max = 14, field = "row mark (Nimrod 10) and letter-spaced label above the name" },
   FATE_AWARDS = { max = 14, field = "letter-spaced label over the awards for dying, rap sheet" },
+  -- 1.9.0 overview
+  REPUTE_NOTCHES = { max = 16, field = "after the rank line of the rap sheet (one line, 304 px, Nimrod 11/10)" },
+  BANNER_NOTCH = { max = 24, field = "head of the notice for a new notch" },
+  STAMP_PROMOTED = { max = 16, field = "stamp on the notice, text area 96 px, two lines" },
+  STAMP_NOTCH = { max = 16, field = "stamp on the notice, text area 96 px, two lines" },
+  RECORD_RANKS = { max = 14, field = "small label over the row of ranks (letter-spaced)" },
+  VIEW_CHRONICLE = { max = 13, field = "view word, together max 252 px, Friz 11", grow = true },
   -- 1.6.4 move: the placing mode
   SET_MOVE = { max = 24, field = "button 132 to 180 px (grows with the word), Friz 10, House Rules sheet Alert" },
   MOVE_HEAD = { max = 24, field = "letter-spaced head of the placing bar, 320 px, Friz 10/9" },

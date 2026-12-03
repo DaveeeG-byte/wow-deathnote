@@ -447,21 +447,36 @@ function FU.Awards(Fr, y)
       b.fatePart = true
       A.coins[i] = b
     end
+    -- 1.9.0 overview (U6): the award given last by name below the row (or where the mouse shows what for)
+    A.last = Look.Text(S, "type", 10, Look.INK)
+    A.last:SetTextColor(C(Look.INK, Look.TONE.sub))
+    A.last:SetWidth(304)
+    A.last:SetJustifyH("LEFT")
+    A.last:SetWordWrap(false)
+    A.lastHit = CreateFrame("Button", nil, S)
+    A.lastHit:SetAllPoints(A.last)
+    A.lastHit:SetScript("OnEnter", function(self) k.Tip(self, { A.last.full or A.last:GetText() }) end)
+    A.lastHit:SetScript("OnLeave", GameTooltip_Hide)
+    if Look.TipShows then Look.TipShows(A.lastHit, A.last) end
     Fr.fateAwards = A
   end
   local got, have = 0, Fa.Awards()
+  local lastT, lastName
   A.label:ClearAllPoints()
-  A.label:SetPoint("TOPLEFT", S, "TOPLEFT", 24, -(y + 2))
+  A.label:SetPoint("TOPLEFT", S, "TOPLEFT", 24, -(y + 1))
   A.rule:ClearAllPoints()
-  A.rule:SetPoint("TOPLEFT", S, "TOPLEFT", 20, -(y + 14))
+  A.rule:SetPoint("TOPLEFT", S, "TOPLEFT", 20, -(y + 12))
   A.rule:SetWidth(312)
   for i, b in ipairs(A.coins) do
     local a = Fa.AWARDS[i]
     local t = have[a.id]
     local name, cond = Fa.AwardText(a.id)
-    if t then got = got + 1 end
+    if t then
+      got = got + 1
+      if type(t) == "number" and (not lastT or t > lastT) then lastT, lastName = t, name end
+    end
     b:ClearAllPoints()
-    b:SetPoint("TOPLEFT", S, "TOPLEFT", 24 + (i - 1) * 28, -(y + 20))
+    b:SetPoint("TOPLEFT", S, "TOPLEFT", 24 + (i - 1) * 28, -(y + 16))
     b.tex:SetVertexColor(C(t and Look.COLOR.stampInk or Look.INK, t and 0.9 or 0.22))
     if t then b.tip = { name, cond, Fmt(L.RECORD_AWARD_AT, { time = Look.When(t) }) }
     elseif a.hidden then b.tip = { "???", L.RECORD_AWARD_OPEN }
@@ -469,11 +484,17 @@ function FU.Awards(Fr, y)
     b:Show()
   end
   A.count:ClearAllPoints()
-  A.count:SetPoint("TOPRIGHT", S, "TOPRIGHT", -24, -(y + 2))
+  A.count:SetPoint("TOPRIGHT", S, "TOPRIGHT", -24, -(y + 1))
   A.count:SetText(got .. "/" .. #Fa.AWARDS)
   A.label:Show(); A.rule:Show(); A.count:Show()
-  return y + 20 + 20
+  y = y + FU.AWARD_ROW + 2
+  A.last:ClearAllPoints()
+  A.last:SetPoint("TOPLEFT", S, "TOPLEFT", 24, -y)
+  Look.FitText(A.last, lastName and Fmt(L.RECORD_AWARD_LAST, { name = lastName }) or L.RECORD_AWARD_HOVER, { sizes = { 10, 9 } })
+  A.last:Show()
+  return y + (Look.TextH(A.last, 1) or 13) + 4
 end
+FU.AWARD_ROW = 36   -- 1.9.0 overview: label, rule and dots (the rap sheet's rows use the same, UI.lua RS.ROW)
 
 -- a new death by a creature: the book follows (UI.lua refreshes on DEATH_RECORDED already); the views keep their
 -- choice across sessions (ui.journalView)

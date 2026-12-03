@@ -80,8 +80,10 @@ local VIEWS = frameWith(function(f) return f.items and f.items[1] and f.items[1]
 check("Quellen-Umschalter verborgen, solange kein Freund DeathNote hat", SRCS and not SRCS:IsVisible())
 check("Drei Quellen: Alle, Gilde, Freunde", SRCS and #SRCS.items == 3 and SRCS.items[1].text._text == "Alle"
       and SRCS.items[2].text._text == "Gilde" and SRCS.items[3].text._text == "Freunde")
-check("Drei Ansichten, Abschussliste ohne Freigaben verborgen", VIEWS and #VIEWS.items == 3 and VIEWS.items[3].text._text == "Abschussliste"
-      and VIEWS:IsVisible() and not VIEWS.items[3]:IsShown())
+-- 1.9.0 overview (U8): the hit list is always a view (before: hidden without a call); a fourth word opens the chronicle
+-- when GuildLogUI.lua is loaded (not in this world)
+check("Ansichten: Abschussliste auch ohne Freigaben sichtbar (1.9.0)", VIEWS and #VIEWS.items >= 3 and VIEWS.items[3].text._text == "Abschussliste"
+      and VIEWS:IsVisible() and VIEWS.items[3]:IsShown())
 check("Alle ist voreingestellt", SRCS.items[1].mark:IsShown())
 local sb = G.DeathNoteSearch
 check("Suchfeld und zwei Ansichten ueberlappen nicht", sb:GetRight() and VIEWS.items[2]:GetLeft() and sb:GetRight() <= VIEWS.items[2]:GetLeft(),
@@ -146,7 +148,7 @@ clean("Nach Kollege")
 ------------------------------------------------------------------------
 -- Hit list: empty, post through the poster, poster with stamp
 ------------------------------------------------------------------------
-check("Ohne Freigabe keine Abschussliste-Ansicht (fix-3)", not VIEWS.items[3]:IsShown())
+check("Ohne Freigabe steht die Abschussliste-Ansicht trotzdem (1.9.0, vorher fix-3: verborgen)", VIEWS.items[3]:IsShown())
 VIEWS.items[2]._scripts.OnClick(VIEWS.items[2]); tick()
 local grimm
 for _, r in ipairs(rows()) do if r.item.key == "Grimm-Bart" then grimm = r end end

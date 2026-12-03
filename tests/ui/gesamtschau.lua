@@ -348,7 +348,8 @@ check("G9 Kopf mit Vornamen, ganzer Name im Tooltip", (function()
   local r = W.row(function(i) return i.head and i.m.name == "Kollege2" end)
   return r and r.name._text == "Kollege2"
 end)())
-check("G18 Umschalter Nach Täter | Nach Kollege", W.text("Nach Täter", true) and W.text("Nach Kollege", true))
+-- 1.9.0 overview (U7): the view words are shorter, the fourth word "Chronik" stands next to them
+check("G18 Umschalter Täter | Kollegen (1.9.0)", W.text("Täter", true) and W.text("Kollegen", true))
 check("G33 Umschalter als Wort-Reiter", W.find(function(f) return f.view == "member" and f.mark and f.mark:IsShown() end))
 UI.SetGuildView("enemy"); W.settle()
 check("G9 Gildenzeile: zuletzt nur Vorname", (function()

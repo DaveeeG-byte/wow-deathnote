@@ -156,6 +156,8 @@ UX.MANUAL_WORDS = {
   -- 1.9.0 bounty: the tab Bounties, its views and buttons, the notice, the switch of the guild chat line
   tab_bounty = "TAB_BOUNTY", posted = "VIEW_POSTED", cashed = "VIEW_CASHED", post_new = "ACT_POST_BOUNTY",
   own_book = "ACT_TO_OWN_BOOK", payday = "STAMP_PAYDAY", payday_say = "ACT_PAYDAY_SAY", bounty_chat = "OPT_BOUNTY_CHAT",
+  -- 1.9.0 overview: the fourth view word of Guild & Friends, the word that opens the latest kills on the file
+  chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
 UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL_HUNT_TITLE" }
@@ -495,9 +497,37 @@ function GF.ChronLink(b)
   end)
 end
 
+-- 1.9.0 overview (U14): a clickable ink word in the form of the chronicle's word (red ink, underline); tipFn() gives
+-- the tooltip's lines (nil: none); right: the word stands right-aligned in its button. Call again after the word's
+-- text changed (the underline follows its width).
+function GF.InkLink(b, tipFn, right)
+  b.text:SetTextColor(C(Look.RED_INK))
+  b.tone = nil
+  b.ul = b.ul or b:CreateTexture(nil, "ARTWORK")
+  b.ul:SetColorTexture(C(Look.RED_INK, 0.6))
+  b.ul:SetHeight(1)
+  b.ul:ClearAllPoints()
+  b.ul:SetPoint(right and "TOPRIGHT" or "TOPLEFT", b.text, right and "BOTTOMRIGHT" or "BOTTOMLEFT", 0, -1)
+  b.ul:SetWidth(math.max(8, math.min(b.text:GetWidth() or 120, math.ceil(Look.TextW(b.text) or 40))))
+  b.ul:Show()
+  b.linkTip = tipFn
+  b:SetScript("OnEnter", function(self)
+    self.text:SetTextColor(C(Look.RED))
+    local t = self.linkTip and self.linkTip(self)
+    -- a cut word shows whole in the tooltip
+    if self.text.full and self.text.full ~= self.text:GetText() then t = t or {}; table.insert(t, 1, self.text.full) end
+    if t and t[1] then Tip(self, t) end
+  end)
+  b:SetScript("OnLeave", function(self)
+    self.text:SetTextColor(C(Look.RED_INK))
+    if GameTooltip then GameTooltip:Hide() end
+  end)
+end
+
 -- 1.5.0 share: the building blocks for the window "Show" and the guest poster (ShareUI.lua)
 UI.Kit = { InkButton = InkButton, WordButton = WordButton, WordTab = WordTab, Label = Label, Rule = Rule,
-           Shadow = UX.Shadow, Tip = Tip }
+           Shadow = UX.Shadow, Tip = Tip,
+           MarkViews = function() return UX.MarkViews() end }   -- 1.9.0 overview: GuildLogUI.lua tells its open state
 
 -- insert a name into an open chat input (only if the user has one open; never send)
 function UX.InsertIntoChat(text)
@@ -721,7 +751,8 @@ function GF.Survey()
   -- sync reachable, even with both share switches off (alarm and display follow the same state)
   local hunts = (tonumber((GCall("HuntCount", "all"))) or 0) > 0 or (tonumber((GCall("OwnReleaseCount"))) or 0) > 0
   GF.nobody = not g and (not fOn or (total == 0 and fN == 0)) and not hunts
-  GF.hunts = GF.HasHunts() and ((tonumber(GCall("HuntCount", "all")) or 0) > 0 or state.panel == "release")
+  -- 1.9.0 overview (U8): the hit list is always a view (empty, it says how to put someone on it)
+  GF.hunts = GF.HasHunts()
   if state.gview == "hunt" and not GF.hunts then state.gview = "enemy" end
 end
 
@@ -2211,6 +2242,42 @@ function UX.BuildPoster()
   xs:SetPoint("BOTTOM", X.big, "TOP", 0, 20)
   Look.Skin(xs, "skull")
   xs:SetVertexColor(C(Look.COLOR.skullFaint))
+  -- 1.9.0 overview (U9): nobody in the guild has the book yet: the button of the chronicle's page "Who has the book"
+  -- (GuildLog.Recommend, at most every 30 minutes) right here
+  X.rec = InkButton(X, "", 200, 22, function() UX.RecommendEmpty() end)
+  X.rec:SetPoint("TOP", X.tiny, "BOTTOM", 0, -18)
+  X.rec:Hide()
+  X.recStatus = Look.Text(X, "type", 11, Look.INK)
+  X.recStatus:SetPoint("TOP", X.rec, "BOTTOM", 0, -8)
+  X.recStatus:SetWidth(PAGE_W - 80)
+  X.recStatus:Hide()
+end
+
+-- 1.9.0 overview (U9): the recommend button on the empty guild page (in a guild, nobody there with the book)
+GF.RECOMMEND_EMPTY = { guildnil = true, sharednil = true }
+function UX.FillRecommend(kind)
+  local X = RP.empty
+  local GLd = ns.GuildLog
+  local on = GF.RECOMMEND_EMPTY[kind] and GLd and GLd.Recommend and GCall("Name") ~= nil
+  X.rec:SetShown(on and true or false)
+  if not on then X.recStatus:Hide(); X.recSent = nil; return end
+  local w = GLd.RecommendWait and GLd.RecommendWait() or 0
+  local label = w > 0 and Fmt(L.GLOG_REC_WAIT, { minutes = math.ceil(w / 60) }) or L.GLOG_RECOMMEND
+  X.rec:SetWidth(math.max(160, math.min(PAGE_W - 80, math.ceil((GF.MeasureAt(X.rec.text, label, 10) or 140) + 24))))
+  X.rec:SetLabel(label)
+  X.rec:SetAlpha(w > 0 and 0.6 or 1)
+  X.recStatus:SetShown(X.recSent ~= nil)
+end
+function UX.RecommendEmpty()
+  local GLd, G = ns.GuildLog, ns.GuildLogUI
+  if not (GLd and GLd.Recommend) then return end
+  Look.Sound("click")
+  local ok, why = GLd.Recommend()
+  local X = RP.empty
+  X.recSent = true
+  X.recStatus:SetTextColor(C(ok and Look.INK or Look.RED_INK, ok and TONE.sub or 1))
+  Look.FitText(X.recStatus, ok and L.GLOG_REC_SENT or ((G and G.Reason) and G.Reason(why) or L.SHARE_FAILED), { sizes = { 11, 10 }, lines = 2, wrapFirst = true })
+  UX.FillRecommend("guildnil")
 end
 
 -- 1.6.0 fix: the number of deaths by creatures or the world (Fates.lua), 0 without it
@@ -2235,6 +2302,12 @@ local function ShowEmpty(kind)
   elseif kind == "wanted" and UX.FatesCount() > 0 then
     local hint = RP.empty.tiny:GetText() or ""
     RP.empty.tiny:SetText((hint ~= "" and (hint .. "\n") or "") .. Fmt(L.EMPTY_WANTED_FATES, { log = L.TAB_DEATHLOG }))
+  end
+  if RP.empty.rec then
+    if RP.empty.recKind ~= kind then RP.empty.recSent = nil end
+    RP.empty.recKind = kind
+    local ok, err = pcall(UX.FillRecommend, kind)
+    if not ok and ns.ReportError then ns.ReportError(err) end
   end
   P:Hide()
   RP.empty:Show()
@@ -2688,7 +2761,9 @@ function GF.SetHuntWord(E, key)
   E.hunt:SetWidth(116)
   E.hunt.text:SetWidth(116)
   Look.FitText(E.hunt.text, GF.Released(key) and L.ACT_CALLOFF or L.ACT_RELEASE, GF.FIT_STRIKE)
-  Look.TipIfCut(E.hunt, E.hunt.text)
+  -- 1.9.0 overview (U14): the only visible way to the hit list reads as a link (red ink, underline; a cut word
+  -- shows whole in its tooltip)
+  GF.InkLink(E.hunt, nil)
   E.hunt:Show()
 end
 
@@ -3148,6 +3223,9 @@ RS.FIT_ONE = { sizes = { 11, 10 } }
 RS.FIT_SCORE = { sizes = { 26, 22, 19 } }
 RS.FIT_BTN = { sizes = { 10, 9 } }
 RS.PATHS = { "r", "e", "j", "s" }
+RS.ACC_ORDER = { "e", "j", "s", "r" }   -- 1.9.0 overview: Honour, Hunt, Protection, Infamy, always in this order
+RS.FIT_ACC = { sizes = { 10, 9 } }       -- one line each; a cut sentence shows whole in the tooltip
+RS.ROW = 36                              -- a row of dots with its label (ladder, awards)
 RS.TAG = { { "n", "KILL_TAG_KICK" }, { "v", "KILL_TAG_REVENGE" }, { "g", "KILL_TAG_GROUP" } }   -- flag, locale key
 
 -- the tab is there whenever the rap sheet is kept (1.3.1: also before the first own kill; hidden until then,
@@ -3490,6 +3568,41 @@ function RS.Build()
   F.needleHit:SetScript("OnLeave", GameTooltip_Hide)
   F.acc = RS.Text(S, "type", 11)
   F.accHit = RS.Hit(S, F.acc, RS.AccTip)
+  F.acc:Hide(); F.accHit:Hide()   -- 1.9.0 overview: four lines below instead (kept for older callers)
+  -- 1.9.0 overview (U4): one line per account in a fixed order, the word, the points and what earns them
+  F.accLines = {}
+  for i, p in ipairs(RS.ACC_ORDER) do
+    local fs = RS.Text(S, "type", 10)
+    fs.path = p
+    F.accLines[i] = fs
+    F["accHit" .. i] = RS.Hit(S, fs, function() return RS.AccLineTip(p) end)
+  end
+  -- 1.9.0 overview (U2): the ladder of the ten ranks above the awards, in the look of the award row
+  F.ladderLabel = Label(S, L.RECORD_RANKS)
+  F.ladderRule = S:CreateTexture(nil, "ARTWORK")
+  F.ladderRule:SetHeight(1)
+  F.ladderRule:SetColorTexture(C(Look.INK, 0.45))
+  F.ladderCount = Look.Text(S, "body", 10, Look.INK)
+  F.ladderCount:SetTextColor(C(Look.INK, TONE.sub))
+  F.ladder = {}
+  for i = 1, ((ns.Ranks and ns.Ranks.MAX_TIER) or 10) do
+    local b = CreateFrame("Button", nil, S)
+    b:SetSize(20, 20)
+    -- the next rank: a red ring around its dot (the ring of the map's pins)
+    b.rim = b:CreateTexture(nil, "ARTWORK", nil, 2)
+    b.rim:SetPoint("CENTER")
+    b.rim:SetSize(27, 27)
+    local ri = Look.RED_INK
+    Look.Tex(b.rim, Look.MEDIA .. "scene_ring.tga", ri[1], ri[2], ri[3], 1)
+    if not b.rim.dnFlat then b.rim:SetVertexColor(C(ri, 1)) end
+    b.tex = b:CreateTexture(nil, "ARTWORK", nil, 1)
+    b.tex:SetAllPoints()
+    Look.Skin(b.tex, "coin")
+    b.tex:SetDesaturated(true)
+    b:SetScript("OnEnter", function(self) if self.tip then Tip(self, self.tip) end end)
+    b:SetScript("OnLeave", GameTooltip_Hide)
+    F.ladder[i] = b
+  end
   F.kills = RS.Text(S, "type", 11)
   F.killsHit = RS.Hit(S, F.kills, RS.BandTip)
   F.best = RS.Text(S, "type", 11)
@@ -3512,6 +3625,9 @@ function RS.Build()
     b:SetScript("OnLeave", GameTooltip_Hide)
     F.awards[i] = b
   end
+  -- 1.9.0 overview (U6): the award given last, below the row (or where the mouse shows what for)
+  F.awardLast = RS.Text(S, "type", 10, TONE.sub)
+  F.awardLastHit = RS.Hit(S, F.awardLast, function() return { F.awardLast.full or F.awardLast:GetText() } end)
   F.word.fn = function() state.rview = "log"; ShowRight() end
   F.word:SetScript("OnClick", function(self) Look.Sound("click"); if self.fn then self.fn() end end)
 
@@ -3584,7 +3700,9 @@ function RS.Build()
     X.word.text:SetText("")
     Look.FitText(X.word.text, L.RECORD_BACK, GF.FIT_STRIKE)
   end
-  Look.FitText(F.word.text, L.RECORD_MORE, GF.FIT_STRIKE)
+  -- 1.9.0 overview (U4, U14): the word says what comes (the list "Latest kills") and looks like a link
+  Look.FitText(F.word.text, L.RECORD_LOG_HEAD, GF.FIT_STRIKE)
+  GF.InkLink(F.word, nil, true)
 end
 
 -- tooltips of the file
@@ -3644,23 +3762,33 @@ function RS.FillFile()
   local Lg, Rk = ns.Ledger, ns.Ranks
   local r = Lg.Repute()
   local y = 62
+  local notch = tonumber(r.notch) or 0
   Look.FitText(F.title, Rk.Title(r.tier, r.path), RS.FIT_TITLE)
   y = y + Look.TextH(F.title, 2) + 2
   F.line:ClearAllPoints()
   F.line:SetPoint("TOP", F.sheet, "TOP", 0, -y)
-  if Rk.Name(r.tier, r.path) then
-    -- the title is a name: the line below says rank and path; else the title is that line already
-    Look.FitText(F.line, Fmt(L.REPUTE_LINE, { tier = r.tier, path = Rk.PathWord(r.path) }), RS.FIT_ONE)
+  -- the title is a name: the line below says rank and path (1.9.0: and the notches); else the title is that line
+  -- already and the line below names the notches alone
+  local named = Rk.Name(r.tier, r.path) ~= nil
+  local sub = named and Fmt(L.REPUTE_LINE, { tier = r.tier, path = Rk.PathWord(r.path) }) or nil
+  if notch > 0 then sub = Look.Join(sub, Fmt(L.REPUTE_NOTCHES, { count = notch })) end
+  if sub and sub ~= "" then
+    Look.FitText(F.line, sub, RS.FIT_ONE)
     F.line:Show()
     y = y + 14
   else
     F.line:SetText(""); F.line:Hide()
   end
-  y = y + 10
-  -- the bar from where this rank began to where the next begins
+  y = y + 8
+  -- the bar from where this rank began to where the next begins; 1.9.0 overview (U1): above the top tier from notch
+  -- to notch
   local total = math.floor(tonumber(r.total) or 0)
-  local goal = r.next and (total + math.floor(r.next)) or nil
-  local floor0 = tonumber(r.floor) or 0
+  local goal, floor0
+  if r.next then
+    goal, floor0 = total + math.floor(r.next), tonumber(r.floor) or 0
+  elseif r.notchNext then
+    goal, floor0 = total + math.floor(r.notchNext), tonumber(r.notchFloor) or total
+  end
   F.nums:ClearAllPoints()
   F.nums:SetPoint("TOPRIGHT", F.sheet, "TOPRIGHT", -24, -y)
   F.nums:SetText(goal and (total .. " / " .. goal) or tostring(total))
@@ -3672,10 +3800,11 @@ function RS.FillFile()
   F.fill:SetWidth(math.max(1, math.floor(304 * frac + 0.5)))
   F.fill:SetShown(frac > 0)
   y = y + 12
-  local nextName = goal and (Lg.NextRankName() or Rk.Title(r.nextTier, r.nextPath)) or nil
-  y = RS.Put(F.next, y, goal and Fmt(L.RECORD_NEXT, { points = math.floor(r.next), rank = nextName }) or L.RECORD_TOP)
-  F.barHit.tip = { goal and Fmt(L.RECORD_BAR_TIP, { total = total, goal = goal }) or L.RECORD_TOP, F.next.full or F.next:GetText() }
-  y = y + 12
+  local nextText = ns.Extras and ns.Extras.NextLine and ns.Extras.NextLine(r) or nil
+  y = RS.Put(F.next, y, nextText or L.RECORD_TOP)
+  F.barHit.tip = { goal and Fmt(L.RECORD_BAR_TIP, { total = total, goal = goal }) or L.RECORD_TOP, F.next.full or F.next:GetText(),
+    (not r.next) and L.RECORD_TOP or nil }
+  y = y + 8
   -- the needle: -100 ruthless .. +100 honourable
   local FIT_END = RS.FIT_END or { sizes = { 10, 9 }, width = 96 }
   RS.FIT_END = FIT_END
@@ -3700,26 +3829,25 @@ function RS.FillFile()
   F.value:SetPoint("TOP", F.scale, "TOPLEFT", x, -5)
   F.value:SetText(needle > 0 and ("+" .. needle) or tostring(needle))
   F.needleHit.value = Look.Join(L.RECORD_NEEDLE_LOW .. " -100", L.RECORD_NEEDLE_HIGH .. " +100") .. ": " .. F.value:GetText()
-  y = y + 34
-  -- the accounts, biggest first; kills and victims; best marks
-  local order = RS.order or {}
-  RS.order = order
-  for i, p in ipairs(RS.PATHS) do order[i] = p end
-  table.sort(order, function(a, b)
-    local va, vb = tonumber(r.acc[a]) or 0, tonumber(r.acc[b]) or 0
-    if va ~= vb then return va > vb end
-    return a < b
-  end)
-  local parts = RS.parts or {}
-  RS.parts = parts
-  for i, p in ipairs(order) do parts[i] = Rk.PathWord(p) .. " " .. math.floor(tonumber(r.acc[p]) or 0) end
-  y = RS.Put(F.acc, y, table.concat(parts, " · ", 1, #order))
-  y = RS.Put(F.kills, y, Fmt(L.RECORD_KILLS, { kills = tonumber(r.n) or 0, victims = Lg.VictimCount() }))
+  y = y + 30
+  -- 1.9.0 overview (U4): the four accounts in a fixed order, each with what earns it; the own path in full ink
+  for _, fs in ipairs(F.accLines) do
+    local p = fs.path
+    local own = p == r.path
+    fs:SetTextColor(C(Look.INK, own and 1 or TONE.sub))
+    y = RS.Put(fs, y, RS.AccLine(p, r), own and RS.FIT_ONE or RS.FIT_ACC, 1)
+  end
+  y = y + 3
+  -- kills and victims; best marks (one line each, a cut line shows whole in its tooltip)
+  y = RS.Put(F.kills, y, Fmt(L.RECORD_KILLS, { kills = tonumber(r.n) or 0, victims = Lg.VictimCount() }), RS.FIT_ONE, 1)
   local b = r.best or {}
   local best = Look.Join((tonumber(b.gap) or 0) > 0 and Fmt(L.RECORD_BEST_GAP, { count = b.gap }) or nil,
     (tonumber(b.streak) or 0) > 1 and Fmt(L.RECORD_BEST_STREAK, { count = b.streak }) or nil,
     b.quick and Fmt(L.RECORD_BEST_QUICK, { time = RS.Duration(b.quick) }) or nil)
-  y = RS.Put(F.best, y, best ~= "" and Fmt(L.RECORD_BEST, { list = best }) or nil)
+  y = RS.Put(F.best, y, best ~= "" and Fmt(L.RECORD_BEST, { list = best }) or nil, RS.FIT_ONE, 1)
+  y = y + 4
+  -- 1.9.0 overview (U2): the ladder of the ten ranks
+  y = RS.FillLadder(F, r, y)
   -- awards: names and conditions live in Humor.lua (German and English only); other languages show none
   local H = ns.Humor
   local AW = Lg.AWARDS or {}
@@ -3727,15 +3855,18 @@ function RS.FillFile()
   F.awardLabel:SetShown(named and true or false)
   F.awardRule:SetShown(named and true or false)
   F.awardCount:SetShown(named and true or false)
-  local got = 0
+  local got, lastT, lastName = 0, nil, nil
   for i, btn in ipairs(F.awards) do
     local a = AW[i]
     if named and a then
       local t = r.awards and r.awards[a.id]
       local name, cond = H.Award(a.id)
-      if t then got = got + 1 end
+      if t then
+        got = got + 1
+        if not lastT or t > lastT then lastT, lastName = t, name end
+      end
       btn:ClearAllPoints()
-      btn:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24 + (i - 1) * 28, -(y + 20))
+      btn:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24 + (i - 1) * 28, -(y + 16))
       btn.tex:SetVertexColor(C(t and Look.COLOR.stampInk or Look.INK, t and 0.9 or 0.22))
       if t then btn.tip = { name, cond, Fmt(L.RECORD_AWARD_AT, { time = Look.When(t) }) }
       elseif a.hidden then btn.tip = { "???", L.RECORD_AWARD_OPEN }
@@ -3747,14 +3878,18 @@ function RS.FillFile()
   end
   if named then
     F.awardLabel:ClearAllPoints()
-    F.awardLabel:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24, -(y + 2))
+    F.awardLabel:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24, -(y + 1))
     F.awardRule:ClearAllPoints()
-    F.awardRule:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 20, -(y + 14))
+    F.awardRule:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 20, -(y + 12))
     F.awardRule:SetWidth(312)
     F.awardCount:ClearAllPoints()
-    F.awardCount:SetPoint("TOPRIGHT", F.sheet, "TOPRIGHT", -24, -(y + 2))
+    F.awardCount:SetPoint("TOPRIGHT", F.sheet, "TOPRIGHT", -24, -(y + 1))
     F.awardCount:SetText(got .. "/" .. #AW)
-    y = y + 20 + 20
+    y = y + RS.ROW
+    -- 1.9.0 overview (U6): the award given last by name, without one where the mouse shows what for
+    y = RS.Put(F.awardLast, y + 2, lastName and Fmt(L.RECORD_AWARD_LAST, { name = lastName }) or L.RECORD_AWARD_HOVER, RS.FIT_ACC, 4)
+  else
+    F.awardLast:SetText(""); F.awardLast:Hide()
   end
   -- 1.6.0 deaths: the awards for dying (every language), a row of their own (FatesUI.lua)
   if ns.FatesUI and ns.FatesUI.Awards then
@@ -3763,6 +3898,80 @@ function RS.FillFile()
   end
   F.right:SetText("")
   F.page:Layout(math.ceil(y + 6 - 54))
+end
+
+-- 1.9.0 overview (U4): "Honour 156 · kills of players about your level, payback" (the sentence of the account's
+-- tooltip without its leading word and the full stop at its end)
+function RS.PathSentence(p)
+  local t = L["TIP_PATH_" .. p:upper()]
+  if type(t) ~= "string" then return nil end
+  local a = t:find(":", 1, true)
+  local b, bEnd = t:find("\239\188\154", 1, true)   -- the full-width colon of Chinese
+  local cut
+  if a and (not b or a < b) then cut = a + 1 elseif b then cut = bEnd + 1 end
+  if cut then t = t:sub(cut) end
+  t = t:gsub("^%s+", ""):gsub("%s+$", "")
+  t = t:gsub("%.$", ""):gsub("\227\128\130$", "")
+  return t ~= "" and t or nil
+end
+function RS.AccLine(p, r)
+  local n = math.floor(tonumber(r and r.acc and r.acc[p]) or 0)
+  return Look.Join(ns.Ranks.PathWord(p) .. " " .. n, RS.PathSentence(p))
+end
+function RS.AccLineTip(p)
+  local r = ns.Ledger.Repute()
+  local t = { ns.Ranks.PathWord(p) .. " " .. math.floor(tonumber(r.acc and r.acc[p]) or 0), L["TIP_PATH_" .. p:upper()] }
+  if r.path == p then t[#t + 1] = Fmt(L.REPUTE_LINE, { tier = r.tier, path = ns.Ranks.PathWord(p) }) end
+  return t
+end
+
+-- 1.9.0 overview (U2): ten dots, the ranks reached filled, the next one with a rim; the tooltip names the rank on
+-- the own path (ranks 9 and 10 only once reached), from how many points, reached or how many are missing
+function RS.FillLadder(F, r, y)
+  local Rk = ns.Ranks
+  local th = Rk.THRESHOLDS
+  local tier = math.max(1, math.min(Rk.MAX_TIER, math.floor(tonumber(r.tier) or 1)))
+  local total = math.floor(tonumber(r.total) or 0)
+  F.ladderLabel:ClearAllPoints()
+  F.ladderLabel:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24, -(y + 1))
+  F.ladderRule:ClearAllPoints()
+  F.ladderRule:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 20, -(y + 12))
+  F.ladderRule:SetWidth(312)
+  F.ladderCount:ClearAllPoints()
+  F.ladderCount:SetPoint("TOPRIGHT", F.sheet, "TOPRIGHT", -24, -(y + 1))
+  F.ladderCount:SetText(tier .. "/" .. Rk.MAX_TIER)
+  F.ladderLabel:Show(); F.ladderRule:Show(); F.ladderCount:Show()
+  for i, b in ipairs(F.ladder) do
+    local got = i <= tier
+    local nextOne = i == tier + 1
+    b:ClearAllPoints()
+    b:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24 + (i - 1) * 28, -(y + 16))
+    b.tex:SetVertexColor(C(got and Look.COLOR.stampInk or Look.INK, got and 0.9 or 0.22))
+    b.rim:SetShown(nextOne)
+    local name
+    if got or i < Rk.MAX_TIER - 1 then
+      name = Rk.Name(i, r.path) or (i <= 2 and Rk.Name(i, "e")) or Fmt(L.RECORD_RANK_N, { tier = i })
+    else
+      name = "???"
+    end
+    local from = Fmt(L.RECORD_RANK_FROM, { points = th[i] or 0 })
+    local state = got and L.RECORD_RANK_GOT or Fmt(L.RECORD_RANK_MISSING, { points = math.max(0, (th[i] or 0) - total) })
+    b.tip = { name, Look.Join(Fmt(L.RECORD_RANK_N, { tier = i }), from), state }
+    b:Show()
+  end
+  return y + RS.ROW
+end
+
+-- 1.9.0 overview: open the Rap Sheet on the own file (the click on a rank or notch notice)
+function UI.ShowRecord()
+  if not ready then return end
+  UI.Open()
+  UI.ClearSearch()
+  HideMenu()
+  state.filter, state.rview, state.rsel = "record", "file", nil
+  state.offset = 0
+  if state.panel then UI.ClosePanel(true) end
+  Refresh()
 end
 
 function RS.FillLog()
@@ -4386,6 +4595,10 @@ MembersTip = function(owner)
   end
   GameTooltip:AddLine(L.TIP_SHARED, 0.7, 0.7, 0.7, true)
   GameTooltip:AddLine(L.TIP_NOT_SHARED, 0.7, 0.7, 0.7, true)
+  -- 1.9.0 overview (U9): the status line is a way to the list of who has the book
+  if LP and owner == LP.statusHit and ns.GuildLogUI and ns.GuildLogUI.Open then
+    GameTooltip:AddLine(Fmt(L.TIP_STATUS_CLICK, { chronicle = L.GLOG_HEAD, holders = L.GLOG_VIEW_HOLDERS }), 1, 0.82, 0, true)
+  end
   GameTooltip:Show()
 end
 
@@ -5744,8 +5957,9 @@ function UX.UpdateTabs()
   local views = guildTab and not GF.nobody and (HasMemberView() or GF.hunts) and true or false
   LP.views:SetShown(views)
   if views then
+    local chronOpen = UX.ChronOpen()
     for _, b in ipairs(LP.views.items) do
-      b:SetOn(b.view == state.gview)
+      if b.view == "chron" then b:SetOn(chronOpen) else b:SetOn(not chronOpen and b.view == state.gview) end
       if b.view == "hunt" then b:SetShown(GF.hunts and true or false) end
     end
   end
@@ -5756,10 +5970,10 @@ function UX.UpdateTabs()
     for _, b in ipairs(LP.srcs.items) do b:SetOn(b.src == state.gsource) end
   end
   -- Morpheus 13 is wider than the estimate in the still image: room for the toggle (search field 80 px with three views, 120 with two, else 200)
-  local three = views and #LP.views.items > 2 and GF.hunts
-  local sw = views and (three and 80 or 120) or 200
+  -- 1.9.0: the view words stand always together (hit list, chronicle): the search field takes what is left
+  local sw = views and 120 or 200
   -- 1.2.0: never below the view words (their width depends on the language)
-  local vw = views and (three and LP.views.width or LP.views.width2)
+  local vw = views and LP.views.width
   if vw then sw = math.max(60, math.min(sw, PAGE_W - 14 - vw - 46 - 8)) end
   -- 1.6.0 deaths: the view words of the journal (FatesUI.lua) at the top right, the search field gives way
   if ns.FatesUI and ns.FatesUI.Layout then
@@ -5822,21 +6036,46 @@ function UX.UpdateStatus()
     local quiet = GF.nobody
     LP.status:SetText(quiet and "" or h.text)
     if h.ok or h.calm then LP.status:SetTextColor(C(Look.INK, TONE.sub)) else LP.status:SetTextColor(C(Look.RED_INK)) end
-    LP.status:SetWidth(PAGE_W - 46 - (LP.sync:GetWidth() or 84) - 20)
     LP.statusHit:SetShown(not quiet)
     LP.sync:SetShown(GF.SrcOn() and not quiet)
+    UX.PlaceFootGear(true)
   elseif U and U.NameplatesOn and U.NameplatesOn() == false then
     LP.status:SetText(L.STATUS_NO_PLATES)
     LP.status:SetTextColor(C(Look.RED_INK))
     LP.status:SetWidth(PAGE_W - 46 - 14)
     LP.statusHit:Hide()
     LP.sync:Hide()
+    UX.PlaceFootGear(false)
   else
     LP.status:SetText("")
     LP.statusHit:Hide()
     LP.sync:Hide()
+    UX.PlaceFootGear(false)
   end
   OV.UpdateFoot()
+end
+
+-- 1.9.0 overview (U9): the gear of the foot line, left of "Sync" (or at the right end without it); the status line
+-- keeps the room left of both
+function UX.FootRight()
+  local w = LP.sync:IsShown() and ((LP.sync:GetWidth() or 84) + 20) or 14
+  if LP.gear and LP.gear:IsShown() then w = w + GF.FOOT_GEAR + (LP.sync:IsShown() and 0 or 6) end
+  return w
+end
+function UX.PlaceFootGear(on)
+  local g = LP.gear
+  if not g then return end
+  on = on and state.filter == "guild" and not GF.nobody
+  g:SetShown(on and true or false)
+  if on then
+    g:ClearAllPoints()
+    if LP.sync:IsShown() then g:SetPoint("RIGHT", LP.sync, "LEFT", -4, 0)
+    else g:SetPoint("BOTTOMRIGHT", LP, "BOTTOMRIGHT", -14, 10) end
+  end
+  if state.filter == "guild" then
+    LP.status:SetWidth(PAGE_W - 46 - UX.FootRight())
+    LP.statusHit:SetWidth(PAGE_W - 46 - UX.FootRight() + 2)
+  end
 end
 
 -- 1.2.2: the line "enemy nameplates are off" follows the plates at once. Events (CVAR_UPDATE, a nameplate
@@ -6215,11 +6454,42 @@ function UX.BuildSearch(parent)
   end
   sb:SetScript("OnTextChanged", changed)
   sb:SetScript("OnEnterPressed", SubmitSearch)
+  -- 1.9.0 overview (U9): in Wanted the field also enters a name by hand; the tooltip says how
+  sb:SetScript("OnEnter", function(self)
+    if state.filter ~= "wanted" or SearchOnly() then return end
+    Tip(self, { L.SEARCH_TIP }, "ANCHOR_BOTTOM")
+  end)
+  sb:SetScript("OnLeave", GameTooltip_Hide)
   sb:SetScript("OnEscapePressed", function(self)
     if (self:GetText() or "") ~= "" then self:SetText(""); changed(self) else self:ClearFocus() end
   end)
   Look.TypingScript(sb)       -- 1.6.0: a name typed in another script takes that script's fonts
   return sb
+end
+
+-- 1.9.0 overview (U7): the word "Chronicle" opens and closes the same pages as the ribbon (one state, two doors)
+function UX.ChronOpen()
+  local G = ns.GuildLogUI
+  if not (G and G.IsOpen) then return false end
+  local ok, open = pcall(G.IsOpen)
+  return ok and open == true
+end
+function UX.MarkViews()
+  local V = LP and LP.views
+  if not (V and V.items) then return end
+  local open = UX.ChronOpen()
+  for _, b in ipairs(V.items) do
+    if b.view == "chron" then b:SetOn(open) else b:SetOn(not open and b.view == state.gview) end
+  end
+end
+function UX.ToggleChron()
+  local G = ns.GuildLogUI
+  if not (G and G.Toggle) then return end
+  Look.Sound("click")
+  HideMenu()
+  local ok, err = pcall(G.Toggle)
+  if not ok and ns.ReportError then ns.ReportError(err) end
+  UX.MarkViews()
 end
 
 function UI.SetGuildView(v)
@@ -6455,7 +6725,7 @@ function OV.UpdateFoot()
     end
     return
   end
-  local room = PAGE_W - 46 - (LP.sync:IsShown() and ((LP.sync:GetWidth() or 84) + 20) or 14)
+  local room = PAGE_W - 46 - UX.FootRight()
   fh:SetWidth(room)
   fh.text:SetWidth(room - 4)
   local hid = state.filter == "wanted" and state.query ~= "" and (OV.hidden or 0) or 0
@@ -6974,30 +7244,53 @@ function UX.BuildLeftPage()
   views.items = {}
   local prev
   -- 1.2.0: the hit list comes first (on the left) when the logic knows it
+  -- 1.9.0 overview (U7, U8): read from the left "Hit list · Killers · Guildmates · Chronicle"; the hit list stands
+  -- always (empty, it says how to put someone on it), the chronicle is a door to the ribbon's pages (not a view of
+  -- the list: it opens and closes them, underlined while they lie open)
   local viewList = { { "member", "VIEW_BY_MATE" }, { "enemy", "VIEW_BY_KILLER" } }
-  if GF.HasHunts() then viewList[3] = { "hunt", "VIEW_HUNT" } end
+  if GF.HasHunts() then viewList[#viewList + 1] = { "hunt", "VIEW_HUNT" } end
+  if ns.GuildLogUI and ns.GuildLogUI.Toggle then viewList[#viewList + 1] = { "chron", "VIEW_CHRONICLE" } end
   local gap = #viewList > 2 and 8 or 10
   -- 1.2.0: width from the word; together at most so wide that the search field keeps 60 px
   local ws, total = {}, 0
   for i, v in ipairs(viewList) do
-    local b = WordTab(views, L[v[2]], 78, function(self) UI.SetGuildView(self.view) end)
+    local b = WordTab(views, L[v[2]], 78, function(self)
+      if self.view == "chron" then UX.ToggleChron() else UI.SetGuildView(self.view) end
+    end)
     b.view = v[1]
+    b.label = L[v[2]]
     ws[i] = math.max(40, TextWidth(b.text, 70) + 6)
     total = total + ws[i] + (i > 1 and gap or 0)
     views.items[i] = b
+    if v[1] == "chron" then
+      views.chron = b
+      b:HookScript("OnEnter", function(self)
+        Tip(self, { L.GLOG_HEAD, (ns.GuildLogUI.IsOpen and ns.GuildLogUI.IsOpen()) and L.GLOG_RIBBON_CLOSE or L.GLOG_RIBBON_TIP })
+      end)
+      b:HookScript("OnLeave", GameTooltip_Hide)
+    end
   end
   local room = PAGE_W - 14 - 46 - 8 - 60
   local k = total > room and (room - gap * (#ws - 1)) / (total - gap * (#ws - 1)) or 1
-  for i, b in ipairs(views.items) do
+  -- the chronicle stands at the right end, next to the ribbon (it keeps the last index: items[1..3] stay as before)
+  local order = {}
+  if views.chron then order[1] = #views.items end
+  for i = 1, #views.items do if views.items[i] ~= views.chron then order[#order + 1] = i end end
+  for _, i in ipairs(order) do
+    local b = views.items[i]
     local w = math.floor(ws[i] * k)
     b:SetSize(w, 20)
-    if k < 1 then b.text:SetWidth(w - 4); b.text:SetWordWrap(false) end
+    if k < 1 then
+      -- 1.9.0: a word that does not fit gets 10 pt, then the whole of it in a tooltip
+      b.text:SetWidth(w - 4); b.text:SetWordWrap(false)
+      Look.FitText(b.text, b.label, GF.FIT_TAB)
+      if b.view ~= "chron" then Look.TipIfCut(b, b.text) end
+    end
     if prev then b:SetPoint("RIGHT", prev, "LEFT", -gap, 0) else b:SetPoint("RIGHT", 0, 0) end
     prev = b
   end
   views.width = math.min(total, room)
-  -- 1.2.0: width without the hit list (it stands on the left and may be missing)
-  views.width2 = #ws > 2 and math.floor((ws[1] + ws[2] + gap) * k) or views.width
+  views.width2 = views.width
   views:Hide()
   LP.views = views
 
@@ -7079,6 +7372,8 @@ function UX.BuildLeftPage()
   hit:SetSize(PAGE_W - 46 - 102, 30)
   hit:SetScript("OnEnter", MembersTip)
   hit:SetScript("OnLeave", GameTooltip_Hide)
+  -- 1.9.0 overview (U9): the line leads to the list behind it: the chronicle, view "Who has the book"
+  hit:SetScript("OnClick", function() UX.OpenHolders() end)
   hit:Hide()
   LP.statusHit = hit
   -- 1.4.0 overview: "12 of 48 · show all" in the foot line while a filter or a search narrows the list; a click clears it
@@ -7104,9 +7399,45 @@ function UX.BuildLeftPage()
     local w = math.max(GF.SYNC_MIN, math.min(GF.SYNC_MAX, math.floor((GF.MeasureAt(self.text, t or "", 10) or 60) + 16 + 0.5)))
     self:SetWidth(w)
     setLabel(self, t)   -- fitted in the final width (9 pt or the tooltip only beyond GF.SYNC_MAX)
-    LP.status:SetWidth(PAGE_W - 46 - w - 20)
+    LP.status:SetWidth(PAGE_W - 46 - w - 20 - ((LP.gear and LP.gear:IsShown()) and GF.FOOT_GEAR or 0))
   end
   LP.sync:SetLabel(L.SYNC_BUTTON)
+  -- 1.9.0 overview (U9): a small gear left of "Sync" opens the House Rules on the sheet Guild
+  local g = CreateFrame("Button", nil, LP)
+  g:SetSize(GF.FOOT_GEAR - 4, GF.FOOT_GEAR - 4)
+  g.tex = g:CreateTexture(nil, "ARTWORK")
+  g.tex:SetAllPoints()
+  Look.Skin(g.tex, "gear")
+  g.tex:SetDesaturated(true)
+  g.tex:SetVertexColor(C(Look.INK, TONE.sub))
+  g:SetScript("OnClick", function() UX.OpenGuildRules() end)
+  g:SetScript("OnEnter", function(self)
+    self.tex:SetVertexColor(C(Look.RED))
+    Tip(self, { L.HEAD_RULES .. " > " .. L.SHEET_GUILD }, "ANCHOR_TOP")
+  end)
+  g:SetScript("OnLeave", function(self)
+    self.tex:SetVertexColor(C(Look.INK, TONE.sub))
+    GameTooltip:Hide()
+  end)
+  g:Hide()
+  LP.gear = g
+end
+GF.FOOT_GEAR = 22   -- 1.9.0 overview: room of the gear in the foot line of Guild & Friends
+
+-- 1.9.0 overview (U9): the ways out of the fourth tab
+function UX.OpenHolders()
+  local G = ns.GuildLogUI
+  if not (G and G.Open) then return end
+  Look.Sound("click")
+  HideMenu()
+  local ok, err = pcall(G.Open, "holders")
+  if not ok and ns.ReportError then ns.ReportError(err) end
+  UX.MarkViews()
+end
+function UX.OpenGuildRules()
+  Look.Sound("click")
+  state.spage = GF.SheetOn(3) and 3 or 1
+  UI.OpenPanel("settings")
 end
 
 -- 1.2.0: tab width from the text (plus room for "  123"), at least as 1.1.0 (104, with friends 132),
@@ -7670,6 +8001,16 @@ end
 
 local function AlarmOn() return Look.Setting("alert.enabled", true) ~= false end
 
+-- 1.9.0 overview (U5): "Duellant · noch 106 Punkte bis Streiter" (nil while the rap sheet is off)
+function UX.RankTipLine()
+  local Lg, Rk = ns.Ledger, ns.Ranks
+  if not (Lg and Rk and Lg.Enabled and Lg.Enabled()) then return nil end
+  local r = Lg.Repute()
+  local title = Rk.Title(r.tier, r.path)
+  if (tonumber(r.notch) or 0) > 0 then title = Look.Join(title, Fmt(L.REPUTE_NOTCHES, { count = r.notch })) end
+  return Look.Join(title, ns.Extras and ns.Extras.NextLine and ns.Extras.NextLine(r) or nil)
+end
+
 -- the library button, when the libraries are there and it is registered
 local function LibButton()
   if not iconLib then return nil end
@@ -7684,6 +8025,9 @@ local function FillTip(tt, drag)
     local w, s, _, o = Counts()
     tt:AddLine(Look.Join(Fmt(L.MM_WANTED, { count = w }), (s + o) > 0 and Fmt(L.MM_UNSOLVED, { count = s + o })), 1, 1, 1)
     if not AlarmOn() then tt:AddLine(L.MM_ALERT_OFF, 1, 0.45, 0.4) end
+    -- 1.9.0 overview (U5): the own rank and the way to the next one, while the rap sheet is kept
+    local okR, rank = pcall(UX.RankTipLine)
+    if okR and rank then tt:AddLine(rank, 0.9, 0.85, 0.7) end
   end
   tt:AddLine(L.MM_CLICK, 0.8, 0.8, 0.8)
   tt:AddLine(L.MM_MIDDLE, 0.8, 0.8, 0.8)

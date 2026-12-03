@@ -100,6 +100,12 @@ return {
   { "points on four paths, rank, needle, awards and bests", "1.3.0", "record", "MANUAL_RECORD_3" },
   { "tab Rap Sheet: file, latest kills, sheet per victim with his deeds", "1.6.1", "record", "MANUAL_RECORD_4" },
   { "switches of the sheet Rap Sheet", "1.3.0", "record", "MANUAL_RECORD_5" },
+  -- 1.9.0 overview (section A; the version number follows with package 1)
+  { "file: four account lines with what earns them, the ladder of ten ranks, the award given last", "1.9.0", "record", "MANUAL_RECORD_3" },
+  { "notches above rank 10 (every 250 points), notice NEW NOTCH; new rank with stamp, sound and chat line", "1.9.0", "record", "MANUAL_RECORD_3" },
+  { "the word Latest kills on the file; rank and way to the next in the minimap tooltip", "1.9.0", "record", "MANUAL_RECORD_4" },
+  { "view word Chronicle in Guild & Friends: the same pages as the ribbon", "1.9.0", "guild", "MANUAL_GUILD_3" },
+  { "hit list view always there; empty, it says how to put someone on it", "1.9.0", "hunt", "MANUAL_HUNT_2" },
   -- post and back up
   { "Post: a line in the chat, channels, every 10 seconds, never in combat", "1.5.0", "post", "MANUAL_POST_1" },
   { "tabs My week and Discord of the window Post", "1.5.0", "post", "MANUAL_POST_2" },

@@ -377,6 +377,7 @@ local function Reason(why)
   if SU and SU.Reason then return SU.Reason(why) end
   return L.SHARE_FAILED
 end
+GLUI.Reason = Reason   -- 1.9.0 overview: the book's empty guild page says the same (UI.lua UX.RecommendEmpty)
 
 local function BuildHolders(p)
   local v = CreateFrame("Frame", nil, p)
@@ -907,7 +908,15 @@ function GLUI.Open(view)
   GLUI.SetView(state.view)
   GLUI.Fill()
   GLUI.UpdateMarks()
+  GLUI.Tell()
   return true
+end
+
+-- 1.9.0 overview: the book's word "Chronicle" in the view toggle follows the open state (UI.lua UX.MarkViews)
+function GLUI.Tell()
+  local U = ns.UI and ns.UI.Kit
+  local f = U and U.MarkViews
+  if f then pcall(f) end
 end
 
 function GLUI.Close()
@@ -919,6 +928,7 @@ function GLUI.Close()
   if B.P then B.P:SetAlpha(1) end
   if GameTooltip then GameTooltip:Hide() end
   GLUI.UpdateMarks()
+  GLUI.Tell()
 end
 
 function GLUI.Toggle()
