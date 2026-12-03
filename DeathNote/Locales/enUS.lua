@@ -1199,7 +1199,7 @@ L.GLOG_LINE_AT = "{text}, {place}"  -- guild chronicle line with the zone, witho
 L.FATE_LIST_HEAD = "Deaths by this cause"  -- section label on the file of a creature or the world (letter-spaced, like DEEDS on the poster): the list of your deaths by this same cause follows; the count stands on the right
 L.FATE_FIRST_LAST = "First {first}, last {last}"  -- under that list: the first and the latest death by this cause; {first}, {last} = date and time
 L.GLOG_OLD_N = "Older version: {count}"  -- guild chronicle, who has the book: one quiet line under the list, how many have an older version of the addon (the rows say it in faint ink); {count} = a number
-L.SHEET_CLAIM = "Claim"  -- head of the sheet on the right page for one claim on your bounty (tab Unsolved, view Claims)
+L.SHEET_CLAIM = "Claim"  -- head of the sheet on the right page for one claim on your bounty (tab Bounties, view Claims; before the restart after the update: Death Log > Unsolved)
 L.CLAIM_HEAD = "{gold} to {name}"  -- big line of a claim's sheet: what you owe to whom; {gold} = '250g' (the book's money word), {name} = the hunter's first name
 L.CLAIM_FOR = "for {target}"  -- under it: for which of your targets; {target} = the target's name
 L.CLAIM_NOTE = "The book pays nothing itself: by trade or mail."  -- small line on an open claim's sheet: the book moves no money

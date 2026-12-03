@@ -3,7 +3,7 @@
 ## 1.9.0 (unreleased)
 
 ### Added
-- **A tab of its own for bounties: "Bounties"**, fourth in the band, always there. Three views: **Posted** (every bounty
+- **A tab of its own for bounties: "Bounties"**, third in the band, always there. Three views: **Posted** (every bounty
   that stands, own, guild and friends, most gold first), **Claims** (moved here from Unsolved) and **Cashed** (the last 50 cashed bounties the book knows, with who took part, and your own balance). Its
   number counts targets with a bounty; red only while a claim on your bounty waits.
 - **Post a bounty in one step**: the button at the top left of the tab opens a sheet with name (your hostile target is
@@ -47,7 +47,7 @@
 
 - Words: "Killers" and "Guildmates" instead of "By killer" and "By guildmate"; the guild poster says "Into my book";
   the sort word "Rank" says "Most wanted" where it meant your own rank too; the sheet Register is "Register & Combat"
-  (where it fits); the guild sheet's "More" says "Page 2 »" and "Receive the guild book" stands on page 1. The search field of Wanted says in its tooltip that Enter adds a name.
+  (where it fits); the guild sheet's "More" says "Page 2 »", "Receive the guild book" stands on page 1 and the button on the payback notice on page 2 (POST on page 1 holds the switch for cashed bounties). The search field of Wanted says in its tooltip that Enter adds a name.
 - One rule in every tab: the words that switch the view stand at the top right, filter, sorting and source at the
   foot. Wanted had "Players · Guilds · Seen" at the bottom left and its filter and sorting at the top; now the other way
   round. The sort word for the last sighting is "Last seen" (it was "Seen", the word of the view).

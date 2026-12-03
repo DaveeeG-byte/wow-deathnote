@@ -1201,7 +1201,7 @@ L.FATE_LAST = "naposledy {time}"
 L.VICTIM_DEEDS_LABEL = "JEHO ČINY"
 L.VICTIM_DEED_TIP = "Poslední oběť: {name}, {time}"
 -- 1.6.3 keep
-L.OPT_BOOK_EXPIRE_TIP = "Podezření a útoky bez novinek za 30 herních dní se přesunou do záložky „Archiv“. Pravým tlačítkem na záznam a „Ponechat“: nikdy se neodloží."
+L.OPT_BOOK_EXPIRE_TIP = "Podezření a útoky bez novinek za 30 herních dní se přesunou do pohledu „Archiv“. Pravým tlačítkem na záznam a „Ponechat“: nikdy se neodloží."
 -- 1.6.4 move
 L.HELP_MOVE = "/dn move  přesunout poplach a zprávy (/dn move reset: výchozí místa)"
 L.SET_MOVE = "Přesunout poplach"  -- [max 24]

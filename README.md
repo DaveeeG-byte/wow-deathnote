@@ -346,7 +346,7 @@ the tab counts suspicions and open cases only, never claims: a claim on your bou
 under Claims (1.9.0: see "Unsolved in the Death Log"). Data and messages: see the guild protocol below.
 
 ## Bounties tab (1.9.0)
-The fourth tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
+The third tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
 will stand there and how to post one). Its number counts the targets with a standing bounty (own, guild, friends; one
 per target); while a claim on a bounty of yours waits for your decision it shows the number of open claims instead, in
 red (also when no bounty stands any more). Three views, the words at the
@@ -664,7 +664,7 @@ refusal (`probe.guild.instanceSend`: kind, ok, throttle or refused, code, route,
 instances as before (no alarm, no enemy names).
 
 ## Death Log (1.2.0, every death since 1.6.0)
-The third tab lists your own deaths to players: confirmed PvP deaths and deaths with an unclear killer. Up to 1.5.0
+The second tab lists your own deaths to players: confirmed PvP deaths and deaths with an unclear killer. Up to 1.5.0
 deaths to monsters and the environment (`pve`) were only counted (`DeathNoteDB.tally`, for the dry remarks and
 `/dn beichte`). Since 1.6.0 they are kept in `DeathNoteDB.fates` (300 deaths, 150 causes; creature name, NPC id, spell,
 kind of the world, place) and the tab has three views: Players, All (default, a sign per kind) and Causes (ranked, a
@@ -727,10 +727,11 @@ Sheets Book, Alert, Guild, Rap Sheet (1.3.0). Sheet Book: language and, under it
 one hint line and one reload button). Sheet Alert: sound (No sound, Raid warning, Bell, Gong, Heartbeat, Quill, Siren; the
 addon's own sounds are in `Media/Sounds/`), volume 1 to 5, channel (Master, Effects, Dialog), cooldown per killer,
 threshold "Alarm at this many deaths by them" (counts kills plus assists), alarm size, test alarm.
-Sheet Guild: two groups, SHARING (with the guild, with friends, the spot of your death, sightings of my killers (1.6.0, the only sightings switch)) and ALERTS (killers from guild and friends,
-hit list targets) and POST (the button on the payback notice; 1.9.0: announce cashed bounties in guild chat, off); everything rarely used sits behind "More" at the bottom right (sharing entries added by hand,
-receiving the guild book, "Calls last", warning about entries added by hand, messages, threshold, status, emptying the
-books). The state of "More" is remembered. Sheet Rap Sheet: keep a rap sheet, report own kills in the chat, the
+Sheet Guild (as of 1.9.0), page 1: SHARING (with the guild, receiving the guild book, with friends, the spot of your
+death, sightings of my killers (1.6.0, the only sightings switch), "Share my rank" (1.9.0, on)), ALERTS (killers from
+guild and friends, hit list targets) and POST (announce cashed bounties in guild chat, off). The word "Page 2 »" at the
+bottom right opens the rarely used rest (sharing entries added by hand, the button on the payback notice, "Calls last",
+warning about entries added by hand, messages, threshold, status, emptying the books); which page is open is remembered. Sheet Rap Sheet: keep a rap sheet, report own kills in the chat, the
 victim alarm, the alarm for settled scores (as usual, quiet, never), clear rap sheet. Quick off: `/dn quiet`.
 
 Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledger.chat` (true), `alert.victims`
