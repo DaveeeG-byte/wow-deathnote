@@ -1529,9 +1529,11 @@ function GF.BindHuntRow(r, h)
 end
 
 -- design fix 1.6.0: while a word switch stands at the bottom left (FeudUI: Players | Guilds, Cases | Claims | Filed
--- away), the list ends one row earlier, so the switch stands free below it
+-- away), the list ends one row earlier, so the switch stands free below it. Fixer D2 (1.9.0): Wanted's views stand at
+-- the top now and its filter, sorting and "Clear list" at the foot: the same room below the list
 function UX.VisRows()
-  local on = LP and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top)
+  local wantedFoot = state.filter == "wanted" and ((LP.fdWanted and LP.fdWanted:IsShown()) or (LP.sort and LP.sort.foot and LP.sort:IsShown()))
+  local on = LP and (wantedFoot or (LP.fdOpen and LP.fdOpen:IsShown() and not LP.fdOpen.top)
     or (LP.rsrcs and LP.rsrcs:IsShown()))
   return on and ROWS - 1 or ROWS
 end
@@ -6136,6 +6138,9 @@ function UX.UpdateTabs()
   -- 1.9.0 overview (U12): "Open · Filed" of Unsolved at the top right: the search field gives way
   local ow = UX.FD("OpenTopWidth")
   if type(ow) == "number" then sw = math.max(60, math.min(sw, PAGE_W - 14 - ow - 46 - 8)) end
+  -- fixer D2 (1.9.0): "Players · Guilds · Seen" of Wanted at the top right too
+  local ww = UX.FD("WantedTopWidth")
+  if type(ww) == "number" then sw = math.max(60, math.min(sw, PAGE_W - 14 - ww - 46 - 8)) end
   if LP.search.w ~= sw then LP.search.w = sw; LP.search:SetWidth(sw) end
   -- all open/closed: double triangle left of the search field
   local member = MemberView()
@@ -6145,8 +6150,10 @@ function UX.UpdateTabs()
     LP.all.a:SetRotation(LP.all.open and -1.5708 or 0)
     LP.all.b:SetRotation(LP.all.open and -1.5708 or 0)
   end
-  -- sorting: Wanted at the top right, guild by killer at the bottom right, otherwise none
-  local foot = state.filter == "guild" or rkOn   -- 1.9.0: the Rap Sheet's views stand at the top, its sorting at the foot
+  -- sorting: at the bottom right in Wanted, guild by killer and the Rap Sheet, otherwise at the top right (fixer D2)
+  -- 1.9.0: the Rap Sheet's views stand at the top, its sorting at the foot; fixer D2: Wanted's too (views at the top,
+  -- narrowing at the bottom, in every tab)
+  local foot = state.filter == "guild" or rkOn or state.filter == "wanted"
   if LP.sort.foot ~= foot then
     LP.sort.foot = foot
     LP.sort:ClearAllPoints()
@@ -6159,10 +6166,7 @@ function UX.UpdateTabs()
   local wanted = state.filter == "wanted" and not fdOn
   LP.sort:SetWidth(math.max(wanted and 50 or 90, math.min(120, TextWidth(LP.sort.text, 60) + 16)))
   LP.filter:SetShown(wanted)
-  if wanted then
-    sw = OV.LayoutFilter(LP.sort:GetWidth())
-    if LP.search.w ~= sw then LP.search.w = sw; LP.search:SetWidth(sw) end
-  end
+  if wanted then OV.LayoutFilter(LP.sort:GetWidth()) end   -- fixer D2: at the foot, the search field keeps its width
   LP.sort:SetShown(wanted or (state.filter == "record" and not rkView) or (state.filter == "guild" and not member and not GF.HuntView()))
   UX.FD("Layout")                -- 1.6.0 feud: the switches at the bottom left of Wanted and Unsolved
   -- 1.9.0 bounty: the view words at the top, the button "Post a bounty" in the place of the search field

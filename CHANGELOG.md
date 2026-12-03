@@ -42,6 +42,9 @@
   the sort word "Rank" says "Most wanted" where it meant your own rank too; the sheet Register is "Register & Combat"
   (where it fits); the guild sheet's "More" says "Page 2 »" and "Receive the guild book" stands on page 1; Unsolved
   shows "Open · Filed" at the top. The search field of Wanted says in its tooltip that Enter adds a name.
+- One rule in every tab: the words that switch the view stand at the top right, filter, sorting and source at the
+  foot. Wanted had "Players · Guilds · Seen" at the bottom left and its filter and sorting at the top; now the other way
+  round. The sort word for the last sighting is "Last seen" (it was "Seen", the word of the view).
 
 ### Not measured in the game
 - The overview (ranks, notches, notices, ranking, Seen) runs only in the test mock: the gong at a new rank, the ring of

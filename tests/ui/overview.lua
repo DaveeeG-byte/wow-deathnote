@@ -199,8 +199,11 @@ check("Kopf ist nicht wählbar, kein Menü", #menuItems() == 0)
 local filterB = frameWith(function(f) return f.ovPart and f.tri and f:IsVisible() end)
 check("Filter-Wort sichtbar", filterB ~= nil and filterB.text._text == L.FILTER_WORD)
 local search = G.DeathNoteSearch
-check("Kopfzeile: Suche, Filter, Sortierung ohne Überlappung", search:GetRight() <= filterB:GetLeft() and filterB:GetRight() <= sortB:GetLeft(),
-  tostring(search:GetRight()) .. "/" .. tostring(filterB:GetLeft()) .. "/" .. tostring(filterB:GetRight()) .. "/" .. tostring(sortB:GetLeft()))
+-- fixer D2 (1.9.0, rewritten): filter and sorting narrow the list, they stand at the foot (the views at the top); side
+-- by side without overlap, below the search field
+check("Fuss: Filter links der Sortierung ohne Überlappung, unter dem Suchfeld", filterB:GetRight() <= sortB:GetLeft()
+  and filterB:GetTop() < search:GetBottom() and sortB:GetTop() < search:GetBottom(),
+  tostring(filterB:GetRight()) .. "/" .. tostring(sortB:GetLeft()) .. "/" .. tostring(filterB:GetTop()) .. "/" .. tostring(search:GetBottom()))
 local total = #rows()
 
 click(filterB)
@@ -247,7 +250,10 @@ check("Name: Anton zuerst", names():find("^Anton,") ~= nil, names())
 sortBy(L.SORT_BOOK_VALUE)
 check("Kopfgeld: Anton zuerst", names():find("^Anton") ~= nil, names())
 sortBy(L.SORT_CLASS)
-check("Klasse: Begnadigte bleiben am Ende", rows()[#rows()].item.name == "Emil", rows()[#rows()].item.name)
+-- fixer D2 (1.9.0, rewritten): with filter and sorting at the foot the list shows one row less; the end of the list
+-- is its last entry (Data), not the last row in sight
+local dl = ns.UI.Kit.Data()
+check("Klasse: Begnadigte bleiben am Ende", dl[#dl].name == "Emil", dl[#dl].name)
 sortBy(L.SORT_RANK)
 check("Rang: Anton auf 1", rows()[1].item.name == "Anton" and S.Setting("ui.sort") == "rank")
 

@@ -98,6 +98,12 @@ local function run(addon, code)
          and not newPart(f) then
         local l, b, r, t = BM.RectUI(f)
         local rect = l and ("%d,%d,%d,%d"):format(math.floor(l + 0.5), math.floor(b + 0.5), math.floor(r + 0.5), math.floor(t + 0.5)) or "-"
+        -- 1.9.0 fixer (D1): a list row's sub line, mark and row word stand higher on purpose (fix190_unterzeile
+        -- measures them): only their horizontal place is compared
+        local pa = f._parent
+        if l and pa and (pa.sub == f or pa.mark == f or (pa._parent and pa._parent.take == pa and pa.text == f)) then
+          rect = ("%d,-,%d,-"):format(math.floor(l + 0.5), math.floor(r + 0.5))
+        end
         -- 1.5.0 name: the book title is the new name now (Revenge Book), not a part of the rap sheet: left out
         if f._kind == "FontString" and (f._text == "DeathNote" or f._text == "Revenge Book") then
         elseif f._kind == "FontString" and type(f._text) == "string" and f._text ~= "" then

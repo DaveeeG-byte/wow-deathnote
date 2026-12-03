@@ -832,7 +832,8 @@ function FD.RivalCount(c)
 end
 
 ---------------------------------------------------------------------------
--- The word switches at the bottom left
+-- The word switches (fixer D2: Wanted's and Unsolved's views at the top right; Unsolved at the bottom left without
+-- BountyUI.lua as in 1.8.0)
 ---------------------------------------------------------------------------
 local function Switch(LP, items)
   local k = kit()
@@ -893,6 +894,13 @@ function FD.Layout()
   local guildsOk = FD.view == "guilds" or #Fe.Guilds() > 0
   local wantedOn = st.filter == "wanted" and (guildsOk or seenOk)
   LP.fdWanted:SetShown(wantedOn)
+  -- fixer D2 (1.9.0): "Players · Guilds · Seen" are views: at the top right like in every other tab (rule: views at
+  -- the top, narrowing at the bottom); filter and sorting stand at the bottom right (UI.lua), "Clear list" too
+  if not LP.fdWanted.top then
+    LP.fdWanted.top = true
+    LP.fdWanted:ClearAllPoints()
+    LP.fdWanted:SetPoint("TOPRIGHT", LP, "TOPRIGHT", -14, -11)
+  end
   if wantedOn then
     local prev
     for _, b in ipairs(LP.fdWanted.items) do
@@ -905,6 +913,7 @@ function FD.Layout()
         prev = b
       end
     end
+    LP.fdWanted:SetWidth(FD.WantedTopWidth() or 120)
   end
   LP.fdSeenClear:SetShown(FD.SeenOn() and #ns.Tracker.Seen() > 0)
   -- 1.9.0 bounty: Unsolved shows Open | Filed only (the claims are in the tab Bounties); without BountyUI.lua as 1.8.0
@@ -937,6 +946,26 @@ function FD.Layout()
     end
     if top then LP.fdOpen:SetWidth(FD.OpenTopWidth() or 120) end
   end
+end
+
+-- fixer D2 (1.9.0): the width of "Players · Guilds · Seen" at the top of Wanted (nil while it does not stand there);
+-- UI.lua narrows the search field by it
+function FD.WantedTopWidth()
+  local k = kit()
+  local _, LP = k.Frames()
+  local Fe = Feud()
+  if LP and Fe and not LP.fdWanted then FD.Layout() end   -- the first refresh asks before the switch is built
+  if not (LP and LP.fdWanted and Fe) or k.state.filter ~= "wanted" then return nil end
+  local seenOk = ns.Tracker ~= nil and ns.Tracker.Seen ~= nil
+  local guildsOk = FD.view == "guilds" or #Fe.Guilds() > 0
+  if not (guildsOk or seenOk) then return nil end
+  local w, n = 0, 0
+  for _, b in ipairs(LP.fdWanted.items) do
+    if b.view == "players" or (b.view == "guilds" and guildsOk) or (b.view == "seen" and seenOk) then
+      w = w + (b:GetWidth() or 60); n = n + 1
+    end
+  end
+  return math.ceil(w + 10 * math.max(0, n - 1))
 end
 
 -- 1.9.0 overview (U12): the width of "Open · Filed" at the top (nil while it does not stand there); UI.lua narrows
