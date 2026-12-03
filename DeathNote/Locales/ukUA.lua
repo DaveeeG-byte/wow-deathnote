@@ -1284,7 +1284,7 @@ L.MANUAL_WANTED_3 = "Поле пошуку знаходить імена; Enter 
 L.MANUAL_WANTED_4_HEAD = "МЕНЮ"
 L.MANUAL_WANTED_4 = "Правий клік по рядку або плакату: «{revenge}» (кілька секунд можна «{undo}»), «{pardon}», «{strike}», «{release}», «{post_bounty}», «{show}»; у помилуваного — «{hunt_again}»."
 L.MANUAL_WANTED_5_HEAD = "ЩЕ"
-L.MANUAL_WANTED_5 = "«{chronicle}» поруч із «{deeds}» розповідає ворожнечу як історію. Щойно книга знає гільдію, «{guilds}» внизу ліворуч показує гільдії твоїх убивць; з «{feud}» їхні члени дають тихий сигнал."
+L.MANUAL_WANTED_5 = "«{chronicle}» поруч із «{deeds}» розповідає ворожнечу як історію. Щойно книга знає гільдію, «{guilds}» внизу ліворуч показує гільдії твоїх убивць; з «{feud}» їхні члени дають тихий сигнал. «{seen}» поруч показує, кого ти бачив за добу, з місцем і часом."
 L.MANUAL_WANTED_6_HEAD = "ПОМСТА"
 L.MANUAL_WANTED_6 = "Убий одного зі своїх убивць у відкритому світі: книга сама зарахує помсту й покаже «{payback}»; «{revenge_take}» скасовує помсту, позначену вручну."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1511,4 +1511,12 @@ L.RECORD_AWARD_HOVER = "Наведи мишу на орден, щоб побач
 L.VIEW_CHRONICLE = "Хроніка"  -- [max 13]
 L.SEARCH_TIP = "Введи ім'я; Enter додає його."
 L.TIP_STATUS_CLICK = "Клацання: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Помічені"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Нікого не видно."
+L.EMPTY_SEEN_SUB = "Тут вороги, яких ти бачив за останню добу, спершу найновіші."
+L.SEEN_WHERE = "Ти був у: {place}"
+L.SEEN_NOTE = "Лише у твоїй книзі, нікуди не надсилається. Не більше 60, на одну добу."
+L.ACT_SEEN_ADD = "Внести"  -- [max 19]
+L.SEEN_CLEAR = "Очистити"  -- [max 16]
 end)

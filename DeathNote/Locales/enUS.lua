@@ -1288,15 +1288,15 @@ L.MANUAL_WANTED_TITLE = "{wanted} and the poster"  -- [max 24] manual chapter: p
 L.MANUAL_WANTED_1_HEAD = "LIST"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_WANTED_1 = "Your killers, the worst first; at the end {settled_sec} and {pardoned_sec}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_WANTED_2_HEAD = "POSTER"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_WANTED_2 = "Each deed with time and place, marked {role_assist}, {role_suspect} or {role_attack} if it was no kill. A stamp such as {stamp_nr1} shows his state; your note goes after {note}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_WANTED_2 = "Each deed with time and place, marked {role_assist}, {role_suspect} or {role_attack} if no kill. A stamp such as {stamp_nr1} shows his state; your note goes after {note}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_WANTED_3_HEAD = "SEARCH"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_WANTED_3 = "The search field finds names; Enter writes a new one in by hand. {filter} and the word beside it filter and sort."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_WANTED_3 = "The search field finds names; Enter adds a new one. {filter} and the word beside it filter and sort."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_WANTED_4_HEAD = "MENU"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_WANTED_4 = "Right-click a row or the poster: {revenge} ({undo} for a few seconds), {pardon}, {strike}, {release}, {post_bounty}, {show}; pardoned: {hunt_again}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_WANTED_4 = "Right-click row or poster: {revenge} ({undo} for a few seconds), {pardon}, {strike}, {release}, {post_bounty}, {show}; pardoned: {hunt_again}."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_WANTED_5_HEAD = "MORE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_WANTED_5 = "{chronicle} next to {deeds} tells the feud as a story. Once a guild is known, {guilds} at the bottom left lists your killers' guilds; {feud} makes their members ring quietly."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_WANTED_5 = "{chronicle} next to {deeds} tells the feud as a story. Once a guild is known, {guilds} at the bottom left lists your killers' guilds; {feud} makes their members ring quietly. {seen} lists whom you saw lately, with place and time."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_WANTED_6_HEAD = "REVENGE"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_WANTED_6 = "Kill one of your killers in the open world: the book counts the revenge and shows {payback}; {revenge_take} undoes one noted by hand."  -- manual paragraph, 232 px wide, wraps; at most three sentences
+L.MANUAL_WANTED_6 = "Kill one of your killers in the open world: the book counts the revenge, shows {payback}; {revenge_take} undoes one noted by hand."  -- manual paragraph, 232 px wide, wraps; at most three sentences
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_UNSOLVED_1_HEAD = "CASES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_UNSOLVED_1 = "When it was not clear who killed you, or there is only a suspicion, the case waits here. A click on a candidate settles the killer."  -- manual paragraph, 232 px wide, wraps; at most three sentences
@@ -1521,4 +1521,12 @@ L.RECORD_AWARD_HOVER = "Point at an award to see what for."  -- 1.9.0: the same 
 L.VIEW_CHRONICLE = "Chronicle"  -- [max 13] 1.9.0: fourth view word in Guild & Friends, opens the guild chronicle (like the ribbon)
 L.SEARCH_TIP = "Type a name; Enter adds it."  -- 1.9.0: tooltip of the search field of Wanted
 L.TIP_STATUS_CLICK = "Click: {chronicle} > {holders}"  -- 1.9.0: last line of the tooltip of the status line in Guild & Friends; {chronicle} = GLOG_HEAD, {holders} = GLOG_VIEW_HOLDERS
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Seen"  -- [max 13] 1.9.0: third view word at the bottom left of Wanted: enemy players seen lately
+L.EMPTY_SEEN_HEAD = "Nobody seen lately."  -- 1.9.0: view Seen, empty
+L.EMPTY_SEEN_SUB = "Enemy players you had in sight in the last day stand here, newest first."  -- 1.9.0: under it, what will stand here
+L.SEEN_WHERE = "You were in: {place}"  -- 1.9.0: sheet of a sighting; {place} = zone and subzone where YOU were when you saw him (not his spot)
+L.SEEN_NOTE = "Only in your book, never sent. At most 60, for one day."  -- 1.9.0: sheet of a sighting, small print: kept only here, never sent
+L.ACT_SEEN_ADD = "Add to book"  -- [max 19] 1.9.0: button on the sheet of a sighting: enter him by hand (like Enter in the search field)
+L.SEEN_CLEAR = "Clear list"  -- [max 16] 1.9.0: word under the list Seen: empty the list
 end)

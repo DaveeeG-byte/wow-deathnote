@@ -26,6 +26,8 @@ local lastWrite = {}          -- key -> GetTime of last Store write
 local lastFire = {}           -- key -> GetTime of last ENEMY_SPOTTED (same-frame dedupe)
 local lastPrune = 0
 local recall, recallN = {}, 0  -- guid -> record that left the buffer
+local seenDB                   -- 1.9.0 overview (U17): DeathNoteDB.seen = { rows = { ... } } (Tracker.SeenInit)
+local noteSeen                 -- (defined with the ring further down)
 Tracker.active = true
 
 local function now() return GetTime() end
@@ -268,6 +270,11 @@ function Tracker.OnUnit(unit, how)
   end
   if targetsMe(unit) then r.targetedMe = t end
   if unit == "target" then r.iTargeted = t end
+  -- 1.9.0 overview (U17): the ring "Seen" (one compare per call; writes at most once per SEEN_GAP and player)
+  if hostile and seenDB and not (r.seenAt and t - r.seenAt < Tracker.SEEN_GAP) then
+    local ok, err = pcall(noteSeen, r, t)
+    if not ok and ns.ReportError then ns.ReportError(err) end
+  end
   if listed then spotted(key, unit, how or "other", r) end
   -- 1.7.0 claim (Alert.lua): a player with a bounty of others whose book alarm does not ring (fixer: also when he is in
   -- the own book, and only now, so the record with class and level is there); set only while such bounties exist and
@@ -288,6 +295,78 @@ function Tracker.OnUnit(unit, how)
   if vh then vh(key, unit, how or "other") end
   return r
 end
+
+---------------------------------------------------------------------------
+-- 1.9.0 overview (U17): "Seen", the enemy players the tracker had in sight lately, for the view of Wanted. A ring in
+-- DeathNoteDB.seen (newest first, at most SEEN_MAX, none older than SEEN_TTL), kept across reloads, never sent.
+-- One row per player (his latest sighting); open world only, the other faction only. Each row keeps when and where:
+-- the zone and subzone and, when readable, the own position (mapID, x, y) at the sighting, never his. The hot path
+-- writes only when a player is new in the buffer or his row is older than SEEN_GAP seconds.
+---------------------------------------------------------------------------
+Tracker.SEEN_MAX, Tracker.SEEN_TTL, Tracker.SEEN_GAP = 60, 86400, 60
+local function fin(v) return type(v) == "number" and not IsSecret(v) and v == v and v > -math.huge and v < math.huge end
+local function cut(v, max)
+  local x = Str(v)
+  if not x then return nil end
+  x = x:gsub("[%c|]", "")
+  if x == "" then return nil end
+  return x:sub(1, max)
+end
+local function cleanSeen(x, at)
+  if type(x) ~= "table" or type(x.key) ~= "string" or IsSecret(x.key) or not fin(x.t) then return nil end
+  if at - x.t > Tracker.SEEN_TTL or x.t - at > 300 then return nil end
+  local o = { key = x.key:sub(1, 120), name = cut(x.name, 40), surname = cut(x.surname, 40), t = math.floor(x.t),
+    class = cut(x.class, 20), classLoc = cut(x.classLoc, 30), guild = cut(x.guild, 60), zone = cut(x.zone, 80), subzone = cut(x.subzone, 80) }
+  if not o.name then return nil end
+  if fin(x.level) and x.level >= 1 and x.level <= 1000 then o.level = math.floor(x.level) end
+  if x.skull == true then o.skull = true end
+  if fin(x.mapID) and x.mapID > 0 then o.mapID = math.floor(x.mapID) end
+  if o.mapID and fin(x.x) and fin(x.y) and x.x >= 0 and x.x <= 100 and x.y >= 0 and x.y <= 100 then o.x, o.y = x.x, x.y end
+  return o
+end
+-- at login (Store.Init): repair the ring, drop what is too old, broken or doubled
+function Tracker.SeenInit(saved)
+  if type(saved) ~= "table" then return end
+  local d = type(saved.seen) == "table" and saved.seen or {}
+  local rows, out, have = type(d.rows) == "table" and d.rows or {}, {}, {}
+  local at = time()
+  for i = 1, #rows do
+    local o = cleanSeen(rows[i], at)
+    if o and not have[o.key] and #out < Tracker.SEEN_MAX then have[o.key] = true; out[#out + 1] = o end
+  end
+  table.sort(out, function(a, b) return a.t > b.t end)
+  saved.seen = { rows = out }
+  seenDB = saved.seen
+end
+-- the rows, newest first (read only; nothing of them is ever sent)
+function Tracker.Seen()
+  if not seenDB then return {} end
+  local rows, at = seenDB.rows, time()
+  while #rows > 0 and at - rows[#rows].t > Tracker.SEEN_TTL do table.remove(rows) end
+  return rows
+end
+function Tracker.SeenClear()
+  if seenDB then seenDB.rows = {} end
+  ns:Fire("SEEN_UPDATED")
+end
+local myFaction
+noteSeen = function(r, t)
+  if not seenDB or (r.seenAt and t - r.seenAt < Tracker.SEEN_GAP) then return end
+  r.seenAt = t
+  if not Util.IsOpenWorld() then return end
+  myFaction = myFaction or Str(Call(UnitFactionGroup, "player"))
+  if r.faction and myFaction and r.faction == myFaction then return end
+  local zone, sub, mapID, x, y = Util.Zone()
+  local row = cleanSeen({ key = r.key, name = r.name, surname = r.surname, class = r.class, classLoc = r.classLoc, level = r.level, skull = r.skull,
+    guild = r.guild, t = time(), zone = zone, subzone = sub, mapID = mapID, x = x, y = y }, time())
+  if not row then return end
+  local rows = seenDB.rows
+  for i = 1, #rows do if rows[i].key == row.key then table.remove(rows, i); break end end
+  table.insert(rows, 1, row)
+  while #rows > Tracker.SEEN_MAX do table.remove(rows) end
+  ns:Fire("SEEN_UPDATED")
+end
+Tracker.NoteSeen = noteSeen   -- (tests)
 
 -- Re-checks every visible token (called right at death: who had me targeted).
 function Tracker.ScanAll()

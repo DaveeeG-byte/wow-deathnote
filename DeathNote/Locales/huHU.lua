@@ -1286,7 +1286,7 @@ L.MANUAL_WANTED_3 = "A keresőmező neveket talál; az Enter kézzel beír egy �
 L.MANUAL_WANTED_4_HEAD = "MENÜ"
 L.MANUAL_WANTED_4 = "Jobb klikk egy sorra vagy a plakátra: {revenge} (néhány másodpercig {undo}), {pardon}, {strike}, {release}, {post_bounty}, {show}; kegyelmet kapottnál: {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "TÖBB"
-L.MANUAL_WANTED_5 = "A(z) {chronicle} a(z) {deeds} mellett történetként meséli el a viszályt. Ha a könyv már ismer egy céhet, a bal alsó {guilds} a gyilkosaid céheit sorolja fel; a(z) {feud} hatására a tagjaik halkan jeleznek."
+L.MANUAL_WANTED_5 = "A(z) {chronicle} a(z) {deeds} mellett történetként meséli el a viszályt. Ha a könyv már ismer egy céhet, a bal alsó {guilds} a gyilkosaid céheit sorolja fel; a(z) {feud} hatására a tagjaik halkan jeleznek. A mellette lévő {seen} mutatja, kit láttál az elmúlt napban, hellyel és idővel."
 L.MANUAL_WANTED_6_HEAD = "BOSSZÚ"
 L.MANUAL_WANTED_6 = "Ölj meg egy gyilkosodat a nyílt világban: a könyv számolja a bosszút, és ezt mutatja: {payback}; a(z) {revenge_take} visszavon egy kézzel feljegyzett bosszút."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1513,4 +1513,12 @@ L.RECORD_AWARD_HOVER = "Az egér egy kitüntetésen megmutatja, miért."
 L.VIEW_CHRONICLE = "Krónika"  -- [max 13]
 L.SEARCH_TIP = "Írj be egy nevet; az Enter felveszi."
 L.TIP_STATUS_CLICK = "Kattintás: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Látott"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Senkit sem láttál."
+L.EMPTY_SEEN_SUB = "Itt állnak az ellenséges játékosok, akiket az elmúlt napban láttál, a legújabbak elöl."
+L.SEEN_WHERE = "Itt voltál: {place}"
+L.SEEN_NOTE = "Csak a könyvedben, soha nem küldi el. Legfeljebb 60, egy napig."
+L.ACT_SEEN_ADD = "Felvétel"  -- [max 19]
+L.SEEN_CLEAR = "Lista ürítése"  -- [max 16]
 end)

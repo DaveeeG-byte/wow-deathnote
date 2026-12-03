@@ -1285,7 +1285,7 @@ L.MANUAL_WANTED_3 = "搜索框可以找名字；按Enter手动写入一个新名
 L.MANUAL_WANTED_4_HEAD = "菜单"
 L.MANUAL_WANTED_4 = "右键点击条目或通缉令：{revenge}（几秒内可{undo}）、{pardon}、{strike}、{release}、{post_bounty}、{show}；已赦免的：{hunt_again}。"
 L.MANUAL_WANTED_5_HEAD = "更多"
-L.MANUAL_WANTED_5 = "{deeds}旁边的{chronicle}把这段恩怨讲成故事。一旦知道了公会，左下角的{guilds}就列出凶手们的公会；{feud}让其成员出现时轻声提醒。"
+L.MANUAL_WANTED_5 = "{deeds}旁边的{chronicle}把这段恩怨讲成故事。一旦知道了公会，左下角的{guilds}就列出凶手们的公会；{feud}让其成员出现时轻声提醒。旁边的{seen}列出你最近一天见过的人，附地点和时间。"
 L.MANUAL_WANTED_6_HEAD = "复仇"
 L.MANUAL_WANTED_6 = "在野外杀死一个杀过你的人：记仇本会记下这次复仇并显示{payback}；{revenge_take}撤销一次手动记下的复仇。"
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1512,4 +1512,12 @@ L.RECORD_AWARD_HOVER = "鼠标指向勋章可查看原因。"
 L.VIEW_CHRONICLE = "编年史"  -- [max 13]
 L.SEARCH_TIP = "输入名字，按回车即可记入。"
 L.TIP_STATUS_CLICK = "点击：{chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "目击"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "最近没看到任何人。"
+L.EMPTY_SEEN_SUB = "这里列出最近一天你视野中的敌对玩家，最新的在前。"
+L.SEEN_WHERE = "你当时在：{place}"
+L.SEEN_NOTE = "只存在你的记仇本里，从不发送。最多60人，保留一天。"
+L.ACT_SEEN_ADD = "记入"  -- [max 19]
+L.SEEN_CLEAR = "清空列表"  -- [max 16]
 end)

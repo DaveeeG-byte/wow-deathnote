@@ -1271,7 +1271,7 @@ L.MANUAL_WANTED_3 = "Le champ de recherche trouve les noms ; Entrée en inscrit 
 L.MANUAL_WANTED_4_HEAD = "MENU"
 L.MANUAL_WANTED_4 = "Clic droit sur une ligne ou sur l'affiche : {revenge} ({undo} pendant quelques secondes), {pardon}, {strike}, {release}, {post_bounty}, {show} ; pour un gracié : {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "PLUS"
-L.MANUAL_WANTED_5 = "{chronicle}, à côté de {deeds}, raconte la rivalité comme une histoire. Dès qu'une guilde est connue, {guilds} en bas à gauche liste les guildes de tes tueurs ; {feud} fait sonner leurs membres discrètement."
+L.MANUAL_WANTED_5 = "{chronicle}, à côté de {deeds}, raconte la rivalité comme une histoire. Dès qu'une guilde est connue, {guilds} en bas à gauche liste les guildes de tes tueurs ; {feud} fait sonner leurs membres discrètement. {seen} à côté liste qui tu as vu ce dernier jour, avec lieu et heure."
 L.MANUAL_WANTED_6_HEAD = "VENGEANCE"
 L.MANUAL_WANTED_6 = "Tue un de tes tueurs en monde ouvert : le carnet compte la vengeance et affiche {payback} ; {revenge_take} annule une vengeance notée à la main."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1498,4 +1498,12 @@ L.RECORD_AWARD_HOVER = "La souris sur une décoration montre pourquoi."
 L.VIEW_CHRONICLE = "Chronique"  -- [max 13]
 L.SEARCH_TIP = "Tape un nom ; Entrée l'ajoute."
 L.TIP_STATUS_CLICK = "Clic : {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Vus"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Personne vu récemment."
+L.EMPTY_SEEN_SUB = "Ici figurent les joueurs ennemis que tu as eus en vue ce dernier jour, les plus récents d'abord."
+L.SEEN_WHERE = "Tu étais à : {place}"
+L.SEEN_NOTE = "Seulement dans ton carnet, jamais envoyé. Au plus 60, pendant un jour."
+L.ACT_SEEN_ADD = "Inscrire"  -- [max 19]
+L.SEEN_CLEAR = "Vider la liste"  -- [max 16]
 end)

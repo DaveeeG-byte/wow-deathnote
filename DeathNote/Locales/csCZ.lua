@@ -1284,7 +1284,7 @@ L.MANUAL_WANTED_3 = "Vyhledávací pole najde jména; Enter zapíše nové ručn
 L.MANUAL_WANTED_4_HEAD = "MENU"
 L.MANUAL_WANTED_4 = "Pravý klik na řádek nebo plakát: „{revenge}“ (pár sekund jde „{undo}“), „{pardon}“, „{strike}“, „{release}“, „{post_bounty}“, „{show}“; u omilostněného „{hunt_again}“."
 L.MANUAL_WANTED_5_HEAD = "VÍC"
-L.MANUAL_WANTED_5 = "„{chronicle}“ vedle „{deeds}“ vypráví spor jako příběh. Jakmile kniha zná guildu, „{guilds}“ vlevo dole ukazuje guildy tvých vrahů; s „{feud}“ se jejich členové ozvou potichu."
+L.MANUAL_WANTED_5 = "„{chronicle}“ vedle „{deeds}“ vypráví spor jako příběh. Jakmile kniha zná guildu, „{guilds}“ vlevo dole ukazuje guildy tvých vrahů; s „{feud}“ se jejich členové ozvou potichu. „{seen}“ vedle ukazuje, koho jsi viděl za poslední den, s místem a časem."
 L.MANUAL_WANTED_6_HEAD = "POMSTA"
 L.MANUAL_WANTED_6 = "Zabij jednoho ze svých vrahů v otevřeném světě: kniha sama započítá pomstu a ukáže „{payback}“; „{revenge_take}“ vrátí pomstu zapsanou ručně."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1511,4 +1511,12 @@ L.RECORD_AWARD_HOVER = "Myš na vyznamenání ukáže, za co."
 L.VIEW_CHRONICLE = "Kronika"  -- [max 13]
 L.SEARCH_TIP = "Napiš jméno; Enter ho zapíše."
 L.TIP_STATUS_CLICK = "Klik: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Viděni"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Nikdo nebyl viděn."
+L.EMPTY_SEEN_SUB = "Tady jsou nepřátelští hráči, které jsi měl za poslední den na očích, nejnovější první."
+L.SEEN_WHERE = "Byl jsi v: {place}"
+L.SEEN_NOTE = "Jen v tvé knize, nikdy se neposílá. Nejvýš 60, na jeden den."
+L.ACT_SEEN_ADD = "Zapsat"  -- [max 19]
+L.SEEN_CLEAR = "Vymazat seznam"  -- [max 16]
 end)

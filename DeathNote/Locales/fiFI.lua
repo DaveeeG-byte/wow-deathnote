@@ -1278,7 +1278,7 @@ L.MANUAL_WANTED_3 = "Hakukenttä löytää nimiä; Enter kirjaa uuden käsin. {f
 L.MANUAL_WANTED_4_HEAD = "VALIKKO"
 L.MANUAL_WANTED_4 = "Oikea klikkaus riviin tai julisteeseen: {revenge} ({undo} muutaman sekunnin ajan), {pardon}, {strike}, {release}, {post_bounty}, {show}; armahdetulla: {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "LISÄÄ"
-L.MANUAL_WANTED_5 = "{chronicle} kohdan {deeds} vieressä kertoo kiistan tarinana. Kun kilta tiedetään, {guilds} vasemmalla alhaalla luettelee tappajiesi killat; {feud} saa niiden jäsenet hälyttämään hiljaa."
+L.MANUAL_WANTED_5 = "{chronicle} kohdan {deeds} vieressä kertoo kiistan tarinana. Kun kilta tiedetään, {guilds} vasemmalla alhaalla luettelee tappajiesi killat; {feud} saa niiden jäsenet hälyttämään hiljaa. Viereinen {seen} näyttää, kenet näit viimeisen vuorokauden aikana, paikan ja ajan kera."
 L.MANUAL_WANTED_6_HEAD = "KOSTO"
 L.MANUAL_WANTED_6 = "Tapa joku tappajistasi avoimessa maailmassa: kirja laskee koston ja näyttää ilmoituksen {payback}; {revenge_take} peruu käsin merkityn koston."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1505,4 +1505,12 @@ L.RECORD_AWARD_HOVER = "Hiiri kunniamerkin päällä näyttää, mistä."
 L.VIEW_CHRONICLE = "Kronikka"  -- [max 13]
 L.SEARCH_TIP = "Kirjoita nimi; Enter lisää sen."
 L.TIP_STATUS_CLICK = "Napsautus: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Nähdyt"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Ketään ei ole näkynyt."
+L.EMPTY_SEEN_SUB = "Tässä ovat viimeisen vuorokauden aikana näkemäsi vihollispelaajat, uusimmat ensin."
+L.SEEN_WHERE = "Olit alueella: {place}"
+L.SEEN_NOTE = "Vain kirjassasi, ei koskaan lähetetä. Enintään 60, vuorokauden ajan."
+L.ACT_SEEN_ADD = "Kirjaa"  -- [max 19]
+L.SEEN_CLEAR = "Tyhjennä lista"  -- [max 16]
 end)

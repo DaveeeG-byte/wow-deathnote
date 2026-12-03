@@ -434,6 +434,11 @@ initBody = function()
     local ok, err = pcall(ns.Ledger.Init, db)
     if not ok then ns.ReportError(err) end
   end
+  -- 1.9.0 overview (U17): the ring of enemies seen lately (Tracker.lua), repaired at every start
+  if ns.Tracker and ns.Tracker.SeenInit then
+    local ok, err = pcall(ns.Tracker.SeenInit, db)
+    if not ok then ns.ReportError(err) end
+  end
   if db.version < 4 then db.version = 4 end
   -- 5 (1.4.0 grudge): attack deeds; sanitizeEntry already gave them their role, nothing else to do
   if db.version < 5 then db.version = 5 end

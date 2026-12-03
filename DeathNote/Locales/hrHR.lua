@@ -1284,7 +1284,7 @@ L.MANUAL_WANTED_3 = "Polje za traženje nalazi imena; Enter ručno upisuje novo.
 L.MANUAL_WANTED_4_HEAD = "IZBORNIK"
 L.MANUAL_WANTED_4 = "Desni klik na redak ili tjeralicu: „{revenge}” (nekoliko sekundi može „{undo}”), „{pardon}”, „{strike}”, „{release}”, „{post_bounty}”, „{show}”; kod pomilovanog „{hunt_again}”."
 L.MANUAL_WANTED_5_HEAD = "VIŠE"
-L.MANUAL_WANTED_5 = "„{chronicle}” pokraj „{deeds}” pripovijeda zavadu kao priču. Čim knjiga zna ceh, „{guilds}” dolje lijevo prikazuje cehove tvojih ubojica; uz „{feud}” se njihovi članovi tiho javljaju."
+L.MANUAL_WANTED_5 = "„{chronicle}” pokraj „{deeds}” pripovijeda zavadu kao priču. Čim knjiga zna ceh, „{guilds}” dolje lijevo prikazuje cehove tvojih ubojica; uz „{feud}” se njihovi članovi tiho javljaju. „{seen}” pokraj prikazuje koga si vidio u zadnjem danu, s mjestom i vremenom."
 L.MANUAL_WANTED_6_HEAD = "OSVETA"
 L.MANUAL_WANTED_6 = "Ubij jednog od svojih ubojica u otvorenom svijetu: knjiga sama broji osvetu i prikazuje „{payback}”; „{revenge_take}” poništava osvetu upisanu ručno."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1511,4 +1511,12 @@ L.RECORD_AWARD_HOVER = "Miš na odlikovanju pokazuje za što."
 L.VIEW_CHRONICLE = "Kronika"  -- [max 13]
 L.SEARCH_TIP = "Upiši ime; Enter ga upisuje."
 L.TIP_STATUS_CLICK = "Klik: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Viđeni"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Nitko nije viđen."
+L.EMPTY_SEEN_SUB = "Ovdje su neprijateljski igrači koje si imao na vidiku u zadnjem danu, najnoviji prvi."
+L.SEEN_WHERE = "Bio si u: {place}"
+L.SEEN_NOTE = "Samo u tvojoj knjizi, nikad se ne šalje. Najviše 60, jedan dan."
+L.ACT_SEEN_ADD = "Upiši"  -- [max 19]
+L.SEEN_CLEAR = "Isprazni popis"  -- [max 16]
 end)

@@ -78,6 +78,8 @@ local EMPTY = {
   hidden = { "EMPTY_HIDDEN", 2 }, searchhas = { "EMPTY_SEARCHHAS", 2 },
   -- 1.6.0 fix: the Death Log's view Players while there are other deaths (creatures, the world)
   journalplayers = { "EMPTY_JPLAYERS", 2 },
+  -- 1.9.0 overview (U17): Wanted, view "Seen", nobody seen in the last day
+  seen = { "EMPTY_SEEN", 2 },
 }
 local EXPORT_WARN = 100 * 1024     -- above this, "Back up the book" gets sluggish in the EditBox
 -- Guild book: only entries a guildmate (1.2.0: or friend) took part in; per source
@@ -158,6 +160,7 @@ UX.MANUAL_WORDS = {
   own_book = "ACT_TO_OWN_BOOK", payday = "STAMP_PAYDAY", payday_say = "ACT_PAYDAY_SAY", bounty_chat = "OPT_BOUNTY_CHAT",
   -- 1.9.0 overview: the fourth view word of Guild & Friends, the word that opens the latest kills on the file
   chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
+  seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
 UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL_HUNT_TITLE" }
@@ -1034,6 +1037,11 @@ end
 
 local function RowClick(row, mouse)
   if row.item and row.item.fdHead then UX.FD("HeadClick", row, mouse); return end
+  -- 1.9.0 overview (U17): a row of "Seen" opens the poster of the book he stands in, else its sheet (no row menu)
+  if row.item and row.item.fdItem == "seen" then
+    if not UX.FD("SeenClick", row) then SelectRow(row) end
+    return
+  end
   if not row.item or row.item.ovHead then return end
   if row.item.wrap and row.item.head then
     if mouse == "RightButton" and GF.TieMenu(row) then return end
@@ -2600,6 +2608,8 @@ ClassName = function(e)
   if e.class and type(CN) == "table" and CN[e.class] then return CN[e.class] end
   return e.class
 end
+-- 1.9.0 overview (U17): the same wording for a row of "Seen" (FeudUI.lua)
+function Look.ClassName(x) return type(x) == "table" and (x.class or x.classLoc) and ClassName(x) or nil end
 
 local optInfo = {}
 GF.FIT_TALLY = { sizes = { 16 }, lines = 2, wrapFirst = true }
@@ -3152,7 +3162,7 @@ end
 
 -- Journal, Unsolved and Guild: Enter only searches, never adds an entry
 -- 1.6.0 feud: the guild page of Wanted only searches (Enter adds no player named like a guild)
-local function SearchOnly() return state.filter ~= "wanted" or UX.FD("On") == true end
+local function SearchOnly() return state.filter ~= "wanted" or UX.FD("On") == true or UX.FD("SeenOn") == true end
 
 local function EmptyKind()
   local bk = state.filter == "bounty" and UX.BU("EmptyKind")
@@ -6005,7 +6015,7 @@ function UX.UpdateTabs()
   local sortKey = (state.filter == "guild" and state.gsort) or (state.filter == "record" and state.rsort) or state.sort
   LP.sort.text:SetText(SORT_LABEL[sortKey] and L[SORT_LABEL[sortKey]] or "")
   -- 1.4.0 overview: in Wanted the sorting is as wide as its word (the filter stands left of it, the search keeps room)
-  local fdOn = state.filter == "wanted" and UX.FD("On") and true or false
+  local fdOn = state.filter == "wanted" and (UX.FD("On") or UX.FD("SeenOn")) and true or false
   local wanted = state.filter == "wanted" and not fdOn
   LP.sort:SetWidth(math.max(wanted and 50 or 90, math.min(120, TextWidth(LP.sort.text, 60) + 16)))
   LP.filter:SetShown(wanted)
@@ -6327,9 +6337,9 @@ Refresh = function()
   if MemberView() then
     dataIdx = nil
     data = UX.MemberData()
-  elseif state.filter == "wanted" and UX.FD("On") then
+  elseif state.filter == "wanted" and (UX.FD("On") or UX.FD("SeenOn")) then
     dataIdx = nil
-    data = list                       -- 1.6.0 feud: the guild page searches itself (guild and member names)
+    data = list                       -- 1.6.0 feud: the guild page searches itself (guild and member names); 1.9.0: "Seen" too
   elseif state.filter == "bounty" then
     dataIdx = nil
     data = list
@@ -7906,6 +7916,8 @@ end
 function UI.ShowEnemy(key)
   local e = ready and Store().Get(key)
   if not e then return end
+  -- 1.9.0 overview (U17): the poster stands in the players' list, not in "Seen"
+  if ns.FeudUI and ns.FeudUI.view == "seen" then ns.FeudUI.view = "players" end
   UI.Open()
   UI.ClearSearch()
   HideMenu()
@@ -8236,6 +8248,8 @@ end)
 ns:On("ENEMY_UPDATED", function(_, why) if why == "seen" then RequestSeenRefresh() else RequestRefresh() end end)
 -- 1.3.0 rap sheet: an own kill, a new standing, rank, path or award, the rap sheet emptied (also while switched off)
 for _, ev in ipairs({ "OWN_KILL", "STANDING_CHANGED", "REPUTE_RANK", "REPUTE_PATH", "AWARD" }) do ns:On(ev, RequestRefresh) end
+-- 1.9.0 overview (U17): a new sighting refreshes the book only while "Seen" is shown
+ns:On("SEEN_UPDATED", function() if UX.FD("SeenOn") then RequestRefresh() end end)
 ns:On("LEDGER_CLEARED", function() state.rsel, state.rview = nil, "file"; RequestRefresh() end)
 ns:On("DEATH_RECORDED", RequestRefresh)
 ns:On("REVENGE", RequestRefresh)

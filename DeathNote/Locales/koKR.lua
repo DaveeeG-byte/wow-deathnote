@@ -1285,7 +1285,7 @@ L.MANUAL_WANTED_3 = "검색창은 이름을 찾고, Enter를 누르면 새 이�
 L.MANUAL_WANTED_4_HEAD = "메뉴"
 L.MANUAL_WANTED_4 = "줄이나 수배서를 오른쪽 클릭: {revenge} (몇 초 동안 {undo}), {pardon}, {strike}, {release}, {post_bounty}, {show}, 사면된 자에게는 {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "더 보기"
-L.MANUAL_WANTED_5 = "{deeds} 옆의 {chronicle} 버튼은 원한을 이야기로 들려준다. 길드가 알려지면 왼쪽 아래 {guilds} 보기에 범인들의 길드가 나오고, {feud} 버튼을 누르면 그 길드원이 조용히 울린다."
+L.MANUAL_WANTED_5 = "{deeds} 옆의 {chronicle} 버튼은 원한을 이야기로 들려준다. 길드가 알려지면 왼쪽 아래 {guilds} 보기에 범인들의 길드가 나오고, {feud} 버튼을 누르면 그 길드원이 조용히 울린다. 옆의 {seen} 보기는 지난 하루 동안 본 사람을 장소와 시간과 함께 보여 준다."
 L.MANUAL_WANTED_6_HEAD = "복수"
 L.MANUAL_WANTED_6 = "필드에서 너를 죽인 자를 처치하면 수첩이 복수를 세고 {payback} 알림을 띄운다. {revenge_take} 항목은 직접 기록한 복수를 되돌린다."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1512,4 +1512,12 @@ L.RECORD_AWARD_HOVER = "훈장에 마우스를 올리면 이유가 보입니다.
 L.VIEW_CHRONICLE = "연대기"  -- [max 13]
 L.SEARCH_TIP = "이름을 입력하고 Enter를 누르면 추가됩니다."
 L.TIP_STATUS_CLICK = "클릭: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "목격"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "최근에 본 사람이 없다."
+L.EMPTY_SEEN_SUB = "최근 하루 동안 시야에 있었던 적 플레이어가 최신순으로 여기에 나온다."
+L.SEEN_WHERE = "네가 있던 곳: {place}"
+L.SEEN_NOTE = "네 수첩에만 남고 절대 보내지 않는다. 최대 60명, 하루 동안."
+L.ACT_SEEN_ADD = "수첩에 적기"  -- [max 19]
+L.SEEN_CLEAR = "목록 비우기"  -- [max 16]
 end)

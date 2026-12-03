@@ -1277,7 +1277,7 @@ L.MANUAL_WANTED_3 = "Søgefeltet finder navne; Enter skriver et nyt ind i hånde
 L.MANUAL_WANTED_4_HEAD = "MENU"
 L.MANUAL_WANTED_4 = "Højreklik på en række eller plakaten: {revenge} ({undo} i nogle sekunder), {pardon}, {strike}, {release}, {post_bounty}, {show}; benådet: {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "MERE"
-L.MANUAL_WANTED_5 = "{chronicle} ved siden af {deeds} fortæller fejden som en historie. Når en guild er kendt, viser {guilds} nederst til venstre dine morderes guilds; {feud} får deres medlemmer til at melde stille."
+L.MANUAL_WANTED_5 = "{chronicle} ved siden af {deeds} fortæller fejden som en historie. Når en guild er kendt, viser {guilds} nederst til venstre dine morderes guilds; {feud} får deres medlemmer til at melde stille. {seen} ved siden af viser, hvem du så det seneste døgn, med sted og tid."
 L.MANUAL_WANTED_6_HEAD = "HÆVN"
 L.MANUAL_WANTED_6 = "Dræb en af dine mordere i den åbne verden: bogen tæller hævnen og viser {payback}; {revenge_take} fortryder en, der er noteret i hånden."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1504,4 +1504,12 @@ L.RECORD_AWARD_HOVER = "Musen på en medalje viser hvorfor."
 L.VIEW_CHRONICLE = "Krønike"  -- [max 13]
 L.SEARCH_TIP = "Skriv et navn; Enter tilføjer det."
 L.TIP_STATUS_CLICK = "Klik: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Set"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Ingen set for nylig."
+L.EMPTY_SEEN_SUB = "Her står fjendtlige spillere, du havde i sigte det seneste døgn, de nyeste først."
+L.SEEN_WHERE = "Du var i: {place}"
+L.SEEN_NOTE = "Kun i din bog, sendes aldrig. Højst 60, i et døgn."
+L.ACT_SEEN_ADD = "Skriv ind"  -- [max 19]
+L.SEEN_CLEAR = "Tøm listen"  -- [max 16]
 end)

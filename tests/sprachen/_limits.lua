@@ -371,6 +371,9 @@ local LIMITS = {
   STAMP_NOTCH = { max = 16, field = "stamp on the notice, text area 96 px, two lines" },
   RECORD_RANKS = { max = 14, field = "small label over the row of ranks (letter-spaced)" },
   VIEW_CHRONICLE = { max = 13, field = "view word, together max 252 px, Friz 11", grow = true },
+  VIEW_SEEN = { max = 13, field = "view word at the bottom left of Wanted, grows 30..110 px, Friz 11", grow = true },
+  ACT_SEEN_ADD = { max = 19, field = "button on the sheet of a sighting, 150 px, Friz 10" },
+  SEEN_CLEAR = { max = 16, field = "word under the list Seen, 110 px, Friz 11/10, tooltip when cut" },
   -- 1.6.4 move: the placing mode
   SET_MOVE = { max = 24, field = "button 132 to 180 px (grows with the word), Friz 10, House Rules sheet Alert" },
   MOVE_HEAD = { max = 24, field = "letter-spaced head of the placing bar, 320 px, Friz 10/9" },

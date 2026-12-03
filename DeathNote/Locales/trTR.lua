@@ -1287,7 +1287,7 @@ L.MANUAL_WANTED_3 = "Arama alanı isim bulur; Enter yeni bir ismi elle yazar. {f
 L.MANUAL_WANTED_4_HEAD = "MENÜ"
 L.MANUAL_WANTED_4 = "Bir satıra ya da afişe sağ tık: {revenge} (birkaç saniye {undo}), {pardon}, {strike}, {release}, {post_bounty}, {show}; affedilmişte: {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "DAHA FAZLA"
-L.MANUAL_WANTED_5 = "{deeds} yanındaki {chronicle} kan davasını hikâye olarak anlatır. Bir lonca bilinince sol alttaki {guilds} katillerinin loncalarını gösterir; {feud} ile üyeleri sessizce alarm verir."
+L.MANUAL_WANTED_5 = "{deeds} yanındaki {chronicle} kan davasını hikâye olarak anlatır. Bir lonca bilinince sol alttaki {guilds} katillerinin loncalarını gösterir; {feud} ile üyeleri sessizce alarm verir. Yanındaki {seen}, son bir günde kimi gördüğünü yer ve saatle listeler."
 L.MANUAL_WANTED_6_HEAD = "İNTİKAM"
 L.MANUAL_WANTED_6 = "Açık dünyada katillerinden birini öldür: defter intikamı sayar ve {payback} bildirimini gösterir; {revenge_take} elle not edilmiş bir intikamı geri alır."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1514,4 +1514,12 @@ L.RECORD_AWARD_HOVER = "Fareyi bir nişanın üstüne getir, nedenini gösterir.
 L.VIEW_CHRONICLE = "Vakayiname"  -- [max 13]
 L.SEARCH_TIP = "Bir isim yaz; Enter onu ekler."
 L.TIP_STATUS_CLICK = "Tıkla: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Görülenler"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Son zamanlarda kimse görülmedi."
+L.EMPTY_SEEN_SUB = "Son bir günde gördüğün düşman oyuncular burada durur, en yeniler önce."
+L.SEEN_WHERE = "Buradaydın: {place}"
+L.SEEN_NOTE = "Yalnızca defterinde, asla gönderilmez. En fazla 60, bir gün boyunca."
+L.ACT_SEEN_ADD = "Deftere yaz"  -- [max 19]
+L.SEEN_CLEAR = "Listeyi temizle"  -- [max 16]
 end)

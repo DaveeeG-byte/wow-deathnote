@@ -1277,7 +1277,7 @@ L.MANUAL_WANTED_3 = "Het zoekveld vindt namen; Enter schrijft met de hand een ni
 L.MANUAL_WANTED_4_HEAD = "MENU"
 L.MANUAL_WANTED_4 = "Rechtsklik op een rij of de affiche: {revenge} (een paar seconden {undo}), {pardon}, {strike}, {release}, {post_bounty}, {show}; bij een begenadigde {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "MEER"
-L.MANUAL_WANTED_5 = "{chronicle} naast {deeds} vertelt de vete als verhaal. Zodra het boek een guild kent, toont {guilds} linksonder de guilds van je daders; {feud} laat hun leden zacht alarm slaan."
+L.MANUAL_WANTED_5 = "{chronicle} naast {deeds} vertelt de vete als verhaal. Zodra het boek een guild kent, toont {guilds} linksonder de guilds van je daders; {feud} laat hun leden zacht alarm slaan. {seen} ernaast toont wie je de afgelopen dag zag, met plaats en tijd."
 L.MANUAL_WANTED_6_HEAD = "WRAAK"
 L.MANUAL_WANTED_6 = "Dood je een van je daders in de open wereld, dan telt het boek de wraak zelf en toont „{payback}”; {revenge_take} draait een met de hand genoteerde terug."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1504,4 +1504,12 @@ L.RECORD_AWARD_HOVER = "De muis op een medaille laat zien waarvoor."
 L.VIEW_CHRONICLE = "Kroniek"  -- [max 13]
 L.SEARCH_TIP = "Typ een naam; Enter voegt hem toe."
 L.TIP_STATUS_CLICK = "Klik: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Gezien"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Niemand gezien."
+L.EMPTY_SEEN_SUB = "Hier staan vijandige spelers die je de afgelopen dag in zicht had, de nieuwste eerst."
+L.SEEN_WHERE = "Je was in: {place}"
+L.SEEN_NOTE = "Alleen in je boek, nooit verstuurd. Hoogstens 60, een dag lang."
+L.ACT_SEEN_ADD = "Opnemen"  -- [max 19]
+L.SEEN_CLEAR = "Lijst legen"  -- [max 16]
 end)

@@ -1272,7 +1272,7 @@ L.MANUAL_WANTED_3 = "El campo de búsqueda encuentra nombres; Enter apunta uno n
 L.MANUAL_WANTED_4_HEAD = "MENÚ"
 L.MANUAL_WANTED_4 = "Clic derecho en una fila o en el cartel: {revenge} ({undo} durante unos segundos), {pardon}, {strike}, {release}, {post_bounty}, {show}; en un indultado, {hunt_again}."
 L.MANUAL_WANTED_5_HEAD = "MÁS"
-L.MANUAL_WANTED_5 = "{chronicle}, junto a {deeds}, cuenta la rivalidad como una historia. En cuanto se conoce una hermandad, {guilds}, abajo a la izquierda, muestra las hermandades de tus asesinos; {feud} hace que sus miembros avisen en voz baja."
+L.MANUAL_WANTED_5 = "{chronicle}, junto a {deeds}, cuenta la rivalidad como una historia. En cuanto se conoce una hermandad, {guilds}, abajo a la izquierda, muestra las hermandades de tus asesinos; {feud} hace que sus miembros avisen en voz baja. {seen}, al lado, lista a quién viste el último día, con lugar y hora."
 L.MANUAL_WANTED_6_HEAD = "VENGANZA"
 L.MANUAL_WANTED_6 = "Mata a uno de tus asesinos en el mundo abierto: el libro cuenta la venganza y muestra {payback}; {revenge_take} deshace una apuntada a mano."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1499,4 +1499,12 @@ L.RECORD_AWARD_HOVER = "El ratón sobre una distinción muestra por qué."
 L.VIEW_CHRONICLE = "Crónica"  -- [max 13]
 L.SEARCH_TIP = "Escribe un nombre; Intro lo añade."
 L.TIP_STATUS_CLICK = "Clic: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Vistos"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Nadie visto últimamente."
+L.EMPTY_SEEN_SUB = "Aquí aparecen los jugadores enemigos que tuviste a la vista el último día, los más recientes primero."
+L.SEEN_WHERE = "Estabas en: {place}"
+L.SEEN_NOTE = "Solo en tu libro, nunca se envía. Como mucho 60, durante un día."
+L.ACT_SEEN_ADD = "Anotar"  -- [max 19]
+L.SEEN_CLEAR = "Vaciar lista"  -- [max 16]
 end)

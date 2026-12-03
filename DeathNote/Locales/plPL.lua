@@ -1284,7 +1284,7 @@ L.MANUAL_WANTED_3 = "Pole wyszukiwania znajduje imiona; Enter wpisuje nowe ręcz
 L.MANUAL_WANTED_4_HEAD = "MENU"
 L.MANUAL_WANTED_4 = "Prawy klik na wiersz lub list gończy: „{revenge}” (przez kilka sekund „{undo}”), „{pardon}”, „{strike}”, „{release}”, „{post_bounty}”, „{show}”; przy ułaskawionym „{hunt_again}”."
 L.MANUAL_WANTED_5_HEAD = "WIĘCEJ"
-L.MANUAL_WANTED_5 = "„{chronicle}” obok „{deeds}” opowiada waśń jako historię. Gdy księga zna gildię, „{guilds}” na dole po lewej pokazuje gildie twoich zabójców; dzięki „{feud}” ich członkowie dają cichy sygnał."
+L.MANUAL_WANTED_5 = "„{chronicle}” obok „{deeds}” opowiada waśń jako historię. Gdy księga zna gildię, „{guilds}” na dole po lewej pokazuje gildie twoich zabójców; dzięki „{feud}” ich członkowie dają cichy sygnał. „{seen}” obok pokazuje, kogo widziałeś w ostatniej dobie, z miejscem i czasem."
 L.MANUAL_WANTED_6_HEAD = "ZEMSTA"
 L.MANUAL_WANTED_6 = "Zabij jednego ze swoich zabójców w otwartym świecie: księga sama policzy zemstę i pokaże „{payback}”; „{revenge_take}” cofa zemstę zapisaną ręcznie."
 L.MANUAL_UNSOLVED_TITLE = "{unsolved}"
@@ -1511,4 +1511,12 @@ L.RECORD_AWARD_HOVER = "Najedź myszą na odznaczenie, by zobaczyć za co."
 L.VIEW_CHRONICLE = "Kronika"  -- [max 13]
 L.SEARCH_TIP = "Wpisz imię; Enter je dodaje."
 L.TIP_STATUS_CLICK = "Klik: {chronicle} > {holders}"
+-- 1.9.0 overview: seen
+L.VIEW_SEEN = "Widziani"  -- [max 13]
+L.EMPTY_SEEN_HEAD = "Nikogo nie widziano."
+L.EMPTY_SEEN_SUB = "Tu stoją wrodzy gracze, których miałeś w zasięgu wzroku w ostatniej dobie, najnowsi pierwsi."
+L.SEEN_WHERE = "Byłeś w: {place}"
+L.SEEN_NOTE = "Tylko w twojej księdze, nigdy nie wysyłane. Najwyżej 60, przez dobę."
+L.ACT_SEEN_ADD = "Wpisz"  -- [max 19]
+L.SEEN_CLEAR = "Wyczyść listę"  -- [max 16]
 end)

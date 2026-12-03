@@ -18,7 +18,7 @@ local L, Fmt = ns.L, ns.F
 local FD = {}
 ns.FeudUI = FD
 
-FD.view = "players"          -- Wanted: "players" | "guilds"
+FD.view = "players"          -- Wanted: "players" | "guilds" | "seen" (1.9.0 overview, U17: enemies seen lately)
 FD.oview = "open"            -- Unsolved: "open" | "filed" (1.9.0: the claims moved to the tab Bounties, BountyUI.lua)
 FD.opened = {}               -- guild name -> true: its members are shown
 local heads = {}             -- guild name -> head row item (reused)
@@ -59,8 +59,13 @@ local function OpenView()
   if k == nil or Feud() == nil then return false end
   return (k.state.filter == "open" and FD.oview == "filed") or ClaimsView()
 end
+-- 1.9.0 overview (U17): the view "Seen" of Wanted (Tracker.Seen: the ring of enemies the tracker had in sight)
+function FD.SeenOn()
+  local k = kit()
+  return k ~= nil and ns.Tracker ~= nil and ns.Tracker.Seen ~= nil and k.state.filter == "wanted" and FD.view == "seen"
+end
 function FD.SetView(v)
-  if v ~= "players" and v ~= "guilds" then return end
+  if v ~= "players" and v ~= "guilds" and v ~= "seen" then return end
   local k = kit()
   if FD.view == v or not k then return end
   FD.view = v
@@ -86,7 +91,39 @@ end
 -- Wanted: the guild page
 ---------------------------------------------------------------------------
 local list = {}
+-- the rows of "Seen" (search: name, guild, zone), one item per player; where he stands in my books
+local seenItems = setmetatable({}, { __mode = "k" })
+function FD.SeenMark(key)
+  local k = kit()
+  local S = ns.Store
+  local e = S and S.Get and S.Get(key)
+  if e then return "book", e end
+  local GC = Look.GCall
+  if GC("Hunt", key, "all") then return "hunt" end
+  local g = GC("Get", key, "all")
+  if g then return (GC("Get", key, "guild") and "guild" or "friends"), g end
+  return nil
+end
+function FD.SeenData()
+  local k = kit()
+  for i = #list, 1, -1 do list[i] = nil end
+  local q = k.state.query ~= "" and k.OV.Fold(k.state.query) or nil
+  for _, x in ipairs(ns.Tracker.Seen()) do
+    local name = x.surname and (x.name .. " " .. x.surname) or x.name
+    local hit = not q or k.OV.Fold(name):find(q, 1, true) or (x.guild and k.OV.Fold(x.guild):find(q, 1, true))
+      or (x.zone and k.OV.Fold(x.zone):find(q, 1, true))
+    if hit then
+      local w = seenItems[x]
+      if not w then w = { fdItem = "seen", x = x }; seenItems[x] = w end
+      w.key, w.name = x.key, name
+      list[#list + 1] = w
+    end
+  end
+  k.OV.total, k.OV.hidden = #list, 0
+  return list
+end
 function FD.WantedData()
+  if FD.SeenOn() then return FD.SeenData() end
   if not FD.On() then return nil end
   local k = kit()
   for i = #list, 1, -1 do list[i] = nil end
@@ -338,9 +375,37 @@ local function BindSec(r, h)
   r.tipFn = nil
 end
 
+local SEEN_MARK = { guild = "POSTER_GUILDBOOK", friends = "POSTER_FRIENDSBOOK", hunt = "POSTER_HUNTLIST" }
+-- "Grimm Bart" / "Level 60 Rogue · Stranglethorn Vale · 3 min ago"; the mark: his standing in my book, else the book
+-- or list he stands in
+local function BindSeen(r, w)
+  local k = kit()
+  local x = w.x
+  k.SetRowMode(r, "normal")
+  k.SetRank(r, nil)
+  r.skull:Hide(); r.strike:Hide(); r.coin:Hide()
+  r.tipFn = nil
+  local lvl = x.skull and "??" or x.level
+  local who = Look.Join(lvl and Fmt(L.POSTER_LEVEL, { level = lvl }) or nil, Look.ClassName(x))
+  local sub = Look.Join(who ~= "" and who or nil, x.zone, Look.Ago(x.t))
+  local kind, e = FD.SeenMark(w.key)
+  local mark
+  if kind == "book" then
+    local _, _, score = Look.Stand and Look.Stand(e)
+    mark = score or L.MARK_IN_BOOK
+  elseif kind then
+    mark = L[SEEN_MARK[kind]]
+  end
+  k.SetRow(r, w.name, { sub, Look.Join(x.zone, Look.Ago(x.t)) }, mark, "normal", kind == "book")
+  Look.ClassIcon(r.icon, x.class)
+  r.icon:Show()
+  r.under:SetShown(k.state.selected == w.key)
+  r.under:SetWidth(k.InkWidth(r.name))
+end
 function FD.BindRow(r, item)
   r.take:Hide()
-  if item.fdSec then BindSec(r, item)
+  if item.fdItem == "seen" then BindSeen(r, item)
+  elseif item.fdSec then BindSec(r, item)
   elseif item.fdHead then BindHead(r, item) else BindItem(r, item) end
 end
 
@@ -370,6 +435,39 @@ function FD.HeadClick(row, mouse)
   Look.Sound("click")
   FD.opened[h.g.name] = not FD.opened[h.g.name] or nil
   kit().Refresh()
+end
+
+-- a row of "Seen": in my book: his poster (the view goes back to the players); in the guild or friends' book or on
+-- the hit list: that poster; else the sheet of the sighting (nil: the book selects the row)
+function FD.SeenClick(row)
+  local w = row and row.item
+  if not (w and w.fdItem == "seen") then return nil end
+  local kind = FD.SeenMark(w.key)
+  local UI = ns.UI
+  if kind == "book" then
+    Look.Sound("click")
+    FD.view = "players"
+    UI.ShowEnemy(w.key)
+    return true
+  elseif kind == "hunt" and UI.ShowHunts then
+    Look.Sound("click")
+    UI.ShowHunts(w.key)
+    return true
+  elseif (kind == "guild" or kind == "friends") and UI.ShowGuildEntry then
+    Look.Sound("click")
+    if UI.ShowGuildEntry(w.key) then return true end
+  end
+  return nil
+end
+function FD.SeenAdd(x)
+  local S = ns.Store
+  if not (S and S.AddManual and x) then return end
+  local key = S.AddManual(x.name, x.surname)
+  if type(key) == "string" then
+    Look.Sound("click")
+    FD.view = "players"
+    ns.UI.ShowEnemy(key)
+  end
 end
 
 local function Restore(key)
@@ -515,6 +613,7 @@ function FD.EmptyKind()
   HideButtons()
   local k = kit()
   if not k then return nil end
+  if FD.SeenOn() then return k.state.query ~= "" and "searchro" or "seen" end
   if FD.On() then return k.state.query ~= "" and "searchro" or "fguilds" end
   if OpenView() then return ClaimsView() and "fclaims" or "ffiled" end
   return nil
@@ -525,6 +624,25 @@ function FD.ShowRight()
   local k = kit()
   local data = k.Data()
   local st = k.state
+  if FD.SeenOn() then
+    local w
+    for i = 1, #data do if data[i].key == st.selected then w = data[i]; break end end
+    if not w then w = data[1]; st.selected = w and w.key end
+    if not w then return nil end
+    local x = w.x
+    local lvl = x.skull and "??" or x.level
+    local who = Look.Join(lvl and Fmt(L.POSTER_LEVEL, { level = lvl }) or nil,
+      Look.ClassName(x), x.guild and ("<" .. x.guild .. ">") or nil)
+    local place = Look.Join(x.zone, x.subzone)
+    local tiny = { place ~= "" and Fmt(L.SEEN_WHERE, { place = place }) or nil, L.SEEN_NOTE }
+    local map = x.mapID and { mapID = x.mapID, x = x.x, y = x.y, t = x.t, zone = x.zone, subzone = x.subzone } or nil
+    local kind = FD.SeenMark(w.key)
+    Page(L.VIEW_SEEN, Fmt(L.POSTER_SEEN, { time = ns.Util.When(x.t) }), w.name,
+      Look.Join(who ~= "" and who or nil, Look.Ago(x.t)), table.concat(tiny, "\n"),
+      (not kind) and L.ACT_SEEN_ADD or nil, function() FD.SeenAdd(x) end,
+      map and L.CALL_MAP or nil, function() kit().GF.ShowPlace(map) end)
+    return true
+  end
   if FD.On() then
     -- a member row shown: the book's own poster (the wanted branch finds it); none: the first guild's page
     for i = 1, #data do
@@ -732,15 +850,45 @@ function FD.Layout()
   local _, LP = k.Frames()
   if not LP then return end
   if not LP.fdWanted then
-    LP.fdWanted = Switch(LP, { { "players", "VIEW_PLAYERS", FD.SetView }, { "guilds", "VIEW_GUILDS", FD.SetView } })
+    LP.fdWanted = Switch(LP, { { "players", "VIEW_PLAYERS", FD.SetView }, { "guilds", "VIEW_GUILDS", FD.SetView },
+      { "seen", "VIEW_SEEN", FD.SetView } })
+    -- 1.9.0 overview (U17): "Clear list" under the list of "Seen"
+    local cw = k.WordButton(LP, "", "body", 11)
+    cw:SetPoint("BOTTOMRIGHT", -14, 33)
+    cw:SetSize(110, 18)
+    cw.text:ClearAllPoints()
+    cw.text:SetPoint("RIGHT", 0, 0)
+    cw.text:SetJustifyH("RIGHT")
+    cw.text:SetWidth(110)
+    Look.FitText(cw.text, L.SEEN_CLEAR, { sizes = { 11, 10 } })
+    Look.TipIfCut(cw, cw.text)
+    cw:SetScript("OnClick", function() Look.Sound("click"); ns.Tracker.SeenClear() end)
+    cw:Hide()
+    LP.fdSeenClear = cw
     LP.fdOpen = Switch(LP, { { "open", "VIEW_OPEN", FD.SetOpenView }, { "claims", "VIEW_CLAIMS", FD.SetOpenView },
       { "filed", "VIEW_FILED", FD.SetOpenView } })
   end
   local st = k.state
   local Fe = Feud()
-  local wantedOn = st.filter == "wanted" and (FD.view == "guilds" or #Fe.Guilds() > 0)
+  -- 1.9.0 overview (U17): the switch stands always in Wanted ("Seen" is always there); "Guilds" only with a guild
+  local seenOk = ns.Tracker ~= nil and ns.Tracker.Seen ~= nil
+  local guildsOk = FD.view == "guilds" or #Fe.Guilds() > 0
+  local wantedOn = st.filter == "wanted" and (guildsOk or seenOk)
   LP.fdWanted:SetShown(wantedOn)
-  if wantedOn then for _, b in ipairs(LP.fdWanted.items) do b:SetOn(b.view == FD.view) end end
+  if wantedOn then
+    local prev
+    for _, b in ipairs(LP.fdWanted.items) do
+      local show = b.view == "players" or (b.view == "guilds" and guildsOk) or (b.view == "seen" and seenOk)
+      b:SetShown(show)
+      b:SetOn(b.view == FD.view)
+      if show then
+        b:ClearAllPoints()
+        if prev then b:SetPoint("LEFT", prev, "RIGHT", 10, 0) else b:SetPoint("LEFT", 0, 0) end
+        prev = b
+      end
+    end
+  end
+  LP.fdSeenClear:SetShown(FD.SeenOn() and #ns.Tracker.Seen() > 0)
   -- 1.9.0 bounty: Unsolved shows Open | Filed only (the claims are in the tab Bounties); without BountyUI.lua as 1.8.0
   local moved = Moved()
   local claims, filed = Fe.OpenClaims(), Fe.ExpiredCount()
