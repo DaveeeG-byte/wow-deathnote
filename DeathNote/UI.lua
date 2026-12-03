@@ -1074,6 +1074,11 @@ local function RowEnter(row)
   end
 end
 
+-- fixer D1 (1.9.0): the sub line and the mark stand this far above the row's bottom edge, so a sub line belongs to
+-- its own name (it stood at -1: 15 units below its name and 2 above the next one; tests/ui/fix190_unterzeile.lua)
+GF.ROW_SUB_Y = 8
+-- a head row's name is 22 pt and starts 2 lower: its sub line stands 2 lower, so the two do not touch
+GF.ROW_SUB_Y_HEAD = 4
 function UX.MakeRow(parent, i)
   local r = CreateFrame("Button", nil, parent)
   r:SetSize(PAGE_W - 24, ROW_H - 2)
@@ -1103,7 +1108,7 @@ function UX.MakeRow(parent, i)
 
   r.subX, r.subInset = 42, 12
   r.sub = Look.Text(r, "body", 10, Look.INK)
-  r.sub:SetPoint("BOTTOMLEFT", 42, -1)
+  r.sub:SetPoint("BOTTOMLEFT", 42, GF.ROW_SUB_Y)
   r.sub:SetPoint("RIGHT", -12, 0)
   r.sub:SetJustifyH("LEFT")
   r.sub:SetWordWrap(false)
@@ -1111,7 +1116,7 @@ function UX.MakeRow(parent, i)
   Look.TipShows(r, r.sub)
 
   r.mark = Look.Text(r, "body", 10, Look.RED_INK)
-  r.mark:SetPoint("BOTTOMRIGHT", -6, -1)
+  r.mark:SetPoint("BOTTOMRIGHT", -6, GF.ROW_SUB_Y)
 
   r.icon = r:CreateTexture(nil, "ARTWORK")
   r.icon:SetSize(16, 16)
@@ -1163,7 +1168,7 @@ function UX.MakeRow(parent, i)
   -- 1.4.0 overview: "take over" in the place of the mark IN BOOK (guild and friends' rows not yet in the own book)
   local tk = CreateFrame("Button", nil, r)
   tk:SetSize(60, 16)
-  tk:SetPoint("BOTTOMRIGHT", -2, -3)
+  tk:SetPoint("BOTTOMRIGHT", -2, GF.ROW_SUB_Y - 2)
   -- design fix 1.6.0: a word to click in a row is ink with a line under it (like the view switches); red only on hover
   tk.text = Look.Text(tk, "body", 10, Look.INK)
   tk.text:SetPoint("RIGHT", -4, 0)
@@ -1202,6 +1207,11 @@ local function SetRowMode(r, mode)
   r.name:SetPoint("RIGHT", head and -112 or -40, 0)
   r.subX = child and 60 or 42
   r.subInset = nil
+  r.subY = mode == "head" and GF.ROW_SUB_Y_HEAD or GF.ROW_SUB_Y
+  r.mark:ClearAllPoints()
+  r.mark:SetPoint("BOTTOMRIGHT", -6, r.subY)
+  r.take:ClearAllPoints()
+  r.take:SetPoint("BOTTOMRIGHT", -2, r.subY - 2)
   if head then r.icon:Hide(); r.strike:Hide(); r.skull:Hide(); Look.FitText(r.rank, "", GF.FIT_RANK); r.coin:Hide() end
 end
 
@@ -1240,7 +1250,7 @@ local function SetRow(r, name, sub, mark, tone, markInk)
   if r.subInset ~= inset then
     r.subInset = inset
     r.sub:ClearAllPoints()
-    r.sub:SetPoint("BOTTOMLEFT", r.subX or 42, -1)
+    r.sub:SetPoint("BOTTOMLEFT", r.subX or 42, r.subY or GF.ROW_SUB_Y)
     r.sub:SetPoint("RIGHT", -inset, 0)
   end
   if type(sub) == "table" then
