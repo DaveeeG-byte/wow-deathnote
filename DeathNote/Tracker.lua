@@ -374,6 +374,20 @@ noteSeen = function(r, t)
 end
 Tracker.NoteSeen = noteSeen   -- (tests)
 
+-- 1.9.0 overview: a small reader for other parts of the book (the bounty's sheet "last seen"): the latest sighting
+-- of a key from the ring, as a copy { t, zone, subzone, mapID, x, y }, or nil. Exact key only (a namesake's
+-- "Name-Realm#..." is another player). Read only; nothing of it is sent.
+ns.Seen = ns.Seen or {}
+function ns.Seen.Last(key)
+  if type(key) ~= "string" or IsSecret(key) then return nil end
+  for _, x in ipairs(Tracker.Seen()) do
+    if x.key == key then
+      return { t = x.t, zone = x.zone, subzone = x.subzone, mapID = x.mapID, x = x.x, y = x.y }
+    end
+  end
+  return nil
+end
+
 -- Re-checks every visible token (called right at death: who had me targeted).
 function Tracker.ScanAll()
   for unit in pairs(plates) do Tracker.OnUnit(unit, "nameplate") end

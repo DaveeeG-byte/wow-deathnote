@@ -24,7 +24,7 @@ local function world(code, db)
   for _, f in ipairs(AM.Files()) do files[#files + 1] = f end
   files[#files + 1] = "Share.lua"
   local ns = AM.Load({ noLogin = true, files = files, db = db or { version = 5, settings = { welcomed = true, firstRun = "done" }, enemies = {}, deaths = {} } })
-  for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "ShareUI.lua", "SceneMap.lua", "GuildLogUI.lua", "FatesUI.lua", "FeudUI.lua" }) do
+  for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "ShareUI.lua", "SceneMap.lua", "GuildLogUI.lua", "FatesUI.lua", "FeudUI.lua", "BountyUI.lua" }) do
     BM.Load(ADDON .. "/" .. f, ns)
   end
   local W = { AM = AM, BM = BM, G = BM.G, ns = ns }
@@ -114,6 +114,21 @@ check("Blatt: Gesehen, Zeit, Ort als eigene Position", W.text("Gesehen") ~= nil 
 local add = W.find(function(f) return f.text and f.text._text == "Eintragen" and f:IsVisible() end)
 local map = W.find(function(f) return f.text and f.text._text == "Karte" and f:IsVisible() end)
 check("Knoepfe Eintragen und Karte", add ~= nil and map ~= nil)
+-- 1.9.0 B (with package 1): "Post a bounty" opens the bounty sheet with his name; ns.Seen.Last reads the ring
+local post = W.find(function(f) return f.text and f.text._text == "Kopfgeld ausloben" and f:IsVisible() and f.fn end)
+check("Knopf Kopfgeld ausloben am Blatt eines Fremden", post ~= nil)
+local last = W.ns.Seen and W.ns.Seen.Last("Feinda-Ast")
+check("ns.Seen.Last: Zeit und Gebiet aus dem Ring", last and last.zone == "Schlingendorntal" and type(last.t) == "number"
+  and W.ns.Seen.Last("Niemand-Hier") == nil and W.ns.Seen.Last(42) == nil)
+if post then
+  post.fn(); W.tick(); W.settle()
+  local R = W.G.DeathNoteFrame and W.find(function(f) return f._kind == "EditBox" and f:IsVisible() and f._text == "Feinda Ast" end)
+  check("Auslobe-Blatt mit seinem Namen offen", R ~= nil)
+  W.ns.UI.ClosePanel(); W.tick(); W.settle()
+  rowA = W.find(function(f) return f.item and f.item.fdItem == "seen" and f.item.key == "Feinda-Ast" and f:IsVisible() end)
+  if rowA then rowA._scripts.OnClick(rowA, "LeftButton"); W.tick(); W.settle() end
+  add = W.find(function(f) return f.text and f.text._text == "Eintragen" and f:IsVisible() end)
+end
 if add then
   add.fn(); W.tick(); W.settle()
   check("Eintragen: im Buch, Plakat, Ansicht zurueck auf Spieler", W.ns.Store.Get("Feinda-Ast") ~= nil and W.ns.FeudUI.view == "players")

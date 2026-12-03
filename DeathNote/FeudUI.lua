@@ -459,6 +459,19 @@ function FD.SeenClick(row)
   end
   return nil
 end
+-- 1.9.0 (with package 1): "Post a bounty" on the sheet of a stranger seen lately opens the bounty sheet with his name
+-- (BountyUI.lua checks every rule there and says why not); not for a namesake's key ("Name-Realm#...")
+function FD.MayPostBounty(x)
+  local BU = ns.BountyUI
+  return type(x) == "table" and BU ~= nil and type(BU.OpenPost) == "function" and type(x.key) == "string"
+    and not x.key:find("#", 1, true)
+end
+function FD.SeenBounty(x)
+  if not FD.MayPostBounty(x) then return end
+  Look.Sound("click")
+  local ok, err = pcall(ns.BountyUI.OpenPost, x.key)
+  if not ok and ns.ReportError then ns.ReportError(err) end
+end
 function FD.SeenAdd(x)
   local S = ns.Store
   if not (S and S.AddManual and x) then return end
@@ -549,7 +562,10 @@ local function SheetOf()
   S.fdB = k.InkButton(S, "", FD.BTN_W, 24, nil)
   S.fdA:SetPoint("BOTTOMLEFT", 20, 10)
   S.fdB:SetPoint("LEFT", S.fdA, "RIGHT", 8, 0)
-  S.fdA:Hide(); S.fdB:Hide()
+  -- 1.9.0 overview: a third button above the two (the sheet of a sighting: post a bounty)
+  S.fdC = k.InkButton(S, "", FD.BTN_W, 24, nil)
+  S.fdC:SetPoint("BOTTOMLEFT", S.fdA, "TOPLEFT", 0, 8)
+  S.fdA:Hide(); S.fdB:Hide(); S.fdC:Hide()
   S:Hide()
   P.feud = S
   return S, P
@@ -581,7 +597,7 @@ end
 local lastSheet = { sel = nil, sig = nil }
 
 -- shows the sheet: head word, date, the big line, two smaller blocks and up to two buttons
-local function Page(head, when, big, small, tiny, a, fa, b, fb)
+local function Page(head, when, big, small, tiny, a, fa, b, fb, c, fc)
   local k = kit()
   local _, _, RP = k.Frames()
   local S, P = SheetOf()
@@ -605,6 +621,7 @@ local function Page(head, when, big, small, tiny, a, fa, b, fb)
   Look.FitText(S.tiny, tiny or "", FD.FIT_TINY)
   SetButton(S.fdA, a, fa)
   SetButton(S.fdB, b, fb)
+  SetButton(S.fdC, c, fc)
   P:Show()
   S:Show()
 end
@@ -640,7 +657,8 @@ function FD.ShowRight()
     Page(L.VIEW_SEEN, Fmt(L.POSTER_SEEN, { time = ns.Util.When(x.t) }), w.name,
       Look.Join(who ~= "" and who or nil, Look.Ago(x.t)), table.concat(tiny, "\n"),
       (not kind) and L.ACT_SEEN_ADD or nil, function() FD.SeenAdd(x) end,
-      map and L.CALL_MAP or nil, function() kit().GF.ShowPlace(map) end)
+      map and L.CALL_MAP or nil, function() kit().GF.ShowPlace(map) end,
+      FD.MayPostBounty(x) and L.ACT_POST_BOUNTY or nil, function() FD.SeenBounty(x) end)
     return true
   end
   if FD.On() then
