@@ -106,6 +106,9 @@ return {
   { "the word Latest kills on the file; rank and way to the next in the minimap tooltip", "1.9.0", "record", "MANUAL_RECORD_4" },
   { "view word Chronicle in Guild & Friends: the same pages as the ribbon", "1.9.0", "guild", "MANUAL_GUILD_3" },
   { "hit list view always there; empty, it says how to put someone on it", "1.9.0", "hunt", "MANUAL_HUNT_2" },
+  { "Rap Sheet view Ranking: guild and friends who share their rank, and you; switch Share my rank", "1.9.0", "record", "MANUAL_RECORD_4" },
+  { "switch Share my rank (House Rules, sheet Register): only rank, path, sum of points", "1.9.0", "record", "MANUAL_RECORD_5" },
+  { "sheet Guild: receiving on page 1, the payback button on page 2, the word Page 2", "1.9.0", "rules", "MANUAL_RULES_3" },
   { "view Seen in Wanted: enemies seen in the last day with place and time, kept only here; Add to book, map, Clear list", "1.9.0", "wanted", "MANUAL_WANTED_5" },
   -- post and back up
   { "Post: a line in the chat, channels, every 10 seconds, never in combat", "1.5.0", "post", "MANUAL_POST_1" },

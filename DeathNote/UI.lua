@@ -161,6 +161,7 @@ UX.MANUAL_WORDS = {
   -- 1.9.0 overview: the fourth view word of Guild & Friends, the word that opens the latest kills on the file
   chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
+  victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
 UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL_HUNT_TITLE" }

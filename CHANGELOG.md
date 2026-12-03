@@ -22,6 +22,16 @@
   the button on the notice always works.
 - A chat line after the update names the new tab (once per account).
 - The manual's chapter Bounty is rewritten for the tab; the chapters Unsolved and First steps follow.
+- **Ranks go on and show the way**: above rank 10 every 250 points cut a notch (notice "New notch"); the file shows the
+  ladder of the ten ranks, four account lines with what earns them, the award given last, "Latest kills" by name. A new
+  rank is a notice with a stamp, the gong and a chat line; the minimap tooltip and the kill's chat line name the way on.
+- **Ranking with guild and friends** (Rap Sheet, view "Ranking"): who has the book and shares his rank, and you. Only
+  rank, path, sum of points and notches go out (new message `G`); switch "Share my rank" (House Rules, sheet Register),
+  on by default.
+- **Seen** (Wanted, third view): the enemy players you had in sight in the last day, with zone and time, kept only in
+  your book; a click opens the poster, "Add to book" or "Post a bounty" for a stranger.
+- Guild & Friends: the hit list is always a view, "Chronicle" opens the guild chronicle next to the ribbon, the status
+  line opens "Who has the book", a gear opens House Rules > Guild, the empty page offers "Recommend to the guild".
 
 ### Changed
 - A killing blow on a target with a bounty of others now reaches every friend with the book (message `V`, as before
@@ -29,7 +39,14 @@
 - The rap sheet's group kill detection follows a mate's killing blow also while the rap sheet is off (it books nothing
   then); the proof is needed for "who took part".
 
+- Words: "Killers" and "Guildmates" instead of "By killer" and "By guildmate"; the guild poster says "Into my book";
+  the sort word "Rank" says "Most wanted" where it meant your own rank too; the sheet Register is "Register & Combat"
+  (where it fits); the guild sheet's "More" says "Page 2 »" and "Receive the guild book" stands on page 1; Unsolved
+  shows "Open · Filed" at the top. The search field of Wanted says in its tooltip that Enter adds a name.
+
 ### Not measured in the game
+- The overview (ranks, notches, notices, ranking, Seen) runs only in the test mock: the gong at a new rank, the ring of
+  the next rank, whether nameplates bring enough sightings for Seen, whether the own position is readable then.
 - Everything above runs only in the test mock so far: the group kill proof for "who took part", the guild chat line
   without a click, the coins sound (a new file: it plays only after a restart of the game; before that the reward sound
   of the revenge notice), the six tabs of the band in every cover and language on a real screen.

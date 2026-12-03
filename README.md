@@ -420,7 +420,8 @@ stays reserved for your own revenge. Switch: "Report hit list news: new, taken d
 
 ## Rap sheet and repute (1.3.0)
 Your own killing blows on players and, since 1.3.1, kills of your group you took part in, kept account-wide in
-`DeathNoteDB.ledger` (`Ledger.lua`, rank data in `Ranks.lua`). Nothing of it is shared (see below).
+`DeathNoteDB.ledger` (`Ledger.lua`, rank data in `Ranks.lua`). Since 1.9.0 only your own rank, path, sum of points and
+notches are shared (the ranking below, switch "Share my rank", on by default); with the switch off nothing of it is.
 
 **Detection.** `PARTY_KILL` with your GUID or your pet's as the attacker. Since 1.3.1 also a group kill: a
 `PARTY_KILL` by a member of your party or raid (or their pet) on an enemy player counts for you when a proof that you
@@ -507,6 +508,23 @@ kill on them at most 14 days ago, not pardoned, shows up: a quiet popup with the
 minutes per player, never in front of the book's own alarm. **Settled scores** (`alert.settled`): `always` (as for
 everybody), `quiet` (soft sound, no flashing edge) or `off` for killers whose score is settled or overpaid; open cases
 are never touched.
+
+## Ranks, ranking and Seen (1.9.0)
+**The file.** Four account lines in a fixed order (Honour, Hunt, Protection, Infamy) with a short line of what earns
+each, your path in full ink; the ladder of the ten ranks (reached ones filled, the next with a ring, ranks 9 and 10
+named only once reached); the award given last under each row of awards; the word "Latest kills" opens the list. Above
+rank 10 every further 250 points (`Ranks.NOTCH`) cut a notch: "Rank 10 · Path: Hunt · 3 notches", the bar runs from
+notch to notch. `ledger.notch` keeps the notch reported last; a book from before 1.9.0 reports none of those it has.
+**Events.** A new rank comes as a notice with the stamp PROMOTED, a new notch with NOTCHED, the stock's gong (level 3,
+silent with "no sound"), a click opens the Rap Sheet, a chat line under "Report own kills in chat"; never in combat.
+The minimap tooltip and the chat line after a kill name the way to the next rank or notch.
+**Ranking.** The Rap Sheet's view "Ranking" (top right, next to "Victims"): everybody of guild and friends with the
+book who shares his rank, and you, the most points first, a head row "Place 3 of 12", the source All | Guild | Friends
+at the bottom. Wire: message `G` (protocol, item 26).
+**Seen.** The third view of Wanted: the enemy players the tracker had in sight in the last day (open world, the other
+faction; at most 60, one row each, `DeathNoteDB.seen`, never sent), with class, level, zone and time; a click opens his
+poster, else a sheet with the exact time, where you were (your own position), "Add to book", "Post a bounty" and the
+map. `ns.Seen.Last(key)` gives other parts of the book the latest sighting (`t`, `zone`, `subzone`, `mapID`, `x`, `y`).
 
 ## Covers (themes, 1.3.0)
 Four covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
@@ -820,7 +838,8 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
 20. (1.2.1) 1.2.0 and 1.1.0 drop `B`, `Y` and `V` as an unknown kind without changing their data; `E` stays as it was
     (1.2.0 keeps counting "taken down" exactly once). Answers contain one more `Y`; answers to friends wait for room for
     up to 103 messages (queue 140).
-21. (1.3.0) No new message and no new field. Nothing of the rap sheet goes over the wire or into "Back up book": no own
+21. (1.3.0) No new message and no new field. Nothing of the rap sheet goes over the wire or into "Back up book" (1.9.0:
+    except the own standing of `G`, see 26): no own
     kill, score, rank, award or cover. The opponent of a duel to the death gives no `E` and no `V`.
 22. (1.5.0) `L` = the spot of your own death, right after its `K` (and after `R` in an answer, only for deaths of the
     last 7 days, at most 10): killer key, time, victim, map ID, x and y in tenths of a percent (0 to 1000). Whole
@@ -881,7 +900,15 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     shooter, time, sum, biggest poster, posters, guild or friends, took part myself), `help` (100, 30 days: who took part
     in which kill), `said` (50, 30 days: kills announced in the guild chat); repaired at login, never sent, never in "Back
     up book". 1.8.0 drops `W` as an unknown kind and keeps its data (mixed-version test `tests/test_kg190_misch.lua`
-    with the real code of `v1.8.0`); no other new message and no new field.
+    with the real code of `v1.8.0`).
+26. (1.9.0) `G` = the sender's own standing (char, tier 1 to 10, path `r` `e` `j` `s` or `-`, sum of points, notches,
+    time; `Ranking.lua`): to the guild and by whisper to the friends of this session, once a session after the login,
+    again on a new rank or notch, once in reply to somebody not yet answered (guild at most every 10 minutes). Nothing
+    else of the rap sheet: no kills, victims, single accounts or awards. Taken only with the sender's own name, the
+    tier and notches the sum gives, one per sender a minute; `DeathNoteDB.ranking.rows` (200, 30 days, repaired at
+    login, never passed on, never in "Back up book"). Tier 0 takes the sender's row back (switch "Share my rank" off,
+    or the rap sheet off). 1.8.0 drops `G` as an unknown kind (`tests/test_ue190_rangliste.lua` with the real code of
+    `v1.8.0`). The ring "Seen" (`DeathNoteDB.seen`) and `ledger.notch` are never sent.
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a
