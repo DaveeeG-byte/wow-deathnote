@@ -7147,9 +7147,13 @@ function GF.TabSep()
 end
 function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
+  -- fix jk05: while a claim on an own bounty waits, the tab Bounties shows the number of open claims in red (it asks
+  -- for a decision), also when no bounty stands any more; otherwise the standing bounties in plain ink
+  local urgent = t.id == "bounty" and UX.BU("Urgent")
+  if urgent then n = tonumber(UX.BU("OpenClaims")) or n end
   if n <= 0 then return t.label end
   local sep = GF.TabSep()
-  if t.id == "open" or (t.id == "bounty" and UX.BU("Urgent")) then
+  if t.id == "open" or urgent then
     return t.label .. sep .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r"
   end
   return t.label .. sep .. n

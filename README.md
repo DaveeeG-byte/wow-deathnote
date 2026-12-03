@@ -340,7 +340,8 @@ under Claims. Data and messages: see the guild protocol below.
 ## Bounties tab (1.9.0)
 The fourth tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
 will stand there and how to post one). Its number counts the targets with a standing bounty (own, guild, friends; one
-per target); it is red only while a claim on a bounty of yours waits for your decision. Three views, the words at the
+per target); while a claim on a bounty of yours waits for your decision it shows the number of open claims instead, in
+red (also when no bounty stands any more). Three views, the words at the
 top right: **Posted** (every bounty that stands, one row per target, most gold first: the sum, who posted, last seen;
 "yours" when one is yours), **Claims** (the claims of 1.7.0, moved here from Unsolved, which keeps Open | Filed away) and
 **Cashed** (see below). The slips "Bounty due" and "Bounty earned" open Bounties > Claims; "?" in the tab opens the
