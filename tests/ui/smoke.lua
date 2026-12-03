@@ -1257,7 +1257,8 @@ do
 end
 local nfiles = 0
 for _ in pairs(listing) do nfiles = nfiles + 1 end
-check("Ton: 25 Dateien im Ordner", nfiles == 25, nfiles)
+-- 1.9.0 bounty: five more, the coins of "Bounty cashed" (muenzen_1..5)
+check("Ton: 30 Dateien im Ordner", nfiles == 30, nfiles)
 local combos, okc = 0, 0
 for _, s in ipairs(Look.SOUNDS) do
   if not s.builtin and not s.silent then

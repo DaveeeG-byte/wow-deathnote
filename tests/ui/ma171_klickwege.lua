@@ -92,7 +92,10 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     W.click(F.help)
   end
   tab("open"); press("Zu klaeren", id.unsolved)
-  tab("open"); ns.FeudUI.oview = "claims"; press("Zu klaeren > Ansprueche", id.bounty); ns.FeudUI.oview = "open"
+  -- 1.9.0 bounty: the claims are Bounties > Claims; every view of the tab opens the chapter Bounty
+  tab("bounty"); ns.BountyUI.view = "claims"; press("Kopfgeld > Ansprueche", id.bounty)
+  ns.BountyUI.view = "posted"; press("Kopfgeld > Ausgelobt", id.bounty)
+  ns.BountyUI.view = "cashed"; press("Kopfgeld > Kassiert", id.bounty); ns.BountyUI.view = "posted"
   tab("open"); ns.FeudUI.oview = "filed"; press("Zu klaeren > Abgelegt", id.unsolved); ns.FeudUI.oview = "open"
   tab("journal"); press("Todesjournal", id.log)
   tab("guild"); UI.JK.state.gview = "enemy"; press("Gilde", id.guild)

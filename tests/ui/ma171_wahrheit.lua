@@ -39,9 +39,9 @@ check("A1 enUS: not for players without the book", not has(T("enUS", "MANUAL_POS
 -- A2: bounties expire with "Calls last" (Bounty.lua expire on guild.huntExpire)
 check("A2 Code: Kopfgelder laufen mit huntExpire ab", has(bounty, 'path == "guild.huntExpire" then expire()'))
 check("A2 deDE: Kopfgeld laeuft ab wie eine Freigabe", has(T("deDE", "MANUAL_HUNT_3"), "Freigaben und Kopfgelder gelten")
-  and has(T("deDE", "MANUAL_BOUNTY_2"), "läuft ab") and has(T("deDE", "MANUAL_BOUNTY_2"), "{ch_hunt}"))
+  and has(T("deDE", "MANUAL_BOUNTY_4"), "läuft ab") and has(T("deDE", "MANUAL_BOUNTY_4"), "{ch_hunt}"))
 check("A2 enUS: bounties expire like calls", has(T("enUS", "MANUAL_HUNT_3"), "Calls and bounties last")
-  and has(T("enUS", "MANUAL_BOUNTY_2"), "expires") and has(T("enUS", "MANUAL_BOUNTY_2"), "{ch_hunt}"))
+  and has(T("enUS", "MANUAL_BOUNTY_4"), "expires") and has(T("enUS", "MANUAL_BOUNTY_4"), "{ch_hunt}"))
 -- A3: the rap sheet stays with you, but a killing blow on a target of others reaches them (V, E)
 check("A3 Code: eigener Todesstoss geht als V hinaus", has(bounty, "Own killing blow (Sync.lua Guild.OnPartyKill): V to the guild"))
 check("A3 deDE: nicht mehr 'Nichts davon wird geteilt'", not has(T("deDE", "MANUAL_RECORD_1"), "Nichts davon wird geteilt")
@@ -75,7 +75,7 @@ local NEED = {
   { "A8 Meldungen von selbst", "MANUAL_START_5", { "{banner_rank}", "{banner_award}", "{banner_claim}", "{sheet_guild}", "{more}", "{sheet_record}" } },
   { "A9 /dn start", "MANUAL_RULES_4", { "/dn start" } },
   { "A10 Marke an der Namensplakette", "MANUAL_ALARM_6", { "{sheet_record}" } },
-  { "A21 Wieder offen, Aus der Liste nehmen", "MANUAL_BOUNTY_4", { "{reopen}", "{earned_remove}" } },
+  { "A21 Wieder offen, Aus der Liste nehmen", "MANUAL_BOUNTY_6", { "{reopen}", "{earned_remove}" } },   -- 1.9.0: paragraph 6
   { "A22 Wieder jagen", "MANUAL_WANTED_4", { "{hunt_again}" } },
 }
 local chapterOf = {}
@@ -127,10 +127,10 @@ check("A20 deDE/enUS: nicht 'alle Befehle'", not has(T("deDE", "MANUAL_LIMITS_3"
 -- A21: claims for 30 days, the filed keep at most 200, the poster has a name in the sentence
 check("A21 Code: 30 Tage Ansprueche, 200 Abgelegte", has(feud, "Feud.CLAIM_DAYS = 30") and has(claim, "Claim.DAYS = 30")
   and has(feud, "Feud.MAX_EXPIRED = 200"))
-check("A21 deDE: Du und der Auslober, 30 Tage, 200", has(T("deDE", "MANUAL_BOUNTY_3"), "Du und der Auslober")
-  and has(T("deDE", "MANUAL_BOUNTY_3"), "30 Tage") and has(T("deDE", "MANUAL_UNSOLVED_4"), "höchstens 200"))
-check("A21 enUS: You and the poster, 30 days, 200", has(T("enUS", "MANUAL_BOUNTY_3"), "You and the poster")
-  and has(T("enUS", "MANUAL_BOUNTY_3"), "30 days") and has(T("enUS", "MANUAL_UNSOLVED_4"), "at most 200"))
+check("A21 deDE: Du und der Auslober, 30 Tage, 200", has(T("deDE", "MANUAL_BOUNTY_5"), "Du und der Auslober")
+  and has(T("deDE", "MANUAL_BOUNTY_5"), "30 Tage") and has(T("deDE", "MANUAL_UNSOLVED_4"), "höchstens 200"))
+check("A21 enUS: You and the poster, 30 days, 200", has(T("enUS", "MANUAL_BOUNTY_5"), "You and the poster")
+  and has(T("enUS", "MANUAL_BOUNTY_5"), "30 days") and has(T("enUS", "MANUAL_UNSOLVED_4"), "at most 200"))
 -- A22: the switch Players | Guilds comes once the book knows a guild (FeudUI.lua #Fe.Guilds() > 0)
 check("A22 deDE/enUS: Bedingung des Umschalters", has(T("deDE", "MANUAL_WANTED_5"), "Sobald das Buch eine Gilde kennt")
   and has(T("enUS", "MANUAL_WANTED_5"), "Once a guild is known"))
@@ -155,8 +155,8 @@ do
     { "MANUAL_GRUDGE_3", ns.Call and ns.Call.C and ns.Call.C.COOLDOWN, "einmal je %s Sekunden", "once per %s seconds" },
     { "MANUAL_POST_1", ns.Share and ns.Share.COOLDOWN, "höchstens alle %s Sekunden", "at most every %s seconds" },
     { "MANUAL_BOUNTY_2", GC.BOUNTY_GOLD_MAX, "1 bis %s Gold", "1 to %s gold" },
-    { "MANUAL_BOUNTY_3", ns.Claim and ns.Claim.DAYS, "%s Tage", "%s days" },
-    { "MANUAL_BOUNTY_3", ns.Feud and ns.Feud.CLAIM_DAYS, "%s Tage", "%s days" },
+    { "MANUAL_BOUNTY_5", ns.Claim and ns.Claim.DAYS, "%s Tage", "%s days" },   -- 1.9.0: paragraph 5
+    { "MANUAL_BOUNTY_5", ns.Feud and ns.Feud.CLAIM_DAYS, "%s Tage", "%s days" },
     { "MANUAL_HUNT_3", GC.EXPIRE_DAYS and GC.EXPIRE_DAYS[1] == 0 and #ex > 0 and table.concat(ex, ", "),
       "immer oder %s Tage", "forever or %s days" },
   }

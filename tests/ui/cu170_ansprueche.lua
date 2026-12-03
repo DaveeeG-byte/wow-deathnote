@@ -42,7 +42,10 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   local sent = W.earn({ key = "Kalt-Herz", name = "Kalt Herz", owner = "Anna Wurst", char = "Ich Selbst", t = t - 3600, g = 50,
     via = "guild", state = "sent" }, true)
   ns.UI.Refresh(); W.tick()
-  check(code .. ": nur zustehen: Umschalter da", LP.fdOpen and LP.fdOpen:IsVisible())
+  -- 1.9.0 bounty: Unsolved shows no claims; they are Bounties > Claims (the view words are always there)
+  check(code .. ": nur zustehen: Zu klaeren ohne Ansprueche", not (LP.fdOpen and LP.fdOpen:IsVisible()))
+  W.tab("bounty")
+  check(code .. ": nur zustehen: Umschalter da", LP.buViews and LP.buViews:IsVisible())
   check(code .. ": Zahl am Wort Ansprueche zaehlt nur Geschuldetes", W.find(L.VIEW_CLAIMS) ~= nil and W.find(L.VIEW_CLAIMS .. "  1") == nil)
   check(code .. ": rote Zahl am Reiter unveraendert", ns.UI.Kit.UX.TabCount("open") == red0)
   W.click(W.find(L.VIEW_CLAIMS))
@@ -127,7 +130,7 @@ end
 do
   local W = X.world("deDE")
   local ns, L, F = W.ns, W.L, W.F
-  W.open(); W.tab("open")
+  W.open(); W.tab("bounty")
   ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Dirk Wurst", _G.time() - 100, 40, "Ich Selbst")
   W.tick(); W.settle()
   W.click(W.find(L.VIEW_CLAIMS .. "  1"))

@@ -158,7 +158,11 @@ end
 -- 1.7.0 for whoever has not seen that one yet; every older marker is set with it.
 -- 1.8.0 cover: the line of 1.8.0 (a fourth cover, where to pick it) under settings.news180, after the chain of 1.7.1
 -- for whoever has not seen that one yet; every older marker is set with it.
-Start.NEWS = "news180"
+-- 1.9.0 bounty: the line of 1.9.0 (the tab Bounties) under settings.news190, after the chain of 1.8.0 for whoever has
+-- not seen that one yet; only once BountyUI.lua is loaded (a new file: after an update while the game ran it comes
+-- with the restart, and so does the line).
+Start.NEWS = "news190"
+Start.NEWS_180 = "news180"
 Start.NEWS_171 = "news171"
 Start.NEWS_170 = "news170"
 Start.NEWS_164 = "news164"
@@ -177,7 +181,9 @@ function Start.NewsLine164()
 end
 function Start.NewsLine170()
   local L = ns.L
-  return ns.F(L.CHAT_NEWS_170, { where = L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS, value = L.POSTER_BOOK_VALUE })
+  -- 1.9.0: the claims are where the book has them now
+  local where = (ns.BountyUI and L.TAB_BOUNTY or L.TAB_UNSOLVED) .. " > " .. L.VIEW_CLAIMS
+  return ns.F(L.CHAT_NEWS_170, { where = where, value = L.POSTER_BOOK_VALUE })
 end
 function Start.NewsLine171()
   local L = ns.L
@@ -191,6 +197,10 @@ function Start.NewsLine180()
   local name = d and type(d.nameKey) == "string" and rawget(L, d.nameKey) or "parchment"
   return ns.F(L.CHAT_NEWS_180, { theme = name, rules = L.HEAD_RULES, sheet = L.SHEET_BOOK, row = L.SET_THEME })
 end
+function Start.NewsLine190()
+  local L = ns.L
+  return ns.F(L.CHAT_NEWS_190, { tab = L.TAB_BOUNTY })
+end
 function Start.News()
   local st = Settings()
   if not st or st[Start.NEWS] ~= nil then return end
@@ -200,6 +210,13 @@ function Start.News()
     return
   end
   state.newsWait = false
+  if st[Start.NEWS_180] == nil then Start.News180(st) end
+  if st[Start.NEWS_180] == nil or not ns.BountyUI then return end
+  Print(Start.NewsLine190())
+  Set(Start.NEWS, true)
+end
+-- the chain up to 1.8.0 (as 1.8.0 told it); sets news180 once its line went out
+function Start.News180(st)
   if st[Start.NEWS_171] == nil then
     if st[Start.NEWS_170] == nil then
       if st[Start.NEWS_164] == nil then
@@ -225,7 +242,7 @@ function Start.News()
     return
   end
   Print(Start.NewsLine180())
-  Set(Start.NEWS, true)
+  Set(Start.NEWS_180, true)
   if st[Start.NEWS_170] == nil then Set(Start.NEWS_170, true) end
   if st[Start.NEWS_164] == nil then Set(Start.NEWS_164, true) end
   if st[Start.NEWS_160] == nil then Set(Start.NEWS_160, true) end
@@ -291,6 +308,7 @@ ns:On("READY", function()
     state.armed = "dialog"
     -- a new installation knows 1.6.0 from the start: no news line, now or later (the first-start window greets)
     if st[Start.NEWS] == nil then st[Start.NEWS] = true end
+    if st[Start.NEWS_180] == nil then st[Start.NEWS_180] = true end
     if st[Start.NEWS_171] == nil then st[Start.NEWS_171] = true end
     if st[Start.NEWS_170] == nil then st[Start.NEWS_170] = true end
     if st[Start.NEWS_164] == nil then st[Start.NEWS_164] = true end

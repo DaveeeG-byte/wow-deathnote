@@ -12,7 +12,7 @@ function X.world(WT, code, db, before)
   BM.mediaDir = ADDON .. "/Media"
   AM.locale = code or "deDE"
   local ns = AM.Load({ noLogin = true, db = db, before = before })
-  for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua" }) do
+  for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua", "BountyUI.lua" }) do
     if io.open(ADDON .. "/" .. f) then BM.Load(ADDON .. "/" .. f, ns) end
   end
   AM.FireEvent("PLAYER_LOGIN")

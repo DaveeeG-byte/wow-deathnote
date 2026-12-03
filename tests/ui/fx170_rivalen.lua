@@ -7,7 +7,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   local W = X.world(code)
   X.fake(W)
   local ns, L, F = W.ns, W.L, W.F
-  W.open(); W.tab("open")
+  W.open(); W.tab("bounty")   -- 1.9.0 bounty: the claims are Bounties > Claims
   local t = _G.time()
   local c1 = ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Anna Wurst", t - 300, 40, "Ich Selbst")
   local c2 = ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Dirk Wurst", t - 200, 40, "Ich Selbst")
@@ -24,7 +24,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   -- one of them paid: no "Paid" on the other, the sheet names him
   ns.Feud.Rival = function(c) return c == c1 and { by = "Dirk Wurst", state = "paid" } or nil end
   ns.Feud.Rivals = function() return {} end
-  ns.FeudUI.oview = "claims"; ns.UI.Refresh(); W.tick(1)
+  ns.BountyUI.view = "claims"; ns.UI.Refresh(); W.tick(1)
   for _, f in ipairs(W.rows()) do if f.item.c == c1 then f._scripts.OnClick(f, "LeftButton"); W.tick() end end
   check(code .. ": bezahlter Rivale: kein Bezahlt", W.find(L.ACT_PAID) == nil and W.find(L.ACT_DECLINE) ~= nil)
   check(code .. ": Satz an wen", tostring(S.tiny._text):find(F(L.CLAIM_RIVAL_PAID, { name = "Dirk" }), 1, true) ~= nil, S.tiny._text)

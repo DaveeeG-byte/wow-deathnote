@@ -82,7 +82,9 @@ W.step("erstes Oeffnen, leer", W.open)
 local F = G.DeathNoteFrame
 local labels = {}
 for _, t in ipairs(F.tabs) do labels[#labels + 1] = t.label end
-check("IA vier Reiter: Gesucht, Zu klären, Todesjournal, Gilde (1.3.0: der fuenfte, Strafregister, erst mit dem ersten eigenen Kill)", table.concat(labels, "|") == "Gesucht|Zu klären|Todesjournal|Gilde|Strafregister" and not F.tabs[5]:IsShown(), table.concat(labels, "|"))
+-- 1.9.0 bounty: the sixth tab Kopfgeld is built last (F.tabs[6]) and stands fourth in the band (pos), always shown
+-- with BountyUI.lua (this overview loads the UI files without it: then hidden)
+check("IA vier Reiter: Gesucht, Zu klären, Todesjournal, Gilde (1.3.0: der fuenfte, Strafregister, erst mit dem ersten eigenen Kill; 1.9.0: Kopfgeld)", table.concat(labels, "|") == "Gesucht|Zu klären|Todesjournal|Gilde|Strafregister|Kopfgeld" and not F.tabs[5]:IsShown() and F.tabs[6]:IsShown() == (ns.BountyUI ~= nil), table.concat(labels, "|"))
 check("IA kein Reiter Verdächtig/Begnadigt", not W.text("Verdächtig") and not W.text("Begnadigt  "))
 -- Scenario a / G26: the empty first tab says what the book does
 check("a/G26 Leerzustand erklaert das Buch", W.text("Wer dich in der offenen Welt tötet, steht danach hier. Von selbst.", true) ~= nil)

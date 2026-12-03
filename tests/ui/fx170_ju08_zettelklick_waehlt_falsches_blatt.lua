@@ -18,7 +18,8 @@ J.toetet(c, J.GUID2); W.lauf(30); W.ruhe()
 a.slips = {}
 J.toetet(a, J.GUID); W.lauf(3)
 local s
-for _, y in ipairs(a.slips) do if y.kicker == L.BANNER_EARNED then s = y end end
+-- 1.9.0 bounty: the slip "Bounty earned" became the notice "Bounty cashed" (kicker PAYDAY); its click is the same
+for _, y in ipairs(a.slips) do if y.kicker == L.BANNER_EARNED or y.kicker == L.BANNER_PAYDAY_KICKER then s = y end end
 check("Vorbedingung: Zettel Kopfgeld verdient", s ~= nil and s.open ~= nil)
 if s and s.open then s.open(); W.lauf(0.3); W.ruhe() end
 local S = a.sheet()

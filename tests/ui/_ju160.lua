@@ -18,7 +18,7 @@ function J.world(WT, code, opt)
   local ns = AM.Load({ noLogin = true, files = files, db = opt.db,
     before = function() if opt.guild then AM.units.player.guild = opt.guild end end })
   for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "ShareUI.lua", "SceneMap.lua", "FatesUI.lua",
-      "GuildLogUI.lua", "CallUI.lua", "FeudUI.lua", "Humor.lua" }) do
+      "GuildLogUI.lua", "CallUI.lua", "FeudUI.lua", "BountyUI.lua", "Humor.lua" }) do
     BM.Load(ADDON .. "/" .. f, ns)
   end
   AM.FireEvent("PLAYER_LOGIN")

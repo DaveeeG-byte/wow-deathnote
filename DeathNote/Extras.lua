@@ -29,6 +29,8 @@ local STAMPS = {
   nr1   = { img = "nr1",   key = "STAMP_NR1",     ang = -11, rgb = Look.STAMP_INK[1] },
   rache = { img = "rache", key = "STAMP_REVENGE", ang = 9,   rgb = Look.STAMP_INK[1] },
   hunt  = { img = "hunt",  key = "STAMP_HUNT",    ang = 8,   rgb = Look.STAMP_INK[1] },
+  -- 1.9.0 bounty: "BOUNTY CASHED" on the empty frame in every language (no picture with burnt-in text)
+  payday = { img = "hunt", key = "STAMP_PAYDAY", ang = -8, rgb = Look.STAMP_INK[1], text = true },
 }
 Extras.STAMPS = STAMPS
 local function StampImage(kind)
@@ -36,7 +38,7 @@ local function StampImage(kind)
   if not st then return nil end
   -- 1.3.0: the picture with burnt-in text only where the theme has one (the black book, German)
   local baked = Look.StampTex(st.img)
-  if baked and (not ns.Locale or ns.Locale.code == "deDE") then return baked, nil, st end
+  if baked and not st.text and (not ns.Locale or ns.Locale.code == "deDE") then return baked, nil, st end
   return Look.StampTex(st.img, true), L[st.key], st
 end
 
@@ -152,6 +154,9 @@ end
 -- theme), ink on it
 local banner
 local BANNER_W, BANNER_H, BANNER_Y = 352, 64, -310
+-- 1.9.0 bounty: the notice "Bounty cashed" is taller (the sum large, two lines, the button); curH = the height now
+local PAY_H = 106
+local curH = BANNER_H
 -- the strip of a dry remark (Humor.lua) hangs below the notice; wider than the slip: Humor fits its one line at
 -- 11 or 10 pt, and the longest remark needs about 420 px at 10 pt (the ends of the slip fade, so it reads narrower)
 local QUIP_GAP, QUIP_H, QUIP_W = 2, 22, 440
@@ -386,19 +391,19 @@ function Extras.HeldRect(W, H)
   if not p then return nil end
   local a, q = ANCHOR[rp], ANCHOR[p]
   local l = W * a[1] + hx - BANNER_W * q[1]
-  local b = H * a[2] + hy - BANNER_H * q[2]
+  local b = H * a[2] + hy - curH * q[2]
   local e = Extras.EDGE
-  if l + BANNER_W < e or l > W - e or b + BANNER_H < e or b > H - e then return nil end
+  if l + BANNER_W < e or l > W - e or b + curH < e or b > H - e then return nil end
   local strip = (ns.Humor and ns.Humor.On and ns.Humor.On()) and (QUIP_GAP + QUIP_H) or 0
   local side = strip > 0 and (QUIP_W - BANNER_W) / 2 or 0
   l = math.max(side, math.min(l, W - BANNER_W - math.max(side, STAMP_X)))
-  b = math.max(strip, math.min(b, H - BANNER_H - STAMP_TOP))
+  b = math.max(strip, math.min(b, H - curH - STAMP_TOP))
   return l, b
 end
 local function HeldPlace(W, H)
   local l, b = Extras.HeldRect(W, H)
   if not l then return nil end
-  return l + BANNER_W / 2 - W / 2, b + BANNER_H - H
+  return l + BANNER_W / 2 - W / 2, b + curH - H
 end
 
 function Extras.PlaceBanner()
@@ -422,12 +427,12 @@ function Extras.PlaceBanner()
       if rect then l, b, r, t = rect() end
       if l then
         local bt = H + y + STAMP_TOP
-        local bb = H + y - BANNER_H - strip
+        local bb = H + y - curH - strip
         if l < br and r > bl and b < bt and t > bb then
-          if b - GAP - STAMP_TOP - BANNER_H >= 0 then
+          if b - GAP - STAMP_TOP - curH >= 0 then
             y = (b - GAP - STAMP_TOP) - H              -- below it
           else
-            y = (t + GAP + BANNER_H + strip) - H       -- above it
+            y = (t + GAP + curH + strip) - H       -- above it
           end
         end
       end
@@ -475,6 +480,7 @@ end
 
 function Extras.ShowSample()
   if not banner then BuildBanner() end
+  Extras.PlainMode()
   -- a real notice on the screen gives way (waiting ones follow after the mode; a real one ends the mode)
   banner.inAnim:Stop(); banner.anim:Stop(); banner.stampAnim:Stop(); banner.stampTextAnim:Stop()
   if GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(banner) then GameTooltip:Hide() end
@@ -576,6 +582,7 @@ local function Banner(kicker, name, nameRGB, line, stamp, guild, key, open)
   end
   banner.slip, banner.slipAt = slipArgs, slipArgs and GetTime() or nil
   slipArgs = nil
+  Extras.PlainMode()
   -- 1.6.4 move: a real notice ends the placing mode first (the sample goes, the notice comes as always)
   if banner.sample then Extras.SampleDone("notice") end
   -- the frame waits invisible: alpha 0 before it is shown, the fade brings it to 1
@@ -634,6 +641,93 @@ local function Banner(kicker, name, nameRGB, line, stamp, guild, key, open)
   -- one event, one window: no alarm popup for the same player next to it
   if key then Silence(key) end
   if ns.Humor then pcall(ns.Humor.OnBanner, banner, stamp, key, guild) end -- Humor: remark and stamp for the notice
+end
+
+------------------------------------------------------------------------
+-- 1.9.0 bounty (K5): the notice "Bounty cashed": the slip of the other notices, taller. Kicker: the target; large in
+-- red ink: the sum; then poster and helpers, the points of the kill (rap sheet on); the stamp BOUNTY CASHED; the button
+-- "Announce in guild chat" while nothing went out for this kill; the coins (Look.Alarm "payday"); a dry remark (German
+-- and English). It waits like every guild notice (queue), stands in the placing mode's place, a click opens
+-- Bounties > Claims, a right click closes it. In combat it shows as every slip does; the button only asks Share.Send,
+-- which refuses in combat and says so.
+------------------------------------------------------------------------
+Extras.PAY_H = PAY_H
+Extras.FIT_SUM = { sizes = { 26, 22, 19 } }
+Extras.FIT_PAY_LINE = { sizes = { 10, 9 } }
+Extras.SAY_W, Extras.SAY_H = 150, 18
+function Extras.PlainMode()
+  if not banner or not banner.payday then return end
+  banner.payday = nil
+  curH = BANNER_H
+  banner:SetHeight(BANNER_H)
+  banner.line:ClearAllPoints()
+  banner.line:SetPoint("BOTTOM", 0, 7)
+  banner.line:SetWidth(LINE_W)
+  banner.name:ClearAllPoints()
+  banner.name:SetPoint("TOP", 0, NAME_Y)
+  if banner.dnPay then banner.dnPay:Hide() end
+  if banner.dnSay then banner.dnSay:Hide() end
+end
+function Extras.PaydayShown() return banner ~= nil and banner:IsShown() and banner.payday == true end
+local function ShowPayday(spec)
+  if type(spec) ~= "table" then return end
+  -- like a slip (Extras.SlipNow): pushed away within SLIP_KEEP seconds, it comes back after the notice that pushed it
+  slipArgs = { payday = spec }
+  Banner(L.BANNER_PAYDAY_KICKER, spec.sum or "?", nil, spec.line or "", "payday", true, spec.key, spec.open)
+  banner.payday = true
+  curH = PAY_H
+  banner:SetHeight(PAY_H)
+  -- the kicker (PAYDAY), the sum large below it, then target and poster, helpers and points, and the button
+  banner.name:ClearAllPoints()
+  banner.name:SetPoint("TOP", NAME_X_STAMP, NAME_Y)
+  Look.FitText(banner.name, spec.sum or "", Extras.FIT_SUM)
+  local r = Look.RED_INK
+  banner.name:SetTextColor(r[1], r[2], r[3], 1)
+  if not banner.dnPay then
+    banner.dnPay = Look.Text(banner, "body", 10, Look.INK)
+    banner.dnPay:SetWordWrap(false)
+  end
+  local p = banner.dnPay
+  banner.line:ClearAllPoints()
+  banner.line:SetPoint("TOP", 0, -52)
+  banner.line:SetWidth(LINE_W)
+  Look.FitText(banner.line, spec.line or "", Extras.FIT_PAY_LINE)
+  p:ClearAllPoints()
+  p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
+  p:SetWidth(LINE_W)
+  Look.FitText(p, spec.points or "", Extras.FIT_PAY_LINE)
+  p:SetShown(spec.points ~= nil and spec.points ~= "")
+  local b = banner.dnSay
+  if spec.say and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
+    if not b then
+      b = ns.UI.Kit.InkButton(banner, "", Extras.SAY_W, Extras.SAY_H)
+      b:SetPoint("BOTTOM", 0, 6)
+      -- while the mouse is on it, the notice stays
+      b:HookScript("OnEnter", function()
+        if banner.anim and banner.anim:IsPlaying() then banner.anim:Stop(); banner:SetAlpha(1); b.paused = true end
+      end)
+      b:HookScript("OnLeave", function()
+        if b.paused then b.paused = nil; if banner.anim then banner.anim:Play() end end
+      end)
+      banner.dnSay = b
+    end
+    b:SetLabel(L.ACT_PAYDAY_SAY)
+    b.fn = function()
+      local ok, done = pcall(spec.say)
+      if ok and done then b:Hide() end
+    end
+    b:Show()
+  elseif b then
+    b:Hide()
+  end
+  Extras.PlaceBanner()
+  Look.Alarm("payday")
+  if ns.Humor and ns.Humor.Payday then pcall(ns.Humor.Payday, banner) end
+end
+Extras.ShowPayday = ShowPayday
+-- the button of the notice on the screen goes when its kill was announced (the other way, or after a reload)
+function Extras.PaydaySaid(key)
+  if banner and banner.payday and banner.key == key and banner.dnSay then banner.dnSay:Hide() end
 end
 
 local function OnDeath(death, key)
@@ -757,7 +851,8 @@ NextGuild = function()
   if pendingSlip then
     local a = pendingSlip
     pendingSlip = nil
-    Extras.SlipNow(a[1], a[2], a[3], a[4], a[5], a[6])
+    -- 1.9.0 bounty: the notice "Bounty cashed" comes back the same way as a slip
+    if a.payday then Extras.ShowPayday(a.payday) else Extras.SlipNow(a[1], a[2], a[3], a[4], a[5], a[6]) end
     return
   end
   local q = table.remove(guildQueue, 1)
@@ -783,6 +878,13 @@ end
 function Extras.Slip(kicker, name, rgb, line, key, open)
   if not ready then return end
   Later(function(k, n, c, l, ky) Extras.SlipNow(k, n, c, l, ky, open) end, kicker, name, rgb, line, key)
+end
+
+-- 1.9.0 bounty: the notice of a cashed bounty, queued behind a notice on the screen
+function Extras.Payday(spec)
+  if not ready then return false end
+  Later(ShowPayday, spec)
+  return true
 end
 
 local function OnGuildKill(tat, key, src)

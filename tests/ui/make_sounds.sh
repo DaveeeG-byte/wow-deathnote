@@ -3,13 +3,14 @@
 # Five levels per sound: <name>_1.ogg (-24 dB) to <name>_5.ogg (0 dB = reference: RMS -17 dB, peak at most -2 dBFS, no clipping).
 # Reproducible: fixed formulas, noise via random() with a fixed seed.
 # Usage: bash tests/ui/make_sounds.sh [--check]   (--check only measures and creates nothing)
+# ONLY="muenzen" bash tests/ui/make_sounds.sh   builds (and checks) only the named sounds (1.9.0: the coins)
 set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/../.." || exit 2
 out=DeathNote/Media/Sounds
 command -v ffmpeg >/dev/null || { echo "ffmpeg missing"; exit 2; }
 RATE=22050
-NAMES="glocke gong herzschlag feder sirene"
+NAMES="${ONLY:-glocke gong herzschlag feder sirene muenzen}"
 LEVELS=(-24 -18 -12 -6 0)
 
 # Formulas (t in seconds). Envelopes with exp(), partials inharmonic as with metal.
@@ -23,6 +24,9 @@ expr_for() {
       echo "dur=0.85;e='if(lt(t,0.30),1,0)*(0.9*sin(2*PI*(58*t+40*(1-exp(-25*t))/25*1))*exp(-14*t)+0.35*sin(2*PI*116*t)*exp(-22*t))+if(gte(t,0.30),1,0)*(0.75*sin(2*PI*(52*(t-0.30)+40*(1-exp(-25*(t-0.30)))/25))*exp(-12*(t-0.30))+0.30*sin(2*PI*104*(t-0.30))*exp(-20*(t-0.30)))'" ;;
     feder)   # quill: short scratch, noise, trembling, two strokes
       echo "dur=0.50;e='(random(0)*2-1)*(0.5+0.5*sin(2*PI*37*t))*(if(lt(t,0.22),sin(PI*t/0.22),0)+0.7*if(between(t,0.26,0.46),sin(PI*(t-0.26)/0.20),0))'" ;;
+    muenzen) # 1.9.0 bounty: coins falling on a table, five metal clinks, two partials each, short decay
+      p() { echo "if(gte(t,$1),1,0)*($3*sin(2*PI*$2*(t-$1))+0.5*$3*sin(2*PI*$2*2.76*(t-$1)))*exp(-28*(t-$1))"; }
+      echo "dur=0.90;e='$(p 0.00 2637 0.9)+$(p 0.11 3136 0.8)+$(p 0.19 2794 0.7)+$(p 0.30 3520 0.6)+$(p 0.44 2960 0.5)'" ;;
     sirene)  # siren: short rising and falling tone, fundamental plus overtone
       # frequency 440 + 360*sin(pi*t): up and back down in 1 s; phase = its integral
       echo "dur=1.05;e='(1-exp(-30*t))*(0.8*sin(2*PI*(440*t+360*(1-cos(PI*t))/PI))+0.25*sin(4*PI*(440*t+360*(1-cos(PI*t))/PI)))'" ;;

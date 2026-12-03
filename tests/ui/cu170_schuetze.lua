@@ -15,7 +15,9 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   X.fake(W)
   local ns, L, F = W.ns, W.L, W.F
   local G = ns.UI.Kit.GF.Gold
-  local where = L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS
+  -- 1.9.0 bounty: the claims are Bounties > Claims; the slip became the notice "Bounty cashed" (kicker PAYDAY, the sum
+  -- large, the target and the poster in its line)
+  local where = L.TAB_BOUNTY .. " > " .. L.VIEW_CLAIMS
   -- (1) a bounty earned, nothing else on the screen
   W.AM.chat = {}
   local t = _G.time()
@@ -24,22 +26,22 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   local chat = F(L.CHAT_EARNED, { gold = G(50), name = "Anna", target = "Kalt Herz", where = where })
   check(code .. ": Chatzeile sofort", W.chatHas(chat), W.AM.chat[1])
   local B = banner(W)
-  check(code .. ": Zettel noch nicht im selben Augenblick", not (B and B:IsShown() and tostring(B.kicker._text):gsub("%s", "") == L.BANNER_EARNED:gsub("%s", "")))
+  check(code .. ": Zettel noch nicht im selben Augenblick", not (B and B:IsShown() and tostring(B.kicker._text):gsub("%s", "") == L.BANNER_PAYDAY_KICKER:gsub("%s", "")))
   W.tick(1.2)
   B = banner(W)
   local function kick(b) return b and tostring(b.kicker._text):gsub("%s", "") end
-  local earnedKick = (L.BANNER_EARNED:gsub("%s", ""))
+  local earnedKick = (L.BANNER_PAYDAY_KICKER:gsub("%s", ""))
   check(code .. ": Zettel Kopfgeld verdient", B and B:IsShown() and kick(B) == earnedKick,
     B and B.kicker._text)
-  check(code .. ": Zettel: Ziel gross", B and B.name._text == "Kalt Herz", B and B.name._text)
-  check(code .. ": Zettel: Gold und Auslober", B and tostring(B.line._text):find(F(L.EARNED_SLIP_LINE, { gold = G(50), name = "Anna" }), 1, true) ~= nil,
-    B and B.line._text)
+  check(code .. ": Meldung: Summe gross", B and B.name._text == G(50), B and B.name._text)
+  check(code .. ": Meldung: Ziel und Auslober", B and tostring(B.line._text):find("Kalt Herz", 1, true) ~= nil
+    and tostring(B.line._text):find(F(L.BU_FROM, { names = "Anna" }), 1, true) ~= nil, B and B.line._text)
   -- the click opens Unsolved > Claims
   check(code .. ": Zettel klickbar", B and B.open ~= nil)
   if B and B.open then B.open(); W.tick(); W.settle() end
   local k = W.kit()
-  check(code .. ": Klick oeffnet Zu klaeren > Ansprueche", k.state.filter == "open" and ns.FeudUI.oview == "claims",
-    tostring(k.state.filter) .. " " .. tostring(ns.FeudUI.oview))
+  check(code .. ": Klick oeffnet Kopfgeld > Ansprueche", k.state.filter == "bounty" and ns.BountyUI.view == "claims",
+    tostring(k.state.filter) .. " " .. tostring(ns.BountyUI.view))
   ns:Fire("TOGGLE_UI"); W.tick(); W.settle()
 
   -- (2) state changes: unconfirmed to open silent; paid, declined, no bounty each one line
@@ -87,7 +89,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   B = banner(W)
   check(code .. ": Rache-Meldung bleibt stehen", B and B:IsShown() and B.kicker._text == revKicker, B and B.kicker._text)
   poll(40)
-  local two = F(L.EARNED_SLIP_LINE, { gold = G(100), name = F(L.NAMES_PLUS, { name = "Cora", count = 1 }) })
+  local two = F(L.BU_FROM, { names = F(L.NAMES_PLUS, { name = "Cora", count = 1 }) })
   local earnedSeen = {}
   for _, sig in ipairs(seen) do if sig:find(earnedKick .. "|", 1, true) == 1 then earnedSeen[#earnedSeen + 1] = sig end end
   check(code .. ": erst Rache, dann EIN Zettel fuer beide Auslober", #seen >= 2 and seen[1]:find(earnedKick, 1, true) ~= 1
@@ -106,7 +108,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   ns.Store.AddRevenge(key2, true)
   W.tick(0.1); note()
   poll(40)
-  local one = F(L.EARNED_SLIP_LINE, { gold = G(20), name = "Dora" })
+  local one = F(L.BU_FROM, { names = "Dora" })
   local firstRev = seen[1] and seen[1]:find(earnedKick, 1, true) ~= 1
   local got = 0
   for _, sig in ipairs(seen) do if sig:find(earnedKick .. "|", 1, true) == 1 and sig:find(one, 1, true) then got = got + 1 end end

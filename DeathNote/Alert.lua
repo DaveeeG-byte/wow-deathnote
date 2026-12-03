@@ -488,6 +488,7 @@ local lastPlay, previewHandle
 -- 1.3.0: the soft sound of the victim alarm and of "quiet" for an even or overpaid standing (alert.settled): this
 -- file at level 1 on the chosen channel, whatever sound and volume the player chose for the alarm
 Look.QUIET_SOUND, Look.QUIET_LEVEL = "feder", 1
+Look.PAYDAY_SOUND = "muenzen"     -- 1.9.0 bounty: the coins of "Bounty cashed" (muenzen_1..5.ogg)
 
 -- kind: "alert" (alarm, guild alarm), "revenge" (own sound of the revenge notice), "preview" (sample in the
 -- house rules, not throttled, also with the main switch off), "quiet" (1.3.0: Look.QUIET_SOUND; never the loud
@@ -503,6 +504,13 @@ function Look.Alarm(kind)
   local s, vol, ch = Look.SoundChoice()
   if s.silent then return nil end                 -- "no sound" applies to the revenge notice too
   if kind == "revenge" then
+    return PlayBuiltin("revenge", ch) and "revenge" or nil
+  end
+  -- 1.9.0 bounty: coins for "Bounty cashed" at the alarm's volume; a file the client does not know yet (before a
+  -- restart of the game) plays nothing: then the reward sound of the revenge notice, never an error
+  if kind == "payday" then
+    local ok, will = pcall(PlaySoundFile, Look.SoundFile(Look.PAYDAY_SOUND, vol), ch)
+    if ok and not Look.Secret(will) and will ~= false then return Look.PAYDAY_SOUND end
     return PlayBuiltin("revenge", ch) and "revenge" or nil
   end
   if kind == "quiet" then

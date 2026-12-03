@@ -9,7 +9,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     X.fake(W, { later = later or nil })
     local ns, L, F = W.ns, W.L, W.F
     local G = ns.UI.Kit.GF.Gold
-    W.open(); W.tab("open")
+    W.open(); W.tab("bounty")   -- 1.9.0 bounty: the claims are Bounties > Claims
     local c = ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Anton Wurst", _G.time() - 100, 45, "Berta Senf")
     W.tick(); W.settle()
     W.click(W.find(L.VIEW_CLAIMS .. "  1"))

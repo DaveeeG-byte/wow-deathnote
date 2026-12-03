@@ -27,6 +27,16 @@ function UX.FD(fn, ...)
   if ns.ReportError then ns.ReportError(a) end
   return nil
 end
+-- 1.9.0 bounty: calls into BountyUI.lua (the tab Bounties), the same way
+function UX.BU(fn, ...)
+  local X = ns.BountyUI
+  local f = X and X[fn]
+  if type(f) ~= "function" then return nil end
+  local ok, a, b = pcall(f, ...)
+  if ok then return a, b end
+  if ns.ReportError then ns.ReportError(a) end
+  return nil
+end
 
 local W, H = 800, 548
 local PAGE_W, PAGE_H = 380, 490
@@ -42,6 +52,9 @@ UX.FILTERS = {
   { id = "journal", key = "TAB_DEATHLOG" },
   { id = "guild",   key = "TAB_GUILD" },
   { id = "record",  key = "TAB_RECORD" },   -- 1.3.1: there from the start while the rap sheet is kept (RS.On)
+  -- 1.9.0 bounty: always there (BountyUI.lua: posted, claims, cashed). Built last (F.tabs[6], the older tabs keep their
+  -- places in F.tabs), shown fourth: pos is the place in the band (GF.LayoutTabs)
+  { id = "bounty",  key = "TAB_BOUNTY", pos = 3.5 },
 }
 -- 1.4.0 overview: Wanted sorts by rank (default), kills on me, last seen, latest deed, name, level, class, bounty
 UX.SORTS = { "rank", "kills", "seen", "recent", "name", "level", "class", "bounty" }
@@ -94,14 +107,14 @@ UI.OV = OV                  -- for tests
 UX.MANUAL = {
   { id = "start", n = 5 }, { id = "wanted", n = 6 }, { id = "unsolved", n = 4 }, { id = "alert", key = "ALARM", n = 6 },
   { id = "grudge", n = 5 }, { id = "log", n = 4 }, { id = "map", n = 5 }, { id = "guild", n = 4 },
-  { id = "hunt", n = 4 }, { id = "bounty", n = 4 }, { id = "record", n = 5 }, { id = "post", n = 5 },
+  { id = "hunt", n = 4 }, { id = "bounty", n = 7 }, { id = "record", n = 5 }, { id = "post", n = 5 },
   { id = "rules", n = 5 }, { id = "limits", n = 5 },
 }
 -- The version of the addon the manual was last checked against, sentence by sentence. Before raising it to a new
 -- version: bring tests/ui/manual_inventar.lua up to date, change the chapters it touches in all 21 languages, then set it.
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
-UI.MANUAL_CHECKED = "1.8.0"
+UI.MANUAL_CHECKED = "1.9.0"
 for i, c in ipairs(UX.MANUAL) do
   local K = "MANUAL_" .. (c.key or c.id:upper())
   c.index, c.title, c.paras = i, K .. "_TITLE", {}
@@ -140,6 +153,9 @@ UX.MANUAL_WORDS = {
   take = "ACT_TAKE", take_all = "ACT_TAKE_ALL", only_new = "SORT_ONLY_NEW", tie_loose = "ACT_TIE_LOOSE",
   reopen = "ACT_REOPEN", earned_remove = "ACT_EARNED_REMOVE", record_clear = "RECORD_CLEAR",
   guild_clear = "SET_GUILD_CLEAR", friends_clear = "SET_FRIENDS_CLEAR",
+  -- 1.9.0 bounty: the tab Bounties, its views and buttons, the notice, the switch of the guild chat line
+  tab_bounty = "TAB_BOUNTY", posted = "VIEW_POSTED", cashed = "VIEW_CASHED", post_new = "ACT_POST_BOUNTY",
+  own_book = "ACT_TO_OWN_BOOK", payday = "STAMP_PAYDAY", payday_say = "ACT_PAYDAY_SAY", bounty_chat = "OPT_BOUNTY_CHAT",
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
 UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL_HUNT_TITLE" }
@@ -929,8 +945,10 @@ local function SelectRow(row)
   elseif state.filter == "record" then
     -- a click on the selected victim goes back to the own file
     state.rsel = (state.rsel ~= row.item.key) and row.item.key or nil
-  elseif state.filter == "open" then
+  elseif state.filter == "open" or (state.filter == "bounty" and row.item.fdItem) then
     state.osel = IsCase(row.item) and row.item or row.item.key
+  elseif state.filter == "bounty" then
+    UX.BU("Select", row.item)
   elseif state.filter == "guild" then
     if GF.HuntView() then state.hselected = row.item.key else state.gselected = row.item.key end
   else
@@ -943,7 +961,7 @@ end
 
 function UX.RowMenu(row, anchor)
   local item = row.item
-  if not item or item.ovHead or item.fdItem or state.filter == "journal" or state.filter == "record" or IsCase(item) then return end
+  if not item or item.ovHead or item.fdItem or item.buItem or state.filter == "journal" or state.filter == "record" or IsCase(item) then return end
   if item.wrap then
     item = GuildItem(item)
     if not item then return end
@@ -1476,6 +1494,7 @@ BindRows = function()
         if item.head then UX.BindMemberHead(r, item) else UX.BindMemberChild(r, item) end
       elseif state.filter == "guild" then
         if GF.HuntView() then GF.BindHuntRow(r, item) else UX.BindGuildRow(r, item, idx) end
+      elseif item.buItem then UX.BU("BindRow", r, item)
       elseif item.fdHead or item.fdItem then UX.FD("BindRow", r, item)
       elseif item.ovHead then OV.BindHead(r, item)
       elseif IsCase(item) then UX.BindCaseRow(r, item)
@@ -3055,6 +3074,8 @@ end
 local function SearchOnly() return state.filter ~= "wanted" or UX.FD("On") == true end
 
 local function EmptyKind()
+  local bk = state.filter == "bounty" and UX.BU("EmptyKind")
+  if bk then return bk end
   local fk = UX.FD("EmptyKind")
   if fk then return fk end
   if state.query ~= "" then
@@ -3962,10 +3983,13 @@ ShowRight = function()
   P.enemy:Hide(); P.death:Hide(); RP.empty:Hide()
   if P.record then P.record:Hide() end
   if P.feud then P.feud:Hide() end   -- design fix 1.6.0: the sheet of FeudUI.lua (guild, claim, filed)
+  if P.bounty then P.bounty:Hide() end   -- 1.9.0 bounty: the sheet of BountyUI.lua
   P:Show()
   if state.filter == "record" then
     -- 1.3.0: the own file, the latest kills or one victim; never the empty page (the file is always there)
     if RS.Show() then picked = true end
+  elseif state.filter == "bounty" and UX.BU("ShowRight") then
+    -- 1.9.0 bounty: the posted bounties and the cashed ones show their own sheet (claims: FeudUI below)
   elseif n == 0 then
     ShowEmpty(EmptyKind())
   elseif UX.FD("ShowRight") then
@@ -4202,7 +4226,9 @@ GF.GRUDGE_OPTIONS = {
 }
 GF.GRUDGE_SECONDS = { 10, 20, 30, 60 }
 -- 1.5.0 share: the section SHOW on sheet 3 (Guild)
-GF.SHARE_OPTIONS = { { "share.revengeButton", "OPT_SHARE_REVENGE", false } }
+GF.SHARE_OPTIONS = { { "share.revengeButton", "OPT_SHARE_REVENGE", false },
+  -- 1.9.0 bounty (K7): a cashed bounty as one line in the guild chat, off by default; the tip says it is not sure
+  { "guild.bountyChat", "OPT_BOUNTY_CHAT", false, tip = "OPT_BOUNTY_CHAT_TIP" } }
 function GF.SheetOn(i)
   if i == 3 then return HasGuild() end
   if i == 4 then return type(ns.Ledger) == "table" and type(ns.Ledger.Enabled) == "function" end
@@ -4239,6 +4265,7 @@ local function SheetHead(parent, text)
   Rule(parent, -50, 30, 30, 0.6)
   return head
 end
+UX.PageLayer, UX.SheetHead = PageLayer, SheetHead   -- 1.9.0 bounty: for BountyUI.lua (UI.Kit)
 
 -- arrow to step through values: small ink triangle, click area 22x20, hover red
 local function Arrow(parent, dir, onClick)
@@ -4887,7 +4914,8 @@ function GF.ManualContext()
   if p == "take" then return id.guild end
   if p then return nil end
   local f, FD = state.filter, ns.FeudUI
-  if f == "open" then return (FD and FD.oview == "claims") and id.bounty or id.unsolved end
+  if f == "open" then return id.unsolved end
+  if f == "bounty" then return id.bounty end      -- 1.9.0 bounty: every view of the tab Bounties
   if f == "journal" then return id.log end
   if f == "record" then return id.record end
   if f == "guild" then return GF.HuntView() and id.hunt or id.guild end
@@ -5498,6 +5526,7 @@ function UI.OpenPanel(which)
   P:Hide(); RP.empty:Hide()
   if RP.release then RP.release:Hide() end
   if RP.take then RP.take:Hide() end
+  if RP.bountyPost then RP.bountyPost:Hide() end   -- 1.9.0 bounty: the sheet "Post a bounty" (BountyUI.lua)
   RP.settings:SetShown(which == "settings")
   RP.io:SetShown(which == "export" or which == "import")
   if RP.help then RP.help:SetShown(which == "help") end
@@ -5515,6 +5544,7 @@ function UI.ClosePanel(silent)
   GF.helpFrom = nil
   if RP.release then RP.release:Hide() end
   if RP.take then RP.take:Hide() end
+  if RP.bountyPost then RP.bountyPost:Hide() end
   if RP.settings then RP.settings:Hide(); RP.io:Hide() end
   if RP.help then RP.help:Hide() end
   if not silent then ShowRight() end
@@ -5661,6 +5691,7 @@ function UX.TabCount(id)
   if id == "record" then return 0 end     -- 1.3.0: the rap sheet's tab carries no number (it stays calm and narrow)
   if id == "journal" then return #UX.Journal(true) end
   if id == "guild" then return UX.GuildCount() end
+  if id == "bounty" then return tonumber(UX.BU("Count")) or 0 end
   local w, s, _, o = Counts()
   if id == "open" then return s + o end
   return w
@@ -5673,7 +5704,9 @@ function UX.UpdateTabs()
   -- 1.3.0: the fifth tab comes with the first own kill; the row is laid out again when the shown tabs change
   local sig, shown = "", 0
   for _, t in ipairs(F.tabs) do
-    local show = (t.id ~= "guild" or guild) and (t.id ~= "record" or record)
+    -- 1.9.0 bounty: the tab Bounties needs BountyUI.lua (a new file: after an update while the game ran, only after a
+    -- restart of the game; until then the claims stay in Unsolved as in 1.8.0)
+    local show = (t.id ~= "guild" or guild) and (t.id ~= "record" or record) and (t.id ~= "bounty" or ns.BountyUI ~= nil)
     t:SetShown(show)
     if show then sig = sig .. t.id; shown = shown + 1 end
   end
@@ -5762,6 +5795,11 @@ function UX.UpdateTabs()
   end
   LP.sort:SetShown(wanted or state.filter == "record" or (state.filter == "guild" and not member and not GF.HuntView()))
   UX.FD("Layout")                -- 1.6.0 feud: the switches at the bottom left of Wanted and Unsolved
+  -- 1.9.0 bounty: the view words at the top, the button "Post a bounty" in the place of the search field
+  local buTab = state.filter == "bounty"
+  LP.search:SetShown(not buTab)
+  if buTab then LP.sort:Hide(); LP.filter:Hide() end
+  UX.BU("Layout", buTab)
   -- 1.2.2: the placeholder stays inside the field (smaller, then truncated)
   LP.search.ph:SetWidth(sw - 4)
   Look.FitText(LP.search.ph, (state.filter == "guild" and ((views or GF.HuntView()) and L.SEARCH_SHORT or L.SEARCH_KILLER))
@@ -6020,12 +6058,16 @@ Refresh = function()
   local S = Store()
   if state.filter == "guild" and not HasGuild() then state.filter = "wanted" end
   if state.filter == "record" and not RS.On() then state.filter = "wanted" end
+  if state.filter == "bounty" and not ns.BountyUI then state.filter = "wanted" end
   if state.filter == "guild" then GF.Survey() end
   local list
   if state.filter == "journal" then
     list = UX.Journal()
   elseif state.filter == "open" then
     list = UX.FD("OpenData") or UX.OpenData()
+  elseif state.filter == "bounty" then
+    -- 1.9.0 bounty: claims come from FeudUI.lua, posted and cashed from BountyUI.lua (each searches itself)
+    list = UX.BU("Data") or {}
   elseif GF.HuntView() then
     list = GF.SrcOn() and GF.Hunts() or {}
   elseif state.filter == "guild" and not MemberView() then
@@ -6043,6 +6085,9 @@ Refresh = function()
   elseif state.filter == "wanted" and UX.FD("On") then
     dataIdx = nil
     data = list                       -- 1.6.0 feud: the guild page searches itself (guild and member names)
+  elseif state.filter == "bounty" then
+    dataIdx = nil
+    data = list
   else
     data = UX.ApplyQuery(list)
     if state.filter == "wanted" then data = OV.Sections(data) end   -- 1.4.0 overview: section heads
@@ -7086,7 +7131,9 @@ GF.tabList = {}
 function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
   if n <= 0 then return t.label end
-  if t.id == "open" then return t.label .. "  " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r" end
+  if t.id == "open" or (t.id == "bounty" and UX.BU("Urgent")) then
+    return t.label .. "  " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r"
+  end
   return t.label .. "  " .. n
 end
 -- 1.8.0 band: a tab with its own picture keeps its text off the picture's ends (rivets, stitch): up to Look.BAND.inset
@@ -7155,6 +7202,8 @@ function GF.LayoutTabs(withCount)
   local list = GF.tabList
   for i = #list, 1, -1 do list[i] = nil end
   for _, t in ipairs(F.tabs) do if t:IsShown() then list[#list + 1] = t end end
+  -- 1.9.0 bounty: the order of the band (pos), the tab Bounties fourth
+  table.sort(list, function(a, b) return (a.pos or 0) < (b.pos or 0) end)
   local five = #list >= 5
   local small = GF.FIT_TAB.sizes[#GF.FIT_TAB.sizes]
   for i, t in ipairs(list) do
@@ -7394,6 +7443,7 @@ local function Build()
     t.base = wide and 132 or 104
     t:SetSize(t.base, 24)
     t.id, t.label = f.id, wide and L.TAB_GUILD_FRIENDS or L[f.key]
+    t.pos = f.pos or #F.tabs + 1
     local tb = t:CreateTexture(nil, "BACKGROUND")
     tb:SetAllPoints()
     tb:SetColorTexture(C(Look.COLOR.tabFill))
@@ -7783,6 +7833,12 @@ do
   K.Spaced, K.ShowEmpty, K.EMPTY, K.GF, K.OV, K.UX = Spaced, ShowEmpty, EMPTY, GF, OV, UX
   K.HideMenu, K.Refresh = function() HideMenu() end, function() Refresh() end
   K.Frames, K.Data = function() return F, LP, RP, P end, function() return data end
+  -- 1.9.0 bounty (BountyUI.lua): a sheet over the right page, its head, the panel state, the way to an own entry
+  K.PageLayer, K.SheetHead = function(p) return UX.PageLayer(p) end, function(p, t) return UX.SheetHead(p, t) end
+  K.SetPanel, K.ClosePanel = function(p) GF.SetPanel(p) end, function(s) UI.ClosePanel(s) end
+  K.ShowRight = function() ShowRight() end
+  K.ClassName = function(e) return ClassName(e) end
+  K.BindRows = function() BindRows() end
 end
 
 ns:On("READY", function()

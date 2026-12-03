@@ -27,6 +27,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   for _, l in ipairs(W.AM.chat) do if tostring(l):find(line, 1, true) then inChat = true end end
   J.check(code .. ": Zeile im Chat", inChat, W.AM.chat[1])
   J.check(code .. ": Zettel gezeigt", W.BM.texts[line] == true)
+  -- 1.9.0 bounty: the claims are Bounties > Claims (the word there carries the number)
+  W.tab("bounty")
   W.click(W.find(L.VIEW_CLAIMS .. "  1"))
   local rows = W.rows()
   J.check(code .. ": eine Anspruchszeile", #rows == 1 and rows[1].item.fdItem == "claim", #rows)
@@ -49,7 +51,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   W.tick(0.6)   -- fixer 1.7.0: the sheet's buttons are deaf for half a second after a change
   W.click(W.find(L.ACT_DECLINE))
   J.check(code .. ": abgelehnt", c.state == "declined")
-  -- filed
+  -- filed (Unsolved: Open | Filed)
+  W.tab("open")
   W.click(W.find(L.VIEW_FILED .. "  1"))
   rows = W.rows()
   J.check(code .. ": eine abgelegte Zeile mit Zurueckholen", #rows == 1 and rows[1].take:IsVisible()

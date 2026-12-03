@@ -13,7 +13,8 @@ X.fake(W)
 local ns, L = W.ns, W.L
 local function banner() return W.frameWith(function(f) return f.kicker and f.stamp and f.line and f.name and f.inAnim end) end
 local function kick(b) return b and (tostring(b.kicker._text):gsub("%s", "")) end
-local earned = (L.BANNER_EARNED:gsub("%s", ""))
+-- 1.9.0 bounty: the slip "Bounty earned" became the notice "Bounty cashed" (kicker PAYDAY): it comes back the same way
+local earned = (L.BANNER_PAYDAY_KICKER:gsub("%s", ""))
 local key = W.kill("Grimm", "Bart")          -- ein Killer aus dem eigenen Buch (fuer die Rache danach)
 W.tick(1); W.settle()
 W.earn({ key = "Kalt-Herz", name = "Kalt Herz", owner = "Anna Wurst", char = "Ich Selbst", t = _G.time(), g = 50,

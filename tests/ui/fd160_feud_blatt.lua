@@ -20,6 +20,7 @@ for _, code in ipairs(LANGS) do
   local _, _, RP, P = W.frames()
   ns.Feud.AddClaim("Taeter-Lamm", "Taeter Lamm", "Anna Alt", time(), 250, "Ich Selbst")
   W.tick(); W.settle()
+  W.tab("bounty")   -- 1.9.0 bounty: the claims are Bounties > Claims
   W.click(W.find(L.VIEW_CLAIMS .. "  1"))
   local S = ns.FeudUI.Sheet and ns.FeudUI.Sheet()
   local main = code == "deDE" or code == "enUS"
@@ -36,7 +37,8 @@ for _, code in ipairs(LANGS) do
   if not (S and S:IsVisible()) or not b or ns.Look.IsCut(b.text) or ns.Look.IsCut(S.big) or ns.Look.IsCut(S.head) then
     cut[#cut + 1] = code .. " Anspruch"
   end
-  -- filed
+  -- filed (Unsolved: Open | Filed)
+  W.tab("open")
   W.click(W.find(L.VIEW_FILED .. "  1"))
   if main then
     J.check(code .. ": Abgelegt auf dem Blatt", S and S:IsVisible() and S.head._text == L.VIEW_FILED and not RP.empty:IsVisible())

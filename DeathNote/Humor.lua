@@ -58,6 +58,13 @@ local TEXTS = {
         "Das Buch nickt anerkennend.",
         "Kurz war die Welt in Ordnung.",
       },
+      -- 1.9.0 bounty: the notice "Bounty cashed"
+      payday = {
+        "Zahltag. Das Buch rechnet nicht nach.",
+        "Kopfgeld kassiert. Quittung folgt nie.",
+        "Gold riecht nicht. Er schon.",
+        "Das Buch zahlt nichts. Es freut sich nur.",
+      },
       lowbie = {
         "Das Buch schreibt seine Stufe extra klein.",
         "Wir reden nie wieder darüber.",
@@ -183,6 +190,13 @@ local TEXTS = {
         "Balance restored. For now.",
         "For one brief moment, the world made sense.",
         "The book nods. Slowly.",
+      },
+      -- 1.9.0 bounty: the notice "Bounty cashed"
+      payday = {
+        "Payday. The book does not count it twice.",
+        "Bounty cashed. No receipt, ever.",
+        "Gold does not smell. He did.",
+        "The book pays nothing. It just enjoys this.",
       },
       lowbie = {
         "The book will write their level very, very small.",
@@ -525,6 +539,14 @@ end
 -- Hook point in Extras.lua (end of Banner): every new notice clears the old remark; if a decision is
 -- already waiting for exactly this notice (taken down, from the queue), it comes now.
 -- stamp: kind of notice ("rache", "hunt", "nr1" or nil), guild: notice about others
+-- 1.9.0 bounty: a dry remark under the notice "Bounty cashed" (German and English only, switch "Dry remarks")
+function Humor.Payday(banner)
+  if not banner or not Active() then return false end
+  local q = Pick("payday")
+  if not q then return false end
+  return Apply(banner, { quip = q })
+end
+
 function Humor.OnBanner(banner, stamp, key, guild)
   if not banner then return end
   if banner.dnQuip then banner.dnQuip:Hide() end

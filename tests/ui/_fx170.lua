@@ -64,7 +64,7 @@ function J.client(W, name, surname, guild, opts)
   function c.chatHas(s) for _, l in ipairs(c.chat) do if l:find(s, 1, true) then return true end end return false end
   function c.chatIndex(s) for i, l in ipairs(c.chat) do if l:find(s, 1, true) then return i end end return nil end
   if opts.ui then
-    for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua" }) do BM.Load(DIR .. "/DeathNote/" .. f, c.ns) end
+    for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua", "BountyUI.lua" }) do BM.Load(DIR .. "/DeathNote/" .. f, c.ns) end
     c.ui = true
     c.slips = {}
     local orig = c.ns.Extras.Slip
@@ -72,6 +72,15 @@ function J.client(W, name, surname, guild, opts)
       c.slips[#c.slips + 1] = { kicker = kicker, name = nm, line = line, key = key, open = open, at = _G.GetTime(),
         chatAt = #c.chat }
       return orig(kicker, nm, rgb, line, key, open)
+    end
+    -- 1.9.0 bounty: the notice "Bounty cashed" (the shooter's) is a slip of its own kind: noted the same way
+    local origPay = c.ns.Extras.Payday
+    if origPay then
+      c.ns.Extras.Payday = function(spec)
+        c.slips[#c.slips + 1] = { kicker = c.ns.L.BANNER_PAYDAY_KICKER, name = spec.sum, line = spec.line, key = spec.key,
+          open = spec.open, at = _G.GetTime(), chatAt = #c.chat, payday = spec }
+        return origPay(spec)
+      end
     end
     function c.banner()
       for _, f in ipairs(BM.frames) do if f.kicker and f.stamp and f.line and f.name and f.inAnim then return f end end

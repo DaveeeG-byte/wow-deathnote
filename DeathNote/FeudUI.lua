@@ -19,7 +19,7 @@ local FD = {}
 ns.FeudUI = FD
 
 FD.view = "players"          -- Wanted: "players" | "guilds"
-FD.oview = "open"            -- Unsolved: "open" | "claims" | "filed"
+FD.oview = "open"            -- Unsolved: "open" | "filed" (1.9.0: the claims moved to the tab Bounties, BountyUI.lua)
 FD.opened = {}               -- guild name -> true: its members are shown
 local heads = {}             -- guild name -> head row item (reused)
 local wrapped = {}           -- claim table / filed entry -> row item (weak keys)
@@ -40,9 +40,24 @@ function FD.On()
   local k = kit()
   return k ~= nil and Feud() ~= nil and k.state.filter == "wanted" and FD.view == "guilds"
 end
+-- 1.9.0 bounty: the claims are a view of the tab Bounties (BountyUI.view == "claims"); Unsolved keeps Open | Filed
+-- Without BountyUI.lua (an update while the game ran: the client loads a new file only after a restart) the claims
+-- stay where 1.8.0 had them, Unsolved > Claims.
+local function Moved() return ns.BountyUI ~= nil end
+FD.Moved = Moved
+local function ClaimsView()
+  local k = kit()
+  if k == nil or Feud() == nil then return false end
+  if not Moved() then return k.state.filter == "open" and FD.oview == "claims" end
+  return k.state.filter == "bounty" and ns.BountyUI.view == "claims"
+end
+FD.ClaimsView = ClaimsView
+-- where the claims are, in the words of the surface ("Bounties > Claims")
+function FD.Where() return (Moved() and L.TAB_BOUNTY or L.TAB_UNSOLVED) .. " > " .. L.VIEW_CLAIMS end
 local function OpenView()
   local k = kit()
-  return k ~= nil and Feud() ~= nil and k.state.filter == "open" and FD.oview ~= "open"
+  if k == nil or Feud() == nil then return false end
+  return (k.state.filter == "open" and FD.oview == "filed") or ClaimsView()
 end
 function FD.SetView(v)
   if v ~= "players" and v ~= "guilds" then return end
@@ -54,7 +69,10 @@ function FD.SetView(v)
   k.Refresh()
 end
 function FD.SetOpenView(v)
-  if v ~= "open" and v ~= "claims" and v ~= "filed" then return end
+  -- 1.9.0 bounty: "claims" (an older way in) leads to Bounties > Claims
+  if v == "claims" and Moved() then FD.ShowClaims(); return end
+  if v == "claims" and not Moved() then v = "claims"
+  elseif v ~= "open" and v ~= "filed" then return end
   local k = kit()
   if FD.oview == v or not k then return end
   FD.oview = v
@@ -236,7 +254,7 @@ end
 function FD.OpenData()
   if not OpenView() then return nil end
   for i = #olist, 1, -1 do olist[i] = nil end
-  if FD.oview == "claims" then
+  if ClaimsView() then
     -- 1.7.0 claim: what I owe first (as before), then what is owed to me; the heads only once there is something
     -- owed to me (without it the view stays as in 1.6.4)
     local owe, earned = Feud().Claims(), FD.Earned()
@@ -498,7 +516,7 @@ function FD.EmptyKind()
   local k = kit()
   if not k then return nil end
   if FD.On() then return k.state.query ~= "" and "searchro" or "fguilds" end
-  if OpenView() then return FD.oview == "claims" and "fclaims" or "ffiled" end
+  if OpenView() then return ClaimsView() and "fclaims" or "ffiled" end
   return nil
 end
 
@@ -529,7 +547,7 @@ function FD.ShowRight()
     return true
   end
   if not OpenView() then return nil end
-  if st.osel == FD.NO_SHEET and FD.oview == "claims" then
+  if st.osel == FD.NO_SHEET and ClaimsView() then
     -- nothing picked: the view's empty page (no sheet, no button under the cursor); fixer 2 1.7.0 (JN-4): it holds
     -- only until a slip is clicked, the book opens again or a new entry comes
     if k.ShowEmpty then k.ShowEmpty("fpick") end
@@ -551,6 +569,9 @@ function FD.ShowRight()
     -- design fix 1.6.0: the head line is what to do (how much to whom), the target below it
     local big = Fmt(L.CLAIM_HEAD, { gold = k.GF.Gold(c.g), name = Look.First(c.by) })
     local small = Fmt(L.CLAIM_FOR, { target = w.name })
+    -- 1.9.0 bounty (K6): who of the killer's group took part (their own books proved it); the money stays his claim
+    local with = FD.WithLine(c.key, c.by, c.t)
+    if with then small = small .. "\n" .. with end
     local state = L[STATE_WORD[c.state] or "CLAIM_OPEN"]
     local Fe = Feud()
     -- fixer 1.7.0 (JU-04, new E4): the paid claim on the same bounty (Feud.Rival) takes away "Paid" and "Open again"
@@ -617,6 +638,8 @@ function FD.EarnedPage(w)
   local lines = { Fmt(L.CLAIM_FOR, { target = w.name }) }
   local char = Str(x.char)
   if char then lines[#lines + 1] = Fmt(L.EARNED_KILLED_BY, { name = Look.First(char) }) end
+  local with = FD.WithLine(x.key, char, Num(x.t))
+  if with then lines[#lines + 1] = with end
   lines[#lines + 1] = L[EARNED_WORD[st]]
   local t = Num(x.t)
   local a, fa
@@ -643,6 +666,15 @@ function FD.EarnedPage(w)
     end
   end
   Page(L.SHEET_EARNED, t and Look.When(t) or "", big, table.concat(lines, "\n"), Fmt(L[EARNED_NOTE[st]], { name = owner, char = char and Look.First(char) or "?" }), a, fa)   -- fixer 2 (JN-10): the char that killed
+end
+
+-- 1.9.0 bounty (K6): "With Cora, Dora" for a kill, from Payday.Helpers (nil when nobody took part or no Payday.lua)
+function FD.WithLine(key, shooter, t)
+  local Pd, BU = ns.Payday, ns.BountyUI
+  if not (Pd and Pd.Helpers and BU and BU.Names) or type(key) ~= "string" or type(t) ~= "number" then return nil end
+  local ok, list = pcall(Pd.Helpers, key, shooter, t)
+  if not ok or type(list) ~= "table" or #list == 0 then return nil end
+  return Fmt(L.BU_WITH, { names = BU.Names(list) })
 end
 
 -- fixer 1.7.0: the other claims on the same bounty (wire package, Feud.Rival = the paid one, Feud.Rivals = the other
@@ -709,19 +741,25 @@ function FD.Layout()
   local wantedOn = st.filter == "wanted" and (FD.view == "guilds" or #Fe.Guilds() > 0)
   LP.fdWanted:SetShown(wantedOn)
   if wantedOn then for _, b in ipairs(LP.fdWanted.items) do b:SetOn(b.view == FD.view) end end
+  -- 1.9.0 bounty: Unsolved shows Open | Filed only (the claims are in the tab Bounties); without BountyUI.lua as 1.8.0
+  local moved = Moved()
   local claims, filed = Fe.OpenClaims(), Fe.ExpiredCount()
-  local anyClaim = #Fe.Claims() > 0 or FD.EarnedCount() > 0   -- 1.7.0 claim: or owed to me
+  local anyClaim = not moved and (#Fe.Claims() > 0 or FD.EarnedCount() > 0)
+  if moved and FD.oview == "claims" then FD.oview = "open" end
   if st.filter == "open" and FD.oview ~= "open" and not anyClaim and filed == 0 then FD.oview = "open" end
   local openOn = st.filter == "open" and (anyClaim or filed > 0)
   LP.fdOpen:SetShown(openOn)
   if openOn then
     local prev
     for _, b in ipairs(LP.fdOpen.items) do
+      b:SetShown(b.view ~= "claims" or not moved)
       b:SetOn(b.view == FD.oview)
       if b.view == "claims" then Count(b, claims) elseif b.view == "filed" then Count(b, filed) end
       b:ClearAllPoints()
-      if prev then b:SetPoint("LEFT", prev, "RIGHT", 10, 0) else b:SetPoint("LEFT", 0, 0) end
-      prev = b
+      if b.view ~= "claims" or not moved then
+        if prev then b:SetPoint("LEFT", prev, "RIGHT", 10, 0) else b:SetPoint("LEFT", 0, 0) end
+        prev = b
+      end
     end
   end
 end
@@ -740,11 +778,13 @@ end)
 
 -- the book at Unsolved > Claims (a click on the slip of a claim or of an earned bounty)
 -- x (fixer 1.7.0, JU-08): the entry owed to me whose slip was clicked; its sheet is shown, never another one
+-- 1.9.0 bounty: the claims are Bounties > Claims now
 function FD.ShowClaims(x)
   if ns.UI and ns.UI.Open then
     ns.UI.Open()
-    FD.oview = "claims"
-    if ns.UI.SetFilter then ns.UI.SetFilter("open") end
+    local BU = ns.BountyUI
+    if BU then BU.view = "claims" else FD.oview = "claims" end
+    if ns.UI.SetFilter then ns.UI.SetFilter(BU and "bounty" or "open") end
     local k = kit()
     if k and type(x) == "table" then k.state.osel = FD.EarnedKey(x)
     elseif k and k.state.osel == FD.NO_SHEET then k.state.osel = nil end      -- fixer 2 (JN-4): the first row again
@@ -809,7 +849,14 @@ local function EarnedSlip(key)
   local who = FD.EOwner(top)
   if #list > 1 then who = Fmt(L.NAMES_PLUS, { name = who, count = #list - 1 }) end
   local short = Fmt(L.EARNED_SLIP_LINE, { gold = Gold(sum), name = who })
-  local full = Look.Join(short, L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS)
+  local full = Look.Join(short, FD.Where())
+  -- 1.9.0 bounty (K5): the big notice "Bounty cashed" (BountyUI.lua) in place of the slip; the slip stays the fallback
+  local BU = ns.BountyUI
+  if BU and BU.PaydayNotice then
+    local ok, shown = pcall(BU.PaydayNotice, list, sum, top)
+    if ok and shown then return end
+    if not ok and ns.ReportError then ns.ReportError(shown) end
+  end
   local X = ns.Extras
   if X and X.Slip then
     X.Slip(L.BANNER_EARNED, FD.ETarget(top), nil, { full, short }, Str(top.key), function() FD.ShowClaims(top) end)
@@ -819,7 +866,7 @@ function FD.OnEarned(x)
   if type(x) ~= "table" then return end
   local target, gold = FD.ETarget(x), Gold(FD.EGold(x))
   Print(Fmt(L.CHAT_EARNED, { gold = gold, name = FD.EOwner(x), target = target,
-    where = L.TAB_UNSOLVED .. " > " .. L.VIEW_CLAIMS }))
+    where = FD.Where() }))
   local key = Str(x.key) or target
   local wait = earnedWait[key]
   if not wait then

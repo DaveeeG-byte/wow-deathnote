@@ -49,7 +49,7 @@ local function world(code)
       ShowFriends = function() end,
     }
   end })
-  for _, f in ipairs({ "Alert.lua", "UI.lua", "Start.lua", "Extras.lua", "Humor.lua", "FeudUI.lua" }) do
+  for _, f in ipairs({ "Alert.lua", "UI.lua", "Start.lua", "Extras.lua", "Humor.lua", "FeudUI.lua", "BountyUI.lua" }) do
     if io.open(ADDON .. "/" .. f) then BM.Load(ADDON .. "/" .. f, ns) end
   end
   AM.FireEvent("PLAYER_LOGIN")
