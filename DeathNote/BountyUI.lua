@@ -593,7 +593,12 @@ end
 function BU.Audience()
   local g, f = 0, 0
   local GL = ns.GuildLog
-  if GL and GL.Holders then
+  -- fix jk01: only who will really get it: guild holders while the book sends to the guild (sharing on, bound list),
+  -- friends who answered (Friends.Peers is empty while sharing with friends is off)
+  local G = ns.Guild
+  local B = G and G.Bridge
+  local toGuild = B and B.canSendGuild and B.canSendGuild() and B.guildList and B.guildList() ~= nil
+  if toGuild and GL and GL.Holders then
     local ok, list = pcall(GL.Holders)
     if ok and type(list) == "table" then for _, h in ipairs(list) do if not h.me then g = g + 1 end end end
   end
