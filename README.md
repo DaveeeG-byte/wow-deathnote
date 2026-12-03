@@ -528,7 +528,8 @@ at the bottom. A long list opens rolled so that your own row is in sight. The ow
 **Seen.** The third view of Wanted: the enemy players the tracker had in sight in the last day (open world, the other
 faction; at most 60, one row each, `DeathNoteDB.seen`, never sent), with class, level, zone and time; a click opens his
 poster, else a sheet with the exact time, where you were (your own position), "Add to book", "Post a bounty" and the
-map. `ns.Seen.Last(key)` gives other parts of the book the latest sighting (`t`, `zone`, `subzone`, `mapID`, `x`, `y`).
+map. `ns.Seen.Last(key)` gives other parts of the book the latest sighting (`t`, `zone`, `subzone`, `mapID`, `x`, `y`, `level`,
+`class`, `classLoc`, `skull`; the bounty sheet takes level and class from it when no book has them).
 
 ## Covers (themes, 1.3.0)
 Four covers: The Black Book (`notebook`, the look of 1.2.2 and the base of every other cover), Privateer's Ledger
