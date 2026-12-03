@@ -52,8 +52,9 @@
 - Everything above runs only in the test mock so far: the group kill proof for "who took part", the guild chat line
   without a click, the coins sound (a new file: it plays only after a restart of the game; before that the reward sound
   of the revenge notice), the six tabs of the band in every cover and language on a real screen.
-- The new files (the tab, the cashed bounties, the sound) come only with a restart of the game after the update; until
-  then the claims stay under Unsolved as in 1.8.0.
+- The new files (the tab, the cashed bounties, the ranking, the sound) come only with a restart of the game after the
+  update; until then the claims stay under Unsolved as in 1.8.0, and there is no ranking: no view, no place in the own
+  file, no switch "Share my rank".
 
 ## 1.8.0 (2026-12-01)
 
