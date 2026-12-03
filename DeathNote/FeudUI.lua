@@ -654,9 +654,14 @@ function FD.ShowRight()
     local tiny = { place ~= "" and Fmt(L.SEEN_WHERE, { place = place }) or nil, L.SEEN_NOTE }
     local map = x.mapID and { mapID = x.mapID, x = x.x, y = x.y, t = x.t, zone = x.zone, subzone = x.subzone } or nil
     local kind = FD.SeenMark(w.key)
-    Page(L.VIEW_SEEN, Fmt(L.POSTER_SEEN, { time = ns.Util.When(x.t) }), w.name,
+    -- fixer D9 (1.9.0): the head says "Seen" once (the date stands alone at the right); someone in the own book gets
+    -- the button that opens his poster (the word of Wanted and the guild, ACT_OPEN_OWN) in the place of "Add to book"
+    local first, firstFn = nil, nil
+    if not kind then first, firstFn = L.ACT_SEEN_ADD, function() FD.SeenAdd(x) end
+    elseif kind == "book" then first, firstFn = L.ACT_OPEN_OWN, function() FD.SeenClick({ item = w }) end end
+    Page(L.VIEW_SEEN, ns.Util.When(x.t), w.name,
       Look.Join(who ~= "" and who or nil, Look.Ago(x.t)), table.concat(tiny, "\n"),
-      (not kind) and L.ACT_SEEN_ADD or nil, function() FD.SeenAdd(x) end,
+      first, firstFn,
       map and L.CALL_MAP or nil, function() kit().GF.ShowPlace(map) end,
       FD.MayPostBounty(x) and L.ACT_POST_BOUNTY or nil, function() FD.SeenBounty(x) end)
     return true
