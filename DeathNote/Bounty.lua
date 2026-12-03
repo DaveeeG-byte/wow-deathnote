@@ -908,6 +908,12 @@ ns:On("ENEMY_REKEYED", function(old, new)
     if type(r) == "table" and not y[c] then
       y[c] = { g = r.g, t = t, b = r.b, t0 = r.t0 or r.t }
       if c == mine then share(old, c, 0, t); share(new, c, r.g, t) end
+      -- final fix G3: the own claims on this bounty move with it
+      local Cl = ns.Claim
+      if Cl and Cl.Rekey then
+        local ok, err = pcall(Cl.Rekey, old, new, c, math.floor(r.t0 or r.t))
+        if not ok and ns.ReportError then ns.ReportError(err) end
+      end
     end
   end
   own[old] = nil

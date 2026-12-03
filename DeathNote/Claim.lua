@@ -747,7 +747,8 @@ local function applyQ(ctx, m, short, full, t)
   local x
   for i = 1, list and #list or 0 do
     local y = list[i]
-    if y.key == m.key and y.owner == m.owner and y.char == m.by and y.t == m.t then x = y; break end
+    -- (G3: a record made on half a name answers to the full key its bounty moved to)
+    if (y.key == m.key or y.full == m.key) and y.owner == m.owner and y.char == m.by and y.t == m.t then x = y; break end
   end
   -- 1.7.0 fix JL-12: the poster's claim may carry another time of the same kill (two kills under 60 s are one): when
   -- exactly one record is that close, it is the one
@@ -755,7 +756,9 @@ local function applyQ(ctx, m, short, full, t)
     local n, y1 = 0, nil
     for i = 1, #list do
       local y = list[i]
-      if y.key == m.key and y.owner == m.owner and y.char == m.by and math.abs(y.t - m.t) < 60 then n = n + 1; y1 = y end
+      if (y.key == m.key or y.full == m.key) and y.owner == m.owner and y.char == m.by and math.abs(y.t - m.t) < 60 then
+        n = n + 1; y1 = y
+      end
     end
     if n == 1 then x = y1 end
   end
@@ -859,6 +862,28 @@ local function settle(x)
   return true, char
 end
 Claim.Settle = settle
+
+-- final fix 1.9.0 (G3, hunt ja24): a claim and its bounty belong together. When an own bounty moves from half a name to
+-- the full key (Bounty.lua ENEMY_REKEYED: the own book learned the surname; the first posting b stays), the own claims
+-- on it move along: "paid" takes the moved bounty back, and the killer's C on the full key is the same claim (a repeat),
+-- not a second one. Returns the number of claims moved.
+function Claim.Rekey(old, new, char, b)
+  if IsSecret(old) or IsSecret(new) or not plainName(old) or not plainName(new) or not plainName(char) then return 0 end
+  local Fe = ns.Feud
+  local claims = Fe and Fe.Claims and Fe.Claims() or EMPTY
+  local n = 0
+  for i = 1, #claims do
+    local y = claims[i]
+    if type(y) == "table" and y.key == old and y.char == char and (y.b == nil or y.b == b) then
+      y.key = new
+      y.name = nameOf(new) or y.name
+      n = n + 1
+      ns:Fire("CLAIMS_CHANGED", y)
+    end
+  end
+  if n > 0 then Claim.Count("claim.rekeyed") end
+  return n
+end
 
 -- the receipt of a change: the way the claim came in this session, else the guild (a mate with the book) or the friend
 local function tell(x, code)
