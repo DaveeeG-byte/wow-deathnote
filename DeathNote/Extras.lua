@@ -30,7 +30,7 @@ local STAMPS = {
   rache = { img = "rache", key = "STAMP_REVENGE", ang = 9,   rgb = Look.STAMP_INK[1] },
   hunt  = { img = "hunt",  key = "STAMP_HUNT",    ang = 8,   rgb = Look.STAMP_INK[1] },
   -- 1.9.0 bounty: "BOUNTY CASHED" on the empty frame in every language (no picture with burnt-in text)
-  payday = { img = "hunt", key = "STAMP_PAYDAY", ang = -8, rgb = Look.STAMP_INK[1], text = true },
+  payday = { img = "hunt", key = "STAMP_PAYDAY", ang = 8, rgb = Look.STAMP_INK[1], text = true },   -- fix jk40: the angle of its frame
 }
 Extras.STAMPS = STAMPS
 local function StampImage(kind)
