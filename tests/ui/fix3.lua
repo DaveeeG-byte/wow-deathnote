@@ -244,10 +244,11 @@ local fh = ns.Look.GuildHealth("friends")
 check("ohne Freunde auf der Liste: gedaempft (calm), nicht rot", fh.reason == "nofriends" and fh.calm == true, fh.reason)
 ns.UI.OpenPanel("settings")
 click(frameWith(function(f) return f.page == 3 and f._scripts.OnClick end))
-if not ns.Store.Setting("ui.guildMore") then click(word("Mehr")) end
+-- 1.9.0 overview (U10): the word "Mehr" is "Seite 2 »" (SET_MORE), on page 2 "« Seite 1" (SET_PAGE1)
+if not ns.Store.Setting("ui.guildMore") then click(word(L.SET_MORE)) end
 local fs = vis(fh.text)
 check("Blatt Gilde, Mehr: Stand der Freunde in gedaempfter Tinte", fs and fs._tc and fs._tc[1] < 0.5, fs and fs._tc and fs._tc[1])
-click(word("Mehr"))
+click(word(L.SET_PAGE1))
 ns.UI.ClosePanel()
 -- nobody: no guild, sharing with friends off
 AM.units.player.guild = nil
