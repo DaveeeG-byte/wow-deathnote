@@ -23,7 +23,8 @@ BU.VIEWS = { { "posted", "VIEW_POSTED" }, { "claims", "VIEW_CLAIMS" }, { "cashed
 BU.sel = nil                 -- Posted: the key of the selected target
 BU.csel = nil                -- Cashed: the id of the selected row
 BU.NAMES_SHOWN = 4           -- helpers named in a line, then "+n"
-BU.POSTERS_SHOWN = 5         -- posters on the target's sheet, then "+n"
+BU.POSTERS_SHOWN = 5
+BU.UNDO_SECONDS = 8          -- fix B3: "Undo" after "Into my book", as after "Take over"         -- posters on the target's sheet, then "+n"
 BU.SHEET_W, BU.BTN_W = 352, 150
 BU.POST_X, BU.POST_MIN, BU.POST_MAX = 16, 96, 150   -- the button "Post a bounty" at the top left of the left page
 
@@ -504,7 +505,17 @@ function BU.PostedPage(item)
       k.Refresh()
     end }
   end
-  if src == "own" then
+  local u = BU.undo
+  if src == "own" and u and u.key == item.key and GetTime() - u.at < BU.UNDO_SECONDS then
+    c = { L.ACT_UNDO, function()
+      if GetTime() - u.at < 0.5 then return end      -- the second click of a double click
+      BU.undo = nil
+      local S = ns.Store
+      local x = S and S.Get(u.key)
+      if x and (tonumber(x.kills) or 0) == 0 and #(x.deaths or NONE) == 0 then S.Remove(u.key) end
+      kit().Refresh()
+    end }
+  elseif src == "own" then
     c = { L.BU_IN_BOOK, function() if ns.UI and ns.UI.ShowEnemy then ns.UI.ShowEnemy(item.key) end end }
   elseif not Ours(item.key) then
     c = { L.ACT_TO_OWN_BOOK, function() BU.ToOwnBook(item.key) end }
@@ -597,6 +608,11 @@ function BU.ToOwnBook(key)
   end
   if type(k) == "string" and S.Get(k) and ns.Util and ns.Util.Print then
     ns.Util.Print(Fmt(L.CHAT_ADDED, { name = ns.Util.Display(S.Get(k)) }))
+    -- fix B3: "Undo" for a few seconds, as after "Take over" (struck only while the entry got nothing of its own)
+    local u = { key = k, at = GetTime() }
+    BU.undo = u
+    local A = _G.C_Timer and _G.C_Timer.After
+    if A then A(BU.UNDO_SECONDS, function() if BU.undo == u then BU.undo = nil; local kk = kit(); if kk then kk.Refresh() end end end) end
   end
   local kk = kit()
   if kk then kk.Refresh() end

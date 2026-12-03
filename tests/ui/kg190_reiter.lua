@@ -58,6 +58,12 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": kein Zuruecknehmen (nicht meins)", not S.bB:IsVisible())
   W.click(S.bC); W.tick()
   check(code .. ": jetzt im eigenen Buch", ns.Store.Get(KEY) ~= nil)
+  -- fix B3: "Undo" for a few seconds, then the button says he is in the book
+  check(code .. ": erst Rueckgaengig", S.bC.text._text == L.ACT_UNDO, S.bC.text._text)
+  W.tick(1); W.click(S.bC); W.tick()
+  check(code .. ": Rueckgaengig nimmt ihn wieder heraus", ns.Store.Get(KEY) == nil)
+  W.click(S.bC); W.tick()
+  W.tick(9); ns.UI.Refresh(); W.tick()
   check(code .. ": der Knopf sagt es jetzt", S.bC.text._text == L.BU_IN_BOOK, S.bC.text._text)
 
   -- post on a name in no book
