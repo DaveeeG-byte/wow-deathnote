@@ -1064,7 +1064,11 @@ local function RowClick(row, mouse)
     return
   end
   if mouse == "RightButton" then
+    -- final fix G2 (hunt ja01): the menu belongs to the row that was clicked. When the click led elsewhere (a death to
+    -- its case under Unsolved) the row frame shows another entry then: no menu (as in 1.8.0 in the Death Log).
+    local item, filter = row.item, state.filter
     SelectRow(row)
+    if row.item ~= item or state.filter ~= filter then return end
     UX.RowMenu(row)
     return
   end
