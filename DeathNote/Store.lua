@@ -62,7 +62,9 @@ local DEFAULT_SETTINGS = {
     friends = true, alertHunt = true,
     -- 1.2.0 fix: announceHunt = notice "taken down" / "new targets"; huntExpire = days until releases
     -- expire, 0 = never (default)
-    announceHunt = true, huntExpire = 0 },
+    announceHunt = true, huntExpire = 0,
+    -- 1.9.0 bounty: the shooter's book announces a cashed bounty in the guild chat (off by default, Payday.lua)
+    bountyChat = false },
   -- 1.4.0 grudge (Grudge.lua): the small notice after an attack. enabled: open world (dungeons and raids never);
   -- battlegrounds: also in battlegrounds and arenas (other rules there, off by default); seconds: how long the
   -- notice stays after the fight (10/20/30/60); point: where it was dragged to (absent = the default place)

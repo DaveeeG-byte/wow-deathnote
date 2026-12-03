@@ -555,8 +555,15 @@ local function applyV(ctx, m, short, full, t)
     local okc, x = pcall(Cl0.EndedOn, m.key, m.by)
     if okc and x then claim = x end
   end
+  -- 1.9.0 bounty (K8): a bounty of others in this book that stood at the kill: the book keeps who cashed it (Payday.lua)
+  local Pd = ns.Payday
+  local cashed = false
+  if Pd and Pd.Concerns then
+    local okp, r = pcall(Pd.Concerns, ctx, m.key, m.by, m.t)
+    cashed = okp and r == true
+  end
   -- a target nobody here knows as a killer: not kept (no poster would show it)
-  if not ((e and #e.deeds > 0) or mineHit or claim) then return end
+  if not ((e and #e.deeds > 0) or mineHit or claim or cashed) then return end
   if not mayAv(ctx, full, t) then drop(st, "flood"); return end
   if not X.Record(m.key, m.by, m.t) then return end
   if claim and ns.Feud and ns.Feud.AddClaim then
@@ -567,6 +574,11 @@ local function applyV(ctx, m, short, full, t)
     if Cl and Cl.OnAvenged then okc, err = pcall(Cl.OnAvenged, ctx, m, short, name)
     else okc, err = pcall(ns.Feud.AddClaim, m.key, name, m.by, m.t, claim.g, claim.char) end
     if not okc and ns.ReportError then ns.ReportError(err) end
+  end
+  if cashed then
+    local name = (type(own) == "table" and Util.Display(own)) or (e and (e.display or e.name)) or nil
+    local okp, err = pcall(Pd.OnHeard, ctx, m, name)
+    if not okp and ns.ReportError then ns.ReportError(err) end
   end
   local s = ctx.fresh[full]
   s.av = s.av + 1
@@ -733,10 +745,15 @@ function Ext.partyKill(guid, t, mine, bagG, bagF)
       end
     end
   end
-  if not toGuild and not names then return end
+  -- 1.9.0 bounty (K8): a target with a bounty of others: every friend with the book hears who cashed it (one whisper
+  -- each, the same V; a friend who knows no bounty on him drops it quietly as before)
+  local all = F and F.Broadcast and (othersBounty(fb, mine) or othersBounty(gb, mine)) or false
+  if not toGuild and not names and not all then return end
   X.Record(key, mine, t)
   if toGuild and B.canSendGuild() then B.enqueue(P.EncodeAvenged(key, mine, t, bagG), "V") end
-  if names then
+  if all then
+    F.Broadcast(P.EncodeAvenged(key, mine, t, bagF), "V")
+  elseif names then
     local text = P.EncodeAvenged(key, mine, t, bagF)
     for name in pairs(names) do F.SendTo(name, text, "V") end
   end

@@ -1357,8 +1357,10 @@ local function book(info, opts)
 end
 
 -- the shared gate of both sources; returns false, reason when the kill is dropped
-local function gate(c, guid, name)
-  if not enabled() then return reject(c, "off") end
+-- 1.9.0 bounty: any = true leaves out the rap sheet's switch (a PARTY_KILL on a player is followed also while the rap
+-- sheet is off, for the bounty's helpers; it books nothing then, see bookClaim and the own path below)
+local function gate(c, guid, name, any)
+  if not any and not enabled() then return reject(c, "off") end
   if not Util.IsOpenWorld() then return reject(c, "instance") end
   local A = ns.Attribution
   if A and A.DuelFoe and A.DuelFoe(guid, name) then if c then c.duel = true end return reject(c, "duel") end
@@ -1429,17 +1431,26 @@ local loose = { kc = {}, honor = {} }
 local PROOF_KINDS = { "kc", "honor" }
 local quietUntil        -- GetTime until which a proof no claim takes is dropped (Ledger.QUIET)
 
+-- 1.9.0 bounty (K6): a mate's killing blow that my proof made a group kill: GROUP_KILL(info, shooter GUID, shooter's
+-- unit token, time). Fired also while the rap sheet is off (it books nothing then) and never for a kill that is my own
+-- (the dedupe below); a listener's error never reaches the rap sheet (ns:Fire runs each listener under pcall).
+local function assisted(x)
+  if type(x.att) ~= "string" then return end
+  ns:Fire("GROUP_KILL", x.info, x.att, roster[x.att], nowT())
+end
+
 local function bookClaim(x, kind, dt)
   x.booked = true
   local c = x.case
   if c then c.proof = { kind = kind, dt = round(dt * 10) / 10 } end
-  if not enabled() then return reject(c, "off") end
   -- my own killing blow on him came first meanwhile (or another source booked him): one kill
   if isDup(gtime(), x.guid, x.info.key, firstOf(x.info.name)) then
     probeCounts.dup = probeCounts.dup + 1
     if c then c.dup = true end
-    return reject(c, "dup")
+    return reject(c, enabled() and "dup" or "off")
   end
+  assisted(x)
+  if not enabled() then return reject(c, "off") end
   return book(x.info, { mate = true, case = c, how = x.how, age = x.age })
 end
 
@@ -1602,7 +1613,7 @@ function Ledger.OnPartyKill(attackerGUID, targetGUID)
     -- 1.3.1: a group member's kill (or his pet's) books for me with a proof
     if tg == me or not groupMember(a) then return reject(c, "attacker") end
     if c then caseGuid[c] = tg end
-    local ok, why = gate(c, tg)
+    local ok, why = gate(c, tg, nil, true)
     if not ok then return false, why end
     local info, how, age = lookup(tg)
     info = info or { guid = tg }
@@ -1614,14 +1625,14 @@ function Ledger.OnPartyKill(attackerGUID, targetGUID)
       return reject(c, "dup")
     end
     local near = Str(Call(_G.UnitGUID, "target")) == tg or (how == "buffer" and age ~= nil and age <= Ledger.NEAR)
-    return claim({ gt = gt, guid = tg, mate = true, near = near, info = info, how = how, age = age, case = c })
+    return claim({ gt = gt, guid = tg, mate = true, near = near, info = info, how = how, age = age, case = c, att = a })
   end
   if c then c.att = who end
   probeCounts[who == "me" and "own" or "pet"] = probeCounts[who == "me" and "own" or "pet"] + 1
   if kind ~= "Player" then return reject(c, "notplayer") end
   if tg == me then return reject(c, "self") end
   if c then caseGuid[c] = tg end
-  local ok, why = gate(c, tg)
+  local ok, why = gate(c, tg, nil, true)
   if not ok then return false, why end
   local info, how, age = lookup(tg)
   info = info or { guid = tg }
@@ -1638,6 +1649,8 @@ function Ledger.OnPartyKill(attackerGUID, targetGUID)
   else
     claim({ gt = gt, guid = tg, booked = true })
   end
+  -- 1.9.0 bounty: my own kill took its proofs away from the mates' claims; with the rap sheet off nothing is booked
+  if not enabled() then return reject(c, "off") end
   if isDup(gt, tg, info.key, firstOf(info.name)) then
     probeCounts.dup = probeCounts.dup + 1
     if c then c.dup = true end

@@ -32,6 +32,9 @@
 --                                               owner takes it (Claim.lua)
 --   1 Q key char t owner state gold             1.7.0 receipt of owner (the sender) for char's kill of key at t: state
 --                                               0 open, 1 paid, 2 declined, 3 no bounty; gold as owner knows it
+--   1 W key char t shooter                      1.9.0 bounty: char (the sender) took part in shooter's killing blow on key
+--                                               at t (a group kill the sender's own book proved, Ledger.lua); only for a
+--                                               target with a bounty of others (Payday.lua); 1.8.0 drops W as "type"
 -- book (optional last field of J and Z, 1.2.0): the book id of the SavedVariables the release was made in;
 -- a Z only takes back releases of that char with the same book id (another device or a lost file never does).
 -- B, Y and V are new types: 1.2.0 and 1.1.0 drop them as "type" without touching their data (Bounty.lua).
@@ -487,6 +490,15 @@ function P.EncodeClaim(key, by, t, owner, g)
   return msg
 end
 -- 1.7.0 claim: owner's receipt for char's kill of key at t (state 0 open, 1 paid, 2 declined, 3 no bounty)
+-- 1.9.0 bounty: char took part in shooter's killing blow on key at t (a group kill, Payday.lua)
+function P.EncodeWith(key, by, t, shooter)
+  if IsSecret(t) or not P.PlainField(key) or not P.PlainField(by) or not P.PlainField(shooter) or not P.Finite(t) then
+    return nil
+  end
+  local msg = table.concat({ PROTO, "W", P.Escape(key), P.Escape(by), tostring(math.floor(t)), P.Escape(shooter) }, "\t")
+  if #msg > C.MAX_MSG then return nil end
+  return msg
+end
 function P.EncodeReceipt(key, by, t, owner, s, g)
   if IsSecret(t) or IsSecret(g) or IsSecret(s) or not P.PlainField(key) or not P.PlainField(by) or not P.PlainField(owner) then
     return nil
@@ -532,7 +544,7 @@ local function int(s, lo, hi)
 end
 
 local FIELDS = { K = 9, R = 9, H = 4, S = 5, J = 9, A = 4, E = 5, Z = 4, B = 6, Y = 4, V = 6, C = 7, Q = 8,
-  L = 8, T = 8, M = 8, X = 4 }
+  L = 8, T = 8, W = 6, M = 8, X = 4 }
 -- types with one optional last field: GUID of a hello, book id of J, Z, B, Y
 local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true }
 
@@ -613,6 +625,16 @@ function P.Decode(text, now, out)
       if F[6] ~= "0" and F[6] ~= "1" then return nil, "fields" end
       out.e = F[6] == "1"
     end
+    return out
+  end
+  if kind == "W" then
+    -- 1.9.0 bounty: names and the time only; a kill older than BAG_FRESH is dropped by its reader (Payday.lua)
+    out.by = P.Unescape(F[4])
+    if not out.by or out.by == "" then return nil, "by" end
+    out.t = int(F[5], now - C.MAX_AGE, now + C.FUTURE)
+    if not out.t then return nil, "time" end
+    out.shooter = P.Unescape(F[6])
+    if not out.shooter or out.shooter == "" then return nil, "shooter" end
     return out
   end
   if kind == "B" then
@@ -1307,7 +1329,9 @@ local DEFAULTS = { share = true, receive = true, alert = true, announce = true, 
   -- 1.5.0 scene: the spot of an own death goes with it (message L)
   sendPlace = true,
   -- 1.6.0 call: sightings of my killers with place and layer (message T, Call.lua), sent and received
-  layerSight = true }
+  layerSight = true,
+  -- 1.9.0 bounty: a cashed bounty as one line in the guild chat (Payday.lua), off by default
+  bountyChat = false }
 -- settings.guild.<name> without Store.Setting's path parsing (read on every message).
 -- 1.6.0 fix: one switch for sightings: the old key "sightings" (message S, off by default) is no longer read; asking
 -- for it gives the switch layerSight (T and S, sent and received, on by default)
@@ -2540,6 +2564,14 @@ local function apply(ctx, m, short, full, t, known)
     local cx = Guild.ClaimExt
     if cx and cx.apply then
       local ok, err = pcall(cx.apply, ctx, m, short, full, t)
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end
+  elseif kind == "W" then
+    -- 1.9.0 bounty (Payday.lua): the sender must be the one who took part; an error there never breaks receiving
+    if not owns(m.by, short, known) then st.dropped = st.dropped + 1; st.lastReason = "by"; return end
+    local px = Guild.PaydayExt
+    if px and px.apply then
+      local ok, err = pcall(px.apply, ctx, m, short, full, t)
       if not ok and ns.ReportError then ns.ReportError(err) end
     end
   elseif kind == "J" or kind == "A" or kind == "E" then

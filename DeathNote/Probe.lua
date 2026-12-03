@@ -282,6 +282,11 @@ function Probe.Run(verbose, opts)
     local okc, pc = pcall(ns.Claim.Flush)
     if okc and type(pc) == "table" then out.claim = pc end
   end
+  -- 1.9.0 bounty: W sent and received, heard paydays, the guild chat line (auto and click) and its echo (Payday.lua)
+  if ns.Payday and ns.Payday.Flush then
+    local okp, pp = pcall(ns.Payday.Flush)
+    if okp and type(pp) == "table" then out.payday = pp end
+  end
   if db then
     local keep = db.probe and db.probe.deaths
     db.probe = out

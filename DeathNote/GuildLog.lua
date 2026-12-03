@@ -128,6 +128,7 @@ function GL.Sanitize(g, t)
       if e.n ~= nil and not (num(e.n) and e.n >= 1) then e.n = nil end
       if e.t0 ~= nil and not num(e.t0) then e.t0 = nil end
       if e.gn ~= nil and not plain(e.gn) then e.gn = nil end
+      if e.owner ~= nil and not plain(e.owner) then e.owner = nil end
       ring[#ring + 1] = e
     end
   end
@@ -319,7 +320,8 @@ function GL.Add(kind, data)
   if not g then return false end
   local t = num(data.t) and math.floor(data.t) or now()
   local e = { k = kind, t = t }
-  for _, f in ipairs({ "key", "name", "by", "victim", "zone" }) do
+  -- 1.9.0 bounty: owner = the biggest poster of a cashed bounty (kind "cashed", Payday.lua)
+  for _, f in ipairs({ "key", "name", "by", "victim", "zone", "owner" }) do
     if plain(data[f]) then e[f] = data[f] end
   end
   if num(data.g) then e.g = math.floor(data.g) end
@@ -416,7 +418,7 @@ GL.StampRing = stampRing
 
 local function ringRow(e, names)
   return { k = e.k, t = e.t, key = e.key, name = e.name or (e.key and (names[e.key] or displayOf(nil, e.key))),
-    by = e.by, victim = e.victim, zone = e.zone, g = e.g, src = e.src or "guild", ring = true,
+    by = e.by, victim = e.victim, zone = e.zone, g = e.g, src = e.src or "guild", ring = true, owner = e.owner,
     mine = isMine(e.by or e.victim), n = e.n, quiet = GL.QUIET[e.k],
     place = num(e.m) and { mapID = e.m, x = e.x, y = e.y } or nil }
 end
@@ -537,19 +539,27 @@ local function build(src, since)
     end
   end
   -- one kill that came as V and as E: one event, the revenge (it names the avenged)
-  local av = {}
+  -- 1.9.0 bounty: a cashed bounty (kind "cashed") is the one event of its kill (revenge and taken down give way)
+  local av, cs = {}, {}
   for _, e in ipairs(out) do
-    if e.k == "avenged" then
+    if e.k == "avenged" or e.k == "cashed" then
+      local m = e.k == "avenged" and av or cs
       local k2 = tostring(e.key) .. "\t" .. tostring(e.by)
-      av[k2] = av[k2] or {}
-      table.insert(av[k2], e.t)
+      m[k2] = m[k2] or {}
+      table.insert(m[k2], e.t)
     end
   end
   local keep = {}
   for _, e in ipairs(out) do
     local drop = false
+    local k2 = tostring(e.key) .. "\t" .. tostring(e.by)
     if e.k == "bag" then
-      for _, t in ipairs(av[tostring(e.key) .. "\t" .. tostring(e.by)] or {}) do
+      for _, t in ipairs(av[k2] or {}) do
+        if math.abs(t - e.t) < GL.SAME then drop = true; break end
+      end
+    end
+    if e.k == "bag" or e.k == "avenged" then
+      for _, t in ipairs(cs[k2] or {}) do
         if math.abs(t - e.t) < GL.SAME then drop = true; break end
       end
     end
@@ -766,6 +776,10 @@ function GL.Sentence(e)
     local gold = Fmt(L.MONEY_GOLD, { count = e.g or 0 })
     return me and Fmt(L.GLOG_EV_BOUNTY_ME, { name = name, gold = gold })
       or Fmt(L.GLOG_EV_BOUNTY, { by = by, name = name, gold = gold })
+  elseif e.k == "cashed" then
+    -- 1.9.0 bounty: "Anna cashed the bounty on Grimm: 50g from Bert"
+    local gold = Fmt(L.MONEY_GOLD, { count = e.g or 0 })
+    return Fmt(L.GLOG_EV_CASHED, { by = by, name = name, gold = gold, owner = e.owner and first(e.owner) or "?" })
   elseif e.k == "release" then
     return me and Fmt(L.GLOG_EV_RELEASE_ME, { name = name }) or Fmt(L.GLOG_EV_RELEASE, { by = by, name = name })
   elseif e.k == "call" then
