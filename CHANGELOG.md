@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.9.0 (unreleased)
+
+### Added
+- **A tab of its own for bounties: "Bounties"**, fourth in the band, always there. Three views: **Posted** (every bounty
+  that stands, own, guild and friends, most gold first), **Claims** (moved here from Unsolved, which keeps Open | Filed
+  away) and **Cashed** (the last 50 cashed bounties the book knows, with who took part, and your own balance). Its
+  number counts targets with a bounty; red only while a claim on your bounty waits.
+- **Post a bounty in one step**: the button at the top left of the tab opens a sheet with name (your hostile target is
+  filled in) and gold, says in plain words who will see it, and why it refuses. A name that is in no book goes into your
+  own book by hand (the rules of `/dn add`). The target's sheet has "Into my book", so the alarm knows him.
+- **The notice "Bounty cashed"** after your killing blow on someone else's bounty: stamp, the sum large, target,
+  posters, who of your group took part, the points of the kill, a sound of coins, a dry remark (German and English) and a
+  button "Announce in guild chat". It replaces the slip "Bounty earned".
+- **Who took part**: when your own book proves a group kill on a target with a bounty of others, you get the slip
+  "Bounty shared" and your book tells the shooter and the poster silently (new message `W`); they see "With Cora, Dora".
+  The book shares no money: the claim stays with the killing blow.
+- Guild and friends hear who cashed a bounty: a quiet chat line, an entry in the guild chronicle and in Cashed.
+- **Switch "Announce cashed bounties in guild chat"** (House Rules, sheet Guild, off by default): the shooter's book
+  writes one line into the guild chat after the kill. Whether the game takes a line without a click is not measured;
+  the button on the notice always works.
+- A chat line after the update names the new tab (once per account).
+- The manual's chapter Bounty is rewritten for the tab; the chapters Unsolved and First steps follow.
+
+### Changed
+- A killing blow on a target with a bounty of others now reaches every friend with the book (message `V`, as before
+  for the friends it concerned), so they can see who cashed it.
+- The rap sheet's group kill detection follows a mate's killing blow also while the rap sheet is off (it books nothing
+  then); the proof is needed for "who took part".
+
+### Not measured in the game
+- Everything above runs only in the test mock so far: the group kill proof for "who took part", the guild chat line
+  without a click, the coins sound (a new file: it plays only after a restart of the game; before that the reward sound
+  of the revenge notice), the six tabs of the band in every cover and language on a real screen.
+- The new files (the tab, the cashed bounties, the sound) come only with a restart of the game after the update; until
+  then the claims stay under Unsolved as in 1.8.0.
+
 ## 1.8.0 (2026-12-01)
 
 ### Added

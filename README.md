@@ -1,9 +1,9 @@
-# Revenge Book 1.8.0
+# Revenge Book 1.9.0
 
 An addon for WoW Forever (Interface 16001). In open-world PvP it writes down who killed you, shows your killers as a
 book and warns you when one of them is in sight again. Confirmed kills are shared silently with your guildmates (the
 guild book) and with friends from your friend list (the friends' book); together you can put killers on a hit list and
-post your own bounties. Since 1.3.0 it also keeps your own kills on players (the rap sheet: the score
+post your own bounties (1.9.0: in a tab of their own, Bounties). Since 1.3.0 it also keeps your own kills on players (the rap sheet: the score
 "you : them" per killer and a repute with ranks), and the book comes in four covers (1.8.0). Changes per version:
 `CHANGELOG.md`.
 
@@ -210,7 +210,7 @@ Every deed keeps the guild the killer wore at that moment (`deed.guild`), reveng
 "Guilds" lists enemy guilds (deaths, standing, members in the book, last seen); "Declare feud" (at most 50,
 `DeathNoteDB.feuds`) makes members of that guild who are not in the book give a quiet alarm when seen (once per guild
 every 5 minutes, open world only; nothing is sent). Claims: a `V` also goes out when another's bounty lies on the target;
-the bounty's owner gets a claim under Unsolved > Claims (`DeathNoteDB.claims`, 50, 30 days; Paid, Declined, open
+the bounty's owner gets a claim under Unsolved > Claims (1.9.0: Bounties > Claims; `DeathNoteDB.claims`, 50, 30 days; Paid, Declined, open
 again). Filing: entries with only suspicions or attacks, not by hand, no revenge, no hit list, no bounty, no feud guild,
 not marked "Keep", silent for 30 play days, go to Unsolved > Filed away at login (`DeathNoteDB.expired`, 200; "Take back"
 marks them Keep); the book with the filed holds at most 3000 entries (deaths never go). Switch: House Rules, sheet Book,
@@ -310,7 +310,7 @@ payback line, Discord block) names only a posted bounty; the book's value never 
 Only a posted bounty can be claimed, never the book's value. When your own killing blow (open world, no duel) takes
 down a target on which a guildmate or friend posted a bounty, the chat says "Bounty earned: 50g from Anna for …" at
 once and, a moment later, the slip "Bounty earned" shows the target, the gold and the poster; a click on it opens
-Unsolved > Claims. When a notice of the same kill stands (payback, taken down), it stays and the slip follows it; several
+Unsolved > Claims (1.9.0: the notice "Bounty cashed" opens Bounties > Claims, see Bounties tab). When a notice of the same kill stands (payback, taken down), it stays and the slip follows it; several
 posters of one kill give one slip ("100g from Cora +1") and one chat line each. The poster gets the slip "Bounty due" as
 in 1.6.0. A chat line tells the shooter when the poster marks it paid, declines it, has no such bounty (taken back,
 expired, already paid to someone else, killed before it was posted), or opens it again; unconfirmed to open is silent.
@@ -323,7 +323,7 @@ changes nothing for the others. A kill counts when the bounty stood at the time 
 was taken back by the time the claim arrives. The shooter's book sends the claim again by itself (also after the poster
 was offline or on another character) as soon as it hears the poster online, for up to 30 days.
 
-Unsolved > Claims shows both ways, each under its own head once something is owed to you: **You owe** (claims on your
+Unsolved > Claims (1.9.0: Bounties > Claims) shows both ways, each under its own head once something is owed to you: **You owe** (claims on your
 bounties: Paid, Decline, Open again; the sheet of an open one says that Paid also takes your bounty back, names further
 open claims on the same bounty, and a chat line confirms it afterwards; a bounty of another of your characters is taken
 back by guild and friends only once that character is online, and sheet and chat say so; a claim whose bounty is paid
@@ -336,6 +336,66 @@ yours out once it is settled, or after 30 days unconfirmed. After a click on the
 as there is something either way; the number on "Claims" counts the open claims on your bounties. The red number on
 the tab counts suspicions and open cases only, never claims: a claim on your bounty shows as the slip "Bounty due" and
 under Claims. Data and messages: see the guild protocol below.
+
+## Bounties tab (1.9.0)
+The fourth tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
+will stand there and how to post one). Its number counts the targets with a standing bounty (own, guild, friends; one
+per target); it is red only while a claim on a bounty of yours waits for your decision. Three views, the words at the
+top right: **Posted** (every bounty that stands, one row per target, most gold first: the sum, who posted, last seen;
+"yours" when one is yours), **Claims** (the claims of 1.7.0, moved here from Unsolved, which keeps Open | Filed away) and
+**Cashed** (see below). The slips "Bounty due" and "Bounty earned" open Bounties > Claims; "?" in the tab opens the
+chapter Bounty.
+
+A row of Posted shows the target's sheet on the right: the sum large in red, one line per poster with his amount, last
+seen, and three buttons: "Post a bounty" (or "Change yours"), "Take yours back" (only your own) and "Into my book"
+(takes him into your own book: from the guild or friends' book as "Take over" does, a name known only by a bounty by
+hand as `/dn add` does; then the alarm knows him). When he is in your book already, the button says so and opens his
+poster. The book pays nothing and checks no gold: the sheet says so.
+
+"Post a bounty" at the top left opens a sheet: name (filled with your hostile target, if any), whole gold 1 to 99999,
+and in plain words who will see it ("Seen by 12 in the guild and 3 friends with Revenge Book": guildmates heard with the
+book, friends who answered; nobody: it says so). A name in no book goes into your own book by hand first (the rules of
+`/dn add`: without a surname the realm is the second part of the key). Refused, with the reason in red on the sheet: no
+name or digits in it, an amount outside 1 to 99999, your own characters, guildmates or friends with the book, a pardoned
+one, more than 20 of your own. The old ways stay (the value on the poster, the row menu, `/dn bounty`).
+
+**Cashed**: the last 50 cashed bounties this book knows, newest first, one row per kill: your own killing blows on
+bounties of others ("earned"), claims on your bounties, and what guild and friends cashed (heard through `V`), with who
+took part. The sheet of a row names the target, every poster with his amount and state, and who of the group was there.
+At the bottom left your balance: "You: 3 cashed, 140g, 1 paid" (your own killing blows; declined and "no bounty" do not
+count). Data: `DeathNoteDB.payday` (see the protocol, item 25).
+
+**The notice "Bounty cashed"** replaces the slip "Bounty earned" of 1.7.0: the stamp BOUNTY CASHED, the kicker PAYDAY,
+the sum large in red, the target and the posters, who of your group took part, the points of the kill (while the rap
+sheet is kept), a sound of coins (`Media/Sounds/muenzen_1..5.ogg`, at the alarm's volume and channel; until the game was
+restarted once after the update the client does not know the file, then the reward sound of the revenge notice plays)
+and, in German and English, a dry remark. It waits like every guild notice, stands where `/dn move` put the notices,
+comes again when a notice without a queue pushes it away within two seconds, a click opens Bounties > Claims, a right
+click closes it. Its button "Announce in guild chat" writes one line into the guild chat (a click, always allowed;
+`Share.Send`: never in combat, never in a chat lockdown, at most one line per 10 seconds; never in an instance, never
+without a guild, never twice for one kill); it goes once the kill was announced.
+
+**Who took part**: a group kill your own book proves (a mate's killing blow plus your proof, as for the rap sheet:
+`PLAYER_PVP_KILLS_CHANGED` or an honour line; also while the rap sheet is off, which then books nothing) on a target with
+a bounty of others gives you the slip "Bounty shared" ("Killing blow Anna, 50g from Bert") and a chat line, and goes out
+once as `W`. The shooter (notice, Cashed) and the poster (the claim's sheet) then see "With Cora, Dora" (four names, then
+"+n"). The book shares no money: the claim stays the shooter's, the poster sees who was there and settles it himself.
+Without a killing blow of somebody with the book there is no claim, as before.
+
+**Guild and friends** hear it: a quiet chat line "Anna cashed the bounty on Grimm: 50g from Bert" (switch "Report hit
+list news", never for a kill you took part in), an entry in the guild chronicle (kind "cashed", it stands for the
+revenge line of the same kill) and in Cashed.
+
+**Announce in the guild chat** (House Rules, sheet Guild, section POST: "Announce cashed bounties in guild chat", off by
+default): the shooter's book writes one line per kill about 4 s after it, "Revenge Book: Anna cashed the bounty on Grimm
+Bart: 50g. Posted by Bert. With Cora." in the plain words of the language (posters and helpers only when they are
+guildmates; a friend outside the guild is never named there), several posters of one kill as one line with the sum; in
+combat it waits for the end of the fight, then tries up to three times. Whether the client takes a chat line without a
+click is unmeasured: `/dn probe` counts the lines sent and whether the own line came back (`probe.payday`, auto and click
+apart). The button on the notice is the sure way.
+
+Without the new files (after an update while the game ran: the client loads new files only after a restart) the tab is
+missing, the claims stay under Unsolved > Claims as in 1.8.0 and the line about 1.9.0 waits for the restart.
 
 ## Revenge (1.2.1)
 "Note revenge" counts one revenge by hand; for about 8 seconds afterwards the same button reads "Undo" and takes back
@@ -595,7 +655,7 @@ The button "?" left of the gear opens the manual, a reference in 14 chapters in 
 Wanted and the poster, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,
 Hit list, Bounty, Rap Sheet, Post and back up, House Rules, Limits and commands. The first page is a short way in and
 the contents, one row per chapter; a chapter has "Contents" and "Next" in its foot. When a view with a chapter of its
-own is open (the tabs Unsolved, Death Log, Guild & Friends, Rap Sheet, the view Claims, the House Rules, Back up
+own is open (the tabs Unsolved, Death Log, Bounties (1.9.0, every view), Guild & Friends, Rap Sheet, the House Rules, Back up
 book and Import book, the sheets Put on hit list and Copy all, or Wanted in its view Guilds), "?" opens that chapter;
 otherwise the page you read last in this session (at first the contents); only turning pages yourself sets that page,
 a chapter opened by "?" from a view does not. Nothing about it is stored. Opened from a sheet (Put on hit list, Copy
@@ -619,7 +679,7 @@ one hint line and one reload button). Sheet Alert: sound (No sound, Raid warning
 addon's own sounds are in `Media/Sounds/`), volume 1 to 5, channel (Master, Effects, Dialog), cooldown per killer,
 threshold "Alarm at this many deaths by them" (counts kills plus assists), alarm size, test alarm.
 Sheet Guild: two groups, SHARING (with the guild, with friends, the spot of your death, sightings of my killers (1.6.0, the only sightings switch)) and ALERTS (killers from guild and friends,
-hit list targets); everything rarely used sits behind "More" at the bottom right (sharing entries added by hand,
+hit list targets) and POST (the button on the payback notice; 1.9.0: announce cashed bounties in guild chat, off); everything rarely used sits behind "More" at the bottom right (sharing entries added by hand,
 receiving the guild book, "Calls last", warning about entries added by hand, messages, threshold, status, emptying the
 books). The state of "More" is remembered. Sheet Rap Sheet: keep a rap sheet, report own kills in the chat, the
 victim alarm, the alarm for settled scores (as usual, quiet, never), clear rap sheet. Quick off: `/dn quiet`.
@@ -809,6 +869,19 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     takes nothing back, a new kill is a claim on a "new" bounty); taking back, expiry and Paid under 1.6.x leave no
     tombstone. Answers to friends wait for room for up to 123 messages (queue 140). Nothing of it goes into "Back up
     book".
+25. (1.9.0) `W` = took part (key, char, kill time, shooter): the sender's own book proved a group kill (a mate's
+    killing blow plus the sender's proof, Ledger.lua) on a target with a bounty of others that stood at the kill (never
+    the sender's or the shooter's own); open world only, never a duel. Sent once: to the guild when a guild bounty lies
+    on him or the shooter is a guildmate, by whisper to the friends among the posters and to the shooter when he is a
+    friend. The sender must be the one who took part (same check as for every message); taken only live (`BAG_FRESH`,
+    10 minutes), at most 3 per sender in 10 minutes, only for a target this book knows a bounty on (own, guild, friends,
+    an earned record); never passed on. `V` of a killing blow on a target with a bounty of others also goes to every
+    friend with the book (before: only to the friends it concerned); a receiver keeps it when a bounty of others in his
+    book of that channel stood at the kill (heard payday). Data: `DeathNoteDB.payday` = `heard` (50, 30 days: target,
+    shooter, time, sum, biggest poster, posters, guild or friends, took part myself), `help` (100, 30 days: who took part
+    in which kill), `said` (50, 30 days: kills announced in the guild chat); repaired at login, never sent, never in "Back
+    up book". 1.8.0 drops `W` as an unknown kind and keeps its data (mixed-version test `tests/test_kg190_misch.lua`
+    with the real code of `v1.8.0`); no other new message and no new field.
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a
