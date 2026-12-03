@@ -1529,6 +1529,7 @@ L.VIEW_VICTIMS = "Offer"  -- [max 13]
 L.RANKING_PLACE = "Plats {place} av {count}"
 L.RANKING_SUB = "Guild och vänner med Revenge Book som delar sin rang."
 L.RANKING_EMPTY = "Här står de i guilden och bland vännerna som har boken och delar sin rang. Hittills bara du."
+L.RANKING_OFF = "Du delar inte din rang, därför ser du inte heller de andras. Reglaget finns i Husregler, fliken Guild."
 L.RANKING_POINTS = "{points} poäng"
 L.OPT_SHARE_RANK = "Dela min rang med guild och vänner"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Bara rang, väg och poängsumma delas, inga kills och inga offer. Av: ingenting, och din plats försvinner hos de andra."

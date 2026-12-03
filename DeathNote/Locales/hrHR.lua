@@ -1536,6 +1536,7 @@ L.VIEW_VICTIMS = "Žrtve"  -- [max 13]
 L.RANKING_PLACE = "Mjesto {place} od {count}"
 L.RANKING_SUB = "Ceh i prijatelji s Revenge Book koji dijele svoj rang."
 L.RANKING_EMPTY = "Ovdje su oni iz ceha i prijatelja koji imaju knjigu i dijele rang. Zasad samo ti."
+L.RANKING_OFF = "Ne dijeliš svoj rang, zato ne vidiš ni rangove drugih. Prekidač je u Kućnom redu, list Ceh."
 L.RANKING_POINTS = "{points} {points|bod|boda|bodova}"
 L.OPT_SHARE_RANK = "Dijeli moj rang s cehom i prijateljima"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Dijele se samo rang, put i zbroj bodova, bez ubojstava i žrtava. Isključeno: ništa, i tvoje mjesto nestaje kod drugih."

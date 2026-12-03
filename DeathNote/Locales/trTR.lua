@@ -1539,6 +1539,7 @@ L.VIEW_VICTIMS = "Kurbanlar"  -- [max 13]
 L.RANKING_PLACE = "{count} kişide {place}. sıra"
 L.RANKING_SUB = "Rütbesini paylaşan, Revenge Book'lu lonca ve dostlar."
 L.RANKING_EMPTY = "Burada loncada ve dostlar arasında defteri olup rütbesini paylaşanlar durur. Şimdilik yalnız sen."
+L.RANKING_OFF = "Rütbeni paylaşmıyorsun, bu yüzden başkalarınınkini de görmüyorsun. Ayar Ev Kuralları, Lonca sayfasında."
 L.RANKING_POINTS = "{points} puan"
 L.OPT_SHARE_RANK = "Rütbemi lonca ve dostlarla paylaş"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Yalnızca rütbe, yol ve puan toplamı paylaşılır, öldürme ve kurban yok. Kapalı: hiçbir şey, ve yerin diğerlerinde kaybolur."

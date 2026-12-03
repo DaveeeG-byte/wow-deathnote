@@ -1523,6 +1523,7 @@ L.VIEW_VICTIMS = "Vittime"  -- [max 13]
 L.RANKING_PLACE = "Posto {place} di {count}"
 L.RANKING_SUB = "Gilda e amici con Revenge Book che condividono il rango."
 L.RANKING_EMPTY = "Qui compare chi in gilda e tra gli amici ha il libro e condivide il rango. Per ora solo tu."
+L.RANKING_OFF = "Non condividi il tuo rango, quindi non vedi nemmeno quello degli altri. L'interruttore è in Regole della casa, foglio Gilda."
 L.RANKING_POINTS = "{points} {points|punto|punti}"
 L.OPT_SHARE_RANK = "Condividi il mio rango con gilda e amici"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Si condividono solo rango, via e somma dei punti, niente uccisioni né vittime. Spento: nulla, e il tuo posto sparisce dagli altri."

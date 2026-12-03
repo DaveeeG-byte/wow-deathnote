@@ -1546,6 +1546,7 @@ L.VIEW_VICTIMS = "Victims"  -- [max 13] 1.9.0: view word at the top of the Rap S
 L.RANKING_PLACE = "Place {place} of {count}"  -- 1.9.0: head row of the ranking (letter-spaced small print)
 L.RANKING_SUB = "Guild and friends who share their rank."  -- 1.9.0: under the head row: who stands in the ranking
 L.RANKING_EMPTY = "Here stand those in your guild and among your friends who have the book and share their rank. So far only you."  -- 1.9.0: under the head row while nobody else is there
+L.RANKING_OFF = "You do not share your rank, so you do not see the others' either. The switch is in House Rules, sheet Guild."  -- 1.9.0 (final fix G7): the ranking while "Share my rank" is off, instead of a place: one sentence why the list is empty and where the switch is (HEAD_RULES and the sheet word of SYNC_GUILD_OFF)
 L.RANKING_POINTS = "{points} {points|point|points}"  -- 1.9.0: a row of the ranking: the sum of points
 L.OPT_SHARE_RANK = "Share my rank with guild and friends"  -- [max 44] 1.9.0: check box, House Rules, sheet Rap Sheet; on by default
 L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills and no victims. Off: nothing, and your place goes from the others' lists."  -- 1.9.0: its tooltip: exactly what goes out

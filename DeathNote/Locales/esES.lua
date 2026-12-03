@@ -1524,6 +1524,7 @@ L.VIEW_VICTIMS = "Víctimas"  -- [max 13]
 L.RANKING_PLACE = "Puesto {place} de {count}"
 L.RANKING_SUB = "Hermandad y amigos con Revenge Book que comparten su rango."
 L.RANKING_EMPTY = "Aquí aparecen quienes de tu hermandad y tus amigos tienen el libro y comparten su rango. Por ahora solo tú."
+L.RANKING_OFF = "No compartes tu rango, así que tampoco ves el de los demás. El interruptor está en Normas de la casa, hoja Hermandad."
 L.RANKING_POINTS = "{points} {points|punto|puntos}"
 L.OPT_SHARE_RANK = "Compartir mi rango con hermandad y amigos"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Solo se comparten rango, camino y suma de puntos, ni bajas ni víctimas. Desactivado: nada, y tu puesto desaparece en los demás."

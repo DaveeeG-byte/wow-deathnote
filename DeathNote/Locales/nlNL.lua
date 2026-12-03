@@ -1529,6 +1529,7 @@ L.VIEW_VICTIMS = "Slachtoffers"  -- [max 13]
 L.RANKING_PLACE = "Plaats {place} van {count}"
 L.RANKING_SUB = "Guild en vrienden met Revenge Book die hun rang delen."
 L.RANKING_EMPTY = "Hier staan wie in je guild en onder je vrienden het boek heeft en de rang deelt. Nu alleen jij."
+L.RANKING_OFF = "Je deelt je rang niet, dus zie je die van de anderen ook niet. De schakelaar staat in Huisregels, blad Guild."
 L.RANKING_POINTS = "{points} {points|punt|punten}"
 L.OPT_SHARE_RANK = "Mijn rang delen met guild en vrienden"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Alleen rang, weg en puntensom gaan mee, geen kills en geen slachtoffers. Uit: niets, en je plaats verdwijnt bij de anderen."

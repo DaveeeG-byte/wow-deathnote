@@ -1524,6 +1524,7 @@ L.VIEW_VICTIMS = "Vítimas"  -- [max 13]
 L.RANKING_PLACE = "Posição {place} de {count}"
 L.RANKING_SUB = "Guilda e amigos com Revenge Book que compartilham a patente."
 L.RANKING_EMPTY = "Aqui ficam os da guilda e os amigos que têm o livro e compartilham a patente. Por enquanto só você."
+L.RANKING_OFF = "Você não compartilha sua patente, por isso também não vê a dos outros. O botão fica em Regras da casa, folha Guilda."
 L.RANKING_POINTS = "{points} {points|ponto|pontos}"
 L.OPT_SHARE_RANK = "Compartilhar patente com guilda e amigos"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Só patente, caminho e soma dos pontos são compartilhados, nada de abates ou vítimas. Desligado: nada, e sua posição some nos outros."

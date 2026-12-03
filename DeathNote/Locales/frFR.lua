@@ -1523,6 +1523,7 @@ L.VIEW_VICTIMS = "Victimes"  -- [max 13]
 L.RANKING_PLACE = "Place {place} sur {count}"
 L.RANKING_SUB = "Guilde et amis avec Revenge Book qui partagent leur rang."
 L.RANKING_EMPTY = "Ici figurent ceux de ta guilde et de tes amis qui ont le carnet et partagent leur rang. Pour l'instant, toi seul."
+L.RANKING_OFF = "Tu ne partages pas ton rang, donc tu ne vois pas non plus celui des autres. L'interrupteur est dans Règlement intérieur, feuille Guilde."
 L.RANKING_POINTS = "{points} {points|point|points}"
 L.OPT_SHARE_RANK = "Partager mon rang avec guilde et amis"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Seuls le rang, la voie et la somme des points sont partagés, ni kills ni victimes. Désactivé : rien, et ta place disparaît chez les autres."

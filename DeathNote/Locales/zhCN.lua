@@ -1537,6 +1537,7 @@ L.VIEW_VICTIMS = "受害者"  -- [max 13]
 L.RANKING_PLACE = "第{place}名，共{count}人"
 L.RANKING_SUB = "分享等阶的公会成员和好友（装有Revenge Book）。"
 L.RANKING_EMPTY = "这里列出公会和好友中装有记仇本并分享等阶的人。目前只有你。"
+L.RANKING_OFF = "你不分享自己的等阶，所以也看不到别人的。开关在家规，公会页。"
 L.RANKING_POINTS = "{points}点"
 L.OPT_SHARE_RANK = "与公会和好友分享我的等阶"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "只分享等阶、路线和点数总和，不发送击杀和受害者。关闭：什么都不发送，你在别人那里的名次也会消失。"

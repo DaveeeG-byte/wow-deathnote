@@ -1597,8 +1597,8 @@ BindRows = function()
   local RN = LP.rkNote
   if RN then
     local h = RS.rankHead
-    local on = RS.RankingView() and h ~= nil and (h.n or 0) <= 1 and state.query == "" and state.offset == 0
-    if on then RN:SetText(L.RANKING_EMPTY) end
+    local on = RS.RankingView() and h ~= nil and (h.off or (h.n or 0) <= 1) and state.query == "" and state.offset == 0
+    if on then RN:SetText(h.off and L.RANKING_OFF or L.RANKING_EMPTY) end
     RN:SetShown(on and true or false)
   end
 end
@@ -3366,13 +3366,20 @@ end
 RS.RANK_SOURCES = { { "all", "SRC_ALL" }, { "guild", "SRC_GUILD" }, { "friends", "SRC_FRIENDS" } }
 function RS.RankOn() return ns.Ranking ~= nil and RS.On() end
 function RS.RankingView() return state.filter == "record" and state.rlist == "ranking" and RS.RankOn() end
+-- final fix G7 (1.9.0): is "Share my rank" on? (off: the list shows nobody, the note says why and where the switch is)
+function RS.SharingRank()
+  local S = Store()
+  return not (S and S.Setting and S.Setting("ledger.shareRank") == false)
+end
 function RS.RankData()
-  local list, place = ns.Ranking.List(state.rsrc or "all")
   local out = {}
   local head = RS.rankHead or { rkHead = true, key = "rank\0head" }
   RS.rankHead = head
-  head.n, head.place = #list, place
+  head.off = not RS.SharingRank()
   out[1] = head
+  if head.off then head.n, head.place = 0, nil; state.rkJump = nil; return out end
+  local list, place = ns.Ranking.List(state.rsrc or "all")
+  head.n, head.place = #list, place
   local q = state.query ~= "" and OV.Fold(state.query) or nil
   for _, r in ipairs(list) do
     if not q or OV.Fold(tostring(r.name)):find(q, 1, true) then
@@ -3403,7 +3410,7 @@ function RS.BindRankHead(r, h)
   SetRow(r, Spaced(text), L.RANKING_SUB, nil, "normal")   -- with only me the whole sentence stands below (LP.rkNote)
   r.name:SetTextColor(C(Look.INK, TONE.label))
   r.tri:Hide(); r.under:Hide()
-  r.tipFn = function() return { L.RANKING_SUB, L.RANKING_EMPTY } end
+  r.tipFn = function() return { L.RANKING_SUB, h.off and L.RANKING_OFF or L.RANKING_EMPTY } end
 end
 function RS.BindRankRow(r, x)
   SetRowMode(r, "normal")
@@ -3869,9 +3876,7 @@ function RS.PlaceText()
   if not RS.RankOn() then return nil end
   local ok, list, place = pcall(ns.Ranking.List, "all")
   if not ok or type(list) ~= "table" then return nil end
-  local S = Store()
-  local sharing = not (S and S.Setting and S.Setting("ledger.shareRank") == false)
-  if place and #list > 1 and sharing then return Fmt(L.RANKING_PLACE, { place = place, count = #list }) end
+  if place and #list > 1 and RS.SharingRank() then return Fmt(L.RANKING_PLACE, { place = place, count = #list }) end
   return L.VIEW_RANKING
 end
 RS.FIT_PLACE = { sizes = { 10, 9 } }

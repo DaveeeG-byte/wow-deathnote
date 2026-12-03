@@ -1536,6 +1536,7 @@ L.VIEW_VICTIMS = "Ofiary"  -- [max 13]
 L.RANKING_PLACE = "Miejsce {place} z {count}"
 L.RANKING_SUB = "Gildia i przyjaciele z Revenge Book, którzy dzielą się rangą."
 L.RANKING_EMPTY = "Tu stoją ci z gildii i przyjaciół, którzy mają księgę i dzielą się rangą. Na razie tylko ty."
+L.RANKING_OFF = "Nie dzielisz się swoją rangą, więc nie widzisz też rang innych. Przełącznik jest w Regulaminie, karta Gildia."
 L.RANKING_POINTS = "{points} pkt"
 L.OPT_SHARE_RANK = "Dziel się rangą z gildią i przyjaciółmi"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Wysyłane są tylko ranga, ścieżka i suma punktów, bez zabójstw i ofiar. Wyłączone: nic, a twoje miejsce znika u innych."

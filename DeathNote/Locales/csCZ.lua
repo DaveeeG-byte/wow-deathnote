@@ -1536,6 +1536,7 @@ L.VIEW_VICTIMS = "Oběti"  -- [max 13]
 L.RANKING_PLACE = "Místo {place} z {count}"
 L.RANKING_SUB = "Guilda a přátelé s Revenge Book, kteří sdílejí hodnost."
 L.RANKING_EMPTY = "Tady stojí ti z guildy a přátel, kdo mají knihu a sdílejí hodnost. Zatím jen ty."
+L.RANKING_OFF = "Nesdílíš svou hodnost, proto nevidíš ani hodnosti ostatních. Přepínač je v Domácím řádu, list Guilda."
 L.RANKING_POINTS = "{points} {points|bod|body|bodů}"
 L.OPT_SHARE_RANK = "Sdílet mou hodnost s guildou a přáteli"  -- [max 44]
 L.OPT_SHARE_RANK_TIP = "Sdílí se jen hodnost, cesta a součet bodů, žádná zabití ani oběti. Vypnuto: nic, a tvé místo u ostatních zmizí."
