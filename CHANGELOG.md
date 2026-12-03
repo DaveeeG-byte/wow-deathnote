@@ -4,8 +4,7 @@
 
 ### Added
 - **A tab of its own for bounties: "Bounties"**, fourth in the band, always there. Three views: **Posted** (every bounty
-  that stands, own, guild and friends, most gold first), **Claims** (moved here from Unsolved, which keeps Open | Filed
-  away) and **Cashed** (the last 50 cashed bounties the book knows, with who took part, and your own balance). Its
+  that stands, own, guild and friends, most gold first), **Claims** (moved here from Unsolved) and **Cashed** (the last 50 cashed bounties the book knows, with who took part, and your own balance). Its
   number counts targets with a bounty; red only while a claim on your bounty waits.
 - **Post a bounty in one step**: the button at the top left of the tab opens a sheet with name (your hostile target is
   filled in) and gold, says in plain words who will see it, and why it refuses. A name that is in no book goes into your
@@ -21,7 +20,7 @@
 - **Switch "Announce cashed bounties in guild chat"** (House Rules, sheet Guild, off by default): the shooter's book
   writes one line into the guild chat after the kill. Whether the game takes a line without a click is not measured;
   the button on the notice is the sure way (not in combat, not in instances).
-- A chat line after the update names the new tab (once per account).
+- A chat line after the update names the new tab and that Unsolved now sits in the Death Log (once per account).
 - The manual's chapter Bounty is rewritten for the tab; the chapters Unsolved and First steps follow.
 - **Ranks go on and show the way**: above rank 10 every 250 points cut a notch (notice "New notch"); the file shows the
   ladder of the ten ranks, four account lines with what earns them, the award given last, "Latest kills" by name. A new
@@ -35,13 +34,20 @@
   line opens "Who has the book", a gear opens House Rules > Guild, the empty page offers "Recommend to the guild".
 
 ### Changed
+- **Unsolved is a view of the Death Log**, no tab of its own any more: the band has five tabs (Wanted · Death Log ·
+  Bounties · Guild & Friends · Rap Sheet; four before the restart after the update) and lays them out in the sizes of
+  1.8.0 again. At the top right of the Death Log: **Deaths · Unsolved · Filed away** (Filed away only while something
+  is filed); "Players · All · Causes" narrow the deaths at the bottom left. The open cases (suspects and deaths with an
+  unclear killer) count in red on the tab Death Log, in the place of its deaths (its tooltip says both), and on the
+  word Unsolved. A death with an open case leads to its case with one click; the empty view says what lands there and
+  what you do then. Everything that opened Unsolved (the notice after a death, the map's pin, chat lines, the claims
+  before the restart) opens Death Log > Unsolved; the minimap's tooltip keeps "3 unsolved"; nothing in the saved book changes.
 - The rap sheet's group kill detection follows a mate's killing blow also while the rap sheet is off (it books nothing
   then); the proof is needed for "who took part".
 
 - Words: "Killers" and "Guildmates" instead of "By killer" and "By guildmate"; the guild poster says "Into my book";
   the sort word "Rank" says "Most wanted" where it meant your own rank too; the sheet Register is "Register & Combat"
-  (where it fits); the guild sheet's "More" says "Page 2 »" and "Receive the guild book" stands on page 1; Unsolved
-  shows "Open · Filed" at the top. The search field of Wanted says in its tooltip that Enter adds a name.
+  (where it fits); the guild sheet's "More" says "Page 2 »" and "Receive the guild book" stands on page 1. The search field of Wanted says in its tooltip that Enter adds a name.
 - One rule in every tab: the words that switch the view stand at the top right, filter, sorting and source at the
   foot. Wanted had "Players · Guilds · Seen" at the bottom left and its filter and sorting at the top; now the other way
   round. The sort word for the last sighting is "Last seen" (it was "Seen", the word of the view).
@@ -56,9 +62,10 @@
   the next rank, whether nameplates bring enough sightings for Seen, whether the own position is readable then.
 - Everything above runs only in the test mock so far: the group kill proof for "who took part", the guild chat line
   without a click, the coins sound (a new file: it plays only after a restart of the game; before that the reward sound
-  of the revenge notice), the six tabs of the band in every cover and language on a real screen.
+  of the revenge notice), the five tabs of the band in every cover and language on a real screen.
 - The new files (the tab, the cashed bounties, the ranking, the sound) come only with a restart of the game after the
-  update; until then the claims stay under Unsolved as in 1.8.0, and there is no ranking: no view, no place in the own
+  update; until then the claims stay in the Death Log, view Unsolved, "Cases · Claims" at the bottom left (as in 1.8.0,
+  only a view further in), and there is no ranking: no view, no place in the own
   file, no switch "Share my rank".
 
 ## 1.8.0 (2026-12-01)

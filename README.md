@@ -77,7 +77,7 @@ Every deed of a killer has a role:
 - `suspect` only the heuristic (had you targeted shortly before) or not proven.
 - `attack` (1.4.0) attacked you without killing you, entered by you with the tick on the grudge notice (see Grudge).
 
-Anyone with at least one kill or assist is wanted; anyone with only suspicions waits under "Unsolved".
+Anyone with at least one kill or assist is wanted; anyone with only suspicions waits under "Unsolved" (1.9.0: a view of the Death Log).
 Rank (1.3.0, rap sheet on, the default): the open debt first (their kills minus yours, biggest first), then open
 cases without debt; ties keep the order of 1.2.x (kills, then assists, then the most recent kill, then the name).
 A killer whose score is settled or overpaid has no rank and stands faded at the end, so rank 1 and the top title are
@@ -210,9 +210,9 @@ Every deed keeps the guild the killer wore at that moment (`deed.guild`), reveng
 "Guilds" lists enemy guilds (deaths, standing, members in the book, last seen); "Declare feud" (at most 50,
 `DeathNoteDB.feuds`) makes members of that guild who are not in the book give a quiet alarm when seen (once per guild
 every 5 minutes, open world only; nothing is sent). Claims: a `V` also goes out when another's bounty lies on the target;
-the bounty's owner gets a claim under Unsolved > Claims (1.9.0: Bounties > Claims; `DeathNoteDB.claims`, 50, 30 days; Paid, Declined, open
+the bounty's owner gets a claim under Unsolved > Claims (1.9.0: Bounties > Claims, before the restart after the update Death Log > Unsolved > Claims; `DeathNoteDB.claims`, 50, 30 days; Paid, Declined, open
 again). Filing: entries with only suspicions or attacks, not by hand, no revenge, no hit list, no bounty, no feud guild,
-not marked "Keep", silent for 30 play days, go to Unsolved > Filed away at login (`DeathNoteDB.expired`, 200; "Take back"
+not marked "Keep", silent for 30 play days, go to Unsolved > Filed away at login (1.9.0: Death Log > Filed away) (`DeathNoteDB.expired`, 200; "Take back"
 marks them Keep); the book with the filed holds at most 3000 entries (deaths never go). Switch: House Rules, sheet Book,
 "File away old suspicions". The game's options have a page "Revenge Book" with a button to the House Rules.
 
@@ -341,7 +341,7 @@ yours out once it is settled, or after 30 days unconfirmed. After a click on the
 (a double click never hits the button that took the place of the first). The switch Open | Claims | Filed comes as soon
 as there is something either way; the number on "Claims" counts the open claims on your bounties. The red number on
 the tab counts suspicions and open cases only, never claims: a claim on your bounty shows as the slip "Bounty due" and
-under Claims. Data and messages: see the guild protocol below.
+under Claims (1.9.0: see "Unsolved in the Death Log"). Data and messages: see the guild protocol below.
 
 ## Bounties tab (1.9.0)
 The fourth tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
@@ -349,7 +349,7 @@ will stand there and how to post one). Its number counts the targets with a stan
 per target); while a claim on a bounty of yours waits for your decision it shows the number of open claims instead, in
 red (also when no bounty stands any more). Three views, the words at the
 top right: **Posted** (every bounty that stands, one row per target, most gold first: the sum, who posted, last seen;
-"yours" when one is yours), **Claims** (the claims of 1.7.0, moved here from Unsolved, which keeps Open | Filed away) and
+"yours" when one is yours), **Claims** (the claims of 1.7.0, moved here from Unsolved) and
 **Cashed** (see below). The slips "Bounty due" and "Bounty earned" open Bounties > Claims; "?" in the tab opens the
 chapter Bounty.
 
@@ -404,7 +404,8 @@ apart). The button on the notice is the sure way; a line still waiting when you 
 later by itself, the sheet of that kill in Bounties > Cashed keeps the button until something went out.
 
 Without the new files (after an update while the game ran: the client loads new files only after a restart) the tab is
-missing, the claims stay under Unsolved > Claims as in 1.8.0 and the line about 1.9.0 waits for the restart.
+missing, the claims stay in the Death Log, view Unsolved, "Cases · Claims" at its bottom left (as in 1.8.0, one view
+further in) and the line about 1.9.0 waits for the restart.
 
 ## Revenge (1.2.1)
 "Note revenge" counts one revenge by hand; for about 8 seconds afterwards the same button reads "Undo" and takes back
@@ -667,9 +668,23 @@ NEMESIS stamp from three deaths). They never ring the alarm and are never sent; 
 creatures and the world" stands in the foot of such a file. `/dn probe` writes `probe.pve`. A killing blow of a
 creature or of the world is a player's death only by a hostile player's fresh damage: never of the own faction, never
 during or within 30 s after a duel, his newest row at most 10 s before the killing blow (time stamps of the recap).
-Then a creature's blow makes an open case under Unsolved with him as candidate (never wanted, no alarm from it), the
+Then a creature's blow makes an open case under Unsolved (1.9.0: Death Log > Unsolved) with him as candidate (never wanted, no alarm from it), the
 world's blow an unclear death with him as candidate; anything else counts as the creature's or the world's death. Old `pve` rows from 1.1.0
 stay in the file (1.1.0 shows them again), they are just not shown.
+
+## Unsolved in the Death Log (1.9.0)
+Unsolved is no tab of its own any more but a view of the Death Log; the band has five tabs (Wanted, Death Log, Bounties,
+Guild & Friends, Rap Sheet), four until the game restarted once after the update (Bounties is a new file), and lays
+them out by one rule (`GF.InBand`: the row, the sizes and the title of 1.8.0 again). The views of the Death Log stand at
+its top right: **Deaths** (every death, the list of 1.6.0), **Unsolved** (the open cases: deaths with an unclear killer
+and suspects, as the tab was) and **Filed away** (only while something is filed). The words "Players · All · Causes"
+narrow the list of deaths at the bottom left. The open cases count in red on the tab Death Log, in the place of its
+deaths (as Bounties shows its open claims; the tab's tooltip says "3 unsolved" and the deaths), and on the word
+Unsolved. In Deaths a death with an open case keeps its red "Killer unclear" or its mark "suspicion"; a click on it
+opens its case under Unsolved (the death's notice and the map's pin lead there too). The empty view says what lands
+there and what you do then. Internally the filter keeps its id `open`: `UI.SetFilter("open")` and every old way in
+open Death Log > Unsolved; its tab button is built and never shown. Nothing in `DeathNoteDB` changes; the book does not
+store the last tab. Without `BountyUI.lua` the claims are under Death Log > Unsolved, "Cases · Claims" at the bottom left.
 
 ## Dry remarks (1.2.0, German and English only)
 Switch "Dry remarks" (House Rules, sheet Book, on by default): now and then a line under a message, milestones (the same
@@ -684,7 +699,7 @@ The button "?" left of the gear opens the manual, a reference in 14 chapters in 
 Wanted and the poster, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,
 Hit list, Bounty, Rap Sheet, Post and back up, House Rules, Limits and commands. The first page is a short way in and
 the contents, one row per chapter; a chapter has "Contents" and "Next" in its foot. When a view with a chapter of its
-own is open (the tabs Unsolved, Death Log, Bounties (1.9.0, every view), Guild & Friends, Rap Sheet, the House Rules, Back up
+own is open (Death Log > Unsolved and Filed away, the Death Log, Bounties (1.9.0, every view), Guild & Friends, Rap Sheet, the House Rules, Back up
 book and Import book, the sheets Put on hit list and Copy all, or Wanted in its view Guilds), "?" opens that chapter;
 otherwise the page you read last in this session (at first the contents); only turning pages yourself sets that page,
 a chapter opened by "?" from a view does not. Nothing about it is stored. Opened from a sheet (Put on hit list, Copy
@@ -736,7 +751,7 @@ Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledg
 | `Friends.lua` | friends' book: friend list, trust, hello to friends, whispers (1.2.0) |
 | `Bounty.lua` | own bounties and "avenged for you": sending, receiving, snapshot, expiry (1.2.1) |
 | `Alert.lua` | alarm popup with a target button, victim alarm, shared styling helpers |
-| `UI.lua` | the book: Wanted, Unsolved, Death Log, Guild, Rap Sheet, House Rules, How it works |
+| `UI.lua` | the book: Wanted, Death Log (with its views Deaths, Unsolved, Filed away), Guild, Rap Sheet, House Rules, How it works |
 | `Extras.lua` | tooltip line, messages after a death, revenge and guild deaths, new hit list targets |
 | `Scene.lua` | crime scenes: which places go on the map, filter, bundles, tooltip words, `probe.scene` (1.5.0) |
 | `Chronicle.lua` | the feud's chronicle in sentences (1.5.0) |
