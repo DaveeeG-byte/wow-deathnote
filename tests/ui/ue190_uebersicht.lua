@@ -94,8 +94,23 @@ check("U4 vier Kontenzeilen in fester Reihenfolge", (function()
   end
   return ys[1] > ys[2] and ys[2] > ys[3] and ys[3] > ys[4]
 end)())
-check("U4 Kontenzeile nennt, wofuer (Satz ohne Vorwort)", W.find(function(f)
-  return f._text == "Ehre 1395 · Kills an Spielern deiner Stufe, Rache" end) ~= nil)
+check("U4 Kontenzeile nennt, wofuer (eigener kurzer Satz, 1.9.0 B)", W.find(function(f)
+  return f._text == "Ehre 1395 · Kills auf deiner Stufe, Rache" end) ~= nil)
+-- 1.9.0 B (orchestrator's look at the pictures): nothing on the file is cut, in any of the 21 languages
+do
+  local cut = {}
+  for _, code in ipairs({ "deDE", "enUS", "csCZ", "ruRU", "frFR", "huHU", "fiFI", "ptBR", "plPL", "zhCN", "koKR" }) do
+    local WX = world(code, { sum = 2010, tier = 10, awards = { first_entry = 1, receipt = 2, david = 3, same_day = 4 } })
+    WX.ns.UI.ShowRecord(); WX.tick(); WX.settle()
+    for _, f in ipairs(WX.BM.frames) do
+      if f._kind == "FontString" and f:IsVisible() and f.IsTruncated and f:IsTruncated() and type(f._text) == "string"
+        and WX.BM.RectUI(f) and (WX.BM.RectUI(f)) > 440 then
+        cut[#cut + 1] = code .. ": " .. f._text
+      end
+    end
+  end
+  check("Akte: nichts abgeschnitten (11 Sprachen)", #cut == 0, table.concat(cut, " | "))
+end
 check("U4/U14 Wort Letzte Kills statt Mehr anzeigen, rote Tinte", (function()
   local f = W.find(function(f) return f._text == "Letzte Kills" and f:IsVisible() and f._parent and f._parent.ul end)
   return f and f._parent.ul:IsShown() and W.text("Mehr anzeigen") == nil

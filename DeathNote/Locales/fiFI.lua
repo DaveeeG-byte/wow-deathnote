@@ -1513,4 +1513,8 @@ L.SEEN_WHERE = "Olit alueella: {place}"
 L.SEEN_NOTE = "Vain kirjassasi, ei koskaan lähetetä. Enintään 60, vuorokauden ajan."
 L.ACT_SEEN_ADD = "Kirjaa"  -- [max 19]
 L.SEEN_CLEAR = "Tyhjennä lista"  -- [max 16]
+L.RECORD_ACC_E = "oma tasosi, kosto"
+L.RECORD_ACC_J = "korkeammat, lista, palkkiot"
+L.RECORD_ACC_S = "jäsenten ja ystävien tappajat"
+L.RECORD_ACC_R = "harmaat ja vihreät"
 end)

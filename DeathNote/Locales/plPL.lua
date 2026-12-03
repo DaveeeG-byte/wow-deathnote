@@ -1519,4 +1519,8 @@ L.SEEN_WHERE = "Byłeś w: {place}"
 L.SEEN_NOTE = "Tylko w twojej księdze, nigdy nie wysyłane. Najwyżej 60, przez dobę."
 L.ACT_SEEN_ADD = "Wpisz"  -- [max 19]
 L.SEEN_CLEAR = "Wyczyść listę"  -- [max 16]
+L.RECORD_ACC_E = "twój poziom, zemsta"
+L.RECORD_ACC_J = "wyższy poziom, lista, nagrody"
+L.RECORD_ACC_S = "zabójcy członków i przyjaciół"
+L.RECORD_ACC_R = "szare i zielone cele"
 end)

@@ -1520,4 +1520,8 @@ L.SEEN_WHERE = "你当时在：{place}"
 L.SEEN_NOTE = "只存在你的记仇本里，从不发送。最多60人，保留一天。"
 L.ACT_SEEN_ADD = "记入"  -- [max 19]
 L.SEEN_CLEAR = "清空列表"  -- [max 16]
+L.RECORD_ACC_E = "同等级，复仇"
+L.RECORD_ACC_J = "高等级、名单、赏金"
+L.RECORD_ACC_S = "杀过同伴和好友的人"
+L.RECORD_ACC_R = "灰色和绿色目标"
 end)

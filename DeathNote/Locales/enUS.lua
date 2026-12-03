@@ -1529,4 +1529,8 @@ L.SEEN_WHERE = "You were in: {place}"  -- 1.9.0: sheet of a sighting; {place} = 
 L.SEEN_NOTE = "Only in your book, never sent. At most 60, for one day."  -- 1.9.0: sheet of a sighting, small print: kept only here, never sent
 L.ACT_SEEN_ADD = "Add to book"  -- [max 19] 1.9.0: button on the sheet of a sighting: enter him by hand (like Enter in the search field)
 L.SEEN_CLEAR = "Clear list"  -- [max 16] 1.9.0: word under the list Seen: empty the list
+L.RECORD_ACC_E = "kills at your level, payback"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
+L.RECORD_ACC_J = "higher levels, hit list, bounties"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
+L.RECORD_ACC_S = "killers of guildmates and friends"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
+L.RECORD_ACC_R = "kills of greys and greens"  -- 1.9.0: short line of an account on the Rap Sheet's file, after "Honour 156 · "; must stay one line
 end)

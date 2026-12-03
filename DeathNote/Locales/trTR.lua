@@ -1522,4 +1522,8 @@ L.SEEN_WHERE = "Buradaydın: {place}"
 L.SEEN_NOTE = "Yalnızca defterinde, asla gönderilmez. En fazla 60, bir gün boyunca."
 L.ACT_SEEN_ADD = "Deftere yaz"  -- [max 19]
 L.SEEN_CLEAR = "Listeyi temizle"  -- [max 16]
+L.RECORD_ACC_E = "senin seviyen, intikam"
+L.RECORD_ACC_J = "yüksek seviye, liste, ödül"
+L.RECORD_ACC_S = "üye ve dost katilleri"
+L.RECORD_ACC_R = "gri ve yeşil hedefler"
 end)

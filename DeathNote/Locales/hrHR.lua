@@ -1519,4 +1519,8 @@ L.SEEN_WHERE = "Bio si u: {place}"
 L.SEEN_NOTE = "Samo u tvojoj knjizi, nikad se ne šalje. Najviše 60, jedan dan."
 L.ACT_SEEN_ADD = "Upiši"  -- [max 19]
 L.SEEN_CLEAR = "Isprazni popis"  -- [max 16]
+L.RECORD_ACC_E = "tvoja razina, osveta"
+L.RECORD_ACC_J = "više razine, popis, ucjene"
+L.RECORD_ACC_S = "ubojice članova i prijatelja"
+L.RECORD_ACC_R = "sive i zelene mete"
 end)

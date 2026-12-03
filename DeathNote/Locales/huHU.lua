@@ -1521,4 +1521,8 @@ L.SEEN_WHERE = "Itt voltál: {place}"
 L.SEEN_NOTE = "Csak a könyvedben, soha nem küldi el. Legfeljebb 60, egy napig."
 L.ACT_SEEN_ADD = "Felvétel"  -- [max 19]
 L.SEEN_CLEAR = "Lista ürítése"  -- [max 16]
+L.RECORD_ACC_E = "a szinted, bosszú"
+L.RECORD_ACC_J = "magasabb szint, lista, vérdíj"
+L.RECORD_ACC_S = "társak és barátok gyilkosai"
+L.RECORD_ACC_R = "szürke és zöld célpontok"
 end)

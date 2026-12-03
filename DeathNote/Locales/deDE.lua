@@ -1507,4 +1507,8 @@ L.SEEN_WHERE = "Du warst in: {place}"
 L.SEEN_NOTE = "Nur in deinem Buch, nie gesendet. Höchstens 60, einen Tag lang."
 L.ACT_SEEN_ADD = "Eintragen"  -- [max 19]
 L.SEEN_CLEAR = "Liste leeren"  -- [max 16]
+L.RECORD_ACC_E = "Kills auf deiner Stufe, Rache"
+L.RECORD_ACC_J = "Höhere, Abschussliste, Kopfgeld"
+L.RECORD_ACC_S = "Täter von Kollegen und Freunden"
+L.RECORD_ACC_R = "Kills an Grauen und Grünen"
 end)

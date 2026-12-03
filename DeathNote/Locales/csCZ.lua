@@ -1519,4 +1519,8 @@ L.SEEN_WHERE = "Byl jsi v: {place}"
 L.SEEN_NOTE = "Jen v tvé knize, nikdy se neposílá. Nejvýš 60, na jeden den."
 L.ACT_SEEN_ADD = "Zapsat"  -- [max 19]
 L.SEEN_CLEAR = "Vymazat seznam"  -- [max 16]
+L.RECORD_ACC_E = "tvá úroveň, pomsta"
+L.RECORD_ACC_J = "vyšší úroveň, seznam, odměny"
+L.RECORD_ACC_S = "vrazi členů a přátel"
+L.RECORD_ACC_R = "šedé a zelené cíle"
 end)

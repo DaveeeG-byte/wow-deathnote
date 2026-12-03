@@ -1520,4 +1520,8 @@ L.SEEN_WHERE = "네가 있던 곳: {place}"
 L.SEEN_NOTE = "네 수첩에만 남고 절대 보내지 않는다. 최대 60명, 하루 동안."
 L.ACT_SEEN_ADD = "수첩에 적기"  -- [max 19]
 L.SEEN_CLEAR = "목록 비우기"  -- [max 16]
+L.RECORD_ACC_E = "비슷한 레벨, 복수"
+L.RECORD_ACC_J = "높은 레벨, 명단, 현상금"
+L.RECORD_ACC_S = "길드원·친구를 죽인 자"
+L.RECORD_ACC_R = "회색·녹색 대상"
 end)

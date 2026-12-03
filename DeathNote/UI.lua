@@ -3240,7 +3240,8 @@ RS.FIT_SCORE = { sizes = { 26, 22, 19 } }
 RS.FIT_BTN = { sizes = { 10, 9 } }
 RS.PATHS = { "r", "e", "j", "s" }
 RS.ACC_ORDER = { "e", "j", "s", "r" }   -- 1.9.0 overview: Honour, Hunt, Protection, Infamy, always in this order
-RS.FIT_ACC = { sizes = { 10, 9 } }       -- one line each; a cut sentence shows whole in the tooltip
+RS.FIT_ACC = { sizes = { 10, 9 }, lines = 2 }        -- 1.9.0: never cut: smaller, then a second line
+RS.FIT_ACC_OWN = { sizes = { 11, 10, 9 }, lines = 2 }  -- the own path a size larger
 RS.ROW = 36                              -- a row of dots with its label (ladder, awards)
 RS.TAG = { { "n", "KILL_TAG_KICK" }, { "v", "KILL_TAG_REVENGE" }, { "g", "KILL_TAG_GROUP" } }   -- flag, locale key
 
@@ -3717,6 +3718,9 @@ function RS.Build()
     Look.FitText(X.word.text, L.RECORD_BACK, GF.FIT_STRIKE)
   end
   -- 1.9.0 overview (U4, U14): the word says what comes (the list "Latest kills") and looks like a link
+  -- the file's foot has nothing else: the word gets the room of a longer title (ruRU), so it is never cut
+  F.word:SetSize(200, 20)
+  F.word.text:SetWidth(200)
   Look.FitText(F.word.text, L.RECORD_LOG_HEAD, GF.FIT_STRIKE)
   GF.InkLink(F.word, nil, true)
 end
@@ -3851,16 +3855,16 @@ function RS.FillFile()
     local p = fs.path
     local own = p == r.path
     fs:SetTextColor(C(Look.INK, own and 1 or TONE.sub))
-    y = RS.Put(fs, y, RS.AccLine(p, r), own and RS.FIT_ONE or RS.FIT_ACC, 1)
+    y = RS.Put(fs, y, RS.AccLine(p, r), own and RS.FIT_ACC_OWN or RS.FIT_ACC, 1)
   end
   y = y + 3
   -- kills and victims; best marks (one line each, a cut line shows whole in its tooltip)
-  y = RS.Put(F.kills, y, Fmt(L.RECORD_KILLS, { kills = tonumber(r.n) or 0, victims = Lg.VictimCount() }), RS.FIT_ONE, 1)
+  y = RS.Put(F.kills, y, Fmt(L.RECORD_KILLS, { kills = tonumber(r.n) or 0, victims = Lg.VictimCount() }), RS.FIT_LINE, 1)
   local b = r.best or {}
   local best = Look.Join((tonumber(b.gap) or 0) > 0 and Fmt(L.RECORD_BEST_GAP, { count = b.gap }) or nil,
     (tonumber(b.streak) or 0) > 1 and Fmt(L.RECORD_BEST_STREAK, { count = b.streak }) or nil,
     b.quick and Fmt(L.RECORD_BEST_QUICK, { time = RS.Duration(b.quick) }) or nil)
-  y = RS.Put(F.best, y, best ~= "" and Fmt(L.RECORD_BEST, { list = best }) or nil, RS.FIT_ONE, 1)
+  y = RS.Put(F.best, y, best ~= "" and Fmt(L.RECORD_BEST, { list = best }) or nil, RS.FIT_LINE, 1)
   y = y + 4
   -- 1.9.0 overview (U2): the ladder of the ten ranks
   y = RS.FillLadder(F, r, y)
@@ -3932,7 +3936,11 @@ function RS.PathSentence(p)
 end
 function RS.AccLine(p, r)
   local n = math.floor(tonumber(r and r.acc and r.acc[p]) or 0)
-  return Look.Join(ns.Ranks.PathWord(p) .. " " .. n, RS.PathSentence(p))
+  -- 1.9.0 (orchestrator's look at the pictures): a short sentence of its own that stands whole on one line; the
+  -- tooltip's sentence without its leading word only where a language lacks it
+  local short = L["RECORD_ACC_" .. p:upper()]
+  if type(short) ~= "string" or short == "" or short == "RECORD_ACC_" .. p:upper() then short = RS.PathSentence(p) end
+  return Look.Join(ns.Ranks.PathWord(p) .. " " .. n, short)
 end
 function RS.AccLineTip(p)
   local r = ns.Ledger.Repute()

@@ -1512,4 +1512,8 @@ L.SEEN_WHERE = "Du var i: {place}"
 L.SEEN_NOTE = "Bare i boken din, sendes aldri. Høyst 60, i ett døgn."
 L.ACT_SEEN_ADD = "Skriv inn"  -- [max 19]
 L.SEEN_CLEAR = "Tøm listen"  -- [max 16]
+L.RECORD_ACC_E = "ditt nivå, hevn"
+L.RECORD_ACC_J = "høyere nivå, liste, dusører"
+L.RECORD_ACC_S = "mordere av medlemmer og venner"
+L.RECORD_ACC_R = "grå og grønne mål"
 end)

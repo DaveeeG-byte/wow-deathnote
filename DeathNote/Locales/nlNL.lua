@@ -1512,4 +1512,8 @@ L.SEEN_WHERE = "Je was in: {place}"
 L.SEEN_NOTE = "Alleen in je boek, nooit verstuurd. Hoogstens 60, een dag lang."
 L.ACT_SEEN_ADD = "Opnemen"  -- [max 19]
 L.SEEN_CLEAR = "Lijst legen"  -- [max 16]
+L.RECORD_ACC_E = "jouw level, wraak"
+L.RECORD_ACC_J = "hogere levels, lijst, premies"
+L.RECORD_ACC_S = "daders van leden en vrienden"
+L.RECORD_ACC_R = "grijze en groene doelen"
 end)
