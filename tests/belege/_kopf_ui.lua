@@ -145,6 +145,8 @@ function K.world(code, opts)
   -- key for a wording (for messages)
   W.keyOf = {}
   for k, v in pairs(ns.L) do if type(v) == "string" and not W.keyOf[v] then W.keyOf[v] = k end end
+  -- 1.9.0 bounty: ACT_POST_BOUNTY has the same words as ACT_BOUNTY (one word for one thing): the menu's key wins
+  if type(ns.L.ACT_BOUNTY) == "string" then W.keyOf[ns.L.ACT_BOUNTY] = "ACT_BOUNTY" end
   -- Rectangle of an element in UI units, also with several anchors (SetAllPoints, TOPLEFT plus TOPRIGHT).
   -- FontString: rectangle of the ink (estimated width, line count from wrapping, justification). nil without position.
   local ANCH = { TOPLEFT = { 0, 1 }, TOP = { 0.5, 1 }, TOPRIGHT = { 1, 1 }, LEFT = { 0, 0.5 }, CENTER = { 0.5, 0.5 },
