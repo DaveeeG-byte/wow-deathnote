@@ -523,7 +523,8 @@ silent with "no sound"), a click opens the Rap Sheet, a chat line under "Report 
 The minimap tooltip and the chat line after a kill name the way to the next rank or notch.
 **Ranking.** The Rap Sheet's view "Ranking" (top right, next to "Victims"): everybody of guild and friends with the
 book who shares his rank, and you, the most points first, a head row "Place 3 of 12", the source All | Guild | Friends
-at the bottom. A long list opens rolled so that your own row is in sight. Wire: message `G` (protocol, item 26).
+at the bottom. A long list opens rolled so that your own row is in sight. The own file names the place ("Place 7 of
+13", red ink at the left of the points; alone in the list or not sharing: "Ranking"); a click opens the view. Wire: message `G` (protocol, item 26).
 **Seen.** The third view of Wanted: the enemy players the tracker had in sight in the last day (open world, the other
 faction; at most 60, one row each, `DeathNoteDB.seen`, never sent), with class, level, zone and time; a click opens his
 poster, else a sheet with the exact time, where you were (your own position), "Add to book", "Post a bounty" and the

@@ -3665,6 +3665,12 @@ function RS.Build()
   F.nums = Look.Text(S, "type", 10, Look.INK)
   F.nums:SetTextColor(C(Look.INK, TONE.sub))
   F.nums:SetJustifyH("RIGHT")
+  -- fixer D5 (1.9.0): the own place as an ink word at the left of the points line ("Place 7 of 13"); a click opens the
+  -- view Ranking. Alone in the list or not sharing: the word "Ranking". Without Ranking.lua: nothing (fixer E3).
+  F.place = WordButton(S, "", "body", 10)
+  F.place:SetHeight(16)
+  F.place:SetScript("OnClick", function() RS.OpenRanking() end)   -- SetRecordList clicks
+  F.place:Hide()
   F.track = S:CreateTexture(nil, "ARTWORK")
   F.track:SetSize(304, 8)
   F.track:SetColorTexture(C(Look.INK, 0.14))
@@ -3840,6 +3846,36 @@ function RS.Build()
   GF.InkLink(F.word, nil, true)
 end
 
+-- fixer D5 (1.9.0): the word of the own place in the file (nil: none, without Ranking.lua or the rap sheet off)
+function RS.PlaceText()
+  if not RS.RankOn() then return nil end
+  local ok, list, place = pcall(ns.Ranking.List, "all")
+  if not ok or type(list) ~= "table" then return nil end
+  local S = Store()
+  local sharing = not (S and S.Setting and S.Setting("ledger.shareRank") == false)
+  if place and #list > 1 and sharing then return Fmt(L.RANKING_PLACE, { place = place, count = #list }) end
+  return L.VIEW_RANKING
+end
+RS.FIT_PLACE = { sizes = { 10, 9 } }
+function RS.FillPlace(F, y)
+  local b = F.place
+  if not b then return end
+  local text = RS.PlaceText()
+  if not text then b:Hide(); return end
+  local room = 304 - math.ceil(Look.TextW(F.nums) or 60) - 12
+  b.text:SetWidth(room)
+  Look.FitText(b.text, text, RS.FIT_PLACE)
+  b:SetWidth(math.max(20, math.min(room, math.ceil(Look.TextW(b.text) or 60) + 2)))
+  b:ClearAllPoints()
+  b:SetPoint("TOPLEFT", F.sheet, "TOPLEFT", 24, -(y - 4))
+  GF.InkLink(b, function() return { L.VIEW_RANKING, L.RANKING_SUB } end)
+  b:Show()
+end
+function RS.OpenRanking()
+  if state.filter ~= "record" then UI.ShowRecord() end
+  if state.rlist == "ranking" then state.rkJump = true; Refresh() else UI.SetRecordList("ranking") end
+end
+
 -- tooltips of the file
 function RS.TitleTip()
   local r = ns.Ledger.Repute()
@@ -3927,6 +3963,7 @@ function RS.FillFile()
   F.nums:ClearAllPoints()
   F.nums:SetPoint("TOPRIGHT", F.sheet, "TOPRIGHT", -24, -y)
   F.nums:SetText(goal and (total .. " / " .. goal) or tostring(total))
+  RS.FillPlace(F, y)
   y = y + 13
   F.track:ClearAllPoints()
   F.track:SetPoint("TOPLEFT", 24, -y)
