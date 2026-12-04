@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.9.0 (unreleased)
+## 1.9.0 (2026-12-04)
 
 ### Added
 - **A tab of its own for bounties: "Bounties"**, third in the band, always there. Three views: **Posted** (every bounty
