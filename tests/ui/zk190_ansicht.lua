@@ -122,6 +122,10 @@ for _, without in ipairs({ false, true }) do each(function()
   local lines = table.concat(TT._lines or {}, " / ")
   check(tag .. ": Tooltip am Reiter nennt beide Zahlen", lines:find(ns.F(L.MM_UNSOLVED, { count = 2 }), 1, true) ~= nil
     and lines:find(ns.F(L.MEMBER_DEATHS, { count = 4 }), 1, true) ~= nil, lines)
+  -- the tab's tooltip leaves with the mouse (it stayed until another tooltip took its place)
+  check(tag .. ": Tooltip am Reiter steht beim Hovern", TT:IsShown())
+  jt._scripts.OnLeave(jt)
+  check(tag .. ": Tooltip am Reiter geht mit der Maus", not TT:IsShown())
   -- views at the top of the Death Log
   UI.SetFilter("journal"); W.tick(); W.settle()
   local v = LP.jviews

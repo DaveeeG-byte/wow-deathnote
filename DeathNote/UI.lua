@@ -7936,6 +7936,7 @@ function GF.JournalTabTip(self)
   local n = UX.TabCount("journal")
   if n > 0 then GameTooltip:AddLine(Look.Count(n, L.MEMBER_DEATHS), 1, 1, 1) end
   GameTooltip:Show()
+  self.cutTip = true     -- the tab's OnLeave (Look.TipIfCut) hides only a tooltip marked so: without it this one stayed
 end
 function GF.TabSep()
   return GF.Six() and " " or "  "
