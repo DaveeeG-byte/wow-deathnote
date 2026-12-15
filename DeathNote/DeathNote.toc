@@ -19,6 +19,7 @@
 ## AddonCompartmentFunc: DeathNote_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: DeathNote_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: DeathNote_OnCompartmentLeave
+## X-License: All Rights Reserved
 
 # Embedded libraries for the standard minimap button (LibDBIcon-1.0); without them the own button is used.
 Libs\embeds.xml

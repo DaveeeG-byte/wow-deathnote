@@ -959,3 +959,8 @@ book stays quiet there. The target button cannot be changed in combat.
 
 ## Learned from
 Approach and API calls (no code taken): Hitlist (Forever), Spy (Forever), Kill on Sight (MIT).
+
+## License
+
+All rights reserved, see `LICENSE`. You may install and use the addon free of charge; the code may
+not be copied, modified or redistributed without permission. Bundled libraries keep their own licenses.
