@@ -130,4 +130,33 @@ H.lauf("(9) L11: Deckel der Auslober je gehoertem Kill beim Laden (OW_MAX)", fun
   H.erwartet("hoechstens OW_MAX", e and #e.ow == c.ns.Payday.OW_MAX, e and #e.ow)
 end)
 
+H.lauf("(10) JN1/JN8: annehmen, zuruecknehmen, aendern, wieder annehmen", function()
+  local function weg(steps)
+    local W = D.welt()
+    local a, b = D.drei(W, 50)
+    local cl = D.claims(b)[1]
+    b.tradeName, b.tradeSurname = "Anton", "Wurst"
+    b.fire("TRADE_SHOW")
+    b.tradeCopper = 50 * 10000; b.fire("TRADE_MONEY_CHANGED")
+    b.fire("TRADE_ACCEPT_UPDATE", 1, 1)
+    steps(b)
+    b.tradeCopper = 0; b.fire("TRADE_MONEY_CHANGED")
+    b.fire("TRADE_CLOSED")
+    b.fire("UI_INFO_MESSAGE", 0, "Trade complete.")
+    return cl
+  end
+  local cl = weg(function(b) b.fire("TRADE_ACCEPT_UPDATE", 0, 0) end)
+  H.erwartet("zurueckgenommen, Gold unveraendert, Fenster geraeumt: gebucht", cl.state == "paid", cl.state)
+  cl = weg(function(b) b.fire("TRADE_ACCEPT_UPDATE", 1, 0); b.tradeCopper = 20 * 10000; b.fire("TRADE_MONEY_CHANGED") end)
+  H.erwartet("zurueckgenommen, auf 20g geaendert, nicht wieder angenommen: nichts", cl.state == "open", cl.state)
+  cl = weg(function(b) b.fire("TRADE_ACCEPT_UPDATE", 0, 1); b.tradeCopper = 60 * 10000; b.fire("TRADE_MONEY_CHANGED")
+    b.fire("TRADE_ACCEPT_UPDATE", 1, 1) end)
+  H.erwartet("auf 60g geaendert und wieder angenommen: gebucht", cl.state == "paid", cl.state)
+  cl = weg(function(b) b.fire("TRADE_ACCEPT_UPDATE", 1, 0); b.tradeCopper = 20 * 10000; b.fire("TRADE_MONEY_CHANGED")
+    b.fire("TRADE_ACCEPT_UPDATE", 1, 1) end)
+  H.erwartet("auf 20g geaendert und wieder angenommen: zu wenig, nichts", cl.state == "open", cl.state)
+  cl = weg(function(b) b.fire("TRADE_MONEY_CHANGED") end)
+  H.erwartet("nach beiden Annahmen Gold-Ereignis ohne Aenderung: gebucht", cl.state == "paid", cl.state)
+end)
+
 H.fertig()
