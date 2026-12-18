@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.10.0 (unreleased)
+## 1.10.0 (2026-12-19)
 
 ### Fixed
 - **The bounty field threw you out while typing**: every refresh of the book (each sighting, guild message, claim) hid
