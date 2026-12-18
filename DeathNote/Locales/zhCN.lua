@@ -1606,6 +1606,7 @@ L.AN_ACT_BID = "跟着加价"  -- [max 14]
 L.AN_OPT_BOARD = "将新赏金和追杀显示为通知"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "公会成员或好友设置赏金或发布追杀时，会弹出一次通知（战斗中和副本里不弹；同时来的合为一条）。关闭后：按追杀名单动态的设置在聊天中提示一行。"
 L.MANUAL_START_5 = "提示也会自动出现：公会成员或好友死亡、追杀名单的消息、新赏金、{banner_rank}、{banner_award}，以及有人赢得你的赏金时的{banner_claim}；每次你自己击杀后有一行聊天。开关：{rules}，{sheet_guild}，{more}，{sheet_record}。"  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "公会和好友的新赏金与追杀会弹出一次通知，警报会醒目地写明谁为目标悬赏了多少。"
 -- 1.10.0 input
 L.NEWS1100_HEAD = "1.10.0新功能："
 L.POSTER_BOUNTY_CHANGE = "修改赏金"  -- [max 24]

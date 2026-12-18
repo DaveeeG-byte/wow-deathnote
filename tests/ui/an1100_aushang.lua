@@ -206,4 +206,56 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   end
 end
 
+-- (9) P8 of the orchestrator's notes: one bounty at second 39 after logging in, one at second 41: one notice
+do
+  local W = X.world("deDE", { early = true })
+  W.tick(39 - 0.4)
+  W.bounty("Neun-Eins", "Anna", 50)
+  W.tick(2)
+  W.bounty("Neun-Zwei", "Bert", 60)
+  W.tick(10)
+  check("39 s und 41 s nach dem Anmelden: eine Meldung", #W.boards == 1 and W.boards[1].many == true, #W.boards)
+  W.settle(); W.tick(70)
+  check("39/41: keine zweite danach", #W.boards == 1, #W.boards)
+end
+
+-- (10) P9: two bidders raising in turn every 10 s for three minutes: at most one notice per 60 s
+do
+  local W = X.world("deDE")
+  local t0 = W.BM.now
+  local times = {}
+  local orig = W.ns.Extras.Board
+  W.ns.Extras.Board = function(spec) times[#times + 1] = W.BM.now; return orig(spec) end
+  local g = 10
+  for i = 1, 18 do
+    g = g + 10
+    W.bounty("Ping-Pong", i % 2 == 1 and "Anna" or "Bert", g, _G.time() - 1)
+    W.tick(9.8)
+    W.settle()
+  end
+  W.tick(70); W.settle()
+  local ok = #times >= 2
+  for i = 2, #times do if times[i] - times[i - 1] < 60 then ok = false end end
+  check("Ping-Pong: mehrere Meldungen, nie zwei binnen 60 s", ok, #times)
+  local mins = (W.BM.now - t0) / 60
+  check("Ping-Pong: hoechstens eine je Minute", #times <= math.floor(mins) + 1, #times .. " in " .. mins)
+end
+
+-- (11) after the pictures: a call and a big bounty on a long name: the sentence is never cut (two lines), the second
+-- line gives way
+for _, code in ipairs({ "deDE", "enUS", "ptBR" }) do
+  local W = X.world(code)
+  W.bounty("Wilmwardwulf-Mummelwammerling", "Liora", 120)
+  W.tick(10); W.settle(); W.tick(70)
+  local before = #W.boards
+  W.hunt("Wilmwardwulf-Mummelwammerling", "Bartholomaeus", "Gankt seit Tagen am Hafen")
+  W.bounty("Wilmwardwulf-Mummelwammerling", "Bartholomaeus", 99999)
+  W.tick(10)
+  check(code .. ": eine Meldung fuer Aufruf und Kopfgeld", #W.boards == before + 1 and not W.boards[#W.boards].many)
+  local b = W.board()
+  check(code .. ": langer Satz steht", b ~= nil)
+  check(code .. ": langer Satz nicht abgeschnitten", b and not b.line.cut, b and b.line._text)
+  check(code .. ": zweite Zeile macht Platz", b and not (b.line._maxl == 2 and b.dnBoardInfo:IsShown()))
+end
+
 X.done("an1100 aushang")

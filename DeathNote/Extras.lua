@@ -1278,6 +1278,7 @@ end
 Extras.FIT_BOARD_BIG = { sizes = { 26, 22, 19 }, kind = "type" }
 Extras.FIT_BOARD_NAME = { sizes = { 19, 16, 13 }, kind = "head" }
 Extras.FIT_BOARD_LINE = { sizes = { 10, 9 } }
+Extras.FIT_BOARD_LINE2 = { sizes = { 10, 9 }, lines = 2, wrapFirst = true }
 Extras.BOARD_BTN_W, Extras.BOARD_BTN_H = 110, 18
 local function BoardHide()
   if not banner then return end
@@ -1353,10 +1354,14 @@ local function ShowBoard(spec)
   banner.line:SetPoint("TOP", 0, -50)
   banner.line:SetWidth(LINE_W)
   local line = spec.line or ""
-  if type(line) == "table" then
-    if not Look.FitText(banner.line, line[1] or "", Extras.FIT_BOARD_LINE) then Look.FitText(banner.line, line[2] or "", Extras.FIT_BOARD_LINE) end
-  else
-    Look.FitText(banner.line, line, Extras.FIT_BOARD_LINE)
+  local full, short = line, line
+  if type(line) == "table" then full, short = line[1] or "", line[2] or line[1] or "" end
+  -- the sentence is never cut (fix after the pictures: a long name and a call with gold): the whole one, the short one,
+  -- last the short one on two lines; then the second line gives way (its room is taken)
+  local two = false
+  if not Look.FitText(banner.line, full, Extras.FIT_BOARD_LINE) and not Look.FitText(banner.line, short, Extras.FIT_BOARD_LINE) then
+    Look.FitText(banner.line, short, Extras.FIT_BOARD_LINE2)
+    two = true
   end
   if not banner.dnBoardInfo then
     banner.dnBoardInfo = Look.Text(banner, "body", 10, Look.INK)
@@ -1367,7 +1372,7 @@ local function ShowBoard(spec)
   p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
   p:SetWidth(LINE_W)
   Look.FitText(p, spec.info or "", Extras.FIT_BOARD_LINE)
-  p:SetShown(type(spec.info) == "string" and spec.info ~= "")
+  p:SetShown(not two and type(spec.info) == "string" and spec.info ~= "")
   -- the two small buttons (only out of combat matters not: they are no secure buttons; the notice never comes in combat)
   local both = spec.adopt and spec.bid
   if spec.adopt then BoardButton("dnBoardAdopt", L.ACT_TO_OWN_BOOK, spec.adopt, both and -60 or 0)

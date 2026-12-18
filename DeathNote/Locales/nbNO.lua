@@ -1598,6 +1598,7 @@ L.AN_ACT_BID = "By over"  -- [max 14]
 L.AN_OPT_BOARD = "Vis nye dusører og jakter som melding"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Når en guildmedlem eller venn lyser ut dusør eller jakt, dukker en melding opp én gang (aldri i kamp eller i instanser; flere på en gang blir én). Av: én chatlinje, under innstillingen for jaktlisten."
 L.MANUAL_START_5 = "Meldinger kommer også av seg selv: når et guildmedlem eller en venn dør, nytt fra jaktlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim} når noen har tjent inn dusøren din; etter hvert eget drap en chatlinje. Brytere: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nye dusører og jakter fra guild og venner dukker opp én gang som melding, og alarmen sier stort hvem som har satt hvor mye på et mål."
 -- 1.10.0 input
 L.NEWS1100_HEAD = "Nytt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Endre dusør"  -- [max 24]
