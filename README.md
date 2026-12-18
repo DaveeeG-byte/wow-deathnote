@@ -480,7 +480,8 @@ battleground or arena (when you are out), never over another notice (after it); 
 poster, a muted friend, a target hidden for you, a pardoned one, your own characters or guildmates as the target. A
 target the alarm shows right now gets no notice. Switch "Show new bounties and hunts as a notice" (House Rules, sheet
 Alert, on). Off: one quiet chat line per bounty (more than three at once: one line with the sum) under "Report hit list news"; calls
-keep their chat line of 1.2.0. Who posts a bounty gets, after the chat line of 1.2.1, a second one with how many got it
+keep their chat line of 1.2.0. So this switch decides the windows and "Report hit list news" the chat lines (switched off news
+do not stop the windows; decided after the hunt, L12). Who posts a bounty gets, after the chat line of 1.2.1, a second one with how many got it
 ("Seen by 12 in the guild and 3 friends with Revenge Book", the words of the sheet). Inside: `Bounty.lua` and `Sync.lua`
 fire `BOUNTY_ARRIVED` and `HUNT_ARRIVED` for data new to the book (never for an own character as poster), `Notice.lua`
 gathers and decides, `Extras.Board` shows. No new message kind.

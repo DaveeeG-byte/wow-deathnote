@@ -1591,7 +1591,7 @@ L.AN_SUM_TOP = "A maior: {gold} por {target}, de {name}"
 L.AN_SUM_HUNT = "{count} {count|chamado|chamados} para a caçada"
 L.AN_ACT_BID = "Dar lance"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas e caçadas novas"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça."
+L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça. Esta opção decide as janelas; a da lista de caça, as linhas do chat."
 L.MANUAL_START_5 = "Avisos também chegam sozinhos: a morte de um membro da guilda ou de um amigo, novidades da lista de caça, recompensas novas, {banner_rank}, {banner_award}, e {banner_claim} quando alguém ganhou sua recompensa; após cada abate seu, uma linha no chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Recompensas e caçadas novas da guilda e dos amigos aparecem uma vez como aviso, e o alarme diz em destaque quem pôs quanto por um alvo."
 -- 1.10.0 input

@@ -1606,7 +1606,7 @@ L.AN_SUM_TOP = "En yüksek: {target} için {gold}, {name}"
 L.AN_SUM_HUNT = "{count} yeni av çağrısı"
 L.AN_ACT_BID = "Sen de koy"  -- [max 14]
 L.AN_OPT_BOARD = "Yeni kelle paraları ve avları bildir"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "Bir lonca arkadaşın ya da arkadaşın kelle parası koyduğunda veya avı başlattığında bir kez bildirim çıkar (savaşta ve zindanlarda asla; aynı anda gelenler tek bildirim). Kapalı: av listesi haberleri ayarına göre tek bir sohbet satırı."
+L.AN_OPT_BOARD_TIP = "Bir lonca arkadaşın ya da arkadaşın kelle parası koyduğunda veya avı başlattığında bir kez bildirim çıkar (savaşta ve zindanlarda asla; aynı anda gelenler tek bildirim). Kapalı: av listesi haberleri ayarına göre tek bir sohbet satırı. Bu ayar pencereleri, av listesi haberleri ayarı sohbet satırlarını belirler."
 L.MANUAL_START_5 = "Mesajlar kendiliğinden de gelir: bir lonca üyesi ya da arkadaş ölünce, av listesi haberlerinde, yeni kelle paralarında, {banner_rank}, {banner_award} ve biri kelle paranı hak edince {banner_claim}; her kendi öldürmenden sonra bir sohbet satırı. Düğmeler: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Lonca ve arkadaşlardan yeni kelle paraları ve avlar bir kez bildirim olarak çıkar, alarm da bir hedefe kimin ne kadar koyduğunu büyükçe yazar."
 -- 1.10.0 input

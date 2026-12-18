@@ -1590,7 +1590,7 @@ L.AN_SUM_TOP = "La più alta: {gold} su {target}, da {name}"
 L.AN_SUM_HUNT = "{count} {count|nuovo appello|nuovi appelli} alla caccia"
 L.AN_ACT_BID = "Rilancia"  -- [max 14]
 L.AN_OPT_BOARD = "Avvisa di nuove taglie e cacce"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "Quando un compagno di gilda o un amico mette una taglia o apre la caccia, compare un avviso una volta (mai in combattimento né nelle istanze; più insieme in uno solo). Spento: una riga in chat, sotto l'opzione della lista nera."
+L.AN_OPT_BOARD_TIP = "Quando un compagno di gilda o un amico mette una taglia o apre la caccia, compare un avviso una volta (mai in combattimento né nelle istanze; più insieme in uno solo). Spento: una riga in chat, sotto l'opzione della lista nera. Questa opzione decide le finestre, quella della lista nera le righe in chat."
 L.MANUAL_START_5 = "Arrivano anche avvisi da soli: la morte di un compagno di gilda o di un amico, novità della lista nera, nuove taglie, {banner_rank}, {banner_award}, e {banner_claim} quando qualcuno ha guadagnato la tua taglia; dopo ogni tua uccisione, una riga in chat. Interruttori: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Le nuove taglie e cacce di gilda e amici compaiono una volta come avviso, e l'allarme dice in grande chi ha messo quanto su un bersaglio."
 -- 1.10.0 input
