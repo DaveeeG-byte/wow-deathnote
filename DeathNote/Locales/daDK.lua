@@ -1561,4 +1561,5 @@ L.AN_SUM_HUNT = "{count} {count|ny jagt|nye jagter} udlyst"
 L.AN_ACT_BID = "Byd over"  -- [max 14]
 L.AN_OPT_BOARD = "Vis nye dusører og jagter som besked"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Når en guildkammerat eller ven udlover dusør eller udlyser jagt, dukker en besked op én gang (aldrig i kamp eller i instanser; flere på én gang bliver til én). Fra: én chatlinje, under indstillingen for jagtlisten."
+L.MANUAL_START_5 = "Beskeder kommer også af sig selv: når en guildkammerat eller ven dør, nyt fra jagtlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim}, når nogen har tjent din dusør; efter hvert eget drab en chatlinje. Kontakter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

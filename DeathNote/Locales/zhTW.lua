@@ -1569,4 +1569,5 @@ L.AN_SUM_HUNT = "{count}個新追殺"
 L.AN_ACT_BID = "跟著加價"  -- [max 14]
 L.AN_OPT_BOARD = "將新賞金和追殺顯示為通知"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "公會成員或好友設定賞金或發布追殺時，會跳出一次通知（戰鬥中和副本裡不跳；同時來的合為一則）。關閉後：依追殺名單動態的設定在聊天中提示一行。"
+L.MANUAL_START_5 = "訊息也會自動出現：公會成員或好友死亡、追殺名單的消息、新賞金、{banner_rank}、{banner_award}，以及有人贏得你的賞金時的{banner_claim}；每次你自己擊殺後有一行聊天。開關：{rules}，{sheet_guild}，{more}，{sheet_record}。"  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

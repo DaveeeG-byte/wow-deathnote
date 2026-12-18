@@ -1568,4 +1568,5 @@ L.AN_SUM_HUNT = "{count} {count|novi lov|nova lova|novih lova}"
 L.AN_ACT_BID = "Dodaj i ti"  -- [max 14]
 L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
+L.MANUAL_START_5 = "Poruke stižu i same: o smrti člana ceha ili prijatelja, novosti s popisa za odstrel, nove ucjene, „{banner_rank}”, „{banner_award}” i „{banner_claim}” kad netko zaradi tvoju ucjenu; nakon svakog vlastitog ubojstva redak u chatu. Prekidači: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

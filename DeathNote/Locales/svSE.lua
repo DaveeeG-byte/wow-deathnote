@@ -1561,4 +1561,5 @@ L.AN_SUM_HUNT = "{count} {count|ny jaktutlysning|nya jaktutlysningar}"
 L.AN_ACT_BID = "Bjud över"  -- [max 14]
 L.AN_OPT_BOARD = "Visa nya belöningar och jakter som notis"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller jakt dyker en notis upp en gång (aldrig i strid eller i instanser; flera på en gång blir en). Av: en chattrad, under inställningen för jaktlistan."
+L.MANUAL_START_5 = "Meddelanden kommer också av sig själva: när en guildkompis eller vän dör, nytt från jaktlistan, nya belöningar, {banner_rank}, {banner_award} och {banner_claim} när någon har tjänat in din belöning; efter varje eget kill en chattrad. Brytare: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

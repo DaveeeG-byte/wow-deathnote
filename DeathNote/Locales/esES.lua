@@ -1556,4 +1556,5 @@ L.AN_SUM_HUNT = "{count} {count|llamada|llamadas} a la caza"
 L.AN_ACT_BID = "Pujar"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas y cazas nuevas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Cuando alguien de tu hermandad o un amigo pone una recompensa o abre la caza, aparece un aviso una vez (nunca en combate ni en mazmorras; varios a la vez, en uno solo). Desactivado: una línea en el chat, bajo la opción de la lista negra."
+L.MANUAL_START_5 = "También llegan avisos solos: la muerte de un compañero de hermandad o de un amigo, novedades de la lista negra, recompensas nuevas, {banner_rank}, {banner_award}, y {banner_claim} cuando alguien se ha ganado tu recompensa; tras cada baja propia, una línea de chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

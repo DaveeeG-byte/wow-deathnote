@@ -1555,4 +1555,5 @@ L.AN_SUM_HUNT = "{count} {count|nouvel appel|nouveaux appels} à la chasse"
 L.AN_ACT_BID = "Surenchérir"  -- [max 14]
 L.AN_OPT_BOARD = "Annoncer nouvelles primes et chasses"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quand un membre de la guilde ou un ami met une prime ou ouvre la chasse, une annonce s'affiche une fois (jamais en combat ni en instance ; plusieurs à la fois en une seule). Désactivé : une ligne dans le chat, sous l'option de la liste de chasse."
+L.MANUAL_START_5 = "Des messages arrivent aussi tout seuls : mort d'un membre de la guilde ou d'un ami, nouvelles de la liste de chasse, nouvelles primes, {banner_rank}, {banner_award}, et {banner_claim} quand quelqu'un a gagné ta prime ; après chacun de tes kills, une ligne de chat. Interrupteurs : {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)

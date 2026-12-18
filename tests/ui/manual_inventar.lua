@@ -138,4 +138,7 @@ return {
   { "/dn help lists the commands; /dn move", "1.0", "limits", "MANUAL_LIMITS_3" },
   { "key bindings: book, target into book, target on hit list, alarm, call for help", "1.5.0", "limits", "MANUAL_LIMITS_4" },
   { "the manual itself: contents, chapters, ? opens the chapter of the open view", "1.7.1", "start", "MANUAL_INTRO" },
+  -- 1.10.0 announce
+  { "notice board: a new bounty or hit list call of guildmates and friends pops up once; switch on the sheet Alert", "1.10.0", "start", "MANUAL_START_5" },
+  { "wanted version of the alarm: head with the bounty, a line of its own naming who posted it", "1.10.0", "alert", "MANUAL_ALARM_3" },
 }

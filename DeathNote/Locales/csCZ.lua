@@ -1568,4 +1568,5 @@ L.AN_SUM_HUNT = "{count} {count|nový hon|nové hony|nových honů}"
 L.AN_ACT_BID = "Přihodit"  -- [max 14]
 L.AN_OPT_BOARD = "Ukazovat nové odměny a hony jako zprávu"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Když člen guildy nebo přítel vypíše odměnu nebo vyhlásí hon, jednou se objeví zpráva (nikdy v boji ani v instancích; několik naráz jako jedna). Vypnuto: jeden řádek v chatu, pod přepínačem seznamu."
+L.MANUAL_START_5 = "Zprávy chodí i samy: o smrti člena guildy nebo přítele, novinky ze seznamu na odstřel, nové odměny, „{banner_rank}“, „{banner_award}“ a „{banner_claim}“, když si někdo vysloužil tvou odměnu; po každém vlastním zabití řádek v chatu. Přepínače: „{rules}“, „{sheet_guild}“, „{more}“, „{sheet_record}“."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 end)
