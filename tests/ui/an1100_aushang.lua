@@ -31,7 +31,12 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     W.bounty("Grimm-Bart", "Anna", 30, _G.time() - 5)
     W.tick(70)
     check(code .. ": gesenkt: nichts", #W.boards == 1, #W.boards)
-    -- raised: news ("raises it to 80g")
+    -- raised within 30 min: kept quietly (1.10.0 fix L7), no notice
+    W.bounty("Grimm-Bart", "Anna", 70, _G.time() - 3)
+    W.tick(70)
+    check(code .. ": Erhoehung binnen 30 min: still", #W.boards == 1, #W.boards)
+    -- raised later: news ("raises it to 80g")
+    W.tick(1800)
     W.bounty("Grimm-Bart", "Anna", 80, _G.time() - 2)
     W.tick(70)
     check(code .. ": erhoeht: neue Meldung", #W.boards == 2, #W.boards)
@@ -58,13 +63,14 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     W.settle()
     local db = _G.DeathNoteDB
     check(code .. ": gemerkt", db.announce and db.announce.seen and next(db.announce.seen) ~= nil)
-    -- a lost guild table (emptied book), then the same bounty again: the memory says it was reported
+    -- after /reload "Empty guild book" (no end of a bounty: the next answer brings it back), then the same bounty
+    -- again: the memory says it was reported (1.10.0 fix L4: emptying is no end, taking back is)
     local W2 = X.world(code, { db = db })
-    local gb = W2.ns.Guild.Bridge.gctx.bounty
-    if gb then for k in pairs(gb) do gb[k] = nil end end
+    W2.ns.Guild.Clear()
     W2.bounty("Kalt-Herz", "Anna", 40)
     W2.tick(70)
     check(code .. ": nach /reload: keine zweite Meldung", #W2.boards == 0, #W2.boards)
+    W2.tick(1800)
     W2.bounty("Kalt-Herz", "Anna", 60, _G.time() - 1)
     W2.tick(70)
     check(code .. ": nach /reload: Erhoehung kommt", #W2.boards == 1, #W2.boards)
@@ -256,6 +262,20 @@ for _, code in ipairs({ "deDE", "enUS", "ptBR" }) do
   check(code .. ": langer Satz steht", b ~= nil)
   check(code .. ": langer Satz nicht abgeschnitten", b and not b.line.cut, b and b.line._text)
   check(code .. ": zweite Zeile macht Platz", b and not (b.line._maxl == 2 and b.dnBoardInfo:IsShown()))
+end
+
+-- (12) fix L4 for calls: called off, later called again by the same player: news again (and the emptied guild book
+-- keeps its call off: no window either)
+do
+  local W = X.world("deDE")
+  W.hunt("Ab-Ruf", "Anna", "eins")
+  W.tick(10); W.settle()
+  check("Aufruf: gemeldet", #W.boards == 1, #W.boards)
+  W.gmsg(W.P.EncodeCallOff("Ab-Ruf", "Anna Wurst"), "Anna Wurst-Forever"); W.tick(1)
+  W.tick(3600); W.settle()
+  W.hunt("Ab-Ruf", "Anna", "zwei", _G.time() - 5)
+  W.tick(70); W.settle()
+  check("abgeblasen und neu aufgerufen: wieder gemeldet", #W.boards == 2, #W.boards)
 end
 
 X.done("an1100 aushang")

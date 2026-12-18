@@ -1605,7 +1605,7 @@ L.AN_SUM_TOP = "최고: {target}에게 {gold}, {name}"
 L.AN_SUM_HUNT = "새 척살령 {count}건"
 L.AN_ACT_BID = "나도 걸기"  -- [max 14]
 L.AN_OPT_BOARD = "새 현상금과 척살령 알림"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄."
+L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄. 이 설정은 알림 창을, 척살 명단 소식 설정은 채팅 줄을 정한다."
 L.MANUAL_START_5 = "메시지는 저절로도 온다: 길드원이나 친구의 죽음, 척살 명단 소식, 새 현상금, {banner_rank}, {banner_award}, 그리고 누군가 네 현상금을 받을 자격을 얻으면 {banner_claim}. 네가 처치할 때마다 채팅 한 줄이 온다. 스위치: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "길드와 친구의 새 현상금과 척살령이 알림으로 한 번 뜨고, 경보는 누가 대상에게 얼마를 걸었는지 크게 보여 준다."
 -- 1.10.0 input

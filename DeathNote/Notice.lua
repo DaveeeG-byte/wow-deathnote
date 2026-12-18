@@ -26,6 +26,7 @@ Notice.RETRY = 3             -- seconds before trying again while another notice
 Notice.SEEN_MAX = 300
 Notice.SEEN_DAYS = 30
 Notice.PENDING_MAX = 40
+Notice.RAISE_GAP = 1800      -- fix L7: raises of one poster on one target: at most one notice per this many seconds
 
 local L, Fmt = ns.L, ns.F
 local function Look() return ns.Look end
@@ -76,6 +77,11 @@ function Notice.IsNew(kind, key, by, g)
   local r = seen[Notice.Id(kind, key, by)]
   if not r or r.t < now() - Notice.SEEN_DAYS * 86400 then return true end
   return kind == "B" and (g or 0) > r.g
+end
+
+function Notice.Forget(kind, key, by)
+  local seen = store()
+  if seen then seen[Notice.Id(kind, key, by)] = nil end
 end
 
 function Notice.Mark(kind, key, by, g)
@@ -180,15 +186,25 @@ local function add(key, by, src)
 end
 
 local flush
-local function plan()
-  if planned or #order == 0 then return end
-  local t = gt()
-  local due = t + Notice.GATHER
+-- the earliest moment the next notice may show: the quiet after logging in and the gap after the last notice
+local function earliest(t)
+  local due = t
   if loginAt and t - loginAt < Notice.LOGIN_QUIET then due = math.max(due, loginAt + Notice.LOGIN_QUIET) end
   if lastAt and t - lastAt < Notice.GAP then due = math.max(due, lastAt + Notice.GAP) end
+  return due
+end
+-- fix L3 (hunt 1.10.0): every plan has its number; a flush from elsewhere (the end of a fight, a retry) makes older
+-- timers stale, and a stale timer shows nothing
+local planId = 0
+local function plan(soon)
+  if planned or #order == 0 then return end
+  local t = gt()
+  local due = math.max(earliest(t), t + (soon and 0.1 or Notice.GATHER))
   planned = true
+  planId = planId + 1
+  local id = planId
   local After = C_Timer and C_Timer.After
-  if After then After(due - t, flush) else flush() end
+  if After then After(due - t, function() if id == planId then flush() end end) else flush() end
 end
 
 -- a bounty of others arrived (Bounty.lua): row = { key, by, g, prev, t, src }
@@ -198,7 +214,16 @@ function Notice.OnBounty(row)
   if not g or g < 1 then return end
   if row.prev and g <= row.prev then return end
   if not Notice.Allowed(row.key, row.by) then return end
-  if not Notice.IsNew("B", row.key, row.by, g) then return end
+  -- fix L4: a fresh bounty (the old one of this poster ended as the book ends it) is news whatever was reported before
+  if row.fresh then Notice.Forget("B", row.key, row.by)
+  elseif not Notice.IsNew("B", row.key, row.by, g) then return
+  else
+    -- fix L7 (decision): a raise within RAISE_GAP of the last notice about this poster and target is kept quietly (the
+    -- book shows the sum anyway); another poster on the same target stays a notice of its own (under the gap of GAP)
+    local seen = store()
+    local r = seen and seen[Notice.Id("B", row.key, row.by)]
+    if r and now() - r.t < Notice.RAISE_GAP then r.g = math.max(r.g, math.floor(g)); return end
+  end
   local x = add(row.key, row.by, row.src)
   if not x then return end
   x.g = math.floor(g)
@@ -213,7 +238,9 @@ end
 function Notice.OnHunt(row)
   if type(row) ~= "table" or not Str(row.key) or not Str(row.by) then return end
   if not Notice.Allowed(row.key, row.by) then return end
-  if not Notice.IsNew("J", row.key, row.by) then return end
+  -- fix L4: Sync.lua fires only for a call new to the book (this poster had none on him: a first one, or a new one after
+  -- a call-off, a complete answer without it, expiry); a repeat never comes here, so it is always news
+  Notice.Forget("J", row.key, row.by)
   local x = add(row.key, row.by, row.src)
   if not x then return end
   x.hunt = true
@@ -280,7 +307,8 @@ local function info(key, e, h)
     parts[#parts + 1] = Fmt(L.POSTER_LAST_SEEN_IN, { zone = ls.zone, time = K.Ago(ls.t) or "" })
   end
   if #parts == 0 then return nil end
-  return K.Join(parts[1], parts[2])
+  -- fix O4: { full, short }: the level alone when the place does not fit (Extras.ShowBoard)
+  return { K.Join(parts[1], parts[2]), parts[1] }
 end
 
 local function openPosted(key)
@@ -367,6 +395,7 @@ end
 
 flush = function()
   planned = false
+  planId = planId + 1
   if #order == 0 then return end
   local X = ns.Extras
   local on = Notice.On() and X and X.Board
@@ -397,6 +426,9 @@ flush = function()
     if inCombat() then held = "combat"; return end
     if inInstance() then held = "instance"; return end
     if X.BoardBusy and X.BoardBusy() then later(Notice.RETRY); return end
+    -- fix L3: the gap of Notice.GAP (and the quiet after logging in) is checked when it would show, not only when it
+    -- was planned: too early, it is planned again for the first allowed moment
+    if earliest(gt()) > gt() then plan(true); return end
   end
   held = nil
   pending, order = {}, {}

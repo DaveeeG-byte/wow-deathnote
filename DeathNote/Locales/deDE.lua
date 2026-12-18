@@ -1593,7 +1593,7 @@ L.AN_SUM_TOP = "Höchstes: {gold} auf {target} von {name}"
 L.AN_SUM_HUNT = "{count} {count|neuer Aufruf|neue Aufrufe} zur Jagd"
 L.AN_ACT_BID = "Mitbieten"  -- [max 14]
 L.AN_OPT_BOARD = "Neue Kopfgelder und Jagden als Meldung"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste."
+L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste. Dieser Schalter regelt die Fenster, der Schalter der Abschussliste die Chatzeilen."
 L.MANUAL_START_5 = "Von selbst kommen auch Meldungen beim Tod eines Kollegen oder Freundes, zur Abschussliste und zu neuen Kopfgeldern, {banner_rank}, {banner_award} und {banner_claim}, wenn jemand dein Kopfgeld verdient hat; nach jedem eigenen Kill eine Chatzeile. Schalter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Neue Kopfgelder und Aufrufe zur Jagd aus Gilde und Freundeskreis kommen einmal als Meldung, und der Alarm sagt groß, wer wie viel auf ein Ziel ausgesetzt hat."
 -- 1.10.0 input

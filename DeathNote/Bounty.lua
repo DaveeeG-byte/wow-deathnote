@@ -432,9 +432,13 @@ end
 -- { key, by, g, prev, t, src } for the notice board (Notice.lua). Never for an own char as the poster (also another
 -- char of the account), never for a repeat in a sync (that one changed nothing above and returned before). Notice.lua
 -- remembers what it reported, so a bounty heard again after the data were lost is not news there either.
-local function arrived(ctx, m, prev)
+-- fix L4 (hunt 1.10.0): fresh = this book held no bounty of this poster on key before (a first one, or a new one after
+-- the old one ended the way this book ends it: taken back, a complete answer without it, expired, the poster gone);
+-- the board then forgets what it reported for that pair
+local emptied = {}     -- "key\0char" of bounties taken out by "Empty guild book" (Ext.clear), this session
+local function arrived(ctx, m, prev, fresh)
   if Guild.IsOwnChar and Guild.IsOwnChar(m.by) then return end
-  ns:Fire("BOUNTY_ARRIVED", { key = m.key, by = m.by, g = m.g, prev = prev, t = m.t, src = ctx.src })
+  ns:Fire("BOUNTY_ARRIVED", { key = m.key, by = m.by, g = m.g, prev = prev, t = m.t, src = ctx.src, fresh = fresh or nil })
 end
 
 local function applyB(ctx, m, short, full, t)
@@ -492,7 +496,9 @@ local function applyB(ctx, m, short, full, t)
   if replace then was = x[replace] and x[replace].g; x[replace] = nil end
   x[m.by] = { g = m.g, t = m.t, b = m.b, via = via }
   B.updated()
-  if not was or m.g > was then arrived(ctx, m, was) end
+  local back = emptied[m.key .. "\0" .. m.by]
+  if back then emptied[m.key .. "\0" .. m.by] = nil end
+  if not was or m.g > was then arrived(ctx, m, was, not was and not back) end
   -- final fix 1.9.0 (G1, hunt ja25): a message of another book never renames an own entry. An entry by hand without
   -- surname learns its full name only from the own sighting (Store.Promote); a bounty of others on a namesake with the
   -- same first name leaves the own entry and the own bounty where they are (two targets until the own book sees him).
@@ -821,8 +827,15 @@ function Ext.useList(L, gctx)
 end
 
 -- "Empty guild book": the bounties others set in this guild go
+-- 1.10.0 announce (fix L4): "Empty guild book" is no end of a bounty (the poster's next answer brings it back): the pairs
+-- emptied here come back without being fresh for the notice board (kept for the session; the table stands above applyB)
 function Ext.clear(L)
-  if type(L.bounty) == "table" then for k in pairs(L.bounty) do L.bounty[k] = nil end end
+  if type(L.bounty) == "table" then
+    for k, x in pairs(L.bounty) do
+      if type(x) == "table" then for c in pairs(x) do if type(c) == "string" then emptied[k .. "\0" .. c] = true end end end
+      L.bounty[k] = nil
+    end
+  end
 end
 
 -- bounties of chars `keep` refuses (a friend removed or unbound); returns the number dropped

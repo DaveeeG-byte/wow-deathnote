@@ -1606,7 +1606,7 @@ L.AN_SUM_TOP = "Legnagyobb: {gold}, {target}, {name} részéről"
 L.AN_SUM_HUNT = "{count} új vadászat"
 L.AN_ACT_BID = "Ráígérni"  -- [max 14]
 L.AN_OPT_BOARD = "Új vérdíjak és vadászatok jelzése"  -- [max 44]
-L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint."
+L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint. Ez a kapcsoló az ablakokat szabja meg, a halállista-hírek kapcsolója a chatsorokat."
 L.MANUAL_START_5 = "Üzenetek maguktól is jönnek: egy céhtárs vagy barát halálakor, a halállista híreiről, új vérdíjakról, {banner_rank}, {banner_award}, valamint {banner_claim}, ha valaki megszerezte a vérdíjadat; minden saját ölés után egy csevegősor. Kapcsolók: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "A céh és a barátok új vérdíjai és vadászatai egyszer értesítésként jelennek meg, a riasztás pedig nagyban kiírja, ki mennyit tűzött ki a célpontra."
 -- 1.10.0 input

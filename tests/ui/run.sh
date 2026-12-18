@@ -206,12 +206,13 @@ for t in tests/ui/de1100_*.lua tests/ui/jl1100_*.lua; do
   printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
 done
 # 1.10.0 announce: the notice board (Notice.lua, the notice in Extras.lua) and the wanted version of the alarm
-for f in "$adir"/Notice.lua tests/ui/_an1100.lua tests/ui/an1100_*.lua; do
+for f in "$adir"/Notice.lua tests/ui/_an1100.lua tests/ui/an1100_*.lua tests/ui/jl1100_0[347]_*.lua tests/ui/jo1100_04_*.lua; do
   if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
 done
 # (not "$1": the texture check above sets the positional parameters; src is the folder argument)
 if [ "$src" = "$adir" ] && [ -f "$adir/Notice.lua" ]; then
-  for t in tests/ui/an1100_*.lua; do
+  # (the proofs of the hunt of round 1.10.0 for the notice board, copied unchanged: jl1100_03, _04, _07; hunt O: jo1100_04)
+  for t in tests/ui/an1100_*.lua tests/ui/jl1100_0[347]_*.lua tests/ui/jo1100_04_*.lua; do
     out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
     printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
   done
