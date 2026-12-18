@@ -25,7 +25,8 @@
   Debts and paying out).
 - **Notice board**: a new bounty or hit list call of a guildmate or friend pops up once as a notice ("Anna puts 50g on
   Grimm Bart", the gold large, "Into my book", "Bid too"); a raise counts, a repeat does not, also after `/reload`.
-  One notice for a wave (logging in, a sync), at most one per 60 s, never in combat or inside. Switch on the sheet Alert
+  One notice for a wave (logging in, a sync), at most one per 60 s (checked when it shows), never in combat or inside;
+  raises of one poster on one target at most once per 30 min; a bounty or call posted again after it ended is news. Switch on the sheet Alert
   (on); off: one chat line. Who posts sees how many got it.
 - **Wanted version of the alarm**: a target with a posted bounty (others' and yours) or, in a book, a call of others
   gets the head "BOUNTY 130g" (or the hit list's word) and a line of its own: "Anna has put 50g on him"; coins before

@@ -467,8 +467,11 @@ bounty of one player at once: one sentence), a second line ("In your book: 2× k
 seen last) and two small buttons: "Into my book" (not when he is in it) and "Bid too" (the sheet "Post a bounty" with
 his name). A click opens Bounties > Posted with him chosen (a call: the hit list), a right click closes it; it waits
 like every guild notice, stands where `/dn move` put the notices, and comes back when a notice without a queue pushes
-it away within two seconds. The sound is the quiet quill of the stock. A raised bounty counts as new, a lowered one or
-a repeat in a sync does not; what the book reported stays reported after `/reload` and on the next day
+it away within two seconds. The sound is the quiet quill of the stock. A raised bounty counts as new (at most one notice per poster and
+target in 30 minutes; further raises in that time are kept quietly, the book shows the sum anyway; another poster on the
+same target is a notice of its own), a lowered one or a repeat in a sync does not; what the book reported stays
+reported after `/reload` and on the next day until the bounty or call ends the way the book ends it (taken back, paid and
+taken back, a complete answer without it, expired, the poster gone; "Empty guild book" is no end), then a new one is news
 (`DeathNoteDB.announce.seen`: per target and poster the gold reported and when, at most 300, 30 days, cleaned when the
 book loads; an older book ignores it). Not annoying: what arrives in the first 40 seconds after logging in or in one
 wave is one notice ("3 new bounties, 240g in all" · "Highest: 100g on Grimm Bart from Anna"); in the running game at

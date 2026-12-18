@@ -26,6 +26,7 @@ Notice.RETRY = 3             -- seconds before trying again while another notice
 Notice.SEEN_MAX = 300
 Notice.SEEN_DAYS = 30
 Notice.PENDING_MAX = 40
+Notice.RAISE_GAP = 1800      -- fix L7: raises of one poster on one target: at most one notice per this many seconds
 
 local L, Fmt = ns.L, ns.F
 local function Look() return ns.Look end
@@ -215,7 +216,14 @@ function Notice.OnBounty(row)
   if not Notice.Allowed(row.key, row.by) then return end
   -- fix L4: a fresh bounty (the old one of this poster ended as the book ends it) is news whatever was reported before
   if row.fresh then Notice.Forget("B", row.key, row.by)
-  elseif not Notice.IsNew("B", row.key, row.by, g) then return end
+  elseif not Notice.IsNew("B", row.key, row.by, g) then return
+  else
+    -- fix L7 (decision): a raise within RAISE_GAP of the last notice about this poster and target is kept quietly (the
+    -- book shows the sum anyway); another poster on the same target stays a notice of its own (under the gap of GAP)
+    local seen = store()
+    local r = seen and seen[Notice.Id("B", row.key, row.by)]
+    if r and now() - r.t < Notice.RAISE_GAP then r.g = math.max(r.g, math.floor(g)); return end
+  end
   local x = add(row.key, row.by, row.src)
   if not x then return end
   x.g = math.floor(g)
