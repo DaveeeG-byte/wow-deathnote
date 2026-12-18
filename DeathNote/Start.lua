@@ -215,9 +215,12 @@ end
 Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" },
   { key = "NEWS1100_ANNOUNCE", need = function() return type(ns.Notice) == "table" end },
   { key = "NEWS1100_DEBTS", need = function() return ns.Debt ~= nil and ns.DebtUI ~= nil end } }
-function Start.NewsLine1100()
+-- (hunt JN5) every part remembers on its own whether it was told (settings.news1100_<key>); a part whose file is not
+-- loaded yet (an update while the game ran, /reload) comes at the first start where it is, then alone after the head.
+-- news1100 is set once every part was told. Returns the line and the list of keys it tells.
+function Start.NewsLine1100(st)
   local L = ns.L
-  local out = {}
+  local out, told = {}, {}
   for _, part in ipairs(Start.NEWS1100_PARTS) do
     local text = rawget(L, part.key)
     local ok = type(text) == "string" and text ~= ""
@@ -225,11 +228,21 @@ function Start.NewsLine1100()
       local fine, yes = pcall(part.need)
       ok = fine and yes == true
     end
-    if ok then out[#out + 1] = text end
+    if ok and type(st) == "table" and st["news1100_" .. part.key] ~= nil then ok = false end
+    if ok then out[#out + 1] = text; told[#told + 1] = part.key end
   end
-  if #out == 0 then return nil end
+  if #out == 0 then return nil, told end
   local head = rawget(L, "NEWS1100_HEAD")
-  return (type(head) == "string" and head ~= "" and (head .. " ") or "") .. table.concat(out, " ")
+  return (type(head) == "string" and head ~= "" and (head .. " ") or "") .. table.concat(out, " "), told
+end
+-- every part told (or without a text in this language, nothing to tell)?
+function Start.News1100Done(st)
+  local L = ns.L
+  for _, part in ipairs(Start.NEWS1100_PARTS) do
+    local text = rawget(L, part.key)
+    if type(text) == "string" and text ~= "" and st["news1100_" .. part.key] == nil then return false end
+  end
+  return true
 end
 function Start.News()
   local st = Settings()
@@ -242,9 +255,10 @@ function Start.News()
   state.newsWait = false
   if st[Start.NEWS_190] == nil then Start.News190(st) end
   if st[Start.NEWS_190] == nil then return end
-  local line = Start.NewsLine1100()
+  local line, told = Start.NewsLine1100(st)
   if line then Print(line) end
-  Set(Start.NEWS, true)
+  for _, key in ipairs(told) do Set("news1100_" .. key, true) end
+  if Start.News1100Done(st) then Set(Start.NEWS, true) end
 end
 -- the chain up to 1.9.0 (as 1.9.0 told it); sets news190 once its line went out (only with BountyUI.lua loaded)
 function Start.News190(st)

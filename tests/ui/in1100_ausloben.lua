@@ -103,6 +103,19 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   R.gold:SetText("0"); R.gold._scripts.OnEnterPressed(R.gold); W.tick()
   check(code .. " 0 nimmt weiter zurueck", ns.Guild.OwnBounty(key) == nil)
 
+  -- (hunt JN4) Enter in the name with the gold empty: on to the gold like Tab, no red line, the name not marked
+  ns.BountyUI.OpenPost(); W.tick()
+  BM.Type(R.name, "Neuer Kerl")
+  local marked = 0
+  local hl = R.name.HighlightText
+  R.name.HighlightText = function(self, ...) marked = marked + 1; return hl(self, ...) end
+  R.name._scripts.OnEnterPressed(R.name); W.tick()
+  R.name.HighlightText = nil
+  check(code .. " Enter im Namen ohne Gold: weiter ins Gold, keine rote Zeile, Name nicht markiert", R:IsShown()
+    and BM.focus == R.gold and (R.msg._text or "") == "" and marked == 0 and R.name:GetText() == "Neuer Kerl")
+  if BM.focus then BM.focus:ClearFocus() end
+  ns.UI.ClosePanel(); W.tick()
+
   -- every other way opens the same sheet
   local function way(name, fn)
     ns.UI.SetFilter("wanted"); W.tick()
@@ -179,14 +192,20 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   ns:Fire("TOGGLE_UI"); W.tick()
   W.AM.AddEnemy("target", { name = "Grimm", surname = "Bart", guid = "Player-93-GrimmBart", class = "MAGE", level = 40 })
   W.AM.inCombat, BM.combat = true, true
-  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY"); W.tick()
+  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY")
+  -- the key that opened the sheet is no letter in the field: right after the key press no field holds the keyboard
+  -- (the client would write the key's character into it), one frame later the gold does
+  check(code .. " Taste: im selben Tastendruck noch kein Feld mit Fokus", BM.focus == nil and BM.Type(R.gold, "b") == false)
+  W.tick()
   check(code .. " Taste mit Ziel (im Kampf): Buch, Reiter Kopfgeld, Blatt mit Name, Fokus im Gold", W.kit().Frames():IsShown()
     and ns.UI.Kit.state.filter == "bounty" and R:IsShown() and R.name:GetText() == "Grimm Bart" and BM.focus == R.gold, R.name:GetText())
   W.AM.inCombat, BM.combat = false, false
   if BM.focus then BM.focus:ClearFocus() end
   ns.UI.ClosePanel(); W.tick()
   W.AM.units.target = nil
-  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY"); W.tick()
+  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY")
+  check(code .. " Taste ohne Ziel: im selben Tastendruck noch kein Fokus", BM.focus == nil)
+  W.tick()
   check(code .. " Taste ohne Ziel: Blatt leer, Fokus im Namen", R:IsShown() and R.name:GetText() == "" and BM.focus == R.name)
   if BM.focus then BM.focus:ClearFocus() end
   ns.UI.ClosePanel(); W.tick()
