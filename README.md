@@ -448,8 +448,9 @@ remember and pay, and that the guild sees who pays.
 - **Receipt and honour**: the shooter gets the notice "Paid out" ("Bert paid you 50g for Grimm Bart", "It is waiting
   in your mailbox", the coins). You get the slip "Debt settled". Guild and friends get one quiet chat line under the
   news switch and see the row in Cashed as paid. Paying habits as a line, not a pillory: next to a poster on a
-  target's sheet "pays reliably: 4 paid out" (or "1 open, the oldest 9 days ago", from a week on), on your own file
-  "Debts of honour: 5 paid out, 310g · open: 0", in Cashed "you paid out 2, 100g". Only from what the book heard.
+  target's sheet "pays reliably: 4 paid out" (only what is good: about others the book never says "open", a missed
+  receipt or an older book would stand there by mistake), on your own file "Debts of honour: 5 paid out, 310g · open:
+  0", in Cashed "you paid out 2, 100g". Only from what the book heard.
 - Switches (House Rules, sheet Guild, page 2): "Notices for bounty debts" and "Remind me of open debts at login", both
   on by default. With the first one off the poster gets the slip "Bounty due" of 1.9.0.
 - Not measured in the game: whether the client fills the mail fields this way, the name form the mail wants (the book

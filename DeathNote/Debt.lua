@@ -373,7 +373,9 @@ function Ext.apply(ctx, m, short, full, t)
 end
 
 ---------------------------------------------------------------------------
--- Paying habits (from what this book heard): paid out n (gold), open m (oldest)
+-- Paying habits (from what this book heard): paid out n (gold). Fix N2 (P2, decided): about OTHERS only what is good;
+-- never "open" (a poster on 1.9.0 sends no receipt, a decline, a kill before the update, a receipt missed while
+-- offline would stand as an open debt: a pillory by mistake). "Open" only for the own debts (OwnTally).
 ---------------------------------------------------------------------------
 function Debt.Morale(char)
   local r = { n = 0, g = 0, open = 0, oldest = nil }
@@ -385,16 +387,6 @@ function Debt.Morale(char)
   local x = ddb()
   for _, e in ipairs(x and x.heard or EMPTY) do
     if same(e.by, char) then r.n = r.n + 1; r.g = r.g + e.g end
-  end
-  local Pd = ns.Payday
-  local px = Pd and Pd.DB and Pd.DB()
-  for _, e in ipairs(px and px.heard or EMPTY) do
-    local posted = same(e.owner, char)
-    for _, c in ipairs(type(e.ow) == "table" and e.ow or EMPTY) do if same(c, char) then posted = true end end
-    if posted and finite(e.t) and not Debt.PaidFor(e.key, e.by, e.t, char) then
-      r.open = r.open + 1
-      if not r.oldest or e.t < r.oldest then r.oldest = e.t end
-    end
   end
   return r
 end

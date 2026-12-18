@@ -22,7 +22,6 @@ DU.PAIDOUT_DELAY = 1.5    -- seconds "paid" waits for the receipt P that names t
 DU.REMIND_DELAY = 25      -- seconds after the login (the greeting of the book comes first)
 DU.MAIL_SHOWN = 3         -- debts shown at the mailbox
 DU.SETTLED_MARK = 30      -- seconds the row of a settled debt carries the stamp word
-DU.MORALE_OPEN_DAYS = 7   -- open debts are named once they are this old
 
 local NONE = {}
 local function Str(v) return type(v) == "string" and not Look.Secret(v) and v ~= "" and v or nil end
@@ -276,16 +275,12 @@ function DU.RecordLine()
   if o.n == 0 and o.open == 0 then return nil end
   return Fmt(L.DEBT_RECORD, { count = o.n, gold = Gold(o.g), open = o.open })
 end
--- the sheet of a target: "pays reliably: 4 paid out" / "1 open for 9 days" / nil without history
+-- the sheet of a target: "pays reliably: 4 paid out" / nil without payments (fix N2: never "open" about others)
 function DU.MoraleShort(char)
   local D = ns.Debt
   if not (D and D.Morale) or not Str(char) then return nil end
   local ok, m = pcall(D.Morale, char)
   if not ok or type(m) ~= "table" then return nil end
-  local days = m.oldest and math.floor((time() - m.oldest) / 86400) or 0
-  if m.open > 0 and days >= DU.MORALE_OPEN_DAYS then
-    return Fmt(L.DEBT_MORALE_OPEN, { count = m.open, time = Look.Ago(m.oldest) })
-  end
   if m.n > 0 then return Fmt(L.DEBT_MORALE_PAID, { count = m.n }) end
   return nil
 end

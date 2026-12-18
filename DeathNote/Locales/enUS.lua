@@ -1580,7 +1580,6 @@ L.DEBT_REMIND = "Open bounty debts: {list}"  -- chat once after the login; {list
 L.DEBT_TIP = "You owe: {gold} ({count})"  -- line in the minimap tooltip; {gold} = the sum, {count} = number of debts
 L.DEBT_RECORD = "Debts of honour: {count} paid out, {gold} · open: {open}"  -- line on your file (rap sheet); {count} = bounties you paid out, {gold} = their sum, {open} = still open
 L.DEBT_MORALE_PAID = "pays reliably: {count} paid out"  -- small note next to a poster on the sheet of a target; {count} = payments this book heard of
-L.DEBT_MORALE_OPEN = "{count} open, the oldest {time}"  -- the same when a debt of his is open for a week; {time} = '9 days ago'
 L.DEBT_BALANCE_OUT = "you paid out {count}, {gold}"  -- third part of the line at the bottom left of Cashed: what you paid out yourself
 L.DEBT_HEAD_OWE = "in all {gold} · to {people}"  -- under the head 'You owe' in Claims; {gold} = the sum, {people} = how many players (a number)
 L.DEBT_HEAD_OWED = "in all {gold} · from {people}"  -- under the head 'Owed to you'; {people} = how many players (a number)
