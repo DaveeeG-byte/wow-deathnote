@@ -229,4 +229,22 @@ H.lauf("(11) Laden: kaputte Felder fallen, ein Buch von 1.9.0 wird gelesen", fun
   H.erwartet("1.9.0-Buch: bezahlt ohne Weg, Bilanz zaehlt", b2.ns.Debt.OwnTally().n == 1 and #M.errors == 0, M.errors[1])
 end)
 
+H.lauf("(12) L9: zwei Auslober, beide zahlen: dann erst gilt die Zeile bei Dritten als bezahlt", function()
+  local W = D.welt()
+  local a = W.client("Anton", "Wurst", D.G)
+  local b = W.client("Berta", "Senf", D.G)
+  local c = W.client("Cora", "Klee", D.G)
+  local d = W.client("Dora", "Lind", D.G)
+  a.login(); b.login(); c.login(); d.login(); W.run(90)
+  b.ns.Guild.SetBounty(KEY, 50); W.run(10)
+  d.ns.Guild.SetBounty(KEY, 30); W.run(10)
+  D.K.toetet(a); W.run(200)
+  local function row() for _, x in ipairs(c.ns.Payday.History()) do if x.key == KEY then return x end end end
+  b.ns.Claim.Pay(D.claims(b)[1], "hand"); W.run(60)
+  H.erwartet("einer zahlt: Zeile nicht bezahlt, Teil Bertas bezahlt", row() and row().paid == nil and #row().parts == 2
+    and row().parts[2].state == "paid" and row().parts[2].g == 50)
+  d.ns.Claim.Pay(D.claims(d)[1], "hand"); W.run(60)
+  H.erwartet("beide zahlen: Zeile bezahlt", row() and row().paid ~= nil and row().parts[1].state == "paid")
+end)
+
 H.fertig()

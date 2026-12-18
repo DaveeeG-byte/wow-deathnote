@@ -319,6 +319,16 @@ function Debt.PaidFor(key, shooter, t, payer)
   return nil
 end
 
+-- every receipt heard for the kill of key by shooter at t (one per payer), a new table
+function Debt.Receipts(key, shooter, t)
+  local out = {}
+  local x = ddb()
+  for _, e in ipairs(x and x.heard or EMPTY) do
+    if e.key == key and same(e.to, shooter) and finite(e.t) and math.abs(e.t - t) < Debt.SAME then out[#out + 1] = e end
+  end
+  return out
+end
+
 -- the heard kill (Payday heard) of key by shooter at t where payer stood among the posters, or nil
 local function heardKill(key, shooter, t, payer)
   local Pd = ns.Payday
