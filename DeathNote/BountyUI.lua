@@ -775,6 +775,12 @@ local function BuildPost()
     -- 1.10.0 input (hunt O1): check first; refused, the field keeps the keyboard (text marked) and the reason stands
     -- in red; only a posted bounty closes the sheet (that hides the field and so frees the keyboard)
     eb:SetScript("OnEnterPressed", function(self)
+      -- (hunt JN4) Enter in the name with the gold still empty goes on to the gold, like Tab, without a red line
+      if self == R.name and Trim(R.gold:GetText()) == "" then
+        R.msg:SetText("")
+        R.gold:SetFocus()
+        return
+      end
       local ok, done = pcall(BU.DoPost)
       if ok and done then
         if self:HasFocus() then self:ClearFocus() end
@@ -961,7 +967,7 @@ end
 
 -- 1.10.0 input: the sheet for a name typed somewhere (/dn bounty <name>, the key binding without a target): the book
 -- opens on the tab Bounties with the sheet, the name in its field, the focus in the gold
-function BU.OpenFor(key, name)
+function BU.OpenFor(key, name, later)
   local UIm = ns.UI
   if UIm and UIm.Open then UIm.Open() end
   local k = kit()
@@ -975,6 +981,19 @@ function BU.OpenFor(key, name)
     Look.FitText(R.head, Fmt(L.BU_POST_HEAD_ON, { name = name }), BU.FIT_POST_HEAD)
     BU.FillPost()
     R.gold:SetFocus()
+  end
+  -- (key binding) the key that opened the sheet must not land as a letter in the field: the focus one frame later
+  if R and later then
+    local box = (R.name:HasFocus() and R.name) or (R.gold:HasFocus() and R.gold) or nil
+    if box then
+      box:ClearFocus()
+      local T = C_Timer
+      if T and T.After then
+        T.After(0, function() if R:IsShown() and not (R.name:HasFocus() or R.gold:HasFocus()) then box:SetFocus() end end)
+      else
+        box:SetFocus()
+      end
+    end
   end
   return R
 end

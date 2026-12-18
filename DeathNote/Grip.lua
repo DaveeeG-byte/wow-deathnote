@@ -167,7 +167,7 @@ function Grip.BountyTarget(unit)
   local G, S = ns.Guild, ns.Store
   local known = key and ((S and S.Get and S.Get(key)) or (G and G.Get and G.Get(key, "all"))
     or (G and G.Hunt and G.Hunt(key, "all")) or (G and G.HasBounty and G.HasBounty(key)))
-  BU.OpenFor(known and key or nil)
+  BU.OpenFor(known and key or nil, nil, true)   -- true: the focus a frame later (the key is no letter in the field)
   return true
 end
 
