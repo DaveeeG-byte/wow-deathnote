@@ -1569,6 +1569,6 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Kopfgeld: {target}"
 L.OPT_DEBT_NOTICE = "Meldungen zu Kopfgeld-Schulden"  -- [max 44]
 L.OPT_DEBT_REMIND = "Beim Anmelden an offene Schulden erinnern"  -- [max 44]
-L.MANUAL_BOUNTY_5 = "Dein Todesstoß auf ein Kopfgeld bringt {payday}, mit Helfern; der Auslober bekommt eine Meldung, was er schuldet; beide finden es unter {claims}."  -- the chapter Bounty: the notice Bounty due
+L.MANUAL_BOUNTY_5 = "Dein Todesstoß auf ein ausgelobtes Ziel bringt {payday}, mit Helfern; der Auslober bekommt eine Meldung, was er schuldet; beide finden es unter {claims}."  -- the chapter Bounty: the notice Bounty due
 L.MANUAL_BOUNTY_6 = "Der Auslober wählt {paid}, {decline} oder {reopen}; Post oder Handel mit dem Gold bucht {paid} von selbst. {earned_remove} räumt Erledigtes weg."  -- the chapter Bounty: paying by mail or trade is booked
 end)
