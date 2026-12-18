@@ -610,7 +610,7 @@ L.ACT_TIE_LOOSE = "Loskoppelen"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "{name} loskoppelen van je vriendenlijst?\nWat deze naam in het vriendenboek heeft gebracht, wordt gewist; het volgende bericht onder deze voornaam koppelt opnieuw."
 L.CHAT_FRIENDS_TIES = "Gekoppelde volledige namen (* = eerste contact, nog niet bevestigd): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Naam [Achternaam]> <goud>  eigen premie uitloven (zonder goud: intrekken)"
+L.HELP_BOUNTY = "/dn bounty <Naam [Achternaam]> <goud>  eigen premie uitloven (0: intrekken; zonder goud: blad openen)"
 L.CHAT_WHO_BOUNTY = "Op wie? /dn bounty <Naam> <goud>"
 L.CHAT_BOUNTY_SET = "{name}: je hebt {gold} goud premie uitgeloofd. Guild en vrienden met Revenge Book zien het."
 L.CHAT_BOUNTY_OFF = "{name}: je premie is ingetrokken."
@@ -1601,12 +1601,18 @@ L.AN_OPT_BOARD_TIP = "Als een guildgenoot of vriend een premie uitlooft of ieman
 L.MANUAL_START_5 = "Er komen ook vanzelf meldingen: bij de dood van een guildgenoot of vriend, over de dodenlijst, nieuwe premies, {banner_rank}, {banner_award}, en {banner_claim} als iemand je premie heeft verdiend; na elke eigen kill een chatregel. Schakelaars: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Nieuwe premies en jachten van guild en vrienden verschijnen één keer als melding, en het alarm zegt groot wie hoeveel op een doelwit uitloofde."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "bied"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "wijzig"  -- [max 8]
+L.BIND_BOUNTY = "Premie op mijn doelwit"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. In het begin is er geen ingesteld."
+L.POSTER_WORD_POST = "uitloven"  -- [max 14]
+L.POSTER_WORD_CHANGE = "wijzigen"  -- [max 14]
 L.NEWS1100_HEAD = "Nieuw in 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Premie wijzigen"  -- [max 24]
 L.BU_POST_HEAD_ON = "Premie op {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "{gold} uitloven"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
-L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: elke affiche heeft een knop die het blad opent, en typen in het boek wordt niet meer afgebroken."
+L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: op elke affiche opent een woord naast de waarde het blad, en typen in het boek wordt niet meer afgebroken."
 L.NEWS1100_DEBTS = "Premieschulden: een melding zegt aan wie je wat schuldig bent, post en handel worden herkend, en de guild ziet wie betaalt."
 end)

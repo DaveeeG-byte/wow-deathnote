@@ -51,7 +51,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
 
   -- (b) Esc: field, then sheet, then book; for every sheet with a field
   local sheets = {
-    { "Kopfgeld ausloben", function() ns.BountyUI.OpenPost(key) end, function() return RP.bountyPost end },
+    -- fix N2: the sheet Post a bounty is a short dialog: Esc in its field closes it at once
+    { "Kopfgeld ausloben", function() ns.BountyUI.OpenPost(key) end, function() return RP.bountyPost end, true },
     { "Auf die Abschussliste", function()
         ns.UI.ShowEnemy(key); W.tick(); ns.UI.OpenRelease(key)
         local R = RP.release
@@ -67,10 +68,14 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     if box then
       check(code .. " (e) " .. s[1] .. ": Tasten gesperrt beim Tippen", BM.BindingsBlocked())
       boxEsc(W, box)
-      check(code .. " (b) " .. s[1] .. ": 1. Esc nimmt nur dem Feld den Fokus", not box:HasFocus() and sheet:IsShown() and F:IsShown())
+      if s[4] then
+        check(code .. " (b) " .. s[1] .. ": 1. Esc schliesst das Blatt in einem Schritt", not box:HasFocus() and not sheet:IsShown() and F:IsShown())
+      else
+        check(code .. " (b) " .. s[1] .. ": 1. Esc nimmt nur dem Feld den Fokus", not box:HasFocus() and sheet:IsShown() and F:IsShown())
+      end
       check(code .. " (e) " .. s[1] .. ": danach Tasten frei", not BM.BindingsBlocked())
     end
-    esc(W)
+    if not s[4] then esc(W) end
     check(code .. " (b) " .. s[1] .. ": 2. Esc schliesst das Blatt, das Buch bleibt", not sheet:IsShown() and F:IsShown()
       and ns.UI.Kit.state.panel == nil, tostring(ns.UI.Kit.state.panel))
     check(code .. " (b) " .. s[1] .. ": rechts wieder eine Seite", P:IsShown() or RP.empty:IsShown())
@@ -116,6 +121,30 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   -- (e) closing the book while typing: no focus hangs
   ns:Fire("TOGGLE_UI"); W.tick()
   check(code .. " (e) Buch zu beim Tippen: kein Fokus, Tasten frei", not F:IsShown() and BM.focus == nil and not BM.BindingsBlocked())
+
+  -- (hunt O5 a) a real change of view while typing in the note: the poster is hidden at the end of the pass (it must
+  -- never lie over the Death Log); the focus goes with it
+  W.open()
+  ns.UI.SetFilter("wanted"); W.tick()
+  ns.UI.ShowEnemy(key); W.tick()
+  E.note:SetFocus()
+  BM.Type(E.note, "x")
+  -- the rap sheet (its own file shows, nothing of a module hides the poster for it)
+  ns.UI.Kit.state.filter = "record"
+  ns.UI.Refresh(); W.tick()
+  check(code .. " (O5 a) echter Ansichtswechsel beim Tippen: Plakat versteckt", ns.UI.Kit.state.filter == "record"
+    and not E:IsShown() and not E.note:HasFocus(), "filter=" .. tostring(ns.UI.Kit.state.filter) .. " plakat=" .. tostring(E:IsShown()))
+  ns.UI.SetFilter("wanted"); W.tick()
+
+  -- (hunt O5 b) the digit filter of the gold field holds without the client's SetNumeric (the only barrier then)
+  ns.BountyUI.OpenPost(key); W.tick()
+  local g2 = RP.bountyPost.gold
+  g2._numeric = false
+  g2:SetText("")
+  BM.Type(g2, "7x5")
+  check(code .. " (O5 b) Ziffernfilter ohne SetNumeric: nur Ziffern", g2:GetText() == "75", g2:GetText())
+  if BM.focus then BM.focus:ClearFocus() end
+  ns.UI.ClosePanel(); W.tick()
 
   local n, er = W.errs()
   check(code .. ": keine Fehler", n == 0, er)

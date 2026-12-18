@@ -47,8 +47,8 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
 `/dn quiet` alarm off/on · `/dn test` test alarm · `/dn move` move the alarm and the notices (`/dn move reset`: back
 to the default places; also `/dn unlock`, `/dn anchors`, German `/dn verschieben`, `/dn anker`) · `/dn guild` guild book status · `/dn friends` friends' book status ·
 `/dn sync` sync guild and friends now · `/dn hunt <Name [Surname]>` put on the hit list (no name: show the hit list) ·
-`/dn calloff <Name [Surname]>` call off your own hunt · `/dn bounty <Name [Surname]> <gold>` post your own bounty (no
-gold or 0: take it back; nothing at all: list your own) · `/dn lang <code|auto>` language of the book (after `/reload`)
+`/dn calloff <Name [Surname]>` call off your own hunt · `/dn bounty <Name [Surname]> <gold>` post your own bounty (0:
+take it back; no gold: open the sheet Post a bounty with the name; nothing at all: list your own) · `/dn lang <code|auto>` language of the book (after `/reload`)
 · `/dn theme <name>` cover of the book (name or id; nothing: show the current cover and the list; after `/reload`;
 also `/dn cover`, `/dn einband`) · `/dn start` the first-start window again (language and cover) · `/dn grudge` the
 notice after an attack on/off (`/dn grudge test`: a test notice with made-up names; German `/dn rachsucht`) · `/dn probe`
@@ -351,16 +351,18 @@ under Claims (1.9.0: see "Unsolved in the Death Log"). Data and messages: see th
 **Typing is no longer cut off.** The book rebuilt its right page at every sighting and guild message and hid the poster
 for a moment; the game takes the keyboard from a hidden field, so the bounty field on the poster cancelled itself while
 you typed. A refresh now never hides the surface that holds the keyboard focus (the list and the rest of the page still
-refresh). Esc in a sheet with a field (Post a bounty, Put on hit list, Read in, Back up) leaves the field first, then
-closes the sheet, then the book.
+refresh). Esc in a sheet with a field (Put on hit list, Read in, Back up) leaves the field first, then closes the
+sheet, then the book.
 
-**One way to post.** Every poster that allows a bounty (own book, guild and friends' book, hit list) has the button
-"Post a bounty" ("Change bounty" when one is yours) on the ruled line after its details; that button, the value, the
+**One way to post.** Every poster that allows a bounty (own book, guild and friends' book, hit list) has the underlined
+word "post" ("change" when one is yours) left of the keyword over the value (BOOK VALUE / BOUNTY); that word, the value, the
 bounty line, the row menu, the right click and `/dn bounty <name>` all open the same sheet with the name set and the
 keyboard in the gold. The sheet names the target in its head ("Bounty on Grimm Bart"), the gold field is framed, shows
 a pale 50 while empty and takes digits only; quick picks 10, 50, 100, 500; the button says what happens ("Post 50g",
 "Change to 50g"); "Take yours back" is a button of its own. After posting: a chat line and Bounties > Posted with the
-target. The poster's own small field of 1.2.1 is only used when BountyUI.lua is missing.
+target. Esc in the sheet's fields closes the sheet at once (the book stays open). The key binding "Bounty on my target"
+opens the book on Bounties with the sheet for the hostile target (empty without one), in combat too. The poster's own
+small field of 1.2.1 is only used when BountyUI.lua is missing.
 
 ## Bounties tab (1.9.0)
 The third tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what

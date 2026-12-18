@@ -514,7 +514,8 @@ function Util.BountyReport(disp, gold, ok, why)
   else Util.Print(Fmt(L.CHAT_HUNT_UNKNOWN, { name = disp })) end
 end
 
--- /dn kopfgeld <Name [Surname]> [gold]: the last word is the amount when it is a number; none or 0 takes it back
+-- /dn kopfgeld <Name [Surname]> [gold]: the last word is the amount when it is a number; 0 takes it back; none opens the
+-- sheet "Post a bounty" with the name (1.10.0; before: none took it back)
 -- 1.2.1 fix: without anything it lists the own bounties of this char; only names from a book get one (a typo no
 -- longer posts a bounty nobody can see); an amount with a unit ("50g", "50 Gold", "1e3") gets the rule line.
 local function slashBounty(rest)

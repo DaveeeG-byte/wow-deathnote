@@ -620,7 +620,7 @@ L.ACT_TIE_LOOSE = "Bağı kopar"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "{name} arkadaş listenden ayrılsın mı?\nBu ismin arkadaş defterine getirdikleri silinir; bu isimle gelen sonraki mesaj yeniden bağlanır."
 L.CHAT_FRIENDS_TIES = "Bağlı tam isimler (* = ilk temas, henüz doğrulanmadı): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <İsim [Soyad]> <altın>  kendi kelle paranı koy (tutar yok: geri al)"
+L.HELP_BOUNTY = "/dn bounty <İsim [Soyad]> <altın>  kendi kelle paranı koy (0: geri al; tutar yok: sayfayı aç)"
 L.CHAT_WHO_BOUNTY = "Kime? /dn bounty <İsim> <altın>"
 L.CHAT_BOUNTY_SET = "{name}: {gold} altın kelle parası koydun. Revenge Book kullanan lonca ve arkadaşlar görür."
 L.CHAT_BOUNTY_OFF = "{name}: kelle paran geri alındı."
@@ -1611,12 +1611,18 @@ L.AN_OPT_BOARD_TIP = "Bir lonca arkadaşın ya da arkadaşın kelle parası koyd
 L.MANUAL_START_5 = "Mesajlar kendiliğinden de gelir: bir lonca üyesi ya da arkadaş ölünce, av listesi haberlerinde, yeni kelle paralarında, {banner_rank}, {banner_award} ve biri kelle paranı hak edince {banner_claim}; her kendi öldürmenden sonra bir sohbet satırı. Düğmeler: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Lonca ve arkadaşlardan yeni kelle paraları ve avlar bir kez bildirim olarak çıkar, alarm da bir hedefe kimin ne kadar koyduğunu büyükçe yazar."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "koy"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "düzelt"  -- [max 8]
+L.BIND_BOUNTY = "Hedefime kelle parası"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Başta hiçbiri atanmamıştır."
+L.POSTER_WORD_POST = "koy"  -- [max 14]
+L.POSTER_WORD_CHANGE = "değiştir"  -- [max 14]
 L.NEWS1100_HEAD = "1.10.0'da yeni:"
 L.POSTER_BOUNTY_CHANGE = "Kelle parasını değiştir"  -- [max 24]
 L.BU_POST_HEAD_ON = "{name} için kelle parası"  -- [max 40]
 L.BU_POST_GO_GOLD = "{gold} koy"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "{gold} olarak değiştir"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (sol üstte ya da afişte): isim, 1 ile 99999 altın, Enter. Hiçbir defterde olmayan isim seninkine girer."
-L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte sayfayı açan bir düğme var ve defterde yazarken artık kesilmez."
+L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte değerin yanındaki kelime sayfayı açar ve defterde yazarken artık kesilmez."
 L.NEWS1100_DEBTS = "Kelle parası borçları: bir mesaj kime ne borçlu olduğunu söyler, posta ve takas tanınır, lonca da kimin ödediğini görür."
 end)

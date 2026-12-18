@@ -611,7 +611,7 @@ L.ACT_TIE_LOOSE = "Irrota nimi"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Irrotetaanko {name} kaverilistastasi?\nKaikki, mitä tämä nimi toi kaverikirjaan, poistetaan; seuraava viesti tällä etunimellä yhdistetään uudelleen."
 L.CHAT_FRIENDS_TIES = "Yhdistetyt koko nimet (* = ensimmäinen yhteys, ei vielä vahvistettu): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Nimi [Sukunimi]> <kulta>  aseta oma palkkio (ilman summaa: peru se)"
+L.HELP_BOUNTY = "/dn bounty <Nimi [Sukunimi]> <kulta>  aseta oma palkkio (0: peru se; ilman summaa: avaa lehti)"
 L.CHAT_WHO_BOUNTY = "Kenestä? /dn bounty <Nimi> <kulta>"
 L.CHAT_BOUNTY_SET = "{name}: asetit {gold} kullan palkkion. Kiltalaiset ja kaverit, joilla on Revenge Book, näkevät sen."
 L.CHAT_BOUNTY_OFF = "{name}: palkkiosi on peruttu."
@@ -1602,12 +1602,18 @@ L.AN_OPT_BOARD_TIP = "Kun kiltalainen tai kaveri asettaa palkkion tai julistaa j
 L.MANUAL_START_5 = "Ilmoituksia tulee myös itsestään: kiltalaisen tai kaverin kuolemasta, tappolistan uutisista, uusista palkkioista, {banner_rank}, {banner_award} ja {banner_claim}, kun joku on ansainnut palkkiosi; jokaisen oman tapon jälkeen chat-rivi. Kytkimet: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Killan ja kavereiden uudet palkkiot ja jahdit näkyvät kerran ilmoituksena, ja hälytys kertoo isosti, kuka asetti kohteelle kuinka paljon."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "aseta"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "muuta"  -- [max 8]
+L.BIND_BOUNTY = "Palkkio kohteelleni"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Mitään ei ole asetettu aluksi."
+L.POSTER_WORD_POST = "aseta"  -- [max 14]
+L.POSTER_WORD_CHANGE = "muuta"  -- [max 14]
 L.NEWS1100_HEAD = "Uutta 1.10.0:ssa:"
 L.POSTER_BOUNTY_CHANGE = "Muuta palkkiota"  -- [max 24]
 L.BU_POST_HEAD_ON = "Palkkio: {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Aseta {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
-L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa on painike, joka avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
+L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa arvon vieressä oleva sana avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
 L.NEWS1100_DEBTS = "Palkkiovelat: ilmoitus kertoo, kenelle olet velkaa, posti ja kauppa tunnistetaan, ja kilta näkee, kuka maksaa."
 end)

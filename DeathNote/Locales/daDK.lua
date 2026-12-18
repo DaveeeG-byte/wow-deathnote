@@ -610,7 +610,7 @@ L.ACT_TIE_LOOSE = "Frakobl navn"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Frakobl {name} fra din venneliste?\nDet, navnet har bragt ind i vennebogen, slettes; næste besked under dette fornavn kobles på ny."
 L.CHAT_FRIENDS_TIES = "Koblede fulde navne (* = første kontakt, endnu ikke bekræftet): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Navn [Efternavn]> <guld>  udlov en egen dusør (uden guld: træk den tilbage)"
+L.HELP_BOUNTY = "/dn bounty <Navn [Efternavn]> <guld>  udlov en egen dusør (0: træk den tilbage; uden guld: åbn arket)"
 L.CHAT_WHO_BOUNTY = "På hvem? /dn bounty <Navn> <guld>"
 L.CHAT_BOUNTY_SET = "{name}: du har udlovet {gold} guld i dusør. Guild og venner med Revenge Book ser det."
 L.CHAT_BOUNTY_OFF = "{name}: din dusør er trukket tilbage."
@@ -1601,12 +1601,18 @@ L.AN_OPT_BOARD_TIP = "Når en guildkammerat eller ven udlover dusør eller udlys
 L.MANUAL_START_5 = "Beskeder kommer også af sig selv: når en guildkammerat eller ven dør, nyt fra jagtlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim}, når nogen har tjent din dusør; efter hvert eget drab en chatlinje. Kontakter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Nye dusører og jagter fra guild og venner dukker op én gang som besked, og alarmen siger stort, hvem der har sat hvor meget på et mål."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "udlov"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "ændr"  -- [max 8]
+L.BIND_BOUNTY = "Dusør på mit mål"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Ingen er sat fra start."
+L.POSTER_WORD_POST = "udlov"  -- [max 14]
+L.POSTER_WORD_CHANGE = "ændr"  -- [max 14]
 L.NEWS1100_HEAD = "Nyt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Ændr dusør"  -- [max 24]
 L.BU_POST_HEAD_ON = "Dusør på {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Udlov {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ændr til {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 guld, Enter. Et navn, der ikke står i nogen bog, havner i din."
-L.NEWS1100_INPUT = "Det er lettere at udlove en dusør: hver plakat har en knap, der åbner arket, og skrivning i bogen bliver ikke længere afbrudt."
+L.NEWS1100_INPUT = "Det er lettere at udlove en dusør: på hver plakat åbner et ord ved værdien arket, og skrivning i bogen bliver ikke længere afbrudt."
 L.NEWS1100_DEBTS = "Dusørgæld: en besked siger, hvem du skylder hvad, post og handel genkendes, og guilden ser, hvem der betaler."
 end)

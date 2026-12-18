@@ -617,7 +617,7 @@ L.ACT_TIE_LOOSE = "Odpojit jméno"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Odpojit {name} od seznamu přátel?\nCo toto jméno přineslo do knihy přátel, se smaže; další zpráva pod tímto jménem se propojí znovu."
 L.CHAT_FRIENDS_TIES = "Propojená celá jména (* = první kontakt, zatím nepotvrzeno): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Jméno [Příjmení]> <zlato>  vypsat vlastní odměnu (bez částky: stáhnout)"
+L.HELP_BOUNTY = "/dn bounty <Jméno [Příjmení]> <zlato>  vypsat vlastní odměnu (0: stáhnout; bez částky: otevřít list)"
 L.CHAT_WHO_BOUNTY = "Na koho? /dn bounty <Jméno> <zlato>"
 L.CHAT_BOUNTY_SET = "{name}: tvoje odměna {gold}g je vypsaná. Guilda a přátelé s Revenge Book ji vidí."
 L.CHAT_BOUNTY_OFF = "{name}: tvoje odměna je stažena."
@@ -1608,12 +1608,18 @@ L.AN_OPT_BOARD_TIP = "Když člen guildy nebo přítel vypíše odměnu nebo vyh
 L.MANUAL_START_5 = "Zprávy chodí i samy: o smrti člena guildy nebo přítele, novinky ze seznamu na odstřel, nové odměny, „{banner_rank}“, „{banner_award}“ a „{banner_claim}“, když si někdo vysloužil tvou odměnu; po každém vlastním zabití řádek v chatu. Přepínače: „{rules}“, „{sheet_guild}“, „{more}“, „{sheet_record}“."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Nové odměny a hony z guildy a od přátel se jednou objeví jako zpráva a poplach velkým písmem řekne, kdo vypsal kolik na cíl."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "vypsat"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "změnit"  -- [max 8]
+L.BIND_BOUNTY = "Odměna na můj cíl"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}“, „{k_add}“, „{k_hunt}“, „{k_alarm}“, „{k_help}, {k_bounty}“. Zpočátku není nastavená žádná."
+L.POSTER_WORD_POST = "vypsat"  -- [max 14]
+L.POSTER_WORD_CHANGE = "změnit"  -- [max 14]
 L.NEWS1100_HEAD = "Novinka 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Změnit odměnu"  -- [max 24]
 L.BU_POST_HEAD_ON = "Odměna na {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Vypsat {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Změnit na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}“ (vlevo nahoře nebo na plakátu): jméno, 1 až 99999 zlata, Enter. Jméno, které není v žádné knize, se dostane do tvé."
-L.NEWS1100_INPUT = "Vypsat odměnu je snazší: každý plakát má tlačítko, které otevře list, a psaní v knize se už nepřerušuje."
+L.NEWS1100_INPUT = "Vypsat odměnu je snazší: na každém plakátu otevře list slovo vedle hodnoty a psaní v knize se už nepřerušuje."
 L.NEWS1100_DEBTS = "Dluhy za odměny: oznámení řekne, komu co dlužíš, pošta a obchod se poznají a guilda vidí, kdo platí."
 end)

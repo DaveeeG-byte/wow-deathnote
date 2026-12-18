@@ -610,7 +610,7 @@ L.ACT_TIE_LOOSE = "Koppla loss"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Koppla loss {name} från din vänlista?\nDet som namnet har fört in i vänboken raderas; nästa meddelande under det här förnamnet kopplas på nytt."
 L.CHAT_FRIENDS_TIES = "Kopplade fullständiga namn (* = första kontakt, ännu inte bekräftat): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Namn [Efternamn]> <guld>  utlys en egen belöning (utan guld: ta tillbaka)"
+L.HELP_BOUNTY = "/dn bounty <Namn [Efternamn]> <guld>  utlys en egen belöning (0: ta tillbaka; utan guld: öppna bladet)"
 L.CHAT_WHO_BOUNTY = "På vem? /dn bounty <Namn> <guld>"
 L.CHAT_BOUNTY_SET = "{name}: du har utlyst {gold} guld i belöning. Guild och vänner med Revenge Book ser det."
 L.CHAT_BOUNTY_OFF = "{name}: din belöning är tillbakatagen."
@@ -1601,12 +1601,18 @@ L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller 
 L.MANUAL_START_5 = "Meddelanden kommer också av sig själva: när en guildkompis eller vän dör, nytt från jaktlistan, nya belöningar, {banner_rank}, {banner_award} och {banner_claim} när någon har tjänat in din belöning; efter varje eget kill en chattrad. Brytare: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Nya belöningar och jakter från guild och vänner dyker upp en gång som notis, och larmet säger stort vem som satt hur mycket på ett mål."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "utlys"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "ändra"  -- [max 8]
+L.BIND_BOUNTY = "Belöning på mitt mål"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Ingen är inställd från början."
+L.POSTER_WORD_POST = "utlys"  -- [max 14]
+L.POSTER_WORD_CHANGE = "ändra"  -- [max 14]
 L.NEWS1100_HEAD = "Nytt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Ändra belöning"  -- [max 24]
 L.BU_POST_HEAD_ON = "Belöning på {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Utlys {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
-L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: varje affisch har en knapp som öppnar bladet, och skrivandet i boken avbryts inte längre."
+L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: på varje affisch öppnar ett ord vid värdet bladet, och skrivandet i boken avbryts inte längre."
 L.NEWS1100_DEBTS = "Belöningsskulder: ett meddelande säger vem du är skyldig vad, post och handel känns igen, och guilden ser vem som betalar."
 end)

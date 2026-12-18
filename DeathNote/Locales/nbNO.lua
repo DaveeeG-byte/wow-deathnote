@@ -610,7 +610,7 @@ L.ACT_TIE_LOOSE = "Koble fra"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Koble {name} fra vennelisten din?\nDet navnet har ført inn i venneboken, slettes; neste melding under dette fornavnet kobles på nytt."
 L.CHAT_FRIENDS_TIES = "Koblede fulle navn (* = første kontakt, ikke bekreftet ennå): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Navn [Etternavn]> <gull>  lys ut en egen dusør (uten gull: trekk den tilbake)"
+L.HELP_BOUNTY = "/dn bounty <Navn [Etternavn]> <gull>  lys ut en egen dusør (0: trekk den tilbake; uten gull: åpne arket)"
 L.CHAT_WHO_BOUNTY = "På hvem? /dn bounty <Navn> <gull>"
 L.CHAT_BOUNTY_SET = "{name}: du har lyst ut {gold} gull i dusør. Guild og venner med Revenge Book ser det."
 L.CHAT_BOUNTY_OFF = "{name}: dusøren din er trukket tilbake."
@@ -1601,12 +1601,18 @@ L.AN_OPT_BOARD_TIP = "Når en guildmedlem eller venn lyser ut dusør eller jakt,
 L.MANUAL_START_5 = "Meldinger kommer også av seg selv: når et guildmedlem eller en venn dør, nytt fra jaktlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim} når noen har tjent inn dusøren din; etter hvert eget drap en chatlinje. Brytere: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 L.NEWS1100_ANNOUNCE = "Nye dusører og jakter fra guild og venner dukker opp én gang som melding, og alarmen sier stort hvem som har satt hvor mye på et mål."
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "lys ut"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "endre"  -- [max 8]
+L.BIND_BOUNTY = "Dusør på målet mitt"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Ingen er satt fra start."
+L.POSTER_WORD_POST = "lys ut"  -- [max 14]
+L.POSTER_WORD_CHANGE = "endre"  -- [max 14]
 L.NEWS1100_HEAD = "Nytt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Endre dusør"  -- [max 24]
 L.BU_POST_HEAD_ON = "Dusør på {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Lys ut {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Endre til {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 gull, Enter. Et navn som ikke står i noen bok, havner i din."
-L.NEWS1100_INPUT = "Det er lettere å lyse ut en dusør: hver plakat har en knapp som åpner arket, og skriving i boken blir ikke lenger avbrutt."
+L.NEWS1100_INPUT = "Det er lettere å lyse ut en dusør: på hver plakat åpner et ord ved verdien arket, og skriving i boken blir ikke lenger avbrutt."
 L.NEWS1100_DEBTS = "Dusørgjeld: en melding sier hvem du skylder hva, post og handel blir gjenkjent, og guilden ser hvem som betaler."
 end)
