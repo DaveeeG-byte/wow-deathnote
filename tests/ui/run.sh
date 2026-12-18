@@ -201,7 +201,7 @@ else
 fi
 
 # 1.10.0 debts: the notices Bounty due / Paid out / Debt settled, the book of debts, the reminder (de1100_*)
-for t in tests/ui/de1100_*.lua; do
+for t in tests/ui/de1100_*.lua tests/ui/jl1100_*.lua; do
   out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
   printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
 done

@@ -319,6 +319,16 @@ function Debt.PaidFor(key, shooter, t, payer)
   return nil
 end
 
+-- every receipt heard for the kill of key by shooter at t (one per payer), a new table
+function Debt.Receipts(key, shooter, t)
+  local out = {}
+  local x = ddb()
+  for _, e in ipairs(x and x.heard or EMPTY) do
+    if e.key == key and same(e.to, shooter) and finite(e.t) and math.abs(e.t - t) < Debt.SAME then out[#out + 1] = e end
+  end
+  return out
+end
+
 -- the heard kill (Payday heard) of key by shooter at t where payer stood among the posters, or nil
 local function heardKill(key, shooter, t, payer)
   local Pd = ns.Payday
@@ -370,7 +380,16 @@ local function applyHeard(ctx, m)
   Debt.Count("recv.P.heard")
   -- N5: the chronicle line "cashed" of this kill says "paid" (the same line, nothing twice)
   local GL = ns.GuildLog
-  if GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
+  -- (L9: only once every poster of the kill paid)
+  local all = true
+  local recs = Debt.Receipts(m.key, m.shooter, m.t)
+  local posters = type(e.ow) == "table" and #e.ow > 0 and e.ow or { e.owner }
+  for _, c in ipairs(posters) do
+    local got = false
+    for _, rc in ipairs(recs) do if same(rc.by, c) then got = true; break end end
+    if not got then all = false; break end
+  end
+  if all and GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
   ns:Fire("DEBT_HEARD", rec, e)
 end
 

@@ -685,7 +685,7 @@ function Pd.History()
     else
       r = row(e.key, e.name, e.by, e.t)
       r.g = e.g or 0
-      r.parts[1] = { owner = e.owner, g = e.g or 0, n = e.n, side = "heard" }
+      r.parts[1] = { owner = e.owner, g = e.g or 0, n = e.n, side = "heard", ow = e.ow }
       r.with = e.with
       r.via = e.via
     end
@@ -694,11 +694,26 @@ function Pd.History()
   local Dt = ns.Debt
   for _, r in ipairs(rows) do
     r.helpers = Pd.Helpers(r.key, r.by, r.t)
-    if not r.mine and Dt and Dt.PaidFor then
-      local ok, rec = pcall(Dt.PaidFor, r.key, r.by, r.t)
-      if ok and type(rec) == "table" then
-        r.paid = rec
-        for _, p in ipairs(r.parts) do if p.side == "heard" then p.state = "paid" end end
+    -- fix L9: only the share of each poster whose receipt came counts as paid out (a part of its own, "paid"); the row
+    -- and the heard part are "paid" only when every poster of the kill paid
+    if not r.mine and Dt and Dt.Receipts then
+      local ok, recs = pcall(Dt.Receipts, r.key, r.by, r.t)
+      local hp
+      for _, p in ipairs(r.parts) do if p.side == "heard" then hp = p end end
+      if ok and type(recs) == "table" and #recs > 0 and hp then
+        local posters = type(hp.ow) == "table" and #hp.ow > 0 and hp.ow or { hp.owner }
+        local all = true
+        for _, c in ipairs(posters) do
+          local got = false
+          for _, rc in ipairs(recs) do if same(rc.by, c) then got = true; break end end
+          if not got then all = false; break end
+        end
+        if all then
+          r.paid = recs[1]
+          hp.state = "paid"
+        else
+          for _, rc in ipairs(recs) do r.parts[#r.parts + 1] = { owner = rc.by, g = rc.g, state = "paid", side = "receipt" } end
+        end
       end
     end
   end

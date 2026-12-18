@@ -1171,6 +1171,12 @@ end
 -- later (fixer 1.7.0, JU-10): the own char whose bounty guild and friends drop only at his next login
 function FD.OnSettled(c, taken, later)
   if type(c) ~= "table" then return end
+  -- 1.10.0 debts (fix L8): booked by mail or trade, DebtUI.lua says it in one line for the whole letter
+  if (c.how == "mail" or c.how == "trade") and ns.DebtUI then
+    local k = kit()
+    if k then k.Refresh() end
+    return
+  end
   local g = Num(c.g)
   local by = Str(c.by)
   later = Str(later)

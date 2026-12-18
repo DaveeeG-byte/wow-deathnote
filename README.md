@@ -448,7 +448,8 @@ remember and pay, and that the guild sees who pays.
 - **Receipt and honour**: the shooter gets the notice "Paid out" ("Bert paid you 50g for Grimm Bart", "It is waiting
   in your mailbox", the coins). You get the slip "Debt settled". Guild and friends get one quiet chat line under the
   news switch and see the row in Cashed as paid; the line "cashed" of that kill in the guild chronicle says "paid"
-  (the same line, nothing twice). Paying habits as a line, not a pillory: next to a poster on a
+  once every poster of that kill paid (the same line, nothing twice); until then only the payer's share shows as paid
+  on the sheet. Paying habits as a line, not a pillory: next to a poster on a
   target's sheet "pays reliably: 4 paid out" (only what is good: about others the book never says "open", a missed
   receipt or an older book would stand there by mistake), on your own file "Debts of honour: 5 paid out, 310g · open:
   0", in Cashed "you paid out 2, 100g". Only from what the book heard.
@@ -1055,7 +1056,9 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     party never learns of debts it did not hear (`V` without `P` is open). Data: `DeathNoteDB.debts.heard` (100,
     30 days), the fields `how`, `pa`, `rd` on own claims and `how`, `pa` on earned records; repaired at login, never in
     "Back up book". 1.9.0 drops `P` as an unknown kind and keeps its data (mixed-version test
-    `tests/test_de1100_misch.lua` with the real code of `v1.9.0`).
+    `tests/test_de1100_misch.lua` with the real code of `v1.9.0`). Known limit: there is no way back for `P`. "Open again" undoes
+    the payment for the payer and tells the shooter (receipt `Q` "open"), but a third party that heard the `P` keeps it
+    as paid out (Cashed, "pays reliably") until it ages out after 30 days.
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a
