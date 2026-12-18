@@ -1582,4 +1582,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "賞金：{target}"
 L.OPT_DEBT_NOTICE = "賞金欠款提示"  -- [max 44]
 L.OPT_DEBT_REMIND = "登入時提醒未清欠款"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "懸賞人選擇{paid}、{decline}或{reopen}；{paid}同時撤回他的賞金。{earned_remove}清掉已了結的條目；不轉移金幣。透過郵寄或交易付給擊殺者的金幣會自動記帳；公會和擊殺者都會知道。"  -- the chapter Bounty: paying by mail or trade is booked
 end)

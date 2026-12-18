@@ -1581,4 +1581,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Odměna: {target}"
 L.OPT_DEBT_NOTICE = "Oznámení o dluzích za odměny"  -- [max 44]
 L.OPT_DEBT_REMIND = "Připomenout otevřené dluhy po přihlášení"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Kdo vypsal, zvolí „{paid}“, „{decline}“ nebo „{reopen}“; „{paid}“ stáhne jeho odměnu. „{earned_remove}“ uklidí vyřízené; zlato se nehýbe. Zlato poslané střelci poštou nebo obchodem se zapíše samo; guilda i střelec se to dozví."  -- the chapter Bounty: paying by mail or trade is booked
 end)

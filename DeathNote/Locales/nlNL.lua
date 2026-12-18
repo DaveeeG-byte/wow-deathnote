@@ -1574,4 +1574,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Premie: {target}"
 L.OPT_DEBT_NOTICE = "Meldingen over premieschulden"  -- [max 44]
 L.OPT_DEBT_REMIND = "Bij inloggen aan open schulden herinneren"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Wie uitloofde kiest {paid}, {decline} of {reopen}; {paid} trekt zijn premie in. {earned_remove} ruimt afgehandelde op; er gaat geen goud over. Goud per post of handel aan de schutter wordt vanzelf geboekt; guild en schutter horen het."  -- the chapter Bounty: paying by mail or trade is booked
 end)

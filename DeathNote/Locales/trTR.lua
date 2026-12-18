@@ -1584,4 +1584,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Kelle parası: {target}"
 L.OPT_DEBT_NOTICE = "Kelle parası borcu bildirimleri"  -- [max 44]
 L.OPT_DEBT_REMIND = "Girişte açık borçları hatırlat"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Koyan {paid}, {decline} ya da {reopen} seçer; {paid} onun kelle parasını geri alır. {earned_remove} kapananları temizler; altın taşınmaz. Vurana posta ya da takasla gönderilen altın kendiliğinden kaydedilir; lonca ve vuran bunu öğrenir."  -- the chapter Bounty: paying by mail or trade is booked
 end)

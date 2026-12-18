@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.10.0 (unreleased)
+
+### Added
+- **Bounty due**: when someone takes down your target, a notice like "Bounty cashed" says it plainly ("Anna took down
+  Grimm Bart. You owe Anna 50g."), with its own stamp, a gong and the button "Show debts"; a login with several claims
+  gives one notice with the sum. It waits for the end of a fight or an instance.
+- **Paid out** for the shooter (the coins, "Bert paid you 50g for Grimm Bart", by mail: "It is waiting in your
+  mailbox") and the slip **Debt settled** for the payer; dry remarks in German and English.
+- **Paying at the mailbox and in a trade**: a bar next to the mail window fills in the letter; a letter or a trade with
+  gold to the shooter is booked as paid once the game confirms it (full name only, oldest debts first, never twice).
+  "Open again" undoes it.
+- **The guild sees who pays**: new silent message `P` (the receipt) to guild and the shooter; a quiet chat line, the
+  row in Cashed turns paid; paying habits as a small line on the target's sheet, on your file and in Cashed.
+- Reminder of debts older than a day once per session after the login; minimap tooltip "You owe".
+- Switches "Notices for bounty debts" and "Remind me of open debts at login" (House Rules, sheet Guild, page 2).
+
+### Changed
+- Bounties > Claims reads as a book of debts: the sum under "You owe", rows by whom you owe, open ones first and the
+  oldest on top, the sheet says what to do and has "Prepare a letter" at the mailbox.
+
+### Not measured in the game
+- Filling the mail fields, the name form a letter needs, the end of a trade and the trade partner's name (see README,
+  Debts and paying out).
+
 ## 1.9.0 (2026-12-04)
 
 ### Added

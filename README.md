@@ -409,6 +409,37 @@ Without the new files (after an update while the game ran: the client loads new 
 missing, the claims stay in the Death Log, view Unsolved, "Cases · Claims" at its bottom left (as in 1.8.0, one view
 further in) and the line about 1.9.0 waits for the restart.
 
+## Debts and paying out (1.10.0)
+A bounty is a promise to the guild. When a guildmate or friend takes down your target, the book makes sure you notice,
+remember and pay, and that the guild sees who pays.
+- **Bounty due**: the notice of the poster (stamp BOUNTY DUE, the sum large, "Anna took down Grimm Bart. You owe Anna
+  50g.", who was there, the button "Show debts", a gong). Claims of one moment (a login) make one notice with the sum.
+  Never in combat, an instance or a battleground: it waits for the end of it. Your own kill notice comes first.
+- **The book of debts** (Bounties > Claims): under "You owe" the sum ("in all 130g · to 2"), one row per debt ("Anna" /
+  "50g · for Grimm Bart · 2 h ago"), the open ones first and the oldest on top, the settled ones pale below. The sheet
+  says what to do ("Send Anna 50g by mail or hand it over in a trade. The book sees the payment and tells Anna.") and has
+  Mark as paid, Decline and, while the mailbox is open, Prepare a letter. The minimap tooltip says "You owe: 130g (2)".
+- **Reminder**: once per session after the login (not in combat) one chat line names the debts older than a day, each
+  at most once a day.
+- **Paying**: the book never moves gold and never presses a button for you. At the mailbox a small bar of its own next
+  to the mail window lists your debts; a click switches to Send and fills in name, subject and gold, you send it.
+  A letter with gold to the shooter (prepared or written by you) is booked as paid once the game says it went
+  (`MAIL_SEND_SUCCESS`); a trade with gold from you once the game says the trade is complete. Only with the shooter's
+  full name, never another realm, the oldest debts first, never twice; too little books nothing and says so. Every
+  way ends in the one way of the button Mark as paid (the other claims on the bounty are declined, your bounty is
+  taken back, the receipt goes out); "Open again" undoes any of them.
+- **Receipt and honour**: the shooter gets the notice "Paid out" ("Bert paid you 50g for Grimm Bart", "It is waiting
+  in your mailbox", the coins). You get the slip "Debt settled". Guild and friends get one quiet chat line under the
+  news switch and see the row in Cashed as paid. Paying habits as a line, not a pillory: next to a poster on a
+  target's sheet "pays reliably: 4 paid out" (or "1 open, the oldest 9 days ago", from a week on), on your own file
+  "Debts of honour: 5 paid out, 310g · open: 0", in Cashed "you paid out 2, 100g". Only from what the book heard.
+- Switches (House Rules, sheet Guild, page 2): "Notices for bounty debts" and "Remind me of open debts at login", both
+  on by default. With the first one off the poster gets the slip "Bounty due" of 1.9.0.
+- Not measured in the game: whether the client fills the mail fields this way, the name form the mail wants (the book
+  fills "Name Surname"), the end of a trade (`UI_INFO_MESSAGE` with `ERR_TRADE_COMPLETE`) and the trade partner's name
+  (`UnitName("NPC")`). Without any of them that way stays silent; Mark as paid always works. The probe keeps
+  `probe.debt` (which pieces the client has, what was booked how) at logout.
+
 ## Revenge (1.2.1)
 "Note revenge" counts one revenge by hand; for about 8 seconds afterwards the same button reads "Undo" and takes back
 exactly that revenge (its message goes too; a double click does not count twice and does not undo right away, "Undo"
@@ -951,6 +982,16 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     or the rap sheet off; never held back by the throttle; a standing sent in an earlier session is taken back after the
     next login, once, `DeathNoteDB.ranking.out`). 1.8.0 drops `G` as an unknown kind (`tests/test_ue190_rangliste.lua` with the real code of
     `v1.8.0`). The ring "Seen" (`DeathNoteDB.seen`) and `ledger.notch` are never sent.
+27. (1.10.0) `P` = paid out (key, payer, kill time, shooter, gold, way `m` mail, `t` trade, `h` by hand;
+    `Debt.lua`): the poster's book after a payment, to the guild and by whisper to the shooter when he is a friend;
+    again in the answer to a hello for the own payments of the last 7 days (at most 5). The sender must be the payer
+    (same check as for every message), only the char that posted it sends it. Taken at most 6 per sender a minute;
+    the shooter takes it only for his own record of that poster and kill (it books "paid" and the way, once); anyone
+    else only for a kill it heard itself (`V`) where the sender stood among the posters. Never passed on; a third
+    party never learns of debts it did not hear (`V` without `P` is open). Data: `DeathNoteDB.debts.heard` (100,
+    30 days), the fields `how`, `pa`, `rd` on own claims and `how`, `pa` on earned records; repaired at login, never in
+    "Back up book". 1.9.0 drops `P` as an unknown kind and keeps its data (mixed-version test
+    `tests/test_de1100_misch.lua` with the real code of `v1.9.0`).
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a

@@ -1591,4 +1591,6 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"  -- button in that bar: one open debt
 L.DEBT_MAIL_SUBJECT = "Bounty: {target}"  -- subject of the letter the book fills in; {target} = the target
 L.OPT_DEBT_NOTICE = "Notices for bounty debts"  -- [max 44] switch on the House Rules sheet Guild: Bounty due, Paid out, Debt settled (on by default)
 L.OPT_DEBT_REMIND = "Remind me of open debts at login"  -- [max 44] switch on the House Rules sheet Guild: one chat line per day (on by default)
+L.MANUAL_BOUNTY_5 = "Your killing blow on a bounty brings {payday}, with helpers; the poster gets a notice what he owes; both find it under {claims}."  -- the chapter Bounty: the notice Bounty due
+L.MANUAL_BOUNTY_6 = "The poster picks {paid}, {decline} or {reopen}; mail or trade with the gold books {paid} itself. {earned_remove} clears settled ones."  -- the chapter Bounty: paying by mail or trade is booked
 end)

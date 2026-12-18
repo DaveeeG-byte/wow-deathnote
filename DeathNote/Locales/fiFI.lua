@@ -1575,4 +1575,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Palkkio: {target}"
 L.OPT_DEBT_NOTICE = "Ilmoitukset palkkioveloista"  -- [max 44]
 L.OPT_DEBT_REMIND = "Muistuta avoimista veloista kirjautuessa"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Asettaja valitsee {paid}, {decline} tai {reopen}; {paid} peruu hänen palkkionsa. {earned_remove} siivoaa ratkaistut; kultaa ei siirry. Ampujalle postilla tai kaupalla lähetetty kulta kirjataan itsestään; kilta ja ampuja kuulevat siitä."  -- the chapter Bounty: paying by mail or trade is booked
 end)

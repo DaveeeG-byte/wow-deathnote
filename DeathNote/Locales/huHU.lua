@@ -1583,4 +1583,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Vérdíj: {target}"
 L.OPT_DEBT_NOTICE = "Értesítések vérdíj-adósságokról"  -- [max 44]
 L.OPT_DEBT_REMIND = "Belépéskor emlékeztess a nyitott adósságokra"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "A kitűző választ: {paid}, {decline} vagy {reopen}; a(z) {paid} a vérdíját is visszavonja. A(z) {earned_remove} eltakarítja a lezártakat; arany nem mozdul. A lövőnek postán vagy kereskedéssel küldött aranyat a könyv magától rögzíti; a céh és a lövő is megtudja."  -- the chapter Bounty: paying by mail or trade is booked
 end)

@@ -99,6 +99,9 @@ return {
   { "Mark as paid, Decline, Open again; the book moves no gold", "1.6.0", "bounty", "MANUAL_BOUNTY_6" },
   { "Remove from list (a bounty owed to me, once settled)", "1.7.0", "bounty", "MANUAL_BOUNTY_6" },
   { "switch Announce cashed bounties in guild chat (off) and the button on the notice", "1.9.0", "bounty", "MANUAL_BOUNTY_7" },
+  -- 1.10.0 debts
+  { "notice Bounty due for the poster (whom he owes what); Claims as a book of debts with the sum", "1.10.0", "bounty", "MANUAL_BOUNTY_5" },
+  { "a letter or trade with gold to the shooter is booked as paid; the receipt reaches guild and shooter", "1.10.0", "bounty", "MANUAL_BOUNTY_6" },
   -- rap sheet
   { "rap sheet: own kills and group kills; it stays with you, a kill on a target of others reaches them", "1.3.0", "record", "MANUAL_RECORD_1" },
   { "score you : them, open, settled, overpaid; rank 1 always open", "1.3.0", "record", "MANUAL_RECORD_2" },

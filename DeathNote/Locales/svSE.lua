@@ -1574,4 +1574,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Belöning: {target}"
 L.OPT_DEBT_NOTICE = "Meddelanden om belöningsskulder"  -- [max 44]
 L.OPT_DEBT_REMIND = "Påminn om öppna skulder vid inloggning"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Den som utlyste väljer {paid}, {decline} eller {reopen}; {paid} tar tillbaka hans belöning. {earned_remove} rensar avklarade; inget guld flyttas. Guld till skytten med post eller handel bokförs av sig självt; guilden och skytten får veta det."  -- the chapter Bounty: paying by mail or trade is booked
 end)

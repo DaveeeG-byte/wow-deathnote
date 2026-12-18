@@ -1568,4 +1568,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Taglia: {target}"
 L.OPT_DEBT_NOTICE = "Avvisi sui debiti di taglie"  -- [max 44]
 L.OPT_DEBT_REMIND = "Ricorda i debiti aperti all'accesso"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Chi l'ha messa sceglie {paid}, {decline} o {reopen}; {paid} ritira la sua taglia. {earned_remove} toglie le voci chiuse; nessun oro si sposta. L'oro mandato al tiratore per posta o scambio si segna da solo; gilda e tiratore lo sanno."  -- the chapter Bounty: paying by mail or trade is booked
 end)

@@ -1569,4 +1569,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Recompensa: {target}"
 L.OPT_DEBT_NOTICE = "Avisos de dívidas de recompensas"  -- [max 44]
 L.OPT_DEBT_REMIND = "Lembrar dívidas abertas ao entrar"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Quem ofereceu escolhe {paid}, {decline} ou {reopen}; {paid} retira a recompensa dele. {earned_remove} tira o que foi resolvido; nenhum ouro se move. Ouro enviado ao atirador por correio ou troca é anotado sozinho; guilda e atirador ficam sabendo."  -- the chapter Bounty: paying by mail or trade is booked
 end)

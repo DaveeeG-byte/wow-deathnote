@@ -1580,4 +1580,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Награда: {target}"
 L.OPT_DEBT_NOTICE = "Уведомления о долгах по наградам"  -- [max 44]
 L.OPT_DEBT_REMIND = "Напоминать об открытых долгах при входе"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Назначивший выбирает «{paid}», «{decline}» или «{reopen}»; «{paid}» снимает его награду. «{earned_remove}» убирает закрытое; золото не движется. Золото, отправленное стрелку почтой или обменом, записывается само; гильдия и стрелок узнают об этом."  -- the chapter Bounty: paying by mail or trade is booked
 end)

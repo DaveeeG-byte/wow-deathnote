@@ -1582,4 +1582,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "현상금: {target}"
 L.OPT_DEBT_NOTICE = "현상금 빚 알림"  -- [max 44]
 L.OPT_DEBT_REMIND = "접속할 때 남은 빚 알려 주기"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "건 사람이 {paid}, {decline}, {reopen} 중에 고르고, {paid}는 그의 현상금도 거둔다. {earned_remove}로 정산된 항목을 지우며, 골드는 움직이지 않는다. 우편이나 거래로 처치한 사람에게 보낸 골드는 저절로 기록되고, 길드와 그 사람도 알게 된다."  -- the chapter Bounty: paying by mail or trade is booked
 end)

@@ -1581,4 +1581,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Ucjena: {target}"
 L.OPT_DEBT_NOTICE = "Obavijesti o dugovima za ucjene"  -- [max 44]
 L.OPT_DEBT_REMIND = "Podsjeti na otvorene dugove pri prijavi"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Tko je raspisao, bira „{paid}”, „{decline}” ili „{reopen}”; „{paid}” povlači njegovu ucjenu. „{earned_remove}” čisti riješene; zlato se ne miče. Zlato poslano strijelcu poštom ili trgovinom bilježi se samo; ceh i strijelac to saznaju."  -- the chapter Bounty: paying by mail or trade is booked
 end)

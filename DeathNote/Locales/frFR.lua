@@ -1568,4 +1568,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Prime : {target}"
 L.OPT_DEBT_NOTICE = "Avis sur les dettes de primes"  -- [max 44]
 L.OPT_DEBT_REMIND = "Rappeler les dettes ouvertes à la connexion"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Celui qui l'a mise choisit {paid}, {decline} ou {reopen} ; {paid} reprend sa prime. {earned_remove} range ce qui est réglé ; aucun or ne bouge. L'or envoyé au tireur par courrier ou échange est noté tout seul ; la guilde et le tireur l'apprennent."  -- the chapter Bounty: paying by mail or trade is booked
 end)

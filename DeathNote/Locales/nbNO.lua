@@ -1574,4 +1574,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Dusør: {target}"
 L.OPT_DEBT_NOTICE = "Meldinger om dusørgjeld"  -- [max 44]
 L.OPT_DEBT_REMIND = "Minn om åpen gjeld ved innlogging"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Den som lyste ut, velger {paid}, {decline} eller {reopen}; {paid} trekker dusøren hans tilbake. {earned_remove} rydder avgjorte; intet gull flyttes. Gull til skytten med post eller handel bokføres av seg selv; guilden og skytten får vite det."  -- the chapter Bounty: paying by mail or trade is booked
 end)

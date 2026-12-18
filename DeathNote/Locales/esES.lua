@@ -1569,4 +1569,5 @@ L.DEBT_MAIL_BUTTON = "{name} · {gold}"
 L.DEBT_MAIL_SUBJECT = "Recompensa: {target}"
 L.OPT_DEBT_NOTICE = "Avisos de deudas de recompensas"  -- [max 44]
 L.OPT_DEBT_REMIND = "Recordar deudas abiertas al conectar"  -- [max 44]
+L.MANUAL_BOUNTY_6 = "Quien la puso elige {paid}, {decline} o {reopen}; {paid} retira su recompensa. {earned_remove} quita lo saldado; no se mueve oro. El oro enviado al tirador por correo o comercio se anota solo; la hermandad y el tirador se enteran."  -- the chapter Bounty: paying by mail or trade is booked
 end)
