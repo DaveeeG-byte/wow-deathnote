@@ -470,11 +470,12 @@ bounty of one player at once: one sentence), a second line ("In your book: 2× k
 seen last) and two small buttons: "Into my book" (not when he is in it) and "Bid too" (the sheet "Post a bounty" with
 his name). A click opens Bounties > Posted with him chosen (a call: the hit list), a right click closes it; it waits
 like every guild notice, stands where `/dn move` put the notices, and comes back when a notice without a queue pushes
-it away within two seconds. The sound is the quiet quill of the stock. A raised bounty counts as new (at most one notice per poster and
-target in 30 minutes; further raises in that time are kept quietly, the book shows the sum anyway; another poster on the
-same target is a notice of its own), a lowered one or a repeat in a sync does not; what the book reported stays
-reported after `/reload` and on the next day until the bounty or call ends the way the book ends it (taken back, paid and
-taken back, a complete answer without it, expired, the poster gone; "Empty guild book" is no end), then a new one is news
+it away within two seconds. The sound is the quiet quill of the stock. A raised bounty counts as new, a lowered one or a repeat in a sync
+does not; what the book reported stays reported after `/reload` and on the next day until the bounty or call ends the
+way the book ends it (taken back, paid and taken back, a complete answer without it, expired, the poster gone;
+"Empty guild book", a sync or a reload are no end), then one posted again is news. One poster on one target gives at
+most one notice in 30 minutes: raises and a bounty taken back and posted again in that time are kept quietly (the book
+shows the sum anyway); another poster on the same target is a notice of its own
 (`DeathNoteDB.announce.seen`: per target and poster the gold reported and when, at most 300, 30 days, cleaned when the
 book loads; an older book ignores it). Not annoying: what arrives in the first 40 seconds after logging in or in one
 wave is one notice ("3 new bounties, 240g in all" · "Highest: 100g on Grimm Bart from Anna"); in the running game at
@@ -493,8 +494,9 @@ gathers and decides, `Extras.Board` shows. No new message kind.
 own) or, when he is in a book, a call of others on the hit list gets its own head: "BOUNTY 130g" (all of it; German
 KOPFGELD), without gold the hit list's word. Below the name, in a line of its own in the warning colour, never cut:
 "Anna has put 50g on him" (several: "Anna, Bert +1 have put 130g on him", yours too: "…, you 20g", only yours: "You
-have put 50g on him", a call: "Bert declared open season: <reason>"); when it does not fit, one name and a short
-reason, last the call without its reason. The line of before stays below it in one line (the bounty no longer at its
+have put 50g on him", a call: "Bert declared open season: <reason>"); when it does not fit, one name with "+n" and a
+short reason, then without your own part (the head has the sum) or without the reason, in the smallest size, last that
+on two lines while the line below gives way. Otherwise the line of before stays below it in one line (the bounty no longer at its
 end: nothing twice; what gives way: the place, "last", the hit list part, then all but the count of the deeds, last
 the level alone). A short lead of coins plays before your alarm sound, and the edge pulse takes the warning colour.
 It follows a bounty that comes or goes while the alarm stands. Whether and when the alarm rings is exactly as in
