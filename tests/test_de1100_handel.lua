@@ -39,4 +39,15 @@ H.lauf("(2) Gold vor dem Annehmen wieder herausgenommen: nichts gebucht", functi
   H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
 end)
 
+H.lauf("(3) N4: /dn probe schreibt probe.debt (gebucht im Handel, Teile des Clients)", function()
+  local W = D.welt()
+  local a, b = D.drei(W, 50)
+  handel(b, 50, {})
+  b.ns.Probe.Run(false)
+  local p = b.env.DeathNoteDB.probe and b.env.DeathNoteDB.probe.debt
+  H.erwartet("probe.debt da", type(p) == "table", type(p))
+  H.erwartet("Buchung im Handel gezaehlt", p and (p["book.trade"] or 0) >= 1 and (p["trade.done"] or 0) >= 1, p and p["book.trade"])
+  H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
+end)
+
 H.fertig()

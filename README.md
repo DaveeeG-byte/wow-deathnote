@@ -456,7 +456,7 @@ remember and pay, and that the guild sees who pays.
 - Not measured in the game: whether the client fills the mail fields this way, the name form the mail wants (the book
   fills "Name Surname"), the end of a trade (`UI_INFO_MESSAGE` with `ERR_TRADE_COMPLETE`) and the trade partner's name
   (`UnitName("NPC")`). Without any of them that way stays silent; Mark as paid always works. The probe keeps
-  `probe.debt` (which pieces the client has, what was booked how) at logout.
+  `probe.debt` (which pieces the client has, what was booked how) at logout and with `/dn probe`.
 ## Notice board and bounty alarm (1.10.0)
 **The notice board.** When a guildmate or friend with the book posts a bounty or puts somebody on the hit list, the
 book shows it once as a notice: the kicker BOUNTY (a call: the hit list's word, German ZUR JAGD), the gold large in red
