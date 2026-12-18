@@ -1558,7 +1558,6 @@ L.DEBT_REMIND = "Deudas de recompensas abiertas: {list}"
 L.DEBT_TIP = "Debes: {gold} ({count})"
 L.DEBT_RECORD = "Deudas de honor: {count} pagadas, {gold} · abiertas: {open}"
 L.DEBT_MORALE_PAID = "paga fiable: {count} pagadas"
-L.DEBT_MORALE_OPEN = "{count} abiertas, la más antigua {time}"
 L.DEBT_BALANCE_OUT = "pagadas por ti {count}, {gold}"
 L.DEBT_HEAD_OWE = "en total {gold} · a {people}"
 L.DEBT_HEAD_OWED = "en total {gold} · de {people}"
@@ -1594,6 +1593,7 @@ L.AN_ACT_BID = "Pujar"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas y cazas nuevas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Cuando alguien de tu hermandad o un amigo pone una recompensa o abre la caza, aparece un aviso una vez (nunca en combate ni en mazmorras; varios a la vez, en uno solo). Desactivado: una línea en el chat, bajo la opción de la lista negra."
 L.MANUAL_START_5 = "También llegan avisos solos: la muerte de un compañero de hermandad o de un amigo, novedades de la lista negra, recompensas nuevas, {banner_rank}, {banner_award}, y {banner_claim} cuando alguien se ha ganado tu recompensa; tras cada baja propia, una línea de chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Las recompensas y cazas nuevas de la hermandad y los amigos aparecen una vez como aviso, y la alarma dice en grande quién puso cuánto por un objetivo."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "poner"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "editar"  -- [max 8]
@@ -1608,4 +1608,5 @@ L.BU_POST_GO_GOLD = "Poner {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Cambiar a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (arriba a la izquierda o en un cartel): nombre, de 1 a 99999 de oro, Intro. Un nombre que no está en ningún libro entra en el tuyo."
 L.NEWS1100_INPUT = "Poner una recompensa es más fácil: en cada cartel una palabra junto al valor abre la ficha, y escribir en el libro ya no se corta."
+L.NEWS1100_DEBTS = "Deudas de recompensas: un aviso dice a quién debes qué, se reconocen correo y comercio, y la hermandad ve quién paga."
 end)

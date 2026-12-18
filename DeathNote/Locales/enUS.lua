@@ -1580,7 +1580,6 @@ L.DEBT_REMIND = "Open bounty debts: {list}"  -- chat once after the login; {list
 L.DEBT_TIP = "You owe: {gold} ({count})"  -- line in the minimap tooltip; {gold} = the sum, {count} = number of debts
 L.DEBT_RECORD = "Debts of honour: {count} paid out, {gold} · open: {open}"  -- line on your file (rap sheet); {count} = bounties you paid out, {gold} = their sum, {open} = still open
 L.DEBT_MORALE_PAID = "pays reliably: {count} paid out"  -- small note next to a poster on the sheet of a target; {count} = payments this book heard of
-L.DEBT_MORALE_OPEN = "{count} open, the oldest {time}"  -- the same when a debt of his is open for a week; {time} = '9 days ago'
 L.DEBT_BALANCE_OUT = "you paid out {count}, {gold}"  -- third part of the line at the bottom left of Cashed: what you paid out yourself
 L.DEBT_HEAD_OWE = "in all {gold} · to {people}"  -- under the head 'You owe' in Claims; {gold} = the sum, {people} = how many players (a number)
 L.DEBT_HEAD_OWED = "in all {gold} · from {people}"  -- under the head 'Owed to you'; {people} = how many players (a number)
@@ -1617,6 +1616,7 @@ L.AN_ACT_BID = "Bid too"  -- [max 14] 1.10.0: small button on the notice: post y
 L.AN_OPT_BOARD = "Show new bounties and hunts as a notice"  -- [max 44] 1.10.0: check box on the House Rules, sheet Alert: the notice for new bounties and hit list calls of guildmates and friends
 L.AN_OPT_BOARD_TIP = "When a guildmate or friend posts a bounty or declares open season on somebody, a notice pops up once (never in combat or in an instance; several at once as one). Off: one chat line, under the switch for hit list news."  -- 1.10.0: its tooltip: what pops up when, never in combat or instances, off = one chat line
 L.MANUAL_START_5 = "Notices come by themselves: a guildmate's or friend's death, hit list and bounty news, {banner_rank}, {banner_award}, and {banner_claim} when someone earned your bounty; after your kills, a chat line. Switches: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "New bounties and calls for the hunt from guild and friends pop up once as a notice, and the alarm says in large letters who put how much on a target."  -- 1.10.0 announce: chat, part of the line once per account after the update to 1.10.0 (one sentence, after NEWS1100_HEAD)
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "post"  -- [max 8] the word POSTER_WORD_POST where it does not fit even at 9 pt (a stamp moved the value to the left); may equal it
 L.POSTER_WORD_CHANGE_SHORT = "change"  -- [max 8] the same for POSTER_WORD_CHANGE
@@ -1631,4 +1631,5 @@ L.BU_POST_GO_GOLD = "Post {gold}"  -- [max 22] button of the sheet Post a bounty
 L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you have a bounty on him already; {gold} = "50g" (MONEY_GOLD)
 L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
 L.NEWS1100_INPUT = "Posting a bounty is easier: on every poster a word next to the value opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
+L.NEWS1100_DEBTS = "Bounty debts: a notice says whom you owe, mail and trade are recognised, and the guild sees who pays."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 end)

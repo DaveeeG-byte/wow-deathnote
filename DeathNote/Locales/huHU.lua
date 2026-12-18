@@ -1572,7 +1572,6 @@ L.DEBT_REMIND = "Nyitott vérdíj-adósságok: {list}"
 L.DEBT_TIP = "Tartozol: {gold} ({count})"
 L.DEBT_RECORD = "Becsületbeli adósságok: kifizetve {count}, {gold} · nyitott: {open}"
 L.DEBT_MORALE_PAID = "megbízhatóan fizet: kifizetve {count}"
-L.DEBT_MORALE_OPEN = "nyitott {count}, a legrégebbi {time}"
 L.DEBT_BALANCE_OUT = "általad kifizetve {count}, {gold}"
 L.DEBT_HEAD_OWE = "összesen {gold} · játékos: {people}"
 L.DEBT_HEAD_OWED = "összesen {gold} · játékostól: {people}"
@@ -1608,6 +1607,7 @@ L.AN_ACT_BID = "Ráígérni"  -- [max 14]
 L.AN_OPT_BOARD = "Új vérdíjak és vadászatok jelzése"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint."
 L.MANUAL_START_5 = "Üzenetek maguktól is jönnek: egy céhtárs vagy barát halálakor, a halállista híreiről, új vérdíjakról, {banner_rank}, {banner_award}, valamint {banner_claim}, ha valaki megszerezte a vérdíjadat; minden saját ölés után egy csevegősor. Kapcsolók: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "A céh és a barátok új vérdíjai és vadászatai egyszer értesítésként jelennek meg, a riasztás pedig nagyban kiírja, ki mennyit tűzött ki a célpontra."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "kitűz"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "módosít"  -- [max 8]
@@ -1622,4 +1622,5 @@ L.BU_POST_GO_GOLD = "Kitűzés: {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Módosítás: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (bal felül vagy a plakáton): név, 1–99999 arany, Enter. Egy név, amely egyik könyvben sincs, a tiédbe kerül."
 L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton az érték melletti szó megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
+L.NEWS1100_DEBTS = "Vérdíj-adósságok: értesítés mondja meg, kinek mivel tartozol, a posta és a kereskedés felismerhető, és a céh látja, ki fizet."
 end)

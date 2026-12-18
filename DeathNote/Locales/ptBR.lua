@@ -1558,7 +1558,6 @@ L.DEBT_REMIND = "Dívidas de recompensas abertas: {list}"
 L.DEBT_TIP = "Você deve: {gold} ({count})"
 L.DEBT_RECORD = "Dívidas de honra: {count} pagas, {gold} · abertas: {open}"
 L.DEBT_MORALE_PAID = "paga em dia: {count} pagas"
-L.DEBT_MORALE_OPEN = "{count} abertas, a mais antiga {time}"
 L.DEBT_BALANCE_OUT = "pagas por você {count}, {gold}"
 L.DEBT_HEAD_OWE = "no total {gold} · a {people}"
 L.DEBT_HEAD_OWED = "no total {gold} · de {people}"
@@ -1594,6 +1593,7 @@ L.AN_ACT_BID = "Dar lance"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas e caçadas novas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça."
 L.MANUAL_START_5 = "Avisos também chegam sozinhos: a morte de um membro da guilda ou de um amigo, novidades da lista de caça, recompensas novas, {banner_rank}, {banner_award}, e {banner_claim} quando alguém ganhou sua recompensa; após cada abate seu, uma linha no chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Recompensas e caçadas novas da guilda e dos amigos aparecem uma vez como aviso, e o alarme diz em destaque quem pôs quanto por um alvo."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "pôr"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "mudar"  -- [max 8]
@@ -1608,4 +1608,5 @@ L.BU_POST_GO_GOLD = "Oferecer {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
 L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: em todo cartaz uma palavra ao lado do valor abre a ficha, e digitar no livro não é mais interrompido."
+L.NEWS1100_DEBTS = "Dívidas de recompensas: um aviso diz a quem você deve o quê, correio e troca são reconhecidos, e a guilda vê quem paga."
 end)

@@ -1564,7 +1564,6 @@ L.DEBT_REMIND = "Avoimet palkkiovelat: {list}"
 L.DEBT_TIP = "Olet velkaa: {gold} ({count})"
 L.DEBT_RECORD = "Kunniavelat: maksettu {count}, {gold} · avoinna: {open}"
 L.DEBT_MORALE_PAID = "maksaa luotettavasti: maksettu {count}"
-L.DEBT_MORALE_OPEN = "avoinna {count}, vanhin {time}"
 L.DEBT_BALANCE_OUT = "sinä maksoit {count}, {gold}"
 L.DEBT_HEAD_OWE = "yhteensä {gold} · pelaajia: {people}"
 L.DEBT_HEAD_OWED = "yhteensä {gold} · pelaajilta: {people}"
@@ -1600,6 +1599,7 @@ L.AN_ACT_BID = "Korota"  -- [max 14]
 L.AN_OPT_BOARD = "Uudet palkkiot ja jahdit ilmoituksena"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kun kiltalainen tai kaveri asettaa palkkion tai julistaa jahdin, ilmoitus näkyy kerran (ei koskaan taistelussa eikä instansseissa; monta kerralla yhtenä). Pois: yksi chat-rivi tappolistan uutisten asetuksen mukaan."
 L.MANUAL_START_5 = "Ilmoituksia tulee myös itsestään: kiltalaisen tai kaverin kuolemasta, tappolistan uutisista, uusista palkkioista, {banner_rank}, {banner_award} ja {banner_claim}, kun joku on ansainnut palkkiosi; jokaisen oman tapon jälkeen chat-rivi. Kytkimet: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Killan ja kavereiden uudet palkkiot ja jahdit näkyvät kerran ilmoituksena, ja hälytys kertoo isosti, kuka asetti kohteelle kuinka paljon."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "aseta"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "muuta"  -- [max 8]
@@ -1614,4 +1614,5 @@ L.BU_POST_GO_GOLD = "Aseta {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
 L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa arvon vieressä oleva sana avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
+L.NEWS1100_DEBTS = "Palkkiovelat: ilmoitus kertoo, kenelle olet velkaa, posti ja kauppa tunnistetaan, ja kilta näkee, kuka maksaa."
 end)

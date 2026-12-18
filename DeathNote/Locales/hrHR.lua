@@ -1570,7 +1570,6 @@ L.DEBT_REMIND = "Otvoreni dugovi za ucjene: {list}"
 L.DEBT_TIP = "Duguješ: {gold} ({count})"
 L.DEBT_RECORD = "Dugovi časti: isplaćeno {count}, {gold} · otvoreno: {open}"
 L.DEBT_MORALE_PAID = "plaća pouzdano: isplaćeno {count}"
-L.DEBT_MORALE_OPEN = "otvoreno {count}, najstariji {time}"
 L.DEBT_BALANCE_OUT = "ti si isplatio {count}, {gold}"
 L.DEBT_HEAD_OWE = "ukupno {gold} · igračima: {people}"
 L.DEBT_HEAD_OWED = "ukupno {gold} · od igrača: {people}"
@@ -1606,6 +1605,7 @@ L.AN_ACT_BID = "Dodaj i ti"  -- [max 14]
 L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
 L.MANUAL_START_5 = "Poruke stižu i same: o smrti člana ceha ili prijatelja, novosti s popisa za odstrel, nove ucjene, „{banner_rank}”, „{banner_award}” i „{banner_claim}” kad netko zaradi tvoju ucjenu; nakon svakog vlastitog ubojstva redak u chatu. Prekidači: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nove ucjene i lovovi ceha i prijatelja jednom se pojave kao poruka, a uzbuna krupno kaže tko je koliko raspisao na metu."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "raspiši"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "izmijeni"  -- [max 8]
@@ -1620,4 +1620,5 @@ L.BU_POST_GO_GOLD = "Raspiši {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
 L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: na svakoj tjeralici riječ pokraj vrijednosti otvara list, a pisanje u knjizi više se ne prekida."
+L.NEWS1100_DEBTS = "Dugovi za ucjene: obavijest kaže kome što duguješ, pošta i trgovina se prepoznaju, a ceh vidi tko plaća."
 end)

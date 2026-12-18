@@ -1557,7 +1557,6 @@ L.DEBT_REMIND = "Dettes de primes ouvertes : {list}"
 L.DEBT_TIP = "Tu dois : {gold} ({count})"
 L.DEBT_RECORD = "Dettes d'honneur : {count} versées, {gold} · ouvertes : {open}"
 L.DEBT_MORALE_PAID = "paie fiable : {count} versées"
-L.DEBT_MORALE_OPEN = "{count} ouvertes, la plus ancienne {time}"
 L.DEBT_BALANCE_OUT = "versées par toi {count}, {gold}"
 L.DEBT_HEAD_OWE = "en tout {gold} · à {people}"
 L.DEBT_HEAD_OWED = "en tout {gold} · de {people}"
@@ -1593,6 +1592,7 @@ L.AN_ACT_BID = "Surenchérir"  -- [max 14]
 L.AN_OPT_BOARD = "Annoncer nouvelles primes et chasses"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quand un membre de la guilde ou un ami met une prime ou ouvre la chasse, une annonce s'affiche une fois (jamais en combat ni en instance ; plusieurs à la fois en une seule). Désactivé : une ligne dans le chat, sous l'option de la liste de chasse."
 L.MANUAL_START_5 = "Des messages arrivent aussi tout seuls : mort d'un membre de la guilde ou d'un ami, nouvelles de la liste de chasse, nouvelles primes, {banner_rank}, {banner_award}, et {banner_claim} quand quelqu'un a gagné ta prime ; après chacun de tes kills, une ligne de chat. Interrupteurs : {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Les nouvelles primes et chasses de la guilde et des amis s'annoncent une fois, et l'alerte dit en grand qui a mis combien sur une cible."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "mettre"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "changer"  -- [max 8]
@@ -1607,4 +1607,5 @@ L.BU_POST_GO_GOLD = "Mettre {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Passer à {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (en haut à gauche ou sur une affiche) : nom, 1 à 99999 or, Entrée. Un nom absent de tout carnet entre dans le tien."
 L.NEWS1100_INPUT = "Mettre une prime est plus simple : sur chaque affiche, un mot à côté de la valeur ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
+L.NEWS1100_DEBTS = "Dettes de primes : un avis dit à qui tu dois quoi, courrier et échange sont reconnus, et la guilde voit qui paie."
 end)

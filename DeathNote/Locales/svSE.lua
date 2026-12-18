@@ -1563,7 +1563,6 @@ L.DEBT_REMIND = "Öppna belöningsskulder: {list}"
 L.DEBT_TIP = "Du är skyldig: {gold} ({count})"
 L.DEBT_RECORD = "Hedersskulder: {count} utbetalda, {gold} · öppna: {open}"
 L.DEBT_MORALE_PAID = "betalar pålitligt: {count} utbetalda"
-L.DEBT_MORALE_OPEN = "{count} öppna, den äldsta {time}"
 L.DEBT_BALANCE_OUT = "utbetalt av dig {count}, {gold}"
 L.DEBT_HEAD_OWE = "totalt {gold} · till {people}"
 L.DEBT_HEAD_OWED = "totalt {gold} · från {people}"
@@ -1599,6 +1598,7 @@ L.AN_ACT_BID = "Bjud över"  -- [max 14]
 L.AN_OPT_BOARD = "Visa nya belöningar och jakter som notis"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller jakt dyker en notis upp en gång (aldrig i strid eller i instanser; flera på en gång blir en). Av: en chattrad, under inställningen för jaktlistan."
 L.MANUAL_START_5 = "Meddelanden kommer också av sig själva: när en guildkompis eller vän dör, nytt från jaktlistan, nya belöningar, {banner_rank}, {banner_award} och {banner_claim} när någon har tjänat in din belöning; efter varje eget kill en chattrad. Brytare: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nya belöningar och jakter från guild och vänner dyker upp en gång som notis, och larmet säger stort vem som satt hur mycket på ett mål."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "utlys"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "ändra"  -- [max 8]
@@ -1613,4 +1613,5 @@ L.BU_POST_GO_GOLD = "Utlys {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
 L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: på varje affisch öppnar ett ord vid värdet bladet, och skrivandet i boken avbryts inte längre."
+L.NEWS1100_DEBTS = "Belöningsskulder: ett meddelande säger vem du är skyldig vad, post och handel känns igen, och guilden ser vem som betalar."
 end)

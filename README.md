@@ -449,15 +449,18 @@ remember and pay, and that the guild sees who pays.
   taken back, the receipt goes out); "Open again" undoes any of them.
 - **Receipt and honour**: the shooter gets the notice "Paid out" ("Bert paid you 50g for Grimm Bart", "It is waiting
   in your mailbox", the coins). You get the slip "Debt settled". Guild and friends get one quiet chat line under the
-  news switch and see the row in Cashed as paid. Paying habits as a line, not a pillory: next to a poster on a
-  target's sheet "pays reliably: 4 paid out" (or "1 open, the oldest 9 days ago", from a week on), on your own file
-  "Debts of honour: 5 paid out, 310g · open: 0", in Cashed "you paid out 2, 100g". Only from what the book heard.
+  news switch and see the row in Cashed as paid; the line "cashed" of that kill in the guild chronicle says "paid"
+  once every poster of that kill paid (the same line, nothing twice); until then only the payer's share shows as paid
+  on the sheet. Paying habits as a line, not a pillory: next to a poster on a
+  target's sheet "pays reliably: 4 paid out" (only what is good: about others the book never says "open", a missed
+  receipt or an older book would stand there by mistake), on your own file "Debts of honour: 5 paid out, 310g · open:
+  0", in Cashed "you paid out 2, 100g". Only from what the book heard.
 - Switches (House Rules, sheet Guild, page 2): "Notices for bounty debts" and "Remind me of open debts at login", both
   on by default. With the first one off the poster gets the slip "Bounty due" of 1.9.0.
 - Not measured in the game: whether the client fills the mail fields this way, the name form the mail wants (the book
   fills "Name Surname"), the end of a trade (`UI_INFO_MESSAGE` with `ERR_TRADE_COMPLETE`) and the trade partner's name
   (`UnitName("NPC")`). Without any of them that way stays silent; Mark as paid always works. The probe keeps
-  `probe.debt` (which pieces the client has, what was booked how) at logout.
+  `probe.debt` (which pieces the client has, what was booked how) at logout and with `/dn probe`.
 ## Notice board and bounty alarm (1.10.0)
 **The notice board.** When a guildmate or friend with the book posts a bounty or puts somebody on the hit list, the
 book shows it once as a notice: the kicker BOUNTY (a call: the hit list's word, German ZUR JAGD), the gold large in red
@@ -1051,7 +1054,9 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     party never learns of debts it did not hear (`V` without `P` is open). Data: `DeathNoteDB.debts.heard` (100,
     30 days), the fields `how`, `pa`, `rd` on own claims and `how`, `pa` on earned records; repaired at login, never in
     "Back up book". 1.9.0 drops `P` as an unknown kind and keeps its data (mixed-version test
-    `tests/test_de1100_misch.lua` with the real code of `v1.9.0`).
+    `tests/test_de1100_misch.lua` with the real code of `v1.9.0`). Known limit: there is no way back for `P`. "Open again" undoes
+    the payment for the payer and tells the shooter (receipt `Q` "open"), but a third party that heard the `P` keeps it
+    as paid out (Cashed, "pays reliably") until it ages out after 30 days.
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a

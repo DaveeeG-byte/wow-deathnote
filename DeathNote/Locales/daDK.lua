@@ -1563,7 +1563,6 @@ L.DEBT_REMIND = "Åben dusørgæld: {list}"
 L.DEBT_TIP = "Du skylder: {gold} ({count})"
 L.DEBT_RECORD = "Æresgæld: {count} udbetalt, {gold} · åbne: {open}"
 L.DEBT_MORALE_PAID = "betaler pålideligt: {count} udbetalt"
-L.DEBT_MORALE_OPEN = "{count} åbne, den ældste {time}"
 L.DEBT_BALANCE_OUT = "udbetalt af dig {count}, {gold}"
 L.DEBT_HEAD_OWE = "i alt {gold} · til {people}"
 L.DEBT_HEAD_OWED = "i alt {gold} · fra {people}"
@@ -1599,6 +1598,7 @@ L.AN_ACT_BID = "Byd over"  -- [max 14]
 L.AN_OPT_BOARD = "Vis nye dusører og jagter som besked"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Når en guildkammerat eller ven udlover dusør eller udlyser jagt, dukker en besked op én gang (aldrig i kamp eller i instanser; flere på én gang bliver til én). Fra: én chatlinje, under indstillingen for jagtlisten."
 L.MANUAL_START_5 = "Beskeder kommer også af sig selv: når en guildkammerat eller ven dør, nyt fra jagtlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim}, når nogen har tjent din dusør; efter hvert eget drab en chatlinje. Kontakter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nye dusører og jagter fra guild og venner dukker op én gang som besked, og alarmen siger stort, hvem der har sat hvor meget på et mål."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "udlov"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "ændr"  -- [max 8]
@@ -1613,4 +1613,5 @@ L.BU_POST_GO_GOLD = "Udlov {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ændr til {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 guld, Enter. Et navn, der ikke står i nogen bog, havner i din."
 L.NEWS1100_INPUT = "Det er lettere at udlove en dusør: på hver plakat åbner et ord ved værdien arket, og skrivning i bogen bliver ikke længere afbrudt."
+L.NEWS1100_DEBTS = "Dusørgæld: en besked siger, hvem du skylder hvad, post og handel genkendes, og guilden ser, hvem der betaler."
 end)

@@ -1570,7 +1570,6 @@ L.DEBT_REMIND = "Otwarte długi za nagrody: {list}"
 L.DEBT_TIP = "Jesteś winien: {gold} ({count})"
 L.DEBT_RECORD = "Długi honorowe: wypłacono {count}, {gold} · otwarte: {open}"
 L.DEBT_MORALE_PAID = "płaci rzetelnie: wypłacono {count}"
-L.DEBT_MORALE_OPEN = "otwarte {count}, najstarszy {time}"
 L.DEBT_BALANCE_OUT = "wypłacone przez ciebie {count}, {gold}"
 L.DEBT_HEAD_OWE = "łącznie {gold} · graczom: {people}"
 L.DEBT_HEAD_OWED = "łącznie {gold} · od graczy: {people}"
@@ -1606,6 +1605,7 @@ L.AN_ACT_BID = "Dołóż się"  -- [max 14]
 L.AN_OPT_BOARD = "Pokazuj nowe nagrody i polowania"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Gdy ktoś z gildii lub znajomy wyznaczy nagrodę albo ogłosi polowanie, raz pojawi się komunikat (nigdy w walce ani w instancjach; kilka naraz jako jeden). Wyłączone: jedna linia na czacie, pod przełącznikiem listy."
 L.MANUAL_START_5 = "Komunikaty przychodzą też same: o zgonie członka gildii lub znajomego, nowości z listy do odstrzału, nowe nagrody, „{banner_rank}”, „{banner_award}” i „{banner_claim}”, gdy ktoś zasłużył na twoją nagrodę; po każdym własnym zabójstwie wiersz na czacie. Przełączniki: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nowe nagrody i polowania gildii i znajomych raz pojawiają się jako komunikat, a alarm pisze dużymi literami, kto ile wyznaczył za cel."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "wyznacz"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "zmień"  -- [max 8]
@@ -1620,4 +1620,5 @@ L.BU_POST_GO_GOLD = "Wyznacz {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Zmień na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (w lewym górnym rogu lub na liście gończym): imię, od 1 do 99999 złota, Enter. Imię spoza wszystkich ksiąg trafia do twojej."
 L.NEWS1100_INPUT = "Wyznaczanie nagrody jest prostsze: na każdym liście gończym słowo obok wartości otwiera kartę, a pisanie w księdze już się nie przerywa."
+L.NEWS1100_DEBTS = "Długi za nagrody: powiadomienie mówi, komu ile jesteś winien, poczta i handel są rozpoznawane, a gildia widzi, kto płaci."
 end)

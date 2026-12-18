@@ -1557,7 +1557,6 @@ L.DEBT_REMIND = "Debiti di taglie aperti: {list}"
 L.DEBT_TIP = "Devi: {gold} ({count})"
 L.DEBT_RECORD = "Debiti d'onore: {count} pagate, {gold} · aperte: {open}"
 L.DEBT_MORALE_PAID = "paga puntuale: {count} pagate"
-L.DEBT_MORALE_OPEN = "{count} aperte, la più vecchia {time}"
 L.DEBT_BALANCE_OUT = "pagate da te {count}, {gold}"
 L.DEBT_HEAD_OWE = "in tutto {gold} · a {people}"
 L.DEBT_HEAD_OWED = "in tutto {gold} · da {people}"
@@ -1593,6 +1592,7 @@ L.AN_ACT_BID = "Rilancia"  -- [max 14]
 L.AN_OPT_BOARD = "Avvisa di nuove taglie e cacce"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando un compagno di gilda o un amico mette una taglia o apre la caccia, compare un avviso una volta (mai in combattimento né nelle istanze; più insieme in uno solo). Spento: una riga in chat, sotto l'opzione della lista nera."
 L.MANUAL_START_5 = "Arrivano anche avvisi da soli: la morte di un compagno di gilda o di un amico, novità della lista nera, nuove taglie, {banner_rank}, {banner_award}, e {banner_claim} quando qualcuno ha guadagnato la tua taglia; dopo ogni tua uccisione, una riga in chat. Interruttori: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Le nuove taglie e cacce di gilda e amici compaiono una volta come avviso, e l'allarme dice in grande chi ha messo quanto su un bersaglio."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "metti"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "cambia"  -- [max 8]
@@ -1607,4 +1607,5 @@ L.BU_POST_GO_GOLD = "Metti {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Porta a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (in alto a sinistra o su un manifesto): nome, da 1 a 99999 oro, Invio. Un nome che non è in nessun libro entra nel tuo."
 L.NEWS1100_INPUT = "Mettere una taglia è più facile: su ogni manifesto una parola accanto al valore apre il foglio, e scrivere nel libro non si interrompe più."
+L.NEWS1100_DEBTS = "Debiti di taglie: un avviso dice a chi devi cosa, posta e scambio vengono riconosciuti, e la gilda vede chi paga."
 end)

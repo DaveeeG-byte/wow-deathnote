@@ -46,6 +46,17 @@ H.lauf("(2) Von Hand: eine Funktion, DEBT_PAID, P an die Gilde, Schuetze bucht b
   H.erwartet("Cora: Kassiert zeigt bezahlt", hist[1] and hist[1].paid ~= nil and hist[1].parts[1].state == "paid")
   local own = b.ns.Debt.OwnTally()
   H.erwartet("Berta: eigene Bilanz 1 ausgezahlt, 50g", own.n == 1 and own.g == 50 and own.open == 0)
+  -- N5: the chronicle line "cashed" of this kill says paid; no second line
+  local ring = c.env.DeathNoteDB.glog and c.env.DeathNoteDB.glog.ring
+  local gl = c.ns.GuildLog
+  local cashed = {}
+  for _, e in ipairs(type(ring) == "table" and ring or {}) do if e.k == "cashed" then cashed[#cashed + 1] = e end end
+  if #cashed == 0 and gl and gl.DB then
+    for _, e in ipairs(gl.DB().ring or {}) do if e.k == "cashed" then cashed[#cashed + 1] = e end end
+  end
+  H.erwartet("Chronik: eine Zeile kassiert, bezahlt", #cashed == 1 and cashed[1].paid == true, #cashed)
+  H.erwartet("Chronik-Satz sagt bezahlt", cashed[1] and gl.Sentence(cashed[1]):find(c.ns.L.CLAIM_PAID, 1, true) ~= nil,
+    cashed[1] and gl.Sentence(cashed[1]))
   H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
 end)
 
@@ -190,11 +201,15 @@ H.lauf("(9) Abgleich: P in der Antwort, Wiederholung still", function()
   H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
 end)
 
-H.lauf("(10) Zahlungsmoral: offen zaehlt, was gehoert wurde", function()
+H.lauf("(10) Zahlungsmoral: ueber andere nur Gutes, nie offen (N2)", function()
   local W = D.welt()
   local a, b, c = D.drei(W, 50)
   local mo = c.ns.Debt.Morale("Berta Senf")
-  H.erwartet("Cora: Berta 1 offen", mo.open == 1 and mo.n == 0 and type(mo.oldest) == "number", mo.open)
+  H.erwartet("Cora: ueber Berta nichts Offenes", mo.open == 0 and mo.n == 0 and mo.oldest == nil, mo.open)
+  H.tage(10)
+  H.erwartet("auch nach 10 Tagen nicht", c.ns.Debt.Morale("Berta Senf").open == 0)
+  local own = b.ns.Debt.Morale("Berta Senf")
+  H.erwartet("Berta selbst: ihre offene Schuld zaehlt", own.open == 1, own.open)
   H.erwartet("ohne Geschichte: nichts", c.ns.Debt.Morale("Dora Dill").open == 0 and c.ns.Debt.Morale("Dora Dill").n == 0)
 end)
 
@@ -212,6 +227,29 @@ H.lauf("(11) Laden: kaputte Felder fallen, ein Buch von 1.9.0 wird gelesen", fun
   local b2 = W2.client("Berta", "Senf", D.G, { db = { claims = { { key = KEY, by = "Anton Wurst", t = time(), g = 50, state = "paid" } } } })
   b2.login(); W2.run(5)
   H.erwartet("1.9.0-Buch: bezahlt ohne Weg, Bilanz zaehlt", b2.ns.Debt.OwnTally().n == 1 and #M.errors == 0, M.errors[1])
+end)
+
+H.lauf("(12) L9: zwei Auslober, beide zahlen: dann erst gilt die Zeile bei Dritten als bezahlt", function()
+  local W = D.welt()
+  local a = W.client("Anton", "Wurst", D.G)
+  local b = W.client("Berta", "Senf", D.G)
+  local c = W.client("Cora", "Klee", D.G)
+  local d = W.client("Dora", "Lind", D.G)
+  a.login(); b.login(); c.login(); d.login(); W.run(90)
+  b.ns.Guild.SetBounty(KEY, 50); W.run(10)
+  d.ns.Guild.SetBounty(KEY, 30); W.run(10)
+  D.K.toetet(a); W.run(200)
+  local function row() for _, x in ipairs(c.ns.Payday.History()) do if x.key == KEY then return x end end end
+  b.ns.Claim.Pay(D.claims(b)[1], "hand"); W.run(60)
+  H.erwartet("einer zahlt: Zeile nicht bezahlt, Teil Bertas bezahlt", row() and row().paid == nil and #row().parts == 2
+    and row().parts[2].state == "paid" and row().parts[2].g == 50)
+  local e0
+  for _, e in ipairs(c.env.DeathNoteDB.glog.ring) do if e.k == "cashed" then e0 = e end end
+  H.erwartet("einer zahlt: Chronik noch nicht bezahlt", e0 and e0.paid == nil)
+  d.ns.Claim.Pay(D.claims(d)[1], "hand"); W.run(60)
+  local function chron() for _, e in ipairs(c.env.DeathNoteDB.glog.ring) do if e.k == "cashed" then return e end end end
+  H.erwartet("beide zahlen: Zeile bezahlt", row() and row().paid ~= nil and row().parts[1].state == "paid")
+  H.erwartet("Chronik: erst jetzt bezahlt", chron() and chron().paid == true)
 end)
 
 H.fertig()

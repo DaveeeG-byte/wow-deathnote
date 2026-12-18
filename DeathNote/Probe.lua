@@ -287,6 +287,8 @@ function Probe.Run(verbose, opts)
     local okp, pp = pcall(ns.Payday.Flush)
     if okp and type(pp) == "table" then out.payday = pp end
   end
+  -- 1.10.0 debts: P sent and received, dropped per reason, bookings per way, the mail and trade pieces the client has
+  if ns.Debt and ns.Debt.Flush then local okd, pd = pcall(ns.Debt.Flush); if okd and type(pd) == "table" then out.debt = pd end end
   if db then
     local keep = db.probe and db.probe.deaths
     db.probe = out

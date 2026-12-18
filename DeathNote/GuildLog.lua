@@ -129,6 +129,7 @@ function GL.Sanitize(g, t)
       if e.t0 ~= nil and not num(e.t0) then e.t0 = nil end
       if e.gn ~= nil and not plain(e.gn) then e.gn = nil end
       if e.owner ~= nil and not plain(e.owner) then e.owner = nil end
+      if e.paid ~= nil and e.paid ~= true then e.paid = nil end   -- 1.10.0 debts
       ring[#ring + 1] = e
     end
   end
@@ -419,6 +420,7 @@ GL.StampRing = stampRing
 local function ringRow(e, names)
   return { k = e.k, t = e.t, key = e.key, name = e.name or (e.key and (names[e.key] or displayOf(nil, e.key))),
     by = e.by, victim = e.victim, zone = e.zone, g = e.g, src = e.src or "guild", ring = true, owner = e.owner,
+    paid = e.paid,   -- 1.10.0 debts
     mine = isMine(e.by or e.victim), n = e.n, quiet = GL.QUIET[e.k],
     place = num(e.m) and { mapID = e.m, x = e.x, y = e.y } or nil }
 end
@@ -739,6 +741,23 @@ function GL.Unseen(which)
   return n
 end
 
+-- 1.10.0 debts: the receipt P of a poster for a heard kill marks the line "cashed" of that kill as paid (Debt.lua); one
+-- line per kill stays one line. Returns true when a line was marked.
+function GL.MarkPaid(key, shooter, t)
+  local g = db()
+  local ring = g and type(g.ring) == "table" and g.ring or nil
+  if not ring or type(key) ~= "string" or type(shooter) ~= "string" or not num(t) then return false end
+  local sf = first(shooter)
+  for _, e in ipairs(ring) do
+    if e.k == "cashed" and e.key == key and type(e.by) == "string" and first(e.by) == sf and num(e.t)
+      and math.abs(e.t - t) < 120 then
+      e.paid = true
+      return true
+    end
+  end
+  return false
+end
+
 ---------------------------------------------------------------------------
 -- Sentences
 ---------------------------------------------------------------------------
@@ -779,7 +798,10 @@ function GL.Sentence(e)
   elseif e.k == "cashed" then
     -- 1.9.0 bounty: "Anna cashed the bounty on Grimm: 50g from Bert"
     local gold = Fmt(L.MONEY_GOLD, { count = e.g or 0 })
-    return Fmt(L.GLOG_EV_CASHED, { by = by, name = name, gold = gold, owner = e.owner and first(e.owner) or "?" })
+    local s = Fmt(L.GLOG_EV_CASHED, { by = by, name = name, gold = gold, owner = e.owner and first(e.owner) or "?" })
+    -- 1.10.0 debts: the poster's receipt came in: the same line says "paid" (no second line for the payment)
+    if e.paid == true and L.CLAIM_PAID then s = s .. " \194\183 " .. L.CLAIM_PAID end
+    return s
   elseif e.k == "release" then
     return me and Fmt(L.GLOG_EV_RELEASE_ME, { name = name }) or Fmt(L.GLOG_EV_RELEASE, { by = by, name = name })
   elseif e.k == "call" then

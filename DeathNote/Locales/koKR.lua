@@ -1571,7 +1571,6 @@ L.DEBT_REMIND = "남은 현상금 빚: {list}"
 L.DEBT_TIP = "줄 것: {gold} ({count})"
 L.DEBT_RECORD = "명예의 빚: 지급 {count}건, {gold} · 남음: {open}"
 L.DEBT_MORALE_PAID = "믿을 만함: 지급 {count}건"
-L.DEBT_MORALE_OPEN = "남음 {count}건, 가장 오래된 것 {time}"
 L.DEBT_BALANCE_OUT = "내가 지급 {count}건, {gold}"
 L.DEBT_HEAD_OWE = "모두 {gold} · {people}명에게"
 L.DEBT_HEAD_OWED = "모두 {gold} · {people}명에게서"
@@ -1607,6 +1606,7 @@ L.AN_ACT_BID = "나도 걸기"  -- [max 14]
 L.AN_OPT_BOARD = "새 현상금과 척살령 알림"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄."
 L.MANUAL_START_5 = "메시지는 저절로도 온다: 길드원이나 친구의 죽음, 척살 명단 소식, 새 현상금, {banner_rank}, {banner_award}, 그리고 누군가 네 현상금을 받을 자격을 얻으면 {banner_claim}. 네가 처치할 때마다 채팅 한 줄이 온다. 스위치: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "길드와 친구의 새 현상금과 척살령이 알림으로 한 번 뜨고, 경보는 누가 대상에게 얼마를 걸었는지 크게 보여 준다."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "걸기"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "변경"  -- [max 8]
@@ -1621,4 +1621,5 @@ L.BU_POST_GO_GOLD = "{gold} 걸기"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "{gold}로 변경"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}(왼쪽 위 또는 수배서): 이름, 1~99999 골드, Enter. 어느 수첩에도 없는 이름은 네 수첩에 들어간다."
 L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에서 값 옆의 단어가 시트를 열고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
+L.NEWS1100_DEBTS = "현상금 빚: 누구에게 얼마를 빚졌는지 알림이 뜨고, 우편과 거래를 알아보며, 길드는 누가 지급하는지 본다."
 end)

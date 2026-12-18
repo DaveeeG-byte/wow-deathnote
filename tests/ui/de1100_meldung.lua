@@ -6,7 +6,12 @@ local X = dofile((arg[0]:match("^(.*)/") or ".") .. "/_cu170.lua")
 local check = X.check
 local W = X.world("deDE")
 local ns, L, F, BM, AM = W.ns, W.L, W.F, W.BM, W.AM
+-- N3: the sentence of the news line only once Debt.lua and DebtUI.lua are loaded (the state before a restart: none)
+if not ns.Start then BM.Load(X.DIR .. "/DeathNote/Start.lua", ns) end
+local before = ns.Start and ns.Start.NewsLine1100 and ns.Start.NewsLine1100() or ""
+check("Neuigkeit ohne Debt.lua: kein Satz", not tostring(before):find(L.NEWS1100_DEBTS, 1, true), before)
 for _, f in ipairs({ "Debt.lua", "DebtUI.lua" }) do BM.Load(X.DIR .. "/DeathNote/" .. f, ns) end
+check("Neuigkeit mit Debt.lua: der Satz", tostring(ns.Start.NewsLine1100()):find(L.NEWS1100_DEBTS, 1, true) ~= nil)
 local DU, D = ns.DebtUI, ns.Debt
 check("Debt.lua und DebtUI.lua geladen", type(D) == "table" and type(DU) == "table")
 local Gold = function(g) return ns.UI.Kit.GF.Gold(g) end
@@ -66,6 +71,18 @@ AM.FireEvent("PLAYER_REGEN_ENABLED"); W.tick(1.5)
 check("nach dem Kampf: da", shown() == "due", shown())
 close()
 
+-- (3b) L11: in an instance it waits too, in the open world it comes
+local inst = function() return true, "party" end
+rawset(W.G, "IsInInstance", inst); _G.IsInInstance = inst
+claim("Gerd Moos", 15, 30, "Rabe-Schwarz")
+W.tick(DU.DUE_DELAY + 0.5)
+check("in der Instanz: keine Meldung, wartet", shown() == nil and ns.Extras.DebtWaiting("due") ~= nil, shown())
+local open = function() return false, "none" end
+rawset(W.G, "IsInInstance", open); _G.IsInInstance = open
+AM.FireEvent("ZONE_CHANGED_NEW_AREA"); W.tick(1.5)
+check("draussen: da", shown() == "due", shown())
+close()
+
 -- (4) switch off: the old slip as in 1.9.0
 ns.Store.Setting("debt.notice", false)
 claim("Emil Eiche", 10, 30, "Rabe-Schwarz")
@@ -84,7 +101,7 @@ local firstClaim
 for _, w in ipairs(data) do if w.fdItem == "claim" then firstClaim = w.c; break end end
 check("aelteste offene Schuld oben", firstClaim == c2, firstClaim and firstClaim.by)
 local list, sum, people = D.Owed()
-check("Summe der offenen", #list == 5 and sum == 190, sum)
+check("Summe der offenen", #list == 6 and sum == 205, sum)
 check("Kopf mit Summe", W.find(F(L.DEBT_HEAD_OWE, { people = people, gold = Gold(sum) })) ~= nil)
 check("Zeile: Name des Schuetzen", W.find("Bert") ~= nil)
 ns.Claim.Pay(c2, "hand"); W.tick(0.5)

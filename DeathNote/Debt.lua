@@ -207,6 +207,14 @@ function Debt.Book(to, gold, how, prep)
   if IsSecret(to) or IsSecret(gold) or not plainName(to) or not finite(gold) or gold < 1 or not HOW[how] then
     return booked, nil, "args"
   end
+  -- fix N6 (P3): spaces as typed (doubled, at the ends) count once; the own realm the client may add is the same char
+  to = to:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+  local own = Util.OwnRealm and Util.OwnRealm()
+  if type(own) == "string" and own ~= "" then
+    local base, realm = to:match("^(.-)%-([^%-]+)$")
+    if base and realm and realm:gsub("[%s']", ""):lower() == own:lower() then to = base end
+  end
+  if to == "" then return booked, nil, "args" end
   -- another realm (Name-Realm) or half a name: never by itself
   if to:find("-", 1, true) then Debt.Count("book.realm"); return booked, nil, "realm" end
   local list = Debt.OwedTo(to)
@@ -311,6 +319,16 @@ function Debt.PaidFor(key, shooter, t, payer)
   return nil
 end
 
+-- every receipt heard for the kill of key by shooter at t (one per payer), a new table
+function Debt.Receipts(key, shooter, t)
+  local out = {}
+  local x = ddb()
+  for _, e in ipairs(x and x.heard or EMPTY) do
+    if e.key == key and same(e.to, shooter) and finite(e.t) and math.abs(e.t - t) < Debt.SAME then out[#out + 1] = e end
+  end
+  return out
+end
+
 -- the heard kill (Payday heard) of key by shooter at t where payer stood among the posters, or nil
 local function heardKill(key, shooter, t, payer)
   local Pd = ns.Payday
@@ -360,6 +378,18 @@ local function applyHeard(ctx, m)
   table.insert(x.heard, 1, rec)
   Debt.Sanitize(db(), now())
   Debt.Count("recv.P.heard")
+  -- N5: the chronicle line "cashed" of this kill says "paid" (the same line, nothing twice)
+  local GL = ns.GuildLog
+  -- (L9: only once every poster of the kill paid)
+  local all = true
+  local recs = Debt.Receipts(m.key, m.shooter, m.t)
+  local posters = type(e.ow) == "table" and #e.ow > 0 and e.ow or { e.owner }
+  for _, c in ipairs(posters) do
+    local got = false
+    for _, rc in ipairs(recs) do if same(rc.by, c) then got = true; break end end
+    if not got then all = false; break end
+  end
+  if all and GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
   ns:Fire("DEBT_HEARD", rec, e)
 end
 
@@ -373,7 +403,9 @@ function Ext.apply(ctx, m, short, full, t)
 end
 
 ---------------------------------------------------------------------------
--- Paying habits (from what this book heard): paid out n (gold), open m (oldest)
+-- Paying habits (from what this book heard): paid out n (gold). Fix N2 (P2, decided): about OTHERS only what is good;
+-- never "open" (a poster on 1.9.0 sends no receipt, a decline, a kill before the update, a receipt missed while
+-- offline would stand as an open debt: a pillory by mistake). "Open" only for the own debts (OwnTally).
 ---------------------------------------------------------------------------
 function Debt.Morale(char)
   local r = { n = 0, g = 0, open = 0, oldest = nil }
@@ -385,16 +417,6 @@ function Debt.Morale(char)
   local x = ddb()
   for _, e in ipairs(x and x.heard or EMPTY) do
     if same(e.by, char) then r.n = r.n + 1; r.g = r.g + e.g end
-  end
-  local Pd = ns.Payday
-  local px = Pd and Pd.DB and Pd.DB()
-  for _, e in ipairs(px and px.heard or EMPTY) do
-    local posted = same(e.owner, char)
-    for _, c in ipairs(type(e.ow) == "table" and e.ow or EMPTY) do if same(c, char) then posted = true end end
-    if posted and finite(e.t) and not Debt.PaidFor(e.key, e.by, e.t, char) then
-      r.open = r.open + 1
-      if not r.oldest or e.t < r.oldest then r.oldest = e.t end
-    end
   end
   return r
 end
@@ -452,7 +474,8 @@ function Debt.OnMailSent()
   if not p then return nil end
   Debt.Count("mail.sent")
   local booked, ask, why = Debt.Book(p.to, p.g, "mail", p.prep)
-  if #booked > 0 then mail.prep = nil end
+  -- fix N6 (P4): a prepared letter counts for the next letter only; any letter that went ends it
+  mail.prep = nil
   ns:Fire("DEBT_MAIL", booked, ask, why, p)
   return booked, ask, why
 end
@@ -485,18 +508,29 @@ function Debt.OnTradeShow()
   if #list > 0 then ns:Fire("DEBT_TRADE", full, list) end
   return full
 end
+-- my gold in the window while the offer changes (TRADE_MONEY_CHANGED: a change undoes every acceptance in the client)
 function Debt.OnTradeMoney()
   local tr = Debt.trade
   if not tr or tr.closed then return end
   local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
+  if copper then tr.copper = copper; tr.locked = nil end
+end
+-- fix N1 (P1): from the acceptance on the amount is held; it is never read again after that, nor at TRADE_CLOSED (the
+-- client may give 0 once the window is gone). Gold taken out before the acceptance counts as taken out.
+function Debt.OnTradeAccept(_, mine)
+  local tr = Debt.trade
+  if not tr or tr.closed then return end
+  if mine == 0 or mine == false then tr.locked = nil; return end
+  local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
   if copper then tr.copper = copper end
+  tr.locked = tr.copper or 0
 end
 function Debt.OnTradeDone()
   local tr = Debt.trade
   Debt.trade = nil
   if not tr then return nil end
   Debt.Count("trade.done")
-  local g = math.floor((tr.copper or 0) / 10000)
+  local g = math.floor((tr.locked or tr.copper or 0) / 10000)
   if g < 1 then return {} end
   local booked, ask, why = Debt.Book(tr.to, g, "trade")
   ns:Fire("DEBT_MAIL", booked, ask, why, { to = tr.to, g = g, trade = true })
@@ -511,12 +545,11 @@ function Debt.OnInfo(_, a, b)
 end
 ns:RegisterEvent("TRADE_SHOW", function() pcall(Debt.OnTradeShow) end)
 ns:RegisterEvent("TRADE_MONEY_CHANGED", function() pcall(Debt.OnTradeMoney) end)
-ns:RegisterEvent("TRADE_ACCEPT_UPDATE", function() pcall(Debt.OnTradeMoney) end)
+ns:RegisterEvent("TRADE_ACCEPT_UPDATE", function(_, mine, theirs) pcall(Debt.OnTradeAccept, nil, mine, theirs) end)
 ns:RegisterEvent("UI_INFO_MESSAGE", function(...) local ok, err = pcall(Debt.OnInfo, ...); if not ok and ns.ReportError then ns.ReportError(err) end end)
 ns:RegisterEvent("TRADE_CLOSED", function()
   local tr = Debt.trade
-  if not tr then return end
-  pcall(Debt.OnTradeMoney)
+  if not tr or tr.closed then return end
   tr.closed = true
   local A = _G.C_Timer and _G.C_Timer.After
   if A then A(Debt.TRADE_KEEP, function() if Debt.trade == tr then Debt.trade = nil end end) end

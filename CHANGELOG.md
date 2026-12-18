@@ -12,7 +12,7 @@
   gold to the shooter is booked as paid once the game confirms it (full name only, oldest debts first, never twice).
   "Open again" undoes it.
 - **The guild sees who pays**: new silent message `P` (the receipt) to guild and the shooter; a quiet chat line, the
-  row in Cashed turns paid; paying habits as a small line on the target's sheet, on your file and in Cashed.
+  row in Cashed turns paid; paying habits as a small line on the target's sheet (only what is good: "pays reliably", never "open" about others), on your file and in Cashed.
 - Reminder of debts older than a day once per session after the login; minimap tooltip "You owe".
 - Switches "Notices for bounty debts" and "Remind me of open debts at login" (House Rules, sheet Guild, page 2).
 

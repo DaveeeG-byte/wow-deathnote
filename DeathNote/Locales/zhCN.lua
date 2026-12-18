@@ -1571,7 +1571,6 @@ L.DEBT_REMIND = "未清赏金欠款：{list}"
 L.DEBT_TIP = "你欠：{gold}（{count}）"
 L.DEBT_RECORD = "荣誉之债：已付{count}笔，{gold}·未清：{open}"
 L.DEBT_MORALE_PAID = "付款可靠：已付{count}笔"
-L.DEBT_MORALE_OPEN = "未清{count}笔，最早的{time}"
 L.DEBT_BALANCE_OUT = "你付出{count}笔，{gold}"
 L.DEBT_HEAD_OWE = "共{gold}·给{people}人"
 L.DEBT_HEAD_OWED = "共{gold}·来自{people}人"
@@ -1607,6 +1606,7 @@ L.AN_ACT_BID = "跟着加价"  -- [max 14]
 L.AN_OPT_BOARD = "将新赏金和追杀显示为通知"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "公会成员或好友设置赏金或发布追杀时，会弹出一次通知（战斗中和副本里不弹；同时来的合为一条）。关闭后：按追杀名单动态的设置在聊天中提示一行。"
 L.MANUAL_START_5 = "提示也会自动出现：公会成员或好友死亡、追杀名单的消息、新赏金、{banner_rank}、{banner_award}，以及有人赢得你的赏金时的{banner_claim}；每次你自己击杀后有一行聊天。开关：{rules}，{sheet_guild}，{more}，{sheet_record}。"  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "公会和好友的新赏金与追杀会弹出一次通知，警报会醒目地写明谁为目标悬赏了多少。"
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "悬赏"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "修改"  -- [max 8]
@@ -1621,4 +1621,5 @@ L.BU_POST_GO_GOLD = "悬赏{gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "改为{gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通缉令上）：名字、1到99999金币、回车。不在任何本子里的名字会记入你的记仇本。"
 L.NEWS1100_INPUT = "设置赏金更简单了：每张通缉令上数值旁的一个词会打开详情，在记仇本里打字也不会再被打断。"
+L.NEWS1100_DEBTS = "赏金欠款：提示告诉你欠谁多少，邮寄和交易会被识别，公会能看到谁付了钱。"
 end)

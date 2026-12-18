@@ -22,7 +22,6 @@ DU.PAIDOUT_DELAY = 1.5    -- seconds "paid" waits for the receipt P that names t
 DU.REMIND_DELAY = 25      -- seconds after the login (the greeting of the book comes first)
 DU.MAIL_SHOWN = 3         -- debts shown at the mailbox
 DU.SETTLED_MARK = 30      -- seconds the row of a settled debt carries the stamp word
-DU.MORALE_OPEN_DAYS = 7   -- open debts are named once they are this old
 
 local NONE = {}
 local function Str(v) return type(v) == "string" and not Look.Secret(v) and v ~= "" and v or nil end
@@ -115,9 +114,22 @@ function DU.DueSpec(list)
     small = table.concat(names, "  \194\183  ")
     if #open > 4 then small = Fmt(L.NAMES_PLUS, { name = small, count = #open - 4 }) end
   end
-  return { kind = "due", kicker = L.DEBT_DUE_KICKER, sum = Gold(sum), line = line, small = small, key = Str(c.key),
+  -- fix L5: a notice that waits (combat, instance) takes the next one in: claims and sum of both, one notice
+  local spec = { kind = "due", kicker = L.DEBT_DUE_KICKER, sum = Gold(sum), line = line, small = small, key = Str(c.key),
     open = function() ShowClaims() end, button = { L.DEBT_SHOW, function() ShowClaims() end }, sound = "rank",
-    quip = Quip("debtDue"), count = #open }
+    quip = Quip("debtDue"), count = #open, claims = open }
+  spec.merge = function(old)
+    local all = {}
+    for _, x in ipairs(type(old) == "table" and type(old.claims) == "table" and old.claims or NONE) do all[#all + 1] = x end
+    for _, x in ipairs(open) do
+      local dup = false
+      for _, y in ipairs(all) do if y == x then dup = true; break end end
+      if not dup then all[#all + 1] = x end
+    end
+    table.sort(all, function(a, b) return (Num(a.t) or 0) < (Num(b.t) or 0) end)
+    return DU.DueSpec(all)
+  end
+  return spec
 end
 
 local dueWait
@@ -138,23 +150,50 @@ ns:On("CLAIM_NEW", Safe(DU.OnClaimNew))
 -- D4.1: Paid out (the shooter)
 ---------------------------------------------------------------------------
 local shown = setmetatable({}, { __mode = "k" })
+-- "Anna", "Anna +2": the first and how many more (distinct)
+local function Several(list, fn)
+  local out, seen = {}, {}
+  for _, x in ipairs(list) do
+    local v = fn(x)
+    if v and not seen[v] then seen[v] = true; out[#out + 1] = v end
+  end
+  if #out == 0 then return "?" end
+  if #out == 1 then return out[1] end
+  return Fmt(L.NAMES_PLUS, { name = out[1], count = #out - 1 })
+end
+DU.Several = Several
+-- fix L8: the records paid in one moment (the receipts of a login, one letter over several debts) make one notice
 function DU.PaidOutSpec(x)
-  if type(x) ~= "table" or x.state ~= "paid" then return nil end
-  local line = Fmt(L.DEBT_PAIDOUT_LINE, { name = First(x.owner), gold = Gold(x.g), target = Target(x) })
-  local small = x.how == "mail" and L.DEBT_PAIDOUT_MAIL or nil
+  local list = type(x) == "table" and x.state == nil and x or { x }
+  local paid = {}
+  for _, y in ipairs(list) do if type(y) == "table" and y.state == "paid" then paid[#paid + 1] = y end end
+  if #paid == 0 then return nil end
+  x = paid[1]
+  local sum, mail = 0, false
+  for _, y in ipairs(paid) do sum = sum + math.max(0, math.floor(Num(y.g) or 0)); if y.how == "mail" then mail = true end end
+  local line = Fmt(L.DEBT_PAIDOUT_LINE, { name = Several(paid, function(y) return First(y.owner) end), gold = Gold(sum),
+    target = Several(paid, Target) })
+  local small = mail and L.DEBT_PAIDOUT_MAIL or nil
   local open = function()
     local BU = ns.BountyUI
     if BU and BU.ShowCashed then BU.ShowCashed({ key = x.key, by = x.char, t = x.t }) end
   end
-  return { kind = "paidout", kicker = L.DEBT_PAIDOUT_KICKER, sum = Gold(x.g), line = line, small = small,
+  return { kind = "paidout", kicker = L.DEBT_PAIDOUT_KICKER, sum = Gold(sum), line = line, small = small, records = paid,
+    merge = function(old) local all = {}; for _, y in ipairs(old.records or NONE) do all[#all + 1] = y end
+      for _, y in ipairs(paid) do all[#all + 1] = y end; return DU.PaidOutSpec(all) end,
     key = Str(x.key), open = open, sound = "payday", quip = Quip("debtPaidOut") }
 end
+local paidWait
 function DU.OnEarnedPaid(x)
   if type(x) ~= "table" or shown[x] or not NoticeOn() then return end
   shown[x] = true
+  if paidWait then paidWait[#paidWait + 1] = x; return end
+  paidWait = { x }
   After(DU.PAIDOUT_DELAY, Safe(function()
+    local list = paidWait
+    paidWait = nil
     local X = ns.Extras
-    local spec = DU.PaidOutSpec(x)
+    local spec = DU.PaidOutSpec(list)
     if spec and X and X.Debt then X.Debt(spec) end
   end))
 end
@@ -169,21 +208,38 @@ ns:On("DEBT_RECEIVED", Safe(function(x) DU.OnEarnedPaid(x); Refresh() end))
 ---------------------------------------------------------------------------
 local HOW_WORD = { mail = "DEBT_HOW_MAIL", trade = "DEBT_HOW_TRADE", hand = "DEBT_HOW_HAND" }
 DU.HOW_WORD = HOW_WORD
-function DU.OnPaid(c, how)
-  if type(c) ~= "table" then return end
-  local gold, name = Gold(c.g), First(c.by)
+-- fix L8: the payments of one moment (one letter over three debts) give one chat line and one slip with the sum
+DU.SETTLED_DELAY = 0.2
+function DU.Settled(list, how)
+  if type(list) ~= "table" or #list == 0 then return end
+  local sum = 0
+  for _, c in ipairs(list) do sum = sum + math.max(0, math.floor(Num(c.g) or 0)) end
+  local gold = Gold(sum)
+  local name = Several(list, function(c) return First(c.by) end)
+  local target = Several(list, Target)
   -- booked by the book itself: one chat line with the way and the way back
   if how == "mail" or how == "trade" then
-    Print(Fmt(L.DEBT_CHAT_BOOKED, { way = L[HOW_WORD[how]], gold = gold, name = name, target = Target(c),
+    Print(Fmt(L.DEBT_CHAT_BOOKED, { way = L[HOW_WORD[how]], gold = gold, name = name, target = target,
       button = L.ACT_REOPEN }))
   end
   local X = ns.Extras
   if NoticeOn() and X and X.Slip then
     local line = Fmt(L.DEBT_SETTLED_LINE, { gold = gold, name = name })
     local q = Quip("debtSettled")
-    X.Slip(L.DEBT_SETTLED_KICKER, Target(c), nil, q and { line .. " " .. q, line } or line, Str(c.key), function() ShowClaims() end)
+    X.Slip(L.DEBT_SETTLED_KICKER, target, nil, q and { line .. " " .. q, line } or line, Str(list[1].key), function() ShowClaims() end)
   end
   Refresh()
+end
+local settledWait
+function DU.OnPaid(c, how)
+  if type(c) ~= "table" then return end
+  if settledWait and settledWait.how == how then settledWait.list[#settledWait.list + 1] = c; return end
+  local w = { how = how, list = { c } }
+  settledWait = w
+  After(DU.SETTLED_DELAY, Safe(function()
+    if settledWait == w then settledWait = nil end
+    DU.Settled(w.list, w.how)
+  end))
 end
 ns:On("DEBT_PAID", Safe(DU.OnPaid))
 -- the row of a debt paid just now carries the stamp word (FeudUI.lua asks)
@@ -276,16 +332,12 @@ function DU.RecordLine()
   if o.n == 0 and o.open == 0 then return nil end
   return Fmt(L.DEBT_RECORD, { count = o.n, gold = Gold(o.g), open = o.open })
 end
--- the sheet of a target: "pays reliably: 4 paid out" / "1 open for 9 days" / nil without history
+-- the sheet of a target: "pays reliably: 4 paid out" / nil without payments (fix N2: never "open" about others)
 function DU.MoraleShort(char)
   local D = ns.Debt
   if not (D and D.Morale) or not Str(char) then return nil end
   local ok, m = pcall(D.Morale, char)
   if not ok or type(m) ~= "table" then return nil end
-  local days = m.oldest and math.floor((time() - m.oldest) / 86400) or 0
-  if m.open > 0 and days >= DU.MORALE_OPEN_DAYS then
-    return Fmt(L.DEBT_MORALE_OPEN, { count = m.open, time = Look.Ago(m.oldest) })
-  end
   if m.n > 0 then return Fmt(L.DEBT_MORALE_PAID, { count = m.n }) end
   return nil
 end

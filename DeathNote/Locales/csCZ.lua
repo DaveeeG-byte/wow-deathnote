@@ -1570,7 +1570,6 @@ L.DEBT_REMIND = "Otevřené dluhy za odměny: {list}"
 L.DEBT_TIP = "Dlužíš: {gold} ({count})"
 L.DEBT_RECORD = "Čestné dluhy: vyplaceno {count}, {gold} · otevřené: {open}"
 L.DEBT_MORALE_PAID = "platí spolehlivě: vyplaceno {count}"
-L.DEBT_MORALE_OPEN = "otevřené {count}, nejstarší {time}"
 L.DEBT_BALANCE_OUT = "tebou vyplaceno {count}, {gold}"
 L.DEBT_HEAD_OWE = "celkem {gold} · hráčům: {people}"
 L.DEBT_HEAD_OWED = "celkem {gold} · od hráčů: {people}"
@@ -1606,6 +1605,7 @@ L.AN_ACT_BID = "Přihodit"  -- [max 14]
 L.AN_OPT_BOARD = "Ukazovat nové odměny a hony jako zprávu"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Když člen guildy nebo přítel vypíše odměnu nebo vyhlásí hon, jednou se objeví zpráva (nikdy v boji ani v instancích; několik naráz jako jedna). Vypnuto: jeden řádek v chatu, pod přepínačem seznamu."
 L.MANUAL_START_5 = "Zprávy chodí i samy: o smrti člena guildy nebo přítele, novinky ze seznamu na odstřel, nové odměny, „{banner_rank}“, „{banner_award}“ a „{banner_claim}“, když si někdo vysloužil tvou odměnu; po každém vlastním zabití řádek v chatu. Přepínače: „{rules}“, „{sheet_guild}“, „{more}“, „{sheet_record}“."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nové odměny a hony z guildy a od přátel se jednou objeví jako zpráva a poplach velkým písmem řekne, kdo vypsal kolik na cíl."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "vypsat"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "změnit"  -- [max 8]
@@ -1620,4 +1620,5 @@ L.BU_POST_GO_GOLD = "Vypsat {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Změnit na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}“ (vlevo nahoře nebo na plakátu): jméno, 1 až 99999 zlata, Enter. Jméno, které není v žádné knize, se dostane do tvé."
 L.NEWS1100_INPUT = "Vypsat odměnu je snazší: na každém plakátu otevře list slovo vedle hodnoty a psaní v knize se už nepřerušuje."
+L.NEWS1100_DEBTS = "Dluhy za odměny: oznámení řekne, komu co dlužíš, pošta a obchod se poznají a guilda vidí, kdo platí."
 end)

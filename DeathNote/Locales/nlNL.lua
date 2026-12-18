@@ -1563,7 +1563,6 @@ L.DEBT_REMIND = "Open premieschulden: {list}"
 L.DEBT_TIP = "Jij bent schuldig: {gold} ({count})"
 L.DEBT_RECORD = "Ereschulden: {count} uitbetaald, {gold} · open: {open}"
 L.DEBT_MORALE_PAID = "betaalt betrouwbaar: {count} uitbetaald"
-L.DEBT_MORALE_OPEN = "{count} open, de oudste {time}"
 L.DEBT_BALANCE_OUT = "door jou uitbetaald {count}, {gold}"
 L.DEBT_HEAD_OWE = "in totaal {gold} · aan {people}"
 L.DEBT_HEAD_OWED = "in totaal {gold} · van {people}"
@@ -1599,6 +1598,7 @@ L.AN_ACT_BID = "Bied mee"  -- [max 14]
 L.AN_OPT_BOARD = "Nieuwe premies en jachten als melding"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Als een guildgenoot of vriend een premie uitlooft of iemand vogelvrij verklaart, verschijnt één keer een melding (nooit in gevecht of in instances; meerdere tegelijk als één). Uit: één chatregel, onder de schakelaar van de dodenlijst."
 L.MANUAL_START_5 = "Er komen ook vanzelf meldingen: bij de dood van een guildgenoot of vriend, over de dodenlijst, nieuwe premies, {banner_rank}, {banner_award}, en {banner_claim} als iemand je premie heeft verdiend; na elke eigen kill een chatregel. Schakelaars: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nieuwe premies en jachten van guild en vrienden verschijnen één keer als melding, en het alarm zegt groot wie hoeveel op een doelwit uitloofde."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "bied"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "wijzig"  -- [max 8]
@@ -1613,4 +1613,5 @@ L.BU_POST_GO_GOLD = "{gold} uitloven"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
 L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: op elke affiche opent een woord naast de waarde het blad, en typen in het boek wordt niet meer afgebroken."
+L.NEWS1100_DEBTS = "Premieschulden: een melding zegt aan wie je wat schuldig bent, post en handel worden herkend, en de guild ziet wie betaalt."
 end)

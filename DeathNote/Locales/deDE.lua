@@ -1558,7 +1558,6 @@ L.DEBT_REMIND = "Offene Kopfgeld-Schulden: {list}"
 L.DEBT_TIP = "Du schuldest: {gold} ({count})"
 L.DEBT_RECORD = "Ehrenschulden: {count} ausgezahlt, {gold} · offen: {open}"
 L.DEBT_MORALE_PAID = "zahlt verlässlich: {count} ausgezahlt"
-L.DEBT_MORALE_OPEN = "{count} offen, die älteste {time}"
 L.DEBT_BALANCE_OUT = "von dir ausgezahlt {count}, {gold}"
 L.DEBT_HEAD_OWE = "zusammen {gold} · an {people}"
 L.DEBT_HEAD_OWED = "zusammen {gold} · von {people}"
@@ -1595,6 +1594,7 @@ L.AN_ACT_BID = "Mitbieten"  -- [max 14]
 L.AN_OPT_BOARD = "Neue Kopfgelder und Jagden als Meldung"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste."
 L.MANUAL_START_5 = "Von selbst kommen auch Meldungen beim Tod eines Kollegen oder Freundes, zur Abschussliste und zu neuen Kopfgeldern, {banner_rank}, {banner_award} und {banner_claim}, wenn jemand dein Kopfgeld verdient hat; nach jedem eigenen Kill eine Chatzeile. Schalter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Neue Kopfgelder und Aufrufe zur Jagd aus Gilde und Freundeskreis kommen einmal als Meldung, und der Alarm sagt groß, wer wie viel auf ein Ziel ausgesetzt hat."
 -- 1.10.0 input
 L.POSTER_WORD_POST_SHORT = "ausloben"  -- [max 8]
 L.POSTER_WORD_CHANGE_SHORT = "ändern"  -- [max 8]
@@ -1609,4 +1609,5 @@ L.BU_POST_GO_GOLD = "{gold} ausloben"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
 L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: auf jedem Plakat öffnet ein Wort neben dem Wert das Blatt, und Tippen im Buch bricht nicht mehr ab."
+L.NEWS1100_DEBTS = "Kopfgeld-Schulden: eine Meldung sagt, wem du was schuldest, Post und Handel werden erkannt, und die Gilde sieht, wer zahlt."
 end)
