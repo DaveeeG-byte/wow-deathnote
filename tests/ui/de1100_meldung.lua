@@ -35,6 +35,10 @@ local b = banner()
 check("Summe gross", b and b.name._text == Gold(50), b and b.name._text)
 check("Satz: wer, wen, wie viel", b and b.line._text == F(L.DEBT_DUE_LINE, { name = "Anna", target = "Taeter Lamm", gold = Gold(50) }),
   b and b.line._text)
+-- a long target name: the debt sentence alone (never cut in the middle of "You owe")
+local spec = DU.DueSpec({ { state = "open", by = "Anna Wurst", g = 99999, key = "Taeter-Lamm",
+  name = "Wilmwardwulf Mummelwammer der Allerlaengste", t = time() } })
+check("langer Name: Kurzform da", type(spec.line) == "table" and spec.line[2] == F(L.DEBT_CHAT_TRADE, { name = "Anna", gold = Gold(99999) }))
 check("Stempel KOPFGELD FAELLIG", b and b.stampText:IsShown() and b.stampText._text == L.STAMP_DUE, b and b.stampText._text)
 check("Knopf Schulden ansehen", b and b.dnSay and b.dnSay:IsShown() and b.dnSay.text._text == L.DEBT_SHOW)
 check("kein alter Zettel", not (b and nospace(b.kicker._text) == nospace(L.BANNER_CLAIM)))
@@ -120,6 +124,23 @@ check("nicht zweimal", DU.Remind() == false)
 -- (8) lines for the minimap and the own file
 check("Minimap-Zeile", DU.TipLine() == F(L.DEBT_TIP, { gold = Gold(select(2, D.Owed())), count = #D.Owed() }), DU.TipLine())
 check("Akte: Ehrenschulden", DU.RecordLine() ~= nil and DU.RecordLine():find(Gold(80), 1, true) ~= nil, DU.RecordLine())
+-- (9) the mailbox: the letter filled in (the fields as the client names them), never in combat
+local got = {}
+local function box(name) return { SetText = function(_, v) got[name] = v end } end
+for _, nm in ipairs({ "SendMailNameEditBox", "SendMailSubjectEditBox", "SendMailMoneyGold" }) do
+  local b = box(nm); rawset(W.G, nm, b); rawset(_G, nm, b)
+end
+local clicked = 0
+local tab = { Click = function() clicked = clicked + 1 end }
+rawset(W.G, "MailFrameTab2", tab); rawset(_G, "MailFrameTab2", tab)
+local mf = function() return 0 end
+rawset(W.G, "GetSendMailMoney", mf); rawset(_G, "GetSendMailMoney", mf)
+combat(true)
+check("im Kampf: kein Brief", DU.FillLetter(c3) == false and got.SendMailNameEditBox == nil)
+combat(false)
+check("Brief vorbereitet", DU.FillLetter(c3) == true and got.SendMailNameEditBox == "Cora Dill" and got.SendMailMoneyGold == "20"
+  and got.SendMailSubjectEditBox == F(L.DEBT_MAIL_SUBJECT, { target = "Taeter Lamm" }) and clicked == 1 and D.mail.prep == c3,
+  tostring(got.SendMailNameEditBox) .. " " .. tostring(got.SendMailMoneyGold))
 local n, e = W.errs()
 check("keine Fehler", n == 0, e)
 X.done("de1100_meldung")

@@ -1550,7 +1550,7 @@ L.EMPTY_OPEN_SUB = "Ide kerülnek a halálok, ahol nem világos, ki ölt meg, é
 -- 1.10.0 debts
 L.STAMP_DUE = "FIZETENDŐ\nVÉRDÍJ"  -- [max 20]
 L.STAMP_PAIDOUT = "KIFIZETVE"  -- [max 20]
-L.DEBT_DUE_KICKER = "Becsületbeli adósság"  -- [max 24]
+L.DEBT_DUE_KICKER = "Becsületadósság"  -- [max 24]
 L.DEBT_DUE_LINE = "{name} levadászta: {target}. Tartozol neki ({name}): {gold}."
 L.DEBT_DUE_MANY = "Fizetendő vérdíjak: {count}. Összesen tartozol: {gold}."
 L.DEBT_SHOW = "Adósságok"  -- [max 20]

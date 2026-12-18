@@ -315,10 +315,12 @@ function FD.OpenData()
         if at ~= bt then return at < bt end
         return tostring(a.by) < tostring(b.by)
       end)
+      local nOpen = #open
       for _, c in ipairs(done) do open[#open + 1] = c end
       owe = open
-    end
-    if (ne > 0 or debt) and #owe > 0 then olist[#olist + 1] = Sec("owe", #owe) end
+      -- the number in the head counts what is still open, like the sum under it
+      if #owe > 0 then olist[#olist + 1] = Sec("owe", nOpen) end
+    elseif ne > 0 and #owe > 0 then olist[#olist + 1] = Sec("owe", #owe) end
     -- fixer 1.7.0 (JU-02): the key of a row never holds its place in the list (a new entry would move the selection)
     for _, c in ipairs(owe) do
       olist[#olist + 1] = Wrap("claim", c, "claim\0" .. tostring(c.key) .. "\0" .. tostring(c.by) .. "\0" .. tostring(c.t))

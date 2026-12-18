@@ -1173,7 +1173,8 @@ end
 local function ShowDebt(spec)
   if type(spec) ~= "table" then return end
   slipArgs = { spec.kicker, spec.sum or "?", nil, spec.line or "", spec.key, spec.open }
-  Banner(spec.kicker, spec.sum or "?", nil, spec.line or "", spec.kind, true, spec.key, spec.open)
+  Banner(spec.kicker, spec.sum or "?", nil, type(spec.line) == "table" and (spec.line[2] or "") or (spec.line or ""),
+    spec.kind, true, spec.key, spec.open)
   banner.payday = true
   banner.debt = spec.kind
   curH = PAY_H
@@ -1191,7 +1192,14 @@ local function ShowDebt(spec)
   banner.line:ClearAllPoints()
   banner.line:SetPoint("TOP", 0, -52)
   banner.line:SetWidth(LINE_W)
-  Look.FitText(banner.line, spec.line or "", Extras.FIT_PAY_LINE)
+  -- a line given as { full, short } falls back to the short one before it would be cut (a long target name)
+  if type(spec.line) == "table" then
+    if not Look.FitText(banner.line, spec.line[1] or "", Extras.FIT_PAY_LINE) then
+      Look.FitText(banner.line, spec.line[2] or "", Extras.FIT_PAY_LINE)
+    end
+  else
+    Look.FitText(banner.line, spec.line or "", Extras.FIT_PAY_LINE)
+  end
   p:ClearAllPoints()
   p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
   p:SetWidth(LINE_W)

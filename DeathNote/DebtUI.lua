@@ -103,7 +103,9 @@ function DU.DueSpec(list)
   local c = open[1]
   local line, small
   if #open == 1 then
-    line = Fmt(L.DEBT_DUE_LINE, { name = First(c.by), target = Target(c), gold = Gold(c.g) })
+    -- the long form, and the debt alone when a long target name would cut it
+    line = { Fmt(L.DEBT_DUE_LINE, { name = First(c.by), target = Target(c), gold = Gold(c.g) }),
+      Fmt(L.DEBT_CHAT_TRADE, { name = First(c.by), gold = Gold(c.g) }) }
     local FD = ns.FeudUI
     small = FD and FD.WithLine and FD.WithLine(Str(c.key), Str(c.by), Num(c.t)) or nil
   else
