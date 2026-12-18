@@ -50,4 +50,31 @@ H.lauf("(3) N4: /dn probe schreibt probe.debt (gebucht im Handel, Teile des Clie
   H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
 end)
 
+H.lauf("(4) N6 (P3): Post an den Namen mit doppelten Leerzeichen oder dem eigenen Realm: gebucht; fremder Realm nicht", function()
+  for _, to in ipairs({ "  Anton   Wurst ", "Anton Wurst-Forever" }) do
+    local W = D.welt()
+    local a, b = D.drei(W, 50)
+    local cl = D.claims(b)[1]
+    b.mailCopper = 50 * 10000
+    b.ns.Debt.OnSendMail(to); b.fire("MAIL_SEND_SUCCESS")
+    H.erwartet("gebucht: '" .. to .. "'", cl.state == "paid" and cl.how == "mail", cl.state)
+  end
+  local W = D.welt()
+  local a, b = D.drei(W, 50)
+  local cl = D.claims(b)[1]
+  b.mailCopper = 50 * 10000
+  b.ns.Debt.OnSendMail("Anton Wurst-Fremdrealm"); b.fire("MAIL_SEND_SUCCESS")
+  H.erwartet("fremder Realm: nichts", cl.state == "open")
+end)
+
+H.lauf("(5) N6 (P4): ein vorbereiteter Brief gilt nur fuer den naechsten Brief", function()
+  local W = D.welt()
+  local a, b = D.drei(W, 50)
+  local Dt = b.ns.Debt
+  Dt.Prepared(D.claims(b)[1])
+  b.mailCopper = 10 * 10000
+  Dt.OnSendMail("Dora Dill"); b.fire("MAIL_SEND_SUCCESS")
+  H.erwartet("nach einem Brief an jemand anderen: nichts mehr vorbereitet", Dt.mail.prep == nil)
+end)
+
 H.fertig()

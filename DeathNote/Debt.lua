@@ -207,6 +207,14 @@ function Debt.Book(to, gold, how, prep)
   if IsSecret(to) or IsSecret(gold) or not plainName(to) or not finite(gold) or gold < 1 or not HOW[how] then
     return booked, nil, "args"
   end
+  -- fix N6 (P3): spaces as typed (doubled, at the ends) count once; the own realm the client may add is the same char
+  to = to:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+  local own = Util.OwnRealm and Util.OwnRealm()
+  if type(own) == "string" and own ~= "" then
+    local base, realm = to:match("^(.-)%-([^%-]+)$")
+    if base and realm and realm:gsub("[%s']", ""):lower() == own:lower() then to = base end
+  end
+  if to == "" then return booked, nil, "args" end
   -- another realm (Name-Realm) or half a name: never by itself
   if to:find("-", 1, true) then Debt.Count("book.realm"); return booked, nil, "realm" end
   local list = Debt.OwedTo(to)
@@ -447,7 +455,8 @@ function Debt.OnMailSent()
   if not p then return nil end
   Debt.Count("mail.sent")
   local booked, ask, why = Debt.Book(p.to, p.g, "mail", p.prep)
-  if #booked > 0 then mail.prep = nil end
+  -- fix N6 (P4): a prepared letter counts for the next letter only; any letter that went ends it
+  mail.prep = nil
   ns:Fire("DEBT_MAIL", booked, ask, why, p)
   return booked, ask, why
 end
