@@ -79,6 +79,14 @@ function Notice.IsNew(kind, key, by, g)
   return kind == "B" and (g or 0) > r.g
 end
 
+-- fix JN2: a bounty of others ended the way the book ends it (Bounty.lua BOUNTY_ENDED): the memory keeps the time of its
+-- last notice (the brake of RAISE_GAP) but no amount any more, so a bounty posted again is new
+function Notice.OnEnded(key, by)
+  local seen = store()
+  local r = seen and type(key) == "string" and type(by) == "string" and seen[Notice.Id("B", key, by)]
+  if r then r.g, r.e = 0, true end
+end
+
 function Notice.Forget(kind, key, by)
   local seen = store()
   if seen then seen[Notice.Id(kind, key, by)] = nil end
@@ -214,15 +222,16 @@ function Notice.OnBounty(row)
   if not g or g < 1 then return end
   if row.prev and g <= row.prev then return end
   if not Notice.Allowed(row.key, row.by) then return end
-  -- fix L4: a fresh bounty (the old one of this poster ended as the book ends it) is news whatever was reported before
-  if row.fresh then Notice.Forget("B", row.key, row.by)
-  elseif not Notice.IsNew("B", row.key, row.by, g) then return
-  else
-    -- fix L7 (decision): a raise within RAISE_GAP of the last notice about this poster and target is kept quietly (the
-    -- book shows the sum anyway); another poster on the same target stays a notice of its own (under the gap of GAP)
+  -- fix L4/JN2: a bounty whose last one ended as the book ends it (Notice.OnEnded: r.e) counts as new whatever amount
+  -- was reported; "Empty guild book", a sync or a reload are no end (they never reach OnEnded)
+  if not Notice.IsNew("B", row.key, row.by, g) then return end
+  -- fix L7/JN3 (decision): within RAISE_GAP of the last notice about this poster and target a raise, and also a bounty
+  -- taken back and posted again, is kept quietly (the book shows the sum anyway); another poster on the same target
+  -- stays a notice of its own (under the gap of GAP)
+  do
     local seen = store()
     local r = seen and seen[Notice.Id("B", row.key, row.by)]
-    if r and now() - r.t < Notice.RAISE_GAP then r.g = math.max(r.g, math.floor(g)); return end
+    if r and now() - r.t < Notice.RAISE_GAP then r.g, r.e = math.max(r.g, math.floor(g)), nil; return end
   end
   local x = add(row.key, row.by, row.src)
   if not x then return end
@@ -503,6 +512,7 @@ end
 
 ns:On("BOUNTY_ARRIVED", safe(Notice.OnBounty))
 ns:On("HUNT_ARRIVED", safe(Notice.OnHunt))
+ns:On("BOUNTY_ENDED", safe(Notice.OnEnded))
 ns:On("READY", safe(function()
   loginAt = gt()
   local S = ns.Store
