@@ -1236,7 +1236,14 @@ Extras.ShowDebt = ShowDebt
 -- spec = { kind = "due" | "paidout", kicker, sum, line, small, key, open, button = { text, fn }, sound, quip }
 function Extras.Debt(spec)
   if not ready or type(spec) ~= "table" then return false end
-  if Extras.DebtHeld() then debtHeld[spec.kind or "due"] = spec; return true end
+  if Extras.DebtHeld() then
+    -- fix L5: a waiting notice of the same kind takes the new one in (spec.merge), else the newer one takes the place
+    local k = spec.kind or "due"
+    local old = debtHeld[k]
+    local merged = old and type(spec.merge) == "function" and spec.merge(old) or nil
+    debtHeld[k] = type(merged) == "table" and merged or spec
+    return true
+  end
   Later(ShowDebt, spec)
   return true
 end

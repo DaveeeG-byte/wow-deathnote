@@ -35,6 +35,9 @@ for t in tests/ja190_*.lua; do
   luajit "$t" . || status=1
 done
 # 1.10.0 debts: test_de1100_*.lua (debts, receipt P, mail, trade, mixed with v1.9.0, random run) run with the
-# tests/test_*.lua above
+# tests/test_*.lua above; the proofs of the hunt L (jl1100_*, copied unchanged, the project as argument)
+for t in tests/jl1100_*.lua; do
+  luajit "$t" . || status=1
+done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"
 exit $status

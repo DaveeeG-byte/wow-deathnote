@@ -114,9 +114,22 @@ function DU.DueSpec(list)
     small = table.concat(names, "  \194\183  ")
     if #open > 4 then small = Fmt(L.NAMES_PLUS, { name = small, count = #open - 4 }) end
   end
-  return { kind = "due", kicker = L.DEBT_DUE_KICKER, sum = Gold(sum), line = line, small = small, key = Str(c.key),
+  -- fix L5: a notice that waits (combat, instance) takes the next one in: claims and sum of both, one notice
+  local spec = { kind = "due", kicker = L.DEBT_DUE_KICKER, sum = Gold(sum), line = line, small = small, key = Str(c.key),
     open = function() ShowClaims() end, button = { L.DEBT_SHOW, function() ShowClaims() end }, sound = "rank",
-    quip = Quip("debtDue"), count = #open }
+    quip = Quip("debtDue"), count = #open, claims = open }
+  spec.merge = function(old)
+    local all = {}
+    for _, x in ipairs(type(old) == "table" and type(old.claims) == "table" and old.claims or NONE) do all[#all + 1] = x end
+    for _, x in ipairs(open) do
+      local dup = false
+      for _, y in ipairs(all) do if y == x then dup = true; break end end
+      if not dup then all[#all + 1] = x end
+    end
+    table.sort(all, function(a, b) return (Num(a.t) or 0) < (Num(b.t) or 0) end)
+    return DU.DueSpec(all)
+  end
+  return spec
 end
 
 local dueWait
