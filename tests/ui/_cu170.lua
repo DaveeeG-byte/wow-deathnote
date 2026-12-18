@@ -102,7 +102,10 @@ function X.world(code, opts)
   -- one clock for logic and UI as in the client (the UI mock alone has a fixed one)
   local logicTime = _G.time
   BM.G.time = function() return logicTime() end
-  for _, f in ipairs({ "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua", "BountyUI.lua" }) do
+  -- opts.extra (1.10.0 input): more UI files after these (ShareUI.lua, GuildLogUI.lua)
+  local uiFiles = { "Alert.lua", "UI.lua", "Extras.lua", "FeudUI.lua", "BountyUI.lua" }
+  for _, f in ipairs(opts.extra or {}) do uiFiles[#uiFiles + 1] = f end
+  for _, f in ipairs(uiFiles) do
     if io.open(DIR .. "/DeathNote/" .. f) then BM.Load(DIR .. "/DeathNote/" .. f, ns) end
   end
   local mt = getmetatable(BM.frames[1])

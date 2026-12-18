@@ -3263,7 +3263,7 @@ function UX.ShowCaseOrEnemy(item, index)
   else
     PosterMode(false)
     FillEnemy(item)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   end
 end
 
@@ -4383,12 +4383,35 @@ function RS.Show()
   return dropped
 end
 
+-- 1.10.0 input: the boxes of the poster a player types in. The client takes the keyboard focus from a box as soon as
+-- it or a parent is hidden (and fires OnEditFocusLost first): a refresh that hid the poster and showed it again broke
+-- off every input on it (the bounty field threw the player out while he typed, at every sighting in a full zone).
+function GF.PosterTyping(E)
+  E = E or (P and P.enemy)
+  if not E then return false end
+  for _, box in ipairs({ E.note, E.bountyEdit }) do
+    if box and box.HasFocus and box:HasFocus() then return true end
+  end
+  return false
+end
+-- the poster shown by this pass of ShowRight (the branches call this instead of P.enemy:Show())
+GF.enemyShown = false
+function GF.ShowEnemyPoster()
+  GF.enemyShown = true
+  P.enemy:Show()
+end
+
 -- true if ShowRight had to set a selection first (then refresh the rows once)
 local picked = false
 ShowRight = function()
   if state.panel then return end
   local n = #data
-  P.enemy:Hide(); P.death:Hide(); RP.empty:Hide()
+  -- 1.10.0 input: a refresh never hides the surface a player types in. The poster stays shown while one of its boxes
+  -- holds the focus; when this pass shows another surface after all, it is hidden at the end (a real change of view)
+  local typing = GF.PosterTyping(P.enemy)
+  GF.enemyShown = false
+  if not typing then P.enemy:Hide() end
+  P.death:Hide(); RP.empty:Hide()
   if P.record then P.record:Hide() end
   if P.feud then P.feud:Hide() end   -- design fix 1.6.0: the sheet of FeudUI.lua (guild, claim, filed)
   if P.bounty then P.bounty:Hide() end   -- 1.9.0 bounty: the sheet of BountyUI.lua
@@ -4466,7 +4489,7 @@ ShowRight = function()
     if entry then
       PosterMode(false)
       FillGuild(entry)
-      P.enemy:Show()
+      GF.ShowEnemyPoster()
     else
       ShowEmpty(EmptyKind())
     end
@@ -4476,14 +4499,14 @@ ShowRight = function()
     if not h then h = data[1]; state.hselected = h.key; picked = true end
     PosterMode(false)
     GF.FillHunt(h)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   elseif state.filter == "guild" then
     local g
     for i = 1, n do if data[i].key == state.gselected then g = data[i]; break end end
     if not g then g = data[1]; state.gselected = g.key; picked = true end
     PosterMode(false)
     FillGuild(g)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   else
     local e
     for i = 1, n do if not data[i].ovHead and data[i].key == state.selected then e = data[i]; break end end
@@ -4493,8 +4516,9 @@ ShowRight = function()
     end
     PosterMode(false)
     FillEnemy(e)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   end
+  if typing and not GF.enemyShown then P.enemy:Hide() end
 end
 -- 1.5.0 scene: the chronicle stays open over refreshes while its poster is the selected one
 GF.ShowRightBase = ShowRight
@@ -5609,6 +5633,61 @@ function GF.SetPanel(p)
   if GL and type(GL.Ribbon) == "function" then
     local ok, err = pcall(GL.Ribbon, p)
     if not ok and ns.ReportError then ns.ReportError(err) end
+  end
+  local ok, err = pcall(GF.EscLayer)
+  if not ok and ns.ReportError then ns.ReportError(err) end
+end
+
+-- 1.10.0 input: Esc in a sheet with a field closes first the field (the box's own OnEscapePressed), then the sheet,
+-- then the book. The client hides every shown frame named in UISpecialFrames at one Esc, so while such a sheet is open
+-- the book leaves that list and a small named frame takes its place; its hide (the Esc) closes the sheet, and the book
+-- goes back into the list one frame later (never while the client still walks the list).
+GF.ESC_SHEETS = { bounty = true, release = true, import = true, export = true }
+GF.ESC_NAME = "DeathNoteSheetEsc"
+local function SpecialIndex(list, name)
+  for i = 1, #list do if list[i] == name then return i end end
+end
+local function BookBackOnList()
+  local list = UISpecialFrames
+  if type(list) ~= "table" then return end
+  local i = SpecialIndex(list, GF.ESC_NAME)
+  if i then table.remove(list, i) end
+  if not SpecialIndex(list, "DeathNoteFrame") then tinsert(list, "DeathNoteFrame") end
+end
+function GF.EscLayer()
+  local list = UISpecialFrames
+  if type(list) ~= "table" or not F then return end
+  local want = F:IsShown() and state.panel ~= nil and GF.ESC_SHEETS[state.panel] == true
+  local e = GF.escFrame
+  if not e then
+    if not want then return end
+    e = CreateFrame("Frame", "DeathNoteSheetEsc", UIParent)
+    e:SetSize(1, 1)
+    e:Hide()
+    e:SetScript("OnHide", function()
+      if GF.escQuiet then return end
+      -- the client's Esc: the sheet closes, the book stays; the book back on the list after this frame
+      if F and F:IsShown() and state.panel and GF.ESC_SHEETS[state.panel] then
+        Look.Sound("click")
+        UI.ClosePanel()
+      end
+      C_Timer.After(0, function() if not (GF.escFrame and GF.escFrame:IsShown()) then BookBackOnList() end end)
+    end)
+    GF.escFrame = e
+  end
+  if want then
+    local i = SpecialIndex(list, "DeathNoteFrame")
+    if i then table.remove(list, i) end
+    if not SpecialIndex(list, GF.ESC_NAME) then tinsert(list, GF.ESC_NAME) end
+    if not e:IsShown() then e:Show() end
+  elseif e:IsShown() then
+    GF.escQuiet = true
+    e:Hide()
+    GF.escQuiet = false
+    BookBackOnList()
+  else
+    -- after the Esc itself (the frame hid already): the timer above puts the book back
+    if not SpecialIndex(list, GF.ESC_NAME) and not SpecialIndex(list, "DeathNoteFrame") then BookBackOnList() end
   end
 end
 
@@ -8188,10 +8267,12 @@ local function Build()
       if ok and (w or 0) + (p or 0) == 0 and UX.TabCount("journal") > 0 then pcall(SetFilter, "journal") end
     end
     if dirty then Refresh() end
+    pcall(GF.EscLayer)    -- 1.10.0 input: a sheet with a field open again: Esc closes it first
   end)
   F:SetScript("OnHide", function()
     UX.StopPlatePoll()
     HideMenu()
+    pcall(GF.EscLayer)    -- 1.10.0 input: the book closed: it is on the Esc list again, the sheet's stand-in leaves
     if P and P.enemy and P.enemy.note:HasFocus() then P.enemy.note:ClearFocus() end
     if LP and LP.search:HasFocus() then LP.search:ClearFocus() end
   end)

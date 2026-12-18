@@ -82,7 +82,8 @@ local WHITELIST = {
   Button = BUTTON,
   CheckButton = set("SetChecked GetChecked", BUTTON),
   EditBox = set([[SetText GetText SetFocus ClearFocus HasFocus SetAutoFocus SetMaxLetters SetMultiLine
-    HighlightText SetFont SetFontObject SetTextColor SetTextInsets SetJustifyH SetCursorPosition Insert GetFont]], FRAME),
+    HighlightText SetFont SetFontObject SetTextColor SetTextInsets SetJustifyH SetCursorPosition Insert GetFont
+    SetNumeric]], FRAME),   -- SetNumeric: ForeverRecipes/Filters/RecipeFilters.lua:390
   Slider = set([[SetOrientation SetMinMaxValues GetMinMaxValues SetValue GetValue SetValueStep SetObeyStepOnDrag
     SetThumbTexture]], FRAME),
   ScrollFrame = set("SetScrollChild SetVerticalScroll GetVerticalScroll GetVerticalScrollRange", FRAME),
@@ -200,6 +201,12 @@ function methods.Hide(self)
   self._shown = false
   local f = self._scripts.OnHide
   if f and was then f(self) end
+  -- 1.10.0 input: the client takes the keyboard focus from an edit box as soon as it or a parent is hidden
+  local fo = M.focus
+  if was and fo and fo._focus and not methods.IsVisible(fo) then
+    M.focusLost = (M.focusLost or 0) + 1
+    methods.ClearFocus(fo)
+  end
 end
 function methods.SetShown(self, v) if v then methods.Show(self) else methods.Hide(self) end end
 function methods.IsShown(self) return self._shown end
@@ -590,13 +597,48 @@ end
 
 function methods.SetChecked(self, v) self._checked = v and true or false end
 function methods.GetChecked(self) return self._checked end
+-- 1.10.0 input: the client's keyboard focus. At most one edit box holds it (M.focus); SetFocus on a box that is not
+-- visible does nothing; a new box takes it from the old one (OnEditFocusLost there first); hiding the box or a parent
+-- takes it away (methods.Hide). While a box holds it, the game's key bindings do not fire (M.BindingsBlocked).
+M.focus = nil
 function methods.HasFocus(self) return self._focus or false end
-function methods.SetFocus(self) self._focus = true end
+function methods.SetFocus(self)
+  if not methods.IsVisible(self) then M.focusRefused = (M.focusRefused or 0) + 1; return end
+  if M.focus == self and self._focus then return end
+  local old = M.focus
+  if old and old ~= self and old._focus then methods.ClearFocus(old) end
+  self._focus = true
+  M.focus = self
+  local f = self._scripts.OnEditFocusGained
+  if f then f(self) end
+end
 function methods.ClearFocus(self)
   local had = self._focus
   self._focus = false
+  if M.focus == self then M.focus = nil end
   if had and self._scripts.OnEditFocusLost then self._scripts.OnEditFocusLost(self) end
 end
+function M.BindingsBlocked() return M.focus ~= nil and M.focus._focus == true end
+-- typing into the box that holds the focus: letter by letter as the client does (max letters, OnChar, OnTextChanged
+-- with userInput true); returns false when the box does not hold the focus (the keys went elsewhere)
+function M.Type(box, s)
+  if not (box and box._focus and M.focus == box) then return false end
+  for ch in tostring(s):gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+    local t = box._text or ""
+    if box._numeric and not ch:find("^%d$") then
+      -- a numeric box takes no other key
+    elseif not (box._maxLetters and box._maxLetters > 0 and #t >= box._maxLetters) then
+      box._text = t .. ch
+      local oc = box._scripts.OnChar
+      if oc then oc(box, ch) end
+      local tc = box._scripts.OnTextChanged
+      if tc then tc(box, true) end
+    end
+  end
+  return true
+end
+function methods.SetMaxLetters(self, n) self._maxLetters = n end
+function methods.SetNumeric(self, v) self._numeric = v and true or false end
 function methods.IsForbidden() return false end
 function methods.SetMinMaxValues(self, a, b) self._min, self._max = a, b end
 function methods.SetValue(self, v)
@@ -652,6 +694,7 @@ G._G = G   -- 1.2.2: optional globals (LibStub) are looked up with rawget(_G, na
 G.GameTooltip = new("GameTooltip", "GameTooltip")
 G.GameFontNormal = {}
 G.UISpecialFrames = {}
+G.GetCurrentKeyBoardFocus = function() return M.focus end   -- 1.10.0 input: the box with the keyboard focus
 G.StaticPopupDialogs = {}
 G.CANCEL = "Abbrechen"
 G.StaticPopup_Show = function(which, a1, a2, data)

@@ -200,5 +200,13 @@ else
   echo "Sounds checked ($n files, $((bytes / 1024)) KB; ffprobe missing, format/level not measured)"
 fi
 
+# 1.10.0 input: the keyboard focus survives every refresh, Esc field > sheet > book, the one way to post a bounty
+for t in tests/ui/in1100_*.lua; do
+  luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }
+  [ -z "$1" ] || continue
+  out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
+  printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+done
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status
