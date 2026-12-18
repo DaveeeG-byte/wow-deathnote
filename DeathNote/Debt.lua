@@ -485,18 +485,29 @@ function Debt.OnTradeShow()
   if #list > 0 then ns:Fire("DEBT_TRADE", full, list) end
   return full
 end
+-- my gold in the window while the offer changes (TRADE_MONEY_CHANGED: a change undoes every acceptance in the client)
 function Debt.OnTradeMoney()
   local tr = Debt.trade
   if not tr or tr.closed then return end
   local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
+  if copper then tr.copper = copper; tr.locked = nil end
+end
+-- fix N1 (P1): from the acceptance on the amount is held; it is never read again after that, nor at TRADE_CLOSED (the
+-- client may give 0 once the window is gone). Gold taken out before the acceptance counts as taken out.
+function Debt.OnTradeAccept(_, mine)
+  local tr = Debt.trade
+  if not tr or tr.closed then return end
+  if mine == 0 or mine == false then tr.locked = nil; return end
+  local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
   if copper then tr.copper = copper end
+  tr.locked = tr.copper or 0
 end
 function Debt.OnTradeDone()
   local tr = Debt.trade
   Debt.trade = nil
   if not tr then return nil end
   Debt.Count("trade.done")
-  local g = math.floor((tr.copper or 0) / 10000)
+  local g = math.floor((tr.locked or tr.copper or 0) / 10000)
   if g < 1 then return {} end
   local booked, ask, why = Debt.Book(tr.to, g, "trade")
   ns:Fire("DEBT_MAIL", booked, ask, why, { to = tr.to, g = g, trade = true })
@@ -511,12 +522,11 @@ function Debt.OnInfo(_, a, b)
 end
 ns:RegisterEvent("TRADE_SHOW", function() pcall(Debt.OnTradeShow) end)
 ns:RegisterEvent("TRADE_MONEY_CHANGED", function() pcall(Debt.OnTradeMoney) end)
-ns:RegisterEvent("TRADE_ACCEPT_UPDATE", function() pcall(Debt.OnTradeMoney) end)
+ns:RegisterEvent("TRADE_ACCEPT_UPDATE", function(_, mine, theirs) pcall(Debt.OnTradeAccept, nil, mine, theirs) end)
 ns:RegisterEvent("UI_INFO_MESSAGE", function(...) local ok, err = pcall(Debt.OnInfo, ...); if not ok and ns.ReportError then ns.ReportError(err) end end)
 ns:RegisterEvent("TRADE_CLOSED", function()
   local tr = Debt.trade
-  if not tr then return end
-  pcall(Debt.OnTradeMoney)
+  if not tr or tr.closed then return end
   tr.closed = true
   local A = _G.C_Timer and _G.C_Timer.After
   if A then A(Debt.TRADE_KEEP, function() if Debt.trade == tr then Debt.trade = nil end end) end
