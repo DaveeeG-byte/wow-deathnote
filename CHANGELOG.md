@@ -2,7 +2,29 @@
 
 ## 1.10.0 (unreleased)
 
+### Fixed
+- **The bounty field threw you out while typing**: every refresh of the book (each sighting, guild message, claim) hid
+  and showed the poster, and the game takes the keyboard from a hidden field. A refresh now never hides a surface that
+  holds the keyboard focus; the note on the poster keeps its focus too.
+- Enter in the sheet "Post a bounty" checks first: on a refusal the keyboard stays in the field and the reason
+  stands in red (before, since 1.9.0: the field gave the keyboard away and your keys went to the game).
+
 ### Added
+- **The word "post" on every poster** that allows a bounty ("change" when one is yours), underlined, always left of the
+  keyword over the value. It, the value, the bounty line, the row menu, the right click and `/dn bounty <name>` all open the
+  sheet "Post a bounty" with the name set and the keyboard in the gold.
+- **Key binding "Bounty on my target"** (Esc > Options > Key Bindings > Revenge Book, no key set at first): opens the
+  book on Bounties with the sheet for your hostile target; without a target the sheet is empty. Works in combat too.
+- The sheet: the target in its head, a framed gold field with a pale 50, digits only, quick picks 10 · 50 · 100 · 500,
+  a button that says what happens ("Post 50g", "Change to 50g") and "Take yours back" as a button of its own.
+- **Notice board**: a new bounty or hit list call of a guildmate or friend pops up once as a notice ("Anna puts 50g on
+  Grimm Bart", the gold large, "Into my book", "Bid too"); a raise counts, a repeat does not, also after `/reload`.
+  One notice for a wave (logging in, a sync), at most one per 60 s (checked when it shows), never in combat or inside;
+  raises of one poster on one target at most once per 30 min; a bounty or call posted again after it ended is news. Switch on the sheet Alert
+  (on); off: one chat line. Who posts sees how many got it.
+- **Wanted version of the alarm**: a target with a posted bounty (others' and yours) or, in a book, a call of others
+  gets the head "BOUNTY 130g" (or the hit list's word) and a line of its own: "Anna has put 50g on him"; coins before
+  the alarm sound, the pulse in the warning colour. The alarm rings exactly when it did.
 - **Bounty due**: when someone takes down your target, a notice like "Bounty cashed" says it plainly ("Anna took down
   Grimm Bart. You owe Anna 50g."), with its own stamp, a gong and the button "Show debts"; a login with several claims
   gives one notice with the sum. It waits for the end of a fight or an instance.
@@ -17,49 +39,21 @@
 - Switches "Notices for bounty debts" and "Remind me of open debts at login" (House Rules, sheet Guild, page 2).
 
 ### Changed
-- Bounties > Claims reads as a book of debts: the sum under "You owe", rows by whom you owe, open ones first and the
-  oldest on top, the sheet says what to do and has "Prepare a letter" at the mailbox.
-
-### Not measured in the game
-- Filling the mail fields, the name form a letter needs, the end of a trade and the trade partner's name (see README,
-  Debts and paying out).
-- **Notice board**: a new bounty or hit list call of a guildmate or friend pops up once as a notice ("Anna puts 50g on
-  Grimm Bart", the gold large, "Into my book", "Bid too"); a raise counts, a repeat does not, also after `/reload`.
-  One notice for a wave (logging in, a sync), at most one per 60 s (checked when it shows), never in combat or inside;
-  raises of one poster on one target at most once per 30 min; a bounty or call posted again after it ended is news. Switch on the sheet Alert
-  (on); off: one chat line. Who posts sees how many got it.
-- **Wanted version of the alarm**: a target with a posted bounty (others' and yours) or, in a book, a call of others
-  gets the head "BOUNTY 130g" (or the hit list's word) and a line of its own: "Anna has put 50g on him"; coins before
-  the alarm sound, the pulse in the warning colour. The alarm rings exactly when it did.
-
-### Changed
-- The bounty no longer stands at the end of the alarm's line when the line of its own names it.
-
-### Not measured in the game
-- The coins before the alarm sound (timing 0.35 s), the edge pulse in the warning colour (the edge picture made grey).
-- `IsInInstance` for holding the notice inside (used by the stock elsewhere; a missing function counts as outside).
-- **The word "post" on every poster** that allows a bounty ("change" when one is yours), underlined, always left of the
-  keyword over the value. It, the value, the bounty line, the row menu, the right click and `/dn bounty <name>` all open the
-  sheet "Post a bounty" with the name set and the keyboard in the gold.
-- **Key binding "Bounty on my target"** (Esc > Options > Key Bindings > Revenge Book, no key set at first): opens the
-  book on Bounties with the sheet for your hostile target; without a target the sheet is empty. Works in combat too.
-- The sheet: the target in its head, a framed gold field with a pale 50, digits only, quick picks 10 · 50 · 100 · 500,
-  a button that says what happens ("Post 50g", "Change to 50g") and "Take yours back" as a button of its own.
-
-### Changed
 - `/dn bounty <name>` without an amount opens the sheet (before: it took your bounty back); `… 0` still takes it back.
 - Esc in a sheet with a field (hit list, read in, back up) closes the field, then the sheet, then the book (before: field,
   then the whole book); in the sheet "Post a bounty" Esc closes the sheet at once.
 - The line after the update is built from up to three sentences (`news1100`).
-
-### Fixed
-- **The bounty field threw you out while typing**: every refresh of the book (each sighting, guild message, claim) hid
-  and showed the poster, and the game takes the keyboard from a hidden field. A refresh now never hides a surface that
-  holds the keyboard focus; the note on the poster keeps its focus too.
+- The bounty no longer stands at the end of the alarm's line when the line of its own names it.
+- Bounties > Claims reads as a book of debts: the sum under "You owe", rows by whom you owe, open ones first and the
+  oldest on top, the sheet says what to do and has "Prepare a letter" at the mailbox.
 
 ### Not measured in the game
 - That the client takes and gives back the keyboard exactly as the test mock does (focus model in `tests/ui/mock.lua`).
 - Esc order with the game's own windows open at the same time.
+- The coins before the alarm sound (timing 0.35 s), the edge pulse in the warning colour (the edge picture made grey).
+- `IsInInstance` for holding the notice inside (used by the stock elsewhere; a missing function counts as outside).
+- Filling the mail fields, the name form a letter needs, the end of a trade and the trade partner's name (see README,
+  Debts and paying out).
 
 ## 1.9.0 (2026-12-04)
 
