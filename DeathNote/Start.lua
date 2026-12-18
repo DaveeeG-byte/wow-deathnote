@@ -211,7 +211,8 @@ function Start.NewsLine190()
     rules = L.HEAD_RULES, sheet = L.SHEET_GUILD,   -- fixer D4: "Share my rank" stands on the sheet Guild
     unsolved = L.TAB_UNSOLVED, log = L.TAB_DEATHLOG })   -- package 3: Unsolved is a view of the Death Log
 end
-Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" }, { key = "NEWS1100_ANNOUNCE" }, { key = "NEWS1100_DEBTS" } }
+-- 1.10.0 announce: its sentence names the notice board, a new file (Notice.lua): only once the client loaded it
+Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" }, { key = "NEWS1100_ANNOUNCE", need = function() return type(ns.Notice) == "table" end }, { key = "NEWS1100_DEBTS" } }
 function Start.NewsLine1100()
   local L = ns.L
   local out = {}

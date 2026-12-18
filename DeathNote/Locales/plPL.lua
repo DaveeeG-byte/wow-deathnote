@@ -1606,6 +1606,7 @@ L.AN_ACT_BID = "Dołóż się"  -- [max 14]
 L.AN_OPT_BOARD = "Pokazuj nowe nagrody i polowania"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Gdy ktoś z gildii lub znajomy wyznaczy nagrodę albo ogłosi polowanie, raz pojawi się komunikat (nigdy w walce ani w instancjach; kilka naraz jako jeden). Wyłączone: jedna linia na czacie, pod przełącznikiem listy."
 L.MANUAL_START_5 = "Komunikaty przychodzą też same: o zgonie członka gildii lub znajomego, nowości z listy do odstrzału, nowe nagrody, „{banner_rank}”, „{banner_award}” i „{banner_claim}”, gdy ktoś zasłużył na twoją nagrodę; po każdym własnym zabójstwie wiersz na czacie. Przełączniki: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+L.NEWS1100_ANNOUNCE = "Nowe nagrody i polowania gildii i znajomych raz pojawiają się jako komunikat, a alarm pisze dużymi literami, kto ile wyznaczył za cel."
 -- 1.10.0 input
 L.NEWS1100_HEAD = "Nowość w 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Zmień nagrodę"  -- [max 24]

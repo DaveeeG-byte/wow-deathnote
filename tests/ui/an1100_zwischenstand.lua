@@ -25,6 +25,10 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     if f.label and f.label._text == L.AN_OPT_BOARD then row = true end
   end
   check(code .. ": kein Schalter fuer etwas, das fehlt", not row)
+  -- the line of 1.10.0 says nothing of the notice board before the restart
+  W.BM.Load(X.DIR .. "/DeathNote/Start.lua", ns)
+  local line = ns.Start and ns.Start.NewsLine1100 and ns.Start.NewsLine1100() or ""
+  check(code .. ": news1100 ohne den Satz des Aushangs", not tostring(line):find(L.NEWS1100_ANNOUNCE, 1, true), line)
   local n, e = W.errs()
   check(code .. ": keine Fehler", n == 0, e)
 end
@@ -41,6 +45,9 @@ do
     if f.label and f.label._text == L.AN_OPT_BOARD then row = true end
   end
   check("deDE: mit Notice.lua: Schalter auf dem Blatt Alarm", row)
+  W.BM.Load(X.DIR .. "/DeathNote/Start.lua", ns)
+  local line = ns.Start.NewsLine1100() or ""
+  check("deDE: news1100 mit dem Satz des Aushangs", line:find(L.NEWS1100_ANNOUNCE, 1, true) ~= nil, line)
 end
 
 X.done("an1100 zwischenstand")
