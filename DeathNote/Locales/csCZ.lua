@@ -1613,4 +1613,5 @@ L.BU_POST_GO_GOLD = "Vypsat {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Změnit na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}“ (vlevo nahoře nebo na plakátu): jméno, 1 až 99999 zlata, Enter. Jméno, které není v žádné knize, se dostane do tvé."
 L.NEWS1100_INPUT = "Vypsat odměnu je snazší: každý plakát má tlačítko, které otevře list, a psaní v knize se už nepřerušuje."
+L.NEWS1100_DEBTS = "Dluhy za odměny: oznámení řekne, komu co dlužíš, pošta a obchod se poznají a guilda vidí, kdo platí."
 end)

@@ -211,7 +211,8 @@ function Start.NewsLine190()
     rules = L.HEAD_RULES, sheet = L.SHEET_GUILD,   -- fixer D4: "Share my rank" stands on the sheet Guild
     unsolved = L.TAB_UNSOLVED, log = L.TAB_DEATHLOG })   -- package 3: Unsolved is a view of the Death Log
 end
-Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" }, { key = "NEWS1100_ANNOUNCE" }, { key = "NEWS1100_DEBTS" } }
+Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" }, { key = "NEWS1100_ANNOUNCE" }, { key = "NEWS1100_DEBTS",
+  need = function() return ns.Debt ~= nil and ns.DebtUI ~= nil end } }   -- 1.10.0 debts: only with Debt.lua and DebtUI.lua
 function Start.NewsLine1100()
   local L = ns.L
   local out = {}

@@ -1601,4 +1601,5 @@ L.BU_POST_GO_GOLD = "Poner {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Cambiar a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (arriba a la izquierda o en un cartel): nombre, de 1 a 99999 de oro, Intro. Un nombre que no está en ningún libro entra en el tuyo."
 L.NEWS1100_INPUT = "Poner una recompensa es más fácil: cada cartel tiene un botón que abre la ficha, y escribir en el libro ya no se corta."
+L.NEWS1100_DEBTS = "Deudas de recompensas: un aviso dice a quién debes qué, se reconocen correo y comercio, y la hermandad ve quién paga."
 end)

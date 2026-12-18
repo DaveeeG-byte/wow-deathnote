@@ -1602,4 +1602,5 @@ L.BU_POST_GO_GOLD = "{gold} ausloben"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
 L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: jedes Plakat hat dafür einen Knopf, der das Blatt öffnet, und Tippen im Buch bricht nicht mehr ab."
+L.NEWS1100_DEBTS = "Kopfgeld-Schulden: eine Meldung sagt, wem du was schuldest, Post und Handel werden erkannt, und die Gilde sieht, wer zahlt."
 end)

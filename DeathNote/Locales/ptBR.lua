@@ -1601,4 +1601,5 @@ L.BU_POST_GO_GOLD = "Oferecer {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
 L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: todo cartaz tem um botão que abre a ficha, e digitar no livro não é mais interrompido."
+L.NEWS1100_DEBTS = "Dívidas de recompensas: um aviso diz a quem você deve o quê, correio e troca são reconhecidos, e a guilda vê quem paga."
 end)

@@ -1607,4 +1607,5 @@ L.BU_POST_GO_GOLD = "Aseta {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
 L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa on painike, joka avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
+L.NEWS1100_DEBTS = "Palkkiovelat: ilmoitus kertoo, kenelle olet velkaa, posti ja kauppa tunnistetaan, ja kilta näkee, kuka maksaa."
 end)

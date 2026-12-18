@@ -1614,4 +1614,5 @@ L.BU_POST_GO_GOLD = "懸賞{gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "改為{gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通緝令上）：名字、1到99999金幣、Enter。不在任何本子裡的名字會記入你的記仇本。"
 L.NEWS1100_INPUT = "設定賞金更簡單了：每張通緝令上都有打開詳情的按鈕，在記仇本裡打字也不會再被打斷。"
+L.NEWS1100_DEBTS = "賞金欠款：提示告訴你欠誰多少，郵寄和交易會被識別，公會能看到誰付了錢。"
 end)

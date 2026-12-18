@@ -1600,4 +1600,5 @@ L.BU_POST_GO_GOLD = "Mettre {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Passer à {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (en haut à gauche ou sur une affiche) : nom, 1 à 99999 or, Entrée. Un nom absent de tout carnet entre dans le tien."
 L.NEWS1100_INPUT = "Mettre une prime est plus simple : chaque affiche a un bouton qui ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
+L.NEWS1100_DEBTS = "Dettes de primes : un avis dit à qui tu dois quoi, courrier et échange sont reconnus, et la guilde voit qui paie."
 end)

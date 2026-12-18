@@ -1613,4 +1613,5 @@ L.BU_POST_GO_GOLD = "Raspiši {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
 L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: svaka tjeralica ima gumb koji otvara list, a pisanje u knjizi više se ne prekida."
+L.NEWS1100_DEBTS = "Dugovi za ucjene: obavijest kaže kome što duguješ, pošta i trgovina se prepoznaju, a ceh vidi tko plaća."
 end)

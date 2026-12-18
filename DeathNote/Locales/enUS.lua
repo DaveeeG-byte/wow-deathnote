@@ -1624,4 +1624,5 @@ L.BU_POST_GO_GOLD = "Post {gold}"  -- [max 22] button of the sheet Post a bounty
 L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you have a bounty on him already; {gold} = "50g" (MONEY_GOLD)
 L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
 L.NEWS1100_INPUT = "Posting a bounty is easier: every poster has a button for it that opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
+L.NEWS1100_DEBTS = "Bounty debts: a notice says whom you owe, mail and trade are recognised, and the guild sees who pays."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 end)

@@ -1615,4 +1615,5 @@ L.BU_POST_GO_GOLD = "Kitűzés: {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Módosítás: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (bal felül vagy a plakáton): név, 1–99999 arany, Enter. Egy név, amely egyik könyvben sincs, a tiédbe kerül."
 L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton van egy gomb, amely megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
+L.NEWS1100_DEBTS = "Vérdíj-adósságok: értesítés mondja meg, kinek mivel tartozol, a posta és a kereskedés felismerhető, és a céh látja, ki fizet."
 end)

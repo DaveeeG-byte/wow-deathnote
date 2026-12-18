@@ -1600,4 +1600,5 @@ L.BU_POST_GO_GOLD = "Metti {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Porta a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (in alto a sinistra o su un manifesto): nome, da 1 a 99999 oro, Invio. Un nome che non è in nessun libro entra nel tuo."
 L.NEWS1100_INPUT = "Mettere una taglia è più facile: ogni manifesto ha un pulsante che apre il foglio, e scrivere nel libro non si interrompe più."
+L.NEWS1100_DEBTS = "Debiti di taglie: un avviso dice a chi devi cosa, posta e scambio vengono riconosciuti, e la gilda vede chi paga."
 end)

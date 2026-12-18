@@ -1616,4 +1616,5 @@ L.BU_POST_GO_GOLD = "{gold} koy"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "{gold} olarak değiştir"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (sol üstte ya da afişte): isim, 1 ile 99999 altın, Enter. Hiçbir defterde olmayan isim seninkine girer."
 L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte sayfayı açan bir düğme var ve defterde yazarken artık kesilmez."
+L.NEWS1100_DEBTS = "Kelle parası borçları: bir mesaj kime ne borçlu olduğunu söyler, posta ve takas tanınır, lonca da kimin ödediğini görür."
 end)

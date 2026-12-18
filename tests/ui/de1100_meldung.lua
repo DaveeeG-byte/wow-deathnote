@@ -6,7 +6,12 @@ local X = dofile((arg[0]:match("^(.*)/") or ".") .. "/_cu170.lua")
 local check = X.check
 local W = X.world("deDE")
 local ns, L, F, BM, AM = W.ns, W.L, W.F, W.BM, W.AM
+-- N3: the sentence of the news line only once Debt.lua and DebtUI.lua are loaded (the state before a restart: none)
+if not ns.Start then BM.Load(X.DIR .. "/DeathNote/Start.lua", ns) end
+local before = ns.Start and ns.Start.NewsLine1100 and ns.Start.NewsLine1100() or ""
+check("Neuigkeit ohne Debt.lua: kein Satz", not tostring(before):find(L.NEWS1100_DEBTS, 1, true), before)
 for _, f in ipairs({ "Debt.lua", "DebtUI.lua" }) do BM.Load(X.DIR .. "/DeathNote/" .. f, ns) end
+check("Neuigkeit mit Debt.lua: der Satz", tostring(ns.Start.NewsLine1100()):find(L.NEWS1100_DEBTS, 1, true) ~= nil)
 local DU, D = ns.DebtUI, ns.Debt
 check("Debt.lua und DebtUI.lua geladen", type(D) == "table" and type(DU) == "table")
 local Gold = function(g) return ns.UI.Kit.GF.Gold(g) end

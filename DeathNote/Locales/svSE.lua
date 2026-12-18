@@ -1606,4 +1606,5 @@ L.BU_POST_GO_GOLD = "Utlys {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
 L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: varje affisch har en knapp som öppnar bladet, och skrivandet i boken avbryts inte längre."
+L.NEWS1100_DEBTS = "Belöningsskulder: ett meddelande säger vem du är skyldig vad, post och handel känns igen, och guilden ser vem som betalar."
 end)

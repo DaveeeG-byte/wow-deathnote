@@ -1606,4 +1606,5 @@ L.BU_POST_GO_GOLD = "Udlov {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Ændr til {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 guld, Enter. Et navn, der ikke står i nogen bog, havner i din."
 L.NEWS1100_INPUT = "Det er lettere at udlove en dusør: hver plakat har en knap, der åbner arket, og skrivning i bogen bliver ikke længere afbrudt."
+L.NEWS1100_DEBTS = "Dusørgæld: en besked siger, hvem du skylder hvad, post og handel genkendes, og guilden ser, hvem der betaler."
 end)

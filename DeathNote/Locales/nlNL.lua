@@ -1606,4 +1606,5 @@ L.BU_POST_GO_GOLD = "{gold} uitloven"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
 L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: elke affiche heeft een knop die het blad opent, en typen in het boek wordt niet meer afgebroken."
+L.NEWS1100_DEBTS = "Premieschulden: een melding zegt aan wie je wat schuldig bent, post en handel worden herkend, en de guild ziet wie betaalt."
 end)
