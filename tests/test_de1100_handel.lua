@@ -119,4 +119,15 @@ H.lauf("(8) L11: Antwort auf ein Hallo: eigene Zahlungen nur ANSWER_DAYS Tage, h
   H.erwartet("die Zahlung von vor 8 Tagen nicht", not old)
 end)
 
+H.lauf("(9) L11: Deckel der Auslober je gehoertem Kill beim Laden (OW_MAX)", function()
+  local W = D.welt()
+  local ow = {}
+  for i = 1, 12 do ow[i] = "Name" .. i .. " Wurst" end
+  local db = { payday = { heard = { { key = D.KEY, by = "Anton Wurst", t = time() - 60, g = 50, owner = ow[1], n = 12, ow = ow } } } }
+  local c = W.client("Cora", "Klee", D.G, { db = db })
+  c.login(); W.run(5)
+  local e = c.env.DeathNoteDB.payday.heard[1]
+  H.erwartet("hoechstens OW_MAX", e and #e.ow == c.ns.Payday.OW_MAX, e and #e.ow)
+end)
+
 H.fertig()
