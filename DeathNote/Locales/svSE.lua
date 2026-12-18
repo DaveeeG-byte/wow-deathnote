@@ -1547,6 +1547,7 @@ L.DEBT_DUE_MANY = "Belöningar att betala: {count}. Du är skyldig {gold} totalt
 L.DEBT_SHOW = "Visa skulder"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Utbetald"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} betalade dig {gold} för {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} betalade dig {gold}."
 L.DEBT_PAIDOUT_MAIL = "Den väntar i din brevlåda."
 L.DEBT_SETTLED_KICKER = "Skuld betald"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} till {name}."

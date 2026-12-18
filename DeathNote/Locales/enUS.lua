@@ -1564,6 +1564,7 @@ L.DEBT_DUE_MANY = "Bounties due: {count}. You owe {gold} in all."  -- line of th
 L.DEBT_SHOW = "Show debts"  -- [max 20] button on the notice 'Bounty due': opens Bounties > Claims
 L.DEBT_PAIDOUT_KICKER = "Paid out"  -- [max 24] kicker of the notice for the shooter when the poster paid (letter-spaced)
 L.DEBT_PAIDOUT_LINE = "{name} paid you {gold} for {target}."  -- line of that notice; {name} = first name of the poster, {gold} = '50g', {target} = the target
+L.DEBT_PAIDOUT_SHORT = "{name} paid you {gold}."  -- the short form of DEBT_PAIDOUT_LINE without the target (fix O4: before the line would be cut)
 L.DEBT_PAIDOUT_MAIL = "It is waiting in your mailbox."  -- small line of that notice when the poster paid by mail
 L.DEBT_SETTLED_KICKER = "Debt settled"  -- [max 24] kicker of the small slip for the payer (letter-spaced)
 L.DEBT_SETTLED_LINE = "{gold} to {name}."  -- line of that slip; {gold} = '50g', {name} = first name of the shooter

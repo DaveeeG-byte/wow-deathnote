@@ -1541,6 +1541,7 @@ L.DEBT_DUE_MANY = "Primes dues : {count}. Tu dois {gold} en tout."
 L.DEBT_SHOW = "Voir les dettes"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Versée"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} t'a versé {gold} pour {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} t'a versé {gold}."
 L.DEBT_PAIDOUT_MAIL = "Elle t'attend dans ta boîte aux lettres."
 L.DEBT_SETTLED_KICKER = "Dette réglée"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} à {name}."

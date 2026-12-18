@@ -1547,6 +1547,7 @@ L.DEBT_DUE_MANY = "Premies te betalen: {count}. Je bent {gold} schuldig in totaa
 L.DEBT_SHOW = "Schulden tonen"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Uitbetaald"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} heeft je {gold} betaald voor {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} heeft je {gold} betaald."
 L.DEBT_PAIDOUT_MAIL = "Het wacht in je brievenbus."
 L.DEBT_SETTLED_KICKER = "Schuld voldaan"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} aan {name}."

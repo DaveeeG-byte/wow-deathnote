@@ -171,8 +171,10 @@ function DU.PaidOutSpec(x)
   x = paid[1]
   local sum, mail = 0, false
   for _, y in ipairs(paid) do sum = sum + math.max(0, math.floor(Num(y.g) or 0)); if y.how == "mail" then mail = true end end
-  local line = Fmt(L.DEBT_PAIDOUT_LINE, { name = Several(paid, function(y) return First(y.owner) end), gold = Gold(sum),
-    target = Several(paid, Target) })
+  local who = Several(paid, function(y) return First(y.owner) end)
+  -- fix O4: the short form without the target before the core sentence would be cut
+  local line = { Fmt(L.DEBT_PAIDOUT_LINE, { name = who, gold = Gold(sum), target = Several(paid, Target) }),
+    Fmt(L.DEBT_PAIDOUT_SHORT, { name = who, gold = Gold(sum) }) }
   local small = mail and L.DEBT_PAIDOUT_MAIL or nil
   local open = function()
     local BU = ns.BountyUI

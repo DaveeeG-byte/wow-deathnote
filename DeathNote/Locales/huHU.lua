@@ -1556,6 +1556,7 @@ L.DEBT_DUE_MANY = "Fizetendő vérdíjak: {count}. Összesen tartozol: {gold}."
 L.DEBT_SHOW = "Adósságok"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Kifizetve"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} kifizetett neked {gold} összeget ({target})."
+L.DEBT_PAIDOUT_SHORT = "{name} kifizetett neked {gold} összeget."
 L.DEBT_PAIDOUT_MAIL = "A postaládádban vár."
 L.DEBT_SETTLED_KICKER = "Adósság rendezve"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold}: {name}."

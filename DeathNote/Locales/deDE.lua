@@ -1542,6 +1542,7 @@ L.DEBT_DUE_MANY = "Fällige Kopfgelder: {count}. Du schuldest zusammen {gold}."
 L.DEBT_SHOW = "Schulden ansehen"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Ausgezahlt"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} hat dir {gold} für {target} ausgezahlt."
+L.DEBT_PAIDOUT_SHORT = "{name} hat dir {gold} ausgezahlt."
 L.DEBT_PAIDOUT_MAIL = "Es liegt im Briefkasten."
 L.DEBT_SETTLED_KICKER = "Schuld beglichen"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} an {name}."

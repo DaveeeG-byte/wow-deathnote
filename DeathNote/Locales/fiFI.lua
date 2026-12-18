@@ -1548,6 +1548,7 @@ L.DEBT_DUE_MANY = "Maksettavia palkkioita: {count}. Olet velkaa yhteensä {gold}
 L.DEBT_SHOW = "Näytä velat"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Maksettu"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} maksoi sinulle {gold} kohteesta {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} maksoi sinulle {gold}."
 L.DEBT_PAIDOUT_MAIL = "Se odottaa postilaatikossasi."
 L.DEBT_SETTLED_KICKER = "Velka maksettu"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold}: {name}."

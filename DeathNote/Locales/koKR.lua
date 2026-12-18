@@ -1555,6 +1555,7 @@ L.DEBT_DUE_MANY = "지급할 현상금: {count}. 모두 {gold} 빚졌다."
 L.DEBT_SHOW = "빚 보기"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "지급됨"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name}님이 {target} 현상금 {gold}을(를) 지급했다."
+L.DEBT_PAIDOUT_SHORT = "{name}님이 {gold} 지급했다."
 L.DEBT_PAIDOUT_MAIL = "우편함에서 기다리고 있다."
 L.DEBT_SETTLED_KICKER = "빚 청산"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{name}에게 {gold}."

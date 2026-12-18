@@ -1553,6 +1553,7 @@ L.DEBT_DUE_MANY = "Наград к оплате: {count}. Всего ты дол
 L.DEBT_SHOW = "Показать долги"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Выплачено"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} выплатил тебе {gold} за {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} выплатил тебе {gold}."
 L.DEBT_PAIDOUT_MAIL = "Ждёт тебя в почтовом ящике."
 L.DEBT_SETTLED_KICKER = "Долг погашен"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} для {name}."

@@ -1554,6 +1554,7 @@ L.DEBT_DUE_MANY = "Odměny k zaplacení: {count}. Celkem dlužíš {gold}."
 L.DEBT_SHOW = "Ukázat dluhy"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Vyplaceno"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} ti vyplatil {gold} za {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} ti vyplatil {gold}."
 L.DEBT_PAIDOUT_MAIL = "Čeká ve tvé poštovní schránce."
 L.DEBT_SETTLED_KICKER = "Dluh splacen"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} pro {name}."

@@ -1554,6 +1554,7 @@ L.DEBT_DUE_MANY = "Nagrody do zapłaty: {count}. Łącznie jesteś winien {gold}
 L.DEBT_SHOW = "Pokaż długi"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Wypłacono"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} wypłacił ci {gold} za {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} wypłacił ci {gold}."
 L.DEBT_PAIDOUT_MAIL = "Czeka w twojej skrzynce pocztowej."
 L.DEBT_SETTLED_KICKER = "Dług spłacony"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} dla {name}."

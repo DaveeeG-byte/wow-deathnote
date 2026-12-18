@@ -1554,6 +1554,7 @@ L.DEBT_DUE_MANY = "Ucjene za isplatu: {count}. Ukupno duguješ {gold}."
 L.DEBT_SHOW = "Prikaži dugove"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Isplaćeno"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} ti je isplatio {gold} za {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} ti je isplatio {gold}."
 L.DEBT_PAIDOUT_MAIL = "Čeka u tvom poštanskom sandučiću."
 L.DEBT_SETTLED_KICKER = "Dug podmiren"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} za {name}."

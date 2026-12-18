@@ -1542,6 +1542,7 @@ L.DEBT_DUE_MANY = "Recompensas a pagar: {count}. Debes {gold} en total."
 L.DEBT_SHOW = "Ver deudas"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Pagada"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} te pagó {gold} por {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} te pagó {gold}."
 L.DEBT_PAIDOUT_MAIL = "Te espera en el buzón."
 L.DEBT_SETTLED_KICKER = "Deuda saldada"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} para {name}."

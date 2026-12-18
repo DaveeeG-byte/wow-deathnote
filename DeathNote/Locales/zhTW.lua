@@ -1555,6 +1555,7 @@ L.DEBT_DUE_MANY = "應付賞金：{count}。你共欠{gold}。"
 L.DEBT_SHOW = "查看欠款"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "已付"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name}為{target}付給你{gold}。"
+L.DEBT_PAIDOUT_SHORT = "{name}付給你{gold}。"
 L.DEBT_PAIDOUT_MAIL = "在你的郵箱裡等著。"
 L.DEBT_SETTLED_KICKER = "欠款已清"  -- [max 24]
 L.DEBT_SETTLED_LINE = "付給{name}{gold}。"

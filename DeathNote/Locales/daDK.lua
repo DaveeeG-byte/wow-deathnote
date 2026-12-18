@@ -1547,6 +1547,7 @@ L.DEBT_DUE_MANY = "Dusører forfaldne: {count}. Du skylder {gold} i alt."
 L.DEBT_SHOW = "Vis gæld"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Udbetalt"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} betalte dig {gold} for {target}."
+L.DEBT_PAIDOUT_SHORT = "{name} betalte dig {gold}."
 L.DEBT_PAIDOUT_MAIL = "Den venter i din postkasse."
 L.DEBT_SETTLED_KICKER = "Gæld betalt"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{gold} til {name}."

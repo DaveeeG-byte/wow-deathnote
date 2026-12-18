@@ -1163,6 +1163,8 @@ ns:On("HUNT_NEW", OnNewHunt)
 STAMPS.due = { img = "nr1", key = "STAMP_DUE", ang = -8, rgb = Look.STAMP_INK[1], text = true }
 STAMPS.paidout = { img = "hunt", key = "STAMP_PAIDOUT", ang = 7, rgb = Look.STAMP_INK[1], text = true }
 Extras.DEBT_KINDS = { "due", "paidout" }
+Extras.FIT_DEBT_LAST = { sizes = { 8 } }                                  -- fix O4: the last form in smaller type
+Extras.FIT_DEBT_TWO = { sizes = { 9, 8 }, lines = 2, wrapFirst = true }   -- and then on two lines
 local debtHeld = {}
 function Extras.DebtHeld()
   if InCombatLockdown and InCombatLockdown() then return true end
@@ -1192,19 +1194,25 @@ local function ShowDebt(spec)
   banner.line:ClearAllPoints()
   banner.line:SetPoint("TOP", 0, -52)
   banner.line:SetWidth(LINE_W)
-  -- a line given as { full, short } falls back to the short one before it would be cut (a long target name)
-  if type(spec.line) == "table" then
-    if not Look.FitText(banner.line, spec.line[1] or "", Extras.FIT_PAY_LINE) then
-      Look.FitText(banner.line, spec.line[2] or "", Extras.FIT_PAY_LINE)
-    end
-  else
-    Look.FitText(banner.line, spec.line or "", Extras.FIT_PAY_LINE)
+  -- a line given as { full, short, ... } falls back form by form before it would be cut (a long target name); fix O4:
+  -- the last form may go down to Extras.FIT_DEBT_LAST (smaller type) and then onto a second line (the small line
+  -- below gives way): the core sentence is never cut
+  local forms = type(spec.line) == "table" and spec.line or { spec.line or "" }
+  local done = false
+  for _, s in ipairs(forms) do
+    if Look.FitText(banner.line, s or "", Extras.FIT_PAY_LINE) then done = true; break end
+  end
+  local twoLines = false
+  if not done then
+    local last = forms[#forms] or ""
+    done = Look.FitText(banner.line, last, Extras.FIT_DEBT_LAST)
+    if not done then Look.FitText(banner.line, last, Extras.FIT_DEBT_TWO); twoLines = true end
   end
   p:ClearAllPoints()
   p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
   p:SetWidth(LINE_W)
   Look.FitText(p, spec.small or "", Extras.FIT_PAY_LINE)
-  p:SetShown(spec.small ~= nil and spec.small ~= "")
+  p:SetShown(spec.small ~= nil and spec.small ~= "" and not twoLines)
   local b = banner.dnSay
   if spec.button and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
     if not b then

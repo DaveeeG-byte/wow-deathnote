@@ -1557,6 +1557,7 @@ L.DEBT_DUE_MANY = "Ödenecek kelle parası: {count}. Toplam borcun: {gold}."
 L.DEBT_SHOW = "Borçları göster"  -- [max 20]
 L.DEBT_PAIDOUT_KICKER = "Ödendi"  -- [max 24]
 L.DEBT_PAIDOUT_LINE = "{name} sana {target} için {gold} ödedi."
+L.DEBT_PAIDOUT_SHORT = "{name} sana {gold} ödedi."
 L.DEBT_PAIDOUT_MAIL = "Posta kutunda seni bekliyor."
 L.DEBT_SETTLED_KICKER = "Borç ödendi"  -- [max 24]
 L.DEBT_SETTLED_LINE = "{name}: {gold}."
