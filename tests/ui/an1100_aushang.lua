@@ -241,4 +241,21 @@ do
   check("Ping-Pong: hoechstens eine je Minute", #times <= math.floor(mins) + 1, #times .. " in " .. mins)
 end
 
+-- (11) after the pictures: a call and a big bounty on a long name: the sentence is never cut (two lines), the second
+-- line gives way
+for _, code in ipairs({ "deDE", "enUS", "ptBR" }) do
+  local W = X.world(code)
+  W.bounty("Wilmwardwulf-Mummelwammerling", "Liora", 120)
+  W.tick(10); W.settle(); W.tick(70)
+  local before = #W.boards
+  W.hunt("Wilmwardwulf-Mummelwammerling", "Bartholomaeus", "Gankt seit Tagen am Hafen")
+  W.bounty("Wilmwardwulf-Mummelwammerling", "Bartholomaeus", 99999)
+  W.tick(10)
+  check(code .. ": eine Meldung fuer Aufruf und Kopfgeld", #W.boards == before + 1 and not W.boards[#W.boards].many)
+  local b = W.board()
+  check(code .. ": langer Satz steht", b ~= nil)
+  check(code .. ": langer Satz nicht abgeschnitten", b and not b.line.cut, b and b.line._text)
+  check(code .. ": zweite Zeile macht Platz", b and not (b.line._maxl == 2 and b.dnBoardInfo:IsShown()))
+end
+
 X.done("an1100 aushang")
