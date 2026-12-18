@@ -200,5 +200,17 @@ else
   echo "Sounds checked ($n files, $((bytes / 1024)) KB; ffprobe missing, format/level not measured)"
 fi
 
+# 1.10.0 announce: the notice board (Notice.lua, the notice in Extras.lua) and the wanted version of the alarm
+for f in "$adir"/Notice.lua tests/ui/_an1100.lua tests/ui/an1100_*.lua; do
+  if ! luajit -bl "$f" > /dev/null; then echo "SYNTAX RED: $f"; status=1; fi
+done
+# (not "$1": the texture check above sets the positional parameters; src is the folder argument)
+if [ "$src" = "$adir" ] && [ -f "$adir/Notice.lua" ]; then
+  for t in tests/ui/an1100_*.lua; do
+    out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
+    printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+  done
+fi
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status

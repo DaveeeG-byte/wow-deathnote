@@ -1537,4 +1537,28 @@ L.OPT_SHARE_RANK_TIP = "Bare rang, vei og poengsum deles, ingen drap og ingen of
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dødsfall"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Her havner dødsfall der det er uklart hvem som drepte deg, og mistanker. Med ett klikk fastslår du så morderen."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "DUSØR {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "FRITT VILT"  -- [max 30]
+L.AN_ALERT_ONE = "{name} har satt {gold} på hodet hans"
+L.AN_ALERT_MANY = "{names} har satt {gold} på hodet hans"
+L.AN_ALERT_YOU = "Du har satt {gold} på hodet hans"
+L.AN_ALERT_WITH_YOU = "{text}, du {gold}"
+L.AN_ALERT_HUNT = "{name} har lyst ut jakt: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} har lyst ut jakt på ham"
+L.AN_KICKER_BOUNTY = "Dusør"  -- [max 24]
+L.AN_KICKER_HUNT = "Fritt vilt"  -- [max 24]
+L.AN_POST = "{name} lyser ut {gold} i dusør for {target}"
+L.AN_RAISE = "{name} øker til {gold} for {target}"
+L.AN_TOTAL = "{text} · nå {gold} totalt"
+L.AN_HUNT = "{name} lyser ut jakt på {target}"
+L.AN_HUNT_POST = "{name} lyser ut jakt på {target} og {gold} i dusør"
+L.AN_IN_BOOK = "I boken din: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|ny dusør|nye dusører}, {gold} totalt"
+L.AN_SUM_TOP = "Høyest: {gold} for {target} fra {name}"
+L.AN_SUM_HUNT = "{count} {count|ny jakt|nye jakter} lyst ut"
+L.AN_ACT_BID = "By over"  -- [max 14]
+L.AN_OPT_BOARD = "Vis nye dusører og jakter som melding"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Når en guildmedlem eller venn lyser ut dusør eller jakt, dukker en melding opp én gang (aldri i kamp eller i instanser; flere på en gang blir én). Av: én chatlinje, under innstillingen for jaktlisten."
 end)

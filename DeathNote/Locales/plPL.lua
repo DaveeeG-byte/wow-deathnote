@@ -1544,4 +1544,28 @@ L.OPT_SHARE_RANK_TIP = "Wysyłane są tylko ranga, ścieżka i suma punktów, be
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Zgony"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tu trafiają zgony, przy których nie wiadomo, kto cię zabił, oraz podejrzenia. Jednym kliknięciem ustalasz potem zabójcę."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "NAGRODA {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "POLOWANIE OTWARTE"  -- [max 30]
+L.AN_ALERT_ONE = "{name}: nagroda {gold} za jego głowę"
+L.AN_ALERT_MANY = "{names}: nagroda {gold} za jego głowę"
+L.AN_ALERT_YOU = "Twoja nagroda za jego głowę: {gold}"
+L.AN_ALERT_WITH_YOU = "{text}, twoja: {gold}"
+L.AN_ALERT_HUNT = "{name} ogłasza polowanie: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} ogłasza na niego polowanie"
+L.AN_KICKER_BOUNTY = "Nagroda"  -- [max 24]
+L.AN_KICKER_HUNT = "Polowanie otwarte"  -- [max 24]
+L.AN_POST = "{name} wyznacza nagrodę {gold}: {target}"
+L.AN_RAISE = "{name} podnosi nagrodę do {gold}: {target}"
+L.AN_TOTAL = "{text} · razem {gold}"
+L.AN_HUNT = "{name} ogłasza polowanie: {target}"
+L.AN_HUNT_POST = "{name} ogłasza polowanie i nagrodę {gold}: {target}"
+L.AN_IN_BOOK = "W twojej księdze: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nowa nagroda|nowe nagrody|nowych nagród}, razem {gold}"
+L.AN_SUM_TOP = "Najwyższa: {gold}, {target}, od {name}"
+L.AN_SUM_HUNT = "{count} {count|nowe polowanie|nowe polowania|nowych polowań}"
+L.AN_ACT_BID = "Dołóż się"  -- [max 14]
+L.AN_OPT_BOARD = "Pokazuj nowe nagrody i polowania"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Gdy ktoś z gildii lub znajomy wyznaczy nagrodę albo ogłosi polowanie, raz pojawi się komunikat (nigdy w walce ani w instancjach; kilka naraz jako jeden). Wyłączone: jedna linia na czacie, pod przełącznikiem listy."
 end)

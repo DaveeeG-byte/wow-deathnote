@@ -1537,4 +1537,28 @@ L.OPT_SHARE_RANK_TIP = "Bara rang, väg och poängsumma delas, inga kills och in
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dödsfall"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hit kommer dödsfall där det är oklart vem som dödade dig, och misstankar. Med ett klick fastställer du sedan mördaren."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "BELÖNING {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "LOVLIGT BYTE"  -- [max 30]
+L.AN_ALERT_ONE = "{name} har satt {gold} på hans huvud"
+L.AN_ALERT_MANY = "{names} har satt {gold} på hans huvud"
+L.AN_ALERT_YOU = "Du har satt {gold} på hans huvud"
+L.AN_ALERT_WITH_YOU = "{text}, du {gold}"
+L.AN_ALERT_HUNT = "{name} har utlyst jakt: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} har utlyst jakt på honom"
+L.AN_KICKER_BOUNTY = "Belöning"  -- [max 24]
+L.AN_KICKER_HUNT = "Lovligt byte"  -- [max 24]
+L.AN_POST = "{name} utlyser {gold} i belöning för {target}"
+L.AN_RAISE = "{name} höjer till {gold} för {target}"
+L.AN_TOTAL = "{text} · nu {gold} totalt"
+L.AN_HUNT = "{name} utlyser jakt på {target}"
+L.AN_HUNT_POST = "{name} utlyser jakt på {target} och {gold} i belöning"
+L.AN_IN_BOOK = "I din bok: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|ny belöning|nya belöningar}, {gold} totalt"
+L.AN_SUM_TOP = "Högst: {gold} för {target} från {name}"
+L.AN_SUM_HUNT = "{count} {count|ny jaktutlysning|nya jaktutlysningar}"
+L.AN_ACT_BID = "Bjud över"  -- [max 14]
+L.AN_OPT_BOARD = "Visa nya belöningar och jakter som notis"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller jakt dyker en notis upp en gång (aldrig i strid eller i instanser; flera på en gång blir en). Av: en chattrad, under inställningen för jaktlistan."
 end)

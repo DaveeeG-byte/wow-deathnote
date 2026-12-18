@@ -1532,4 +1532,28 @@ L.OPT_SHARE_RANK_TIP = "Solo se comparten rango, camino y suma de puntos, ni baj
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Muertes"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Aquí llegan las muertes en las que no está claro quién te mató, y las sospechas. Con un clic fijas luego al asesino."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "RECOMPENSA DE {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "CAZA ABIERTA"  -- [max 30]
+L.AN_ALERT_ONE = "{name} ha puesto {gold} por su cabeza"
+L.AN_ALERT_MANY = "{names} han puesto {gold} por su cabeza"
+L.AN_ALERT_YOU = "Has puesto {gold} por su cabeza"
+L.AN_ALERT_WITH_YOU = "{text}, tú {gold}"
+L.AN_ALERT_HUNT = "{name} ha abierto la caza: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} ha abierto la caza contra él"
+L.AN_KICKER_BOUNTY = "Recompensa"  -- [max 24]
+L.AN_KICKER_HUNT = "Caza abierta"  -- [max 24]
+L.AN_POST = "{name} pone {gold} por la cabeza de {target}"
+L.AN_RAISE = "{name} sube a {gold} por {target}"
+L.AN_TOTAL = "{text} · ahora {gold} en total"
+L.AN_HUNT = "{name} abre la caza contra {target}"
+L.AN_HUNT_POST = "{name} abre la caza contra {target} y pone {gold} por su cabeza"
+L.AN_IN_BOOK = "En tu libro: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|recompensa nueva|recompensas nuevas}, {gold} en total"
+L.AN_SUM_TOP = "La mayor: {gold} por {target}, de {name}"
+L.AN_SUM_HUNT = "{count} {count|llamada|llamadas} a la caza"
+L.AN_ACT_BID = "Pujar"  -- [max 14]
+L.AN_OPT_BOARD = "Avisar de recompensas y cazas nuevas"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Cuando alguien de tu hermandad o un amigo pone una recompensa o abre la caza, aparece un aviso una vez (nunca en combate ni en mazmorras; varios a la vez, en uno solo). Desactivado: una línea en el chat, bajo la opción de la lista negra."
 end)

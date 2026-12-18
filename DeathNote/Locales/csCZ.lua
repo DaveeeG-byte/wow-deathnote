@@ -1544,4 +1544,28 @@ L.OPT_SHARE_RANK_TIP = "Sdílí se jen hodnost, cesta a součet bodů, žádná 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Sem patří smrti, u kterých není jasné, kdo tě zabil, a podezření. Jedním klikem pak určíš vraha."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "ODMĚNA {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "HON ZAHÁJEN"  -- [max 30]
+L.AN_ALERT_ONE = "{name}: odměna {gold} za jeho hlavu"
+L.AN_ALERT_MANY = "{names}: odměna {gold} za jeho hlavu"
+L.AN_ALERT_YOU = "Tvoje odměna za jeho hlavu: {gold}"
+L.AN_ALERT_WITH_YOU = "{text}, tvoje: {gold}"
+L.AN_ALERT_HUNT = "{name} vyhlašuje hon: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} na něj vyhlašuje hon"
+L.AN_KICKER_BOUNTY = "Odměna"  -- [max 24]
+L.AN_KICKER_HUNT = "Hon zahájen"  -- [max 24]
+L.AN_POST = "{name} vypisuje odměnu {gold}: {target}"
+L.AN_RAISE = "{name} zvyšuje odměnu na {gold}: {target}"
+L.AN_TOTAL = "{text} · celkem {gold}"
+L.AN_HUNT = "{name} vyhlašuje hon: {target}"
+L.AN_HUNT_POST = "{name} vyhlašuje hon a odměnu {gold}: {target}"
+L.AN_IN_BOOK = "Ve tvé knize: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nová odměna|nové odměny|nových odměn}, celkem {gold}"
+L.AN_SUM_TOP = "Nejvyšší: {gold}, {target}, od {name}"
+L.AN_SUM_HUNT = "{count} {count|nový hon|nové hony|nových honů}"
+L.AN_ACT_BID = "Přihodit"  -- [max 14]
+L.AN_OPT_BOARD = "Ukazovat nové odměny a hony jako zprávu"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Když člen guildy nebo přítel vypíše odměnu nebo vyhlásí hon, jednou se objeví zpráva (nikdy v boji ani v instancích; několik naráz jako jedna). Vypnuto: jeden řádek v chatu, pod přepínačem seznamu."
 end)

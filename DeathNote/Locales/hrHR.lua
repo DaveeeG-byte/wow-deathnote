@@ -1544,4 +1544,28 @@ L.OPT_SHARE_RANK_TIP = "Dijele se samo rang, put i zbroj bodova, bez ubojstava i
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ovdje stižu smrti kod kojih nije jasno tko te ubio, i sumnje. Jednim klikom zatim određuješ ubojicu."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "UCJENA {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "LOV JE OTVOREN"  -- [max 30]
+L.AN_ALERT_ONE = "{name}: ucjena {gold} za njegovu glavu"
+L.AN_ALERT_MANY = "{names}: ucjena {gold} za njegovu glavu"
+L.AN_ALERT_YOU = "Tvoja ucjena za njegovu glavu: {gold}"
+L.AN_ALERT_WITH_YOU = "{text}, tvoja: {gold}"
+L.AN_ALERT_HUNT = "{name} raspisuje lov: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} raspisuje lov na njega"
+L.AN_KICKER_BOUNTY = "Ucjena"  -- [max 24]
+L.AN_KICKER_HUNT = "Lov je otvoren"  -- [max 24]
+L.AN_POST = "{name} raspisuje ucjenu {gold}: {target}"
+L.AN_RAISE = "{name} diže ucjenu na {gold}: {target}"
+L.AN_TOTAL = "{text} · ukupno {gold}"
+L.AN_HUNT = "{name} raspisuje lov: {target}"
+L.AN_HUNT_POST = "{name} raspisuje lov i ucjenu {gold}: {target}"
+L.AN_IN_BOOK = "U tvojoj knjizi: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nova ucjena|nove ucjene|novih ucjena}, ukupno {gold}"
+L.AN_SUM_TOP = "Najveća: {gold}, {target}, od {name}"
+L.AN_SUM_HUNT = "{count} {count|novi lov|nova lova|novih lova}"
+L.AN_ACT_BID = "Dodaj i ti"  -- [max 14]
+L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
 end)

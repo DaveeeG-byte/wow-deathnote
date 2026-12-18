@@ -1546,4 +1546,28 @@ L.OPT_SHARE_RANK_TIP = "Csak a rang, az út és a pontösszeg megy át, ölések
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Halálok"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ide kerülnek a halálok, ahol nem világos, ki ölt meg, és a gyanúk. Egy klikkel aztán kijelölöd a gyilkost."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "VÉRDÍJ {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "SZABAD A VADÁSZAT"  -- [max 30]
+L.AN_ALERT_ONE = "{name} {gold} vérdíjat tűzött ki rá"
+L.AN_ALERT_MANY = "{names} {gold} vérdíjat tűztek ki rá"
+L.AN_ALERT_YOU = "Te {gold} vérdíjat tűztél ki rá"
+L.AN_ALERT_WITH_YOU = "{text}, te {gold}"
+L.AN_ALERT_HUNT = "{name} vadászatot írt ki: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} vadászatot írt ki rá"
+L.AN_KICKER_BOUNTY = "Vérdíj"  -- [max 24]
+L.AN_KICKER_HUNT = "Szabad a vadászat"  -- [max 24]
+L.AN_POST = "{name} {gold} vérdíjat tűz ki: {target}"
+L.AN_RAISE = "{name} {gold} összegre emeli a vérdíjat: {target}"
+L.AN_TOTAL = "{text} · most összesen {gold}"
+L.AN_HUNT = "{name} vadászatot ír ki: {target}"
+L.AN_HUNT_POST = "{name} vadászatot és {gold} vérdíjat ír ki: {target}"
+L.AN_IN_BOOK = "A könyvedben: {tally}"
+L.AN_SUM_BOUNTY = "{count} új vérdíj, összesen {gold}"
+L.AN_SUM_TOP = "Legnagyobb: {gold}, {target}, {name} részéről"
+L.AN_SUM_HUNT = "{count} új vadászat"
+L.AN_ACT_BID = "Ráígérni"  -- [max 14]
+L.AN_OPT_BOARD = "Új vérdíjak és vadászatok jelzése"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint."
 end)

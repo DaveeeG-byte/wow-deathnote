@@ -14,7 +14,9 @@ W.bounty("Kalt-Herz", "Anna", 50)
 W.AM.AddEnemy("nameplate1", { name = "Kalt", surname = "Herz", guid = "Player-93-KaltHerz", level = 40, class = "ROGUE" })
 W.AM.FireEvent("NAME_PLATE_UNIT_ADDED", "nameplate1"); W.tick()
 local p = shown()
-check("Vorbedingung: Alarm Ziel mit Kopfgeld steht", p ~= nil and p.title._text == L.ALERT_TITLE_BOUNTY, p and p.title._text)
+-- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
+check("Vorbedingung: Alarm Ziel mit Kopfgeld steht", p ~= nil and p.title._text == W.F(L.AN_ALERT_TITLE_BOUNTY, { gold = W.ns.UI.Kit.GF.Gold(50) }),
+  p and p.title._text)
 -- zwei Sekunden spaeter: er toetet Bert, die Tat kommt ueber die Gilde
 W.tick(2)
 W.gmsg(W.P.EncodeKill({ key = "Kalt-Herz", display = "Kalt Herz", class = "ROGUE", level = 40, zone = "Z", t = _G.time() - 1,

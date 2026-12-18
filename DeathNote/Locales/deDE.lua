@@ -1532,4 +1532,28 @@ L.OPT_SHARE_RANK_TIP = "Geteilt werden nur Rang, Weg und Punktesumme, keine Kill
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Tode"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier landen Tode, bei denen unklar ist, wer dich getötet hat, und Verdachtsfälle. Mit einem Klick legst du dann den Täter fest."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "KOPFGELD {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "ZUR JAGD"  -- [max 30]
+L.AN_ALERT_ONE = "{name} hat {gold} auf ihn ausgesetzt"
+L.AN_ALERT_MANY = "{names} haben {gold} auf ihn ausgesetzt"
+L.AN_ALERT_YOU = "Du hast {gold} auf ihn ausgesetzt"
+L.AN_ALERT_WITH_YOU = "{text}, du {gold}"
+L.AN_ALERT_HUNT = "{name} ruft zur Jagd: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} ruft zur Jagd auf ihn"
+L.AN_KICKER_BOUNTY = "Kopfgeld"  -- [max 24]
+L.AN_KICKER_HUNT = "Zur Jagd"  -- [max 24]
+L.AN_POST = "{name} setzt {gold} auf {target} aus"
+L.AN_RAISE = "{name} erhöht auf {gold} für {target}"
+L.AN_TOTAL = "{text} · jetzt {gold} gesamt"
+L.AN_HUNT = "{name} ruft zur Jagd auf {target}"
+L.AN_HUNT_POST = "{name} ruft zur Jagd auf {target} und setzt {gold} aus"
+L.AN_IN_BOOK = "Steht in deinem Buch: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|neues Kopfgeld|neue Kopfgelder}, zusammen {gold}"
+L.AN_SUM_TOP = "Höchstes: {gold} auf {target} von {name}"
+L.AN_SUM_HUNT = "{count} {count|neuer Aufruf|neue Aufrufe} zur Jagd"
+L.AN_ACT_BID = "Mitbieten"  -- [max 14]
+L.AN_OPT_BOARD = "Neue Kopfgelder und Jagden als Meldung"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste."
 end)

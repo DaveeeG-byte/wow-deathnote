@@ -1554,4 +1554,28 @@ L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills a
 -- 1.9.0 unsolved: Unsolved is a view of the Death Log ("Deaths · Unsolved · Filed away" at its top right)
 L.VIEW_DEATHS = "Deaths"  -- [max 13] 1.9.0: first view word at the top right of the Death Log: every death (the list of before, with Players · All · Causes at the bottom left)
 L.EMPTY_OPEN_SUB = "Deaths where it is unclear who killed you land here, and suspicions. One click then settles the killer."  -- 1.9.0: Death Log, view Unsolved, empty: under EMPTY_OPEN_HEAD, two sentences: what lands here and what you do then
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "BOUNTY {gold}"  -- [max 30] 1.10.0: alarm title of the wanted version: a posted bounty on the one in sight; {gold} = '50g', all of it (others and yours)
+L.AN_ALERT_TITLE_HUNT = "OPEN SEASON"  -- [max 30] 1.10.0: alarm title of the wanted version without gold: somebody else put him on the hit list (the word of STAMP_HUNT)
+L.AN_ALERT_ONE = "{name} has put {gold} on him"  -- 1.10.0: alarm, own line of the wanted version, never cut; {name} = first name of the one who posted, {gold} = '50g'; a sentence of its own per language, about 40 characters
+L.AN_ALERT_MANY = "{names} have put {gold} on him"  -- 1.10.0: the same for several; {names} = 'Anna, Bert +1' (or 'Anna +2' when it does not fit), {gold} = their sum
+L.AN_ALERT_YOU = "You have put {gold} on him"  -- 1.10.0: the same when only you posted; {gold} = your bounty
+L.AN_ALERT_WITH_YOU = "{text}, you {gold}"  -- 1.10.0: AN_ALERT_ONE or AN_ALERT_MANY ({text}) plus your own bounty ({gold})
+L.AN_ALERT_HUNT = "{name} declared open season: {reason}"  -- 1.10.0: own line of the wanted version without gold; {name} = first name of who put him on the hit list ('Anna +1'), {reason} = the free text of the call (never translated)
+L.AN_ALERT_HUNT_PLAIN = "{name} declared open season on him"  -- 1.10.0: the same without a reason
+L.AN_KICKER_BOUNTY = "Bounty"  -- [max 24] 1.10.0: kicker of the notice when a guildmate or friend posts a bounty (letter-spaced, small, above the gold)
+L.AN_KICKER_HUNT = "Open season"  -- [max 24] 1.10.0: kicker of the notice when a guildmate or friend puts somebody on the hit list (the word of STAMP_HUNT)
+L.AN_POST = "{name} puts {gold} on {target}"  -- 1.10.0: notice and chat: a new bounty; {name} = first name of who posted, {gold} = '50g', {target} = the player's name
+L.AN_RAISE = "{name} raises it to {gold} on {target}"  -- 1.10.0: the same when he raised his bounty; {gold} = the new amount
+L.AN_TOTAL = "{text} · now {gold} in all"  -- 1.10.0: AN_POST/AN_RAISE ({text}) when others posted on him too; {gold} = all of it now
+L.AN_HUNT = "{name} declares open season on {target}"  -- 1.10.0: notice and chat: a new call on the hit list; {name} = who called, {target} = the player's name (a reason follows after HUNT_LINE_REASON)
+L.AN_HUNT_POST = "{name} declares open season on {target} and puts {gold} on him"  -- 1.10.0: one notice for both when the same player put him on the hit list and posted a bounty at once
+L.AN_IN_BOOK = "In your book: {tally}"  -- 1.10.0: second line of the notice when the target is in your own book; {tally} = '2× killed' as in the book
+L.AN_SUM_BOUNTY = "{count} new {count|bounty|bounties}, {gold} in all"  -- 1.10.0: notice for several at once (logging in, a sync): {count} = new bounties, {gold} = their sum
+L.AN_SUM_TOP = "Highest: {gold} on {target} from {name}"  -- 1.10.0: second line of it: the biggest one; {gold}, {target}, {name} = who posted it
+L.AN_SUM_HUNT = "{count} new {count|call|calls} for the hunt"  -- 1.10.0: notice for several at once: {count} = new calls on the hit list (alone, or after AN_SUM_BOUNTY)
+L.AN_ACT_BID = "Bid too"  -- [max 14] 1.10.0: small button on the notice: post your own bounty on the same target too (opens ACT_POST_BOUNTY with the name filled in)
+L.AN_OPT_BOARD = "Show new bounties and hunts as a notice"  -- [max 44] 1.10.0: check box on the House Rules, sheet Alert: the notice for new bounties and hit list calls of guildmates and friends
+L.AN_OPT_BOARD_TIP = "When a guildmate or friend posts a bounty or declares open season on somebody, a notice pops up once (never in combat or in an instance; several at once as one). Off: one chat line, under the switch for hit list news."  -- 1.10.0: its tooltip: what pops up when, never in combat or instances, off = one chat line
 end)

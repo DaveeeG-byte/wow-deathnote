@@ -1531,4 +1531,28 @@ L.OPT_SHARE_RANK_TIP = "Seuls le rang, la voie et la somme des points sont parta
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Morts"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ici arrivent les morts où l'on ne sait pas qui t'a tué, et les soupçons. D'un clic, tu désignes ensuite le tueur."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "PRIME DE {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "CHASSE OUVERTE"  -- [max 30]
+L.AN_ALERT_ONE = "{name} a mis {gold} sur sa tête"
+L.AN_ALERT_MANY = "{names} ont mis {gold} sur sa tête"
+L.AN_ALERT_YOU = "Tu as mis {gold} sur sa tête"
+L.AN_ALERT_WITH_YOU = "{text}, toi {gold}"
+L.AN_ALERT_HUNT = "{name} a ouvert la chasse : {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} a ouvert la chasse sur lui"
+L.AN_KICKER_BOUNTY = "Prime"  -- [max 24]
+L.AN_KICKER_HUNT = "Chasse ouverte"  -- [max 24]
+L.AN_POST = "{name} met {gold} sur la tête de {target}"
+L.AN_RAISE = "{name} monte à {gold} sur {target}"
+L.AN_TOTAL = "{text} · {gold} au total"
+L.AN_HUNT = "{name} ouvre la chasse sur {target}"
+L.AN_HUNT_POST = "{name} ouvre la chasse sur {target} et met {gold} sur sa tête"
+L.AN_IN_BOOK = "Dans ton carnet : {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nouvelle prime|nouvelles primes}, {gold} au total"
+L.AN_SUM_TOP = "La plus forte : {gold} sur {target}, de {name}"
+L.AN_SUM_HUNT = "{count} {count|nouvel appel|nouveaux appels} à la chasse"
+L.AN_ACT_BID = "Surenchérir"  -- [max 14]
+L.AN_OPT_BOARD = "Annoncer nouvelles primes et chasses"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Quand un membre de la guilde ou un ami met une prime ou ouvre la chasse, une annonce s'affiche une fois (jamais en combat ni en instance ; plusieurs à la fois en une seule). Désactivé : une ligne dans le chat, sous l'option de la liste de chasse."
 end)

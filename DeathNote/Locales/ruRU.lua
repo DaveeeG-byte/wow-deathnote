@@ -1543,4 +1543,28 @@ L.OPT_SHARE_RANK_TIP = "Передаются только ранг, путь и 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Смерти"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Сюда попадают смерти, где неясно, кто тебя убил, и подозрения. Одним кликом ты затем назначаешь убийцу."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "НАГРАДА {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "ОХОТА ОТКРЫТА"  -- [max 30]
+L.AN_ALERT_ONE = "{name}: награда {gold} за его голову"
+L.AN_ALERT_MANY = "{names}: награда {gold} за его голову"
+L.AN_ALERT_YOU = "Твоя награда за его голову: {gold}"
+L.AN_ALERT_WITH_YOU = "{text}, твоя: {gold}"
+L.AN_ALERT_HUNT = "{name} объявляет охоту: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} объявляет на него охоту"
+L.AN_KICKER_BOUNTY = "Награда"  -- [max 24]
+L.AN_KICKER_HUNT = "Охота открыта"  -- [max 24]
+L.AN_POST = "{name} назначает награду {gold}: {target}"
+L.AN_RAISE = "{name} поднимает награду до {gold}: {target}"
+L.AN_TOTAL = "{text} · всего {gold}"
+L.AN_HUNT = "{name} объявляет охоту: {target}"
+L.AN_HUNT_POST = "{name} объявляет охоту и награду {gold}: {target}"
+L.AN_IN_BOOK = "В твоей книге: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|новая награда|новые награды|новых наград}, всего {gold}"
+L.AN_SUM_TOP = "Самая крупная: {gold}, {target}, от {name}"
+L.AN_SUM_HUNT = "{count} {count|новый призыв|новых призыва|новых призывов} к охоте"
+L.AN_ACT_BID = "Добавить"  -- [max 14]
+L.AN_OPT_BOARD = "Показывать новые награды и охоты"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Когда согильдиец или друг назначает награду или объявляет охоту, один раз появляется извещение (никогда в бою и в подземельях; несколько сразу одним). Выключено: строка в чате, под переключателем списка на отстрел."
 end)

@@ -1538,4 +1538,28 @@ L.OPT_SHARE_RANK_TIP = "Vain arvo, polku ja pistesumma jaetaan, ei tappoja eikä
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Kuolemat"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tänne tulevat kuolemat, joissa ei ole selvää, kuka sinut tappoi, sekä epäilyt. Yhdellä klikkauksella ratkaiset sitten tappajan."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "PALKKIO {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "VAPAATA RIISTAA"  -- [max 30]
+L.AN_ALERT_ONE = "{name} on asettanut hänen päästään {gold}"
+L.AN_ALERT_MANY = "{names} ovat asettaneet hänen päästään {gold}"
+L.AN_ALERT_YOU = "Olet asettanut hänen päästään {gold}"
+L.AN_ALERT_WITH_YOU = "{text}, sinä {gold}"
+L.AN_ALERT_HUNT = "{name} julisti jahdin: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} julisti jahdin häntä vastaan"
+L.AN_KICKER_BOUNTY = "Palkkio"  -- [max 24]
+L.AN_KICKER_HUNT = "Vapaata riistaa"  -- [max 24]
+L.AN_POST = "{name} asettaa palkkion {gold}: {target}"
+L.AN_RAISE = "{name} nostaa palkkion {gold}: {target}"
+L.AN_TOTAL = "{text} · nyt yhteensä {gold}"
+L.AN_HUNT = "{name} julistaa jahdin: {target}"
+L.AN_HUNT_POST = "{name} julistaa jahdin ja palkkion {gold}: {target}"
+L.AN_IN_BOOK = "Kirjassasi: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|uusi palkkio|uutta palkkiota}, yhteensä {gold}"
+L.AN_SUM_TOP = "Suurin: {gold}, {target}, pelaajalta {name}"
+L.AN_SUM_HUNT = "{count} {count|uusi jahti|uutta jahtia}"
+L.AN_ACT_BID = "Korota"  -- [max 14]
+L.AN_OPT_BOARD = "Uudet palkkiot ja jahdit ilmoituksena"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Kun kiltalainen tai kaveri asettaa palkkion tai julistaa jahdin, ilmoitus näkyy kerran (ei koskaan taistelussa eikä instansseissa; monta kerralla yhtenä). Pois: yksi chat-rivi tappolistan uutisten asetuksen mukaan."
 end)

@@ -51,8 +51,9 @@ do
   W.bounty("Grimm-Bart", "Anna", 60)
   W.tick(1)
   p = shown(W)
-  local want = F(L.ALERT_BOUNTY_BY, { gold = ns.UI.Kit.GF.Gold(60), name = "Anna" })
-  check("eigener Alarm: Zeile folgt dem neuen Kopfgeld", p and tostring(p.line._text):find(want, 1, true) ~= nil, p and p.line._text)
+  -- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
+  local want = F(L.AN_ALERT_ONE, { gold = ns.UI.Kit.GF.Gold(60), name = "Anna" })
+  check("eigener Alarm: Zeile folgt dem neuen Kopfgeld", p and tostring(p.wanted._text):find(want, 1, true) ~= nil, p and p.wanted._text)
   local n, e = W.errs()
   check("keine Fehler", n == 0, e)
 end

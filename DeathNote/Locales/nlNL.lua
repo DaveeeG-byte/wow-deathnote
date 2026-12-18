@@ -1537,4 +1537,28 @@ L.OPT_SHARE_RANK_TIP = "Alleen rang, weg en puntensom gaan mee, geen kills en ge
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Doden"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier komen doden terecht waarbij onduidelijk is wie jou doodde, en verdenkingen. Met één klik leg je dan de dader vast."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "PREMIE {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "VOGELVRIJ"  -- [max 30]
+L.AN_ALERT_ONE = "{name} heeft {gold} op zijn hoofd gezet"
+L.AN_ALERT_MANY = "{names} hebben {gold} op zijn hoofd gezet"
+L.AN_ALERT_YOU = "Je hebt {gold} op zijn hoofd gezet"
+L.AN_ALERT_WITH_YOU = "{text}, jij {gold}"
+L.AN_ALERT_HUNT = "{name} verklaart hem vogelvrij: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} verklaart hem vogelvrij"
+L.AN_KICKER_BOUNTY = "Premie"  -- [max 24]
+L.AN_KICKER_HUNT = "Vogelvrij"  -- [max 24]
+L.AN_POST = "{name} looft {gold} uit op {target}"
+L.AN_RAISE = "{name} verhoogt naar {gold} op {target}"
+L.AN_TOTAL = "{text} · nu {gold} in totaal"
+L.AN_HUNT = "{name} verklaart {target} vogelvrij"
+L.AN_HUNT_POST = "{name} verklaart {target} vogelvrij en looft {gold} uit"
+L.AN_IN_BOOK = "In je boek: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nieuwe premie|nieuwe premies}, {gold} in totaal"
+L.AN_SUM_TOP = "Hoogste: {gold} op {target} van {name}"
+L.AN_SUM_HUNT = "{count} {count|nieuwe oproep|nieuwe oproepen} tot de jacht"
+L.AN_ACT_BID = "Bied mee"  -- [max 14]
+L.AN_OPT_BOARD = "Nieuwe premies en jachten als melding"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Als een guildgenoot of vriend een premie uitlooft of iemand vogelvrij verklaart, verschijnt één keer een melding (nooit in gevecht of in instances; meerdere tegelijk als één). Uit: één chatregel, onder de schakelaar van de dodenlijst."
 end)

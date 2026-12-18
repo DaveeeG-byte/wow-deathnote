@@ -518,4 +518,11 @@ for k, v in pairs(LIMITS) do
   elseif k:match("^MANUAL_[%u_]+_TITLE$") then v.field = FIELD.title
   elseif k:match("^MANUAL_[%u_]+_%d+_HEAD$") then v.field = FIELD.head end
 end
+-- 1.10.0 announce: the wanted version of the alarm (its head as the other titles) and the notice board
+LIMITS.AN_ALERT_TITLE_BOUNTY = { max = 30, field = "popup title, 288 px, Skurri 13 (11 when longer), no wrap" }
+LIMITS.AN_ALERT_TITLE_HUNT = { max = 30, field = "popup title, 288 px, Skurri 13 (11 when longer), no wrap" }
+LIMITS.AN_KICKER_BOUNTY = { max = 24, field = "kicker of the notice, letter-spaced, 300 px, Friz 10 (9 when longer)" }
+LIMITS.AN_KICKER_HUNT = { max = 24, field = "kicker of the notice, letter-spaced, 300 px, Friz 10 (9 when longer)" }
+LIMITS.AN_ACT_BID = { max = 14, field = "small ink button on the notice, 110 px, Friz 10 (9 when longer)" }
+LIMITS.AN_OPT_BOARD = { max = 44, field = "check box label on the House Rules, 300 px, Friz 11" }
 return LIMITS

@@ -1545,4 +1545,28 @@ L.OPT_SHARE_RANK_TIP = "계급, 성향, 점수 합계만 공유하고 처치와 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "죽음"  -- [max 13]
 L.EMPTY_OPEN_SUB = "누가 너를 죽였는지 분명하지 않은 죽음과 혐의가 여기에 온다. 그러면 클릭 한 번으로 범인을 정한다."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "현상금 {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "척살령 발령"  -- [max 30]
+L.AN_ALERT_ONE = "{name}이(가) 현상금 {gold}을 걸었다"
+L.AN_ALERT_MANY = "{names}이(가) 현상금 {gold}을 걸었다"
+L.AN_ALERT_YOU = "내가 현상금 {gold}을 걸었다"
+L.AN_ALERT_WITH_YOU = "{text}, 나: {gold}"
+L.AN_ALERT_HUNT = "{name}이(가) 척살령을 내렸다: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name}이(가) 척살령을 내렸다"
+L.AN_KICKER_BOUNTY = "현상금"  -- [max 24]
+L.AN_KICKER_HUNT = "척살령"  -- [max 24]
+L.AN_POST = "{name}이(가) {target}에게 현상금 {gold}을 걸었다"
+L.AN_RAISE = "{name}이(가) {target}의 현상금을 {gold}(으)로 올렸다"
+L.AN_TOTAL = "{text} · 합계 {gold}"
+L.AN_HUNT = "{name}이(가) {target}에게 척살령을 내렸다"
+L.AN_HUNT_POST = "{name}이(가) {target}에게 척살령을 내리고 현상금 {gold}을 걸었다"
+L.AN_IN_BOOK = "내 수첩: {tally}"
+L.AN_SUM_BOUNTY = "새 현상금 {count}건, 합계 {gold}"
+L.AN_SUM_TOP = "최고: {target}에게 {gold}, {name}"
+L.AN_SUM_HUNT = "새 척살령 {count}건"
+L.AN_ACT_BID = "나도 걸기"  -- [max 14]
+L.AN_OPT_BOARD = "새 현상금과 척살령 알림"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄."
 end)

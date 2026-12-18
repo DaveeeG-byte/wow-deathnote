@@ -1545,4 +1545,28 @@ L.OPT_SHARE_RANK_TIP = "只分享等阶、路线和点数总和，不发送击�
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "死亡"  -- [max 13]
 L.EMPTY_OPEN_SUB = "不确定是谁杀了你的死亡和嫌疑会出现在这里。然后点一下就能确定凶手。"
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "赏金 {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "格杀勿论"  -- [max 30]
+L.AN_ALERT_ONE = "{name}悬赏{gold}要他的人头"
+L.AN_ALERT_MANY = "{names}悬赏{gold}要他的人头"
+L.AN_ALERT_YOU = "你悬赏{gold}要他的人头"
+L.AN_ALERT_WITH_YOU = "{text}，你{gold}"
+L.AN_ALERT_HUNT = "{name}发布追杀：{reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name}对他发布了追杀"
+L.AN_KICKER_BOUNTY = "赏金"  -- [max 24]
+L.AN_KICKER_HUNT = "追杀令"  -- [max 24]
+L.AN_POST = "{name}悬赏{gold}要{target}的人头"
+L.AN_RAISE = "{name}把{target}的赏金提高到{gold}"
+L.AN_TOTAL = "{text} · 现共{gold}"
+L.AN_HUNT = "{name}发布追杀：{target}"
+L.AN_HUNT_POST = "{name}发布追杀{target}并悬赏{gold}"
+L.AN_IN_BOOK = "在你的记仇本里：{tally}"
+L.AN_SUM_BOUNTY = "{count}个新赏金，共{gold}"
+L.AN_SUM_TOP = "最高：{target}，{gold}，来自{name}"
+L.AN_SUM_HUNT = "{count}个新追杀"
+L.AN_ACT_BID = "跟着加价"  -- [max 14]
+L.AN_OPT_BOARD = "将新赏金和追杀显示为通知"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "公会成员或好友设置赏金或发布追杀时，会弹出一次通知（战斗中和副本里不弹；同时来的合为一条）。关闭后：按追杀名单动态的设置在聊天中提示一行。"
 end)

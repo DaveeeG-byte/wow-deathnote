@@ -202,8 +202,9 @@ guildMsg(P.EncodeHunt({ key = own, display = "Selbst Gejagt", t = time(), by = "
 tick(2); quiet()
 AM.FireEvent("UPDATE_MOUSEOVER_UNIT"); tick()
 popup = rawget(G, "DeathNoteAlert")
-local line = popup and popup.line._text or ""
-check("auch ein Kollege: Zusatz mit dem Kollegen, ohne den eigenen Namen", line:find("auf der Abschussliste (Kollege)", 1, true) ~= nil
+-- 1.10.0 announce: the call of the colleague stands in the line of its own of the wanted version (popup.wanted)
+local line = popup and ((popup.line._text or "") .. " " .. (popup.wanted and popup.wanted._text or "")) or ""
+check("auch ein Kollege: Zusatz mit dem Kollegen, ohne den eigenen Namen", line:find(ns.F(ns.L.AN_ALERT_HUNT, { name = "Kollege", reason = "z" }), 1, true) ~= nil
   and not line:find(ns.Util.Me and tostring(ns.Util.Me()) or "\1", 1, true), line)
 ns.Guild.CallOff(own); tick(2)
 quiet()

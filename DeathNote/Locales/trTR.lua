@@ -1547,4 +1547,28 @@ L.OPT_SHARE_RANK_TIP = "Yalnızca rütbe, yol ve puan toplamı paylaşılır, ö
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Ölümler"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Seni kimin öldürdüğü belli olmayan ölümler ve şüpheler buraya düşer. Sonra tek tıkla katili belirlersin."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "KELLE PARASI {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "AV SEZONU AÇIK"  -- [max 30]
+L.AN_ALERT_ONE = "{name} kellesine {gold} koydu"
+L.AN_ALERT_MANY = "{names} kellesine {gold} koydu"
+L.AN_ALERT_YOU = "Kellesine {gold} koydun"
+L.AN_ALERT_WITH_YOU = "{text}, sen {gold}"
+L.AN_ALERT_HUNT = "{name} avı başlattı: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} ona karşı avı başlattı"
+L.AN_KICKER_BOUNTY = "Kelle parası"  -- [max 24]
+L.AN_KICKER_HUNT = "Av sezonu açık"  -- [max 24]
+L.AN_POST = "{name}, {target} için {gold} kelle parası koyuyor"
+L.AN_RAISE = "{name}, {target} için kelle parasını {gold} yapıyor"
+L.AN_TOTAL = "{text} · şimdi toplam {gold}"
+L.AN_HUNT = "{name}, {target} için avı başlatıyor"
+L.AN_HUNT_POST = "{name}, {target} için avı başlatıyor ve {gold} koyuyor"
+L.AN_IN_BOOK = "Defterinde: {tally}"
+L.AN_SUM_BOUNTY = "{count} yeni kelle parası, toplam {gold}"
+L.AN_SUM_TOP = "En yüksek: {target} için {gold}, {name}"
+L.AN_SUM_HUNT = "{count} yeni av çağrısı"
+L.AN_ACT_BID = "Sen de koy"  -- [max 14]
+L.AN_OPT_BOARD = "Yeni kelle paraları ve avları bildir"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Bir lonca arkadaşın ya da arkadaşın kelle parası koyduğunda veya avı başlattığında bir kez bildirim çıkar (savaşta ve zindanlarda asla; aynı anda gelenler tek bildirim). Kapalı: av listesi haberleri ayarına göre tek bir sohbet satırı."
 end)

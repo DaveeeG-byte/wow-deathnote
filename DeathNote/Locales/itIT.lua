@@ -1531,4 +1531,28 @@ L.OPT_SHARE_RANK_TIP = "Si condividono solo rango, via e somma dei punti, niente
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Morti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Qui arrivano le morti in cui non è chiaro chi ti ha ucciso, e i sospetti. Con un clic stabilisci poi l'assassino."
+
+-- 1.10.0 announce
+L.AN_ALERT_TITLE_BOUNTY = "TAGLIA DI {gold}"  -- [max 30]
+L.AN_ALERT_TITLE_HUNT = "CACCIA APERTA"  -- [max 30]
+L.AN_ALERT_ONE = "{name} ha messo {gold} sulla sua testa"
+L.AN_ALERT_MANY = "{names} hanno messo {gold} sulla sua testa"
+L.AN_ALERT_YOU = "Hai messo {gold} sulla sua testa"
+L.AN_ALERT_WITH_YOU = "{text}, tu {gold}"
+L.AN_ALERT_HUNT = "{name} ha aperto la caccia: {reason}"
+L.AN_ALERT_HUNT_PLAIN = "{name} ha aperto la caccia contro di lui"
+L.AN_KICKER_BOUNTY = "Taglia"  -- [max 24]
+L.AN_KICKER_HUNT = "Caccia aperta"  -- [max 24]
+L.AN_POST = "{name} mette {gold} sulla testa di {target}"
+L.AN_RAISE = "{name} alza a {gold} su {target}"
+L.AN_TOTAL = "{text} · ora {gold} in tutto"
+L.AN_HUNT = "{name} apre la caccia a {target}"
+L.AN_HUNT_POST = "{name} apre la caccia a {target} e mette {gold} sulla sua testa"
+L.AN_IN_BOOK = "Nel tuo libro: {tally}"
+L.AN_SUM_BOUNTY = "{count} {count|nuova taglia|nuove taglie}, {gold} in tutto"
+L.AN_SUM_TOP = "La più alta: {gold} su {target}, da {name}"
+L.AN_SUM_HUNT = "{count} {count|nuovo appello|nuovi appelli} alla caccia"
+L.AN_ACT_BID = "Rilancia"  -- [max 14]
+L.AN_OPT_BOARD = "Avvisa di nuove taglie e cacce"  -- [max 44]
+L.AN_OPT_BOARD_TIP = "Quando un compagno di gilda o un amico mette una taglia o apre la caccia, compare un avviso una volta (mai in combattimento né nelle istanze; più insieme in uno solo). Spento: una riga in chat, sotto l'opzione della lista nera."
 end)
