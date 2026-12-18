@@ -243,8 +243,13 @@ H.lauf("(12) L9: zwei Auslober, beide zahlen: dann erst gilt die Zeile bei Dritt
   b.ns.Claim.Pay(D.claims(b)[1], "hand"); W.run(60)
   H.erwartet("einer zahlt: Zeile nicht bezahlt, Teil Bertas bezahlt", row() and row().paid == nil and #row().parts == 2
     and row().parts[2].state == "paid" and row().parts[2].g == 50)
+  local e0
+  for _, e in ipairs(c.env.DeathNoteDB.glog.ring) do if e.k == "cashed" then e0 = e end end
+  H.erwartet("einer zahlt: Chronik noch nicht bezahlt", e0 and e0.paid == nil)
   d.ns.Claim.Pay(D.claims(d)[1], "hand"); W.run(60)
+  local function chron() for _, e in ipairs(c.env.DeathNoteDB.glog.ring) do if e.k == "cashed" then return e end end end
   H.erwartet("beide zahlen: Zeile bezahlt", row() and row().paid ~= nil and row().parts[1].state == "paid")
+  H.erwartet("Chronik: erst jetzt bezahlt", chron() and chron().paid == true)
 end)
 
 H.fertig()

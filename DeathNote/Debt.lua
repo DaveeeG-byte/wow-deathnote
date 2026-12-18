@@ -380,7 +380,16 @@ local function applyHeard(ctx, m)
   Debt.Count("recv.P.heard")
   -- N5: the chronicle line "cashed" of this kill says "paid" (the same line, nothing twice)
   local GL = ns.GuildLog
-  if GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
+  -- (L9: only once every poster of the kill paid)
+  local all = true
+  local recs = Debt.Receipts(m.key, m.shooter, m.t)
+  local posters = type(e.ow) == "table" and #e.ow > 0 and e.ow or { e.owner }
+  for _, c in ipairs(posters) do
+    local got = false
+    for _, rc in ipairs(recs) do if same(rc.by, c) then got = true; break end end
+    if not got then all = false; break end
+  end
+  if all and GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
   ns:Fire("DEBT_HEARD", rec, e)
 end
 
