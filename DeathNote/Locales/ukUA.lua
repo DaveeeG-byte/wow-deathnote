@@ -1544,4 +1544,41 @@ L.OPT_SHARE_RANK_TIP = "Передаються лише ранг, шлях і с
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Смерті"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Сюди потрапляють смерті, де неясно, хто тебе вбив, і підозри. Одним кліком ти потім визначаєш вбивцю."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "НАГОРОДА\nДО СПЛАТИ"  -- [max 20]
+L.STAMP_PAIDOUT = "ВИПЛАЧЕНО"  -- [max 20]
+L.DEBT_DUE_KICKER = "Борг честі"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} вбив ціль {target}. Ти винен {name}: {gold}."
+L.DEBT_DUE_MANY = "Нагород до сплати: {count}. Загалом ти винен {gold}."
+L.DEBT_SHOW = "Показати борги"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Виплачено"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} виплатив тобі {gold} за {target}."
+L.DEBT_PAIDOUT_MAIL = "Чекає на тебе в поштовій скриньці."
+L.DEBT_SETTLED_KICKER = "Борг сплачено"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} для {name}."
+L.DEBT_MARK_SETTLED = "сплачено"
+L.DEBT_HOW_MAIL = "поштою"
+L.DEBT_HOW_TRADE = "обміном"
+L.DEBT_HOW_HAND = "вручну"
+L.DEBT_CHAT_BOOKED = "Сплачено {way} і записано: {gold} для {name} за {target}. Помилка? «{button}» відкриє знову."
+L.DEBT_CHAT_HEARD = "{name} виплатив {shooter} {gold} за {target}."
+L.DEBT_CHAT_HALF = "Золото для {name}: сама книга записує лише за повним ім'ям. Познач через «{button}»."
+L.DEBT_CHAT_SHORT = "{name} надіслано {gold}, борг {open}. Сплачено повністю? Тоді «{button}»."
+L.DEBT_CHAT_TRADE = "Ти винен {name}: {gold}."
+L.DEBT_REMIND = "Відкриті борги за нагородами: {list}"
+L.DEBT_TIP = "Ти винен: {gold} ({count})"
+L.DEBT_RECORD = "Борги честі: виплачено {count}, {gold} · відкрито: {open}"
+L.DEBT_MORALE_PAID = "платить надійно: виплачено {count}"
+L.DEBT_MORALE_OPEN = "відкрито {count}, найстаріший {time}"
+L.DEBT_BALANCE_OUT = "виплачено тобою {count}, {gold}"
+L.DEBT_HEAD_OWE = "загалом {gold} · гравцям: {people}"
+L.DEBT_HEAD_OWED = "загалом {gold} · від гравців: {people}"
+L.DEBT_SHEET_HOW = "Надішли {name} {gold} поштою або передай обміном. Книга помітить оплату й повідомить {name}."
+L.DEBT_PREPARE = "Підготувати лист"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Сплатити нагороду"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Нагорода: {target}"
+L.OPT_DEBT_NOTICE = "Сповіщення про борги за нагородами"  -- [max 44]
+L.OPT_DEBT_REMIND = "Нагадувати про відкриті борги під час входу"  -- [max 44]
 end)

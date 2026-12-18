@@ -52,7 +52,8 @@ Pd.SAY_DELAY = 4              -- seconds the guild chat line waits after the kil
 Pd.WITH_PER_SENDER = 3        -- W taken per sender in BAG_WINDOW (like V)
 Pd.NAME_MAX = 64
 Pd.ECHO_WAIT = 15
-Pd.HEARD_WAIT = 4             -- fix jk20: seconds a heard payday waits for the own proof of the same group kill             -- seconds the own line may take to come back on CHAT_MSG_GUILD
+Pd.OW_MAX = 8                 -- 1.10.0 debts: posters kept per heard kill
+Pd.HEARD_WAIT = 4            -- fix jk20: seconds a heard payday waits for the own proof of the same group kill             -- seconds the own line may take to come back on CHAT_MSG_GUILD
 
 local EMPTY = {}
 local function now() return time() end
@@ -145,6 +146,14 @@ function Pd.Sanitize(d, t)
       if e.at ~= nil and not finite(e.at) then e.at = nil end
       if e.with ~= nil and e.with ~= true then e.with = nil end
       if e.bt ~= nil and not finite(e.bt) then e.bt = nil end
+      -- 1.10.0 debts: every poster of the heard kill (a receipt P is taken from them only), at most OW_MAX names
+      if e.ow ~= nil then
+        if type(e.ow) ~= "table" then e.ow = nil else
+          local keep = {}
+          for _, c in ipairs(e.ow) do if plainName(c) and #keep < Pd.OW_MAX then keep[#keep + 1] = c end end
+          e.ow = #keep > 0 and keep or nil
+        end
+      end
       return true
     end, Pd.HEARD_MAX, t)
   end
@@ -298,14 +307,16 @@ function Pd.OnGroupKill(info, guid, unit, t)
   t = math.floor(t)
   addHelp(key, shooter, me, t)
   local x = pdb()
+  local ow = {}
+  for i = 1, math.min(#rows, Pd.OW_MAX) do ow[i] = rows[i].char end
   local e = { key = key, name = nameOf(key), by = shooter, t = t, g = sum, owner = rows[1].char, n = #rows,
-    at = now(), with = true }
+    at = now(), with = true, ow = ow }
   -- fix 1.9.0 (jk20): the shooter's V came first: that entry is this kill, marked as mine (one entry, not two)
   local had
   for _, h in ipairs(x and x.heard or EMPTY) do
     if h.key == key and same(h.by, shooter) and math.abs(h.t - t) < Pd.SAME then had = h; break end
   end
-  if had then had.with = true; e = had elseif x then push(x.heard, e, Pd.HEARD_MAX) end
+  if had then had.with = true; had.ow = had.ow or ow; e = had elseif x then push(x.heard, e, Pd.HEARD_MAX) end
   Pd.Count("with.made")
   -- W out once: the guild (a guild bounty on him, or the shooter is a guildmate), friends by whisper
   local text = P.EncodeWith(key, me, t, shooter)
@@ -416,12 +427,22 @@ function Pd.OnHeard(ctx, m, name)
   for _, e in ipairs(x.heard) do
     if e.key == m.key and same(e.by, m.by) and (math.abs(e.t - m.t) < Pd.SAME or (finite(e.bt) and e.bt == bt)) then
       if sum > (e.g or 0) then e.g, e.owner, e.n = sum, out[1].char, #out end
+      -- 1.10.0 debts: the posters heard the second way join the list
+      local ow = type(e.ow) == "table" and e.ow or {}
+      for i = 1, #out do
+        local have = false
+        for j = 1, #ow do if ow[j] == out[i].char then have = true; break end end
+        if not have and #ow < Pd.OW_MAX then ow[#ow + 1] = out[i].char end
+      end
+      e.ow = ow
       Pd.Count("heard.same")
       return nil
     end
   end
+  local ow = {}
+  for i = 1, math.min(#out, Pd.OW_MAX) do ow[i] = out[i].char end
   local e = { key = m.key, name = (plainName(name) and name) or nameOf(m.key), by = m.by, t = math.floor(m.t), g = sum,
-    owner = out[1].char, n = #out, via = via, at = now(), bt = bt }
+    owner = out[1].char, n = #out, via = via, at = now(), bt = bt, ow = ow }
   push(x.heard, e, Pd.HEARD_MAX)
   Pd.Count("heard")
   -- fix 1.9.0 (jk20): the line, the chronicle and the event wait HEARD_WAIT seconds: the own proof of a group kill comes
@@ -650,6 +671,8 @@ function Pd.History()
       r.parts[#r.parts + 1] = { owner = c.char or B.myFullName(), g = g, state = c.state, side = "owed", claim = c }
       r.g = r.g + g
       r.mine = r.mine or "owed"
+      -- 1.10.0 debts: what you paid out yourself (the second half of the own balance)
+      if c.state == "paid" then bal.out = (bal.out or 0) + 1; bal.outG = (bal.outG or 0) + g end
     end
   end
   local x = pdb()
@@ -667,7 +690,18 @@ function Pd.History()
       r.via = e.via
     end
   end
-  for _, r in ipairs(rows) do r.helpers = Pd.Helpers(r.key, r.by, r.t) end
+  -- 1.10.0 debts: a heard kill whose poster's receipt P came in is paid out here too (Debt.lua; without it as before)
+  local Dt = ns.Debt
+  for _, r in ipairs(rows) do
+    r.helpers = Pd.Helpers(r.key, r.by, r.t)
+    if not r.mine and Dt and Dt.PaidFor then
+      local ok, rec = pcall(Dt.PaidFor, r.key, r.by, r.t)
+      if ok and type(rec) == "table" then
+        r.paid = rec
+        for _, p in ipairs(r.parts) do if p.side == "heard" then p.state = "paid" end end
+      end
+    end
+  end
   table.sort(rows, function(a, b) if a.t ~= b.t then return a.t > b.t end return a.key < b.key end)
   while #rows > Pd.HEARD_MAX do table.remove(rows) end
   return rows, bal

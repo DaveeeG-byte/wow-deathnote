@@ -127,6 +127,9 @@ local function sanitize(list, t)
       if x.c ~= nil and not (finite(x.c) and x.c <= t + C.FUTURE) then x.c = nil end
       if x.cd ~= nil and not finite(x.cd) then x.cd = nil end
       if x.cn ~= nil and not (finite(x.cn) and x.cn >= 0) then x.cn = nil end
+      -- 1.10.0 debts: the way and the time of the payment (receipt P of the poster)
+      if x.how ~= nil and x.how ~= "mail" and x.how ~= "trade" and x.how ~= "hand" then x.how = nil end
+      if x.pa ~= nil and not (finite(x.pa) and x.pa <= t + C.FUTURE) then x.pa = nil end
       list[#list + 1] = x
     end
   end
@@ -770,6 +773,8 @@ local function applyQ(ctx, m, short, full, t)
   if x.state == new then return end
   local old = x.state
   x.state, x.at = new, now()
+  -- 1.10.0 debts: paid now (the receipt P may name the way); back from paid: no way
+  if new == "paid" then x.pa = x.pa or now() else x.how, x.pa = nil, nil end
   Claim.Count("state." .. new)
   rewait()
   ns:Fire("EARNED_CHANGED", x, old)
@@ -922,9 +927,19 @@ local function markPaid(x, on)
 end
 Claim.MarkPaid = markPaid
 
+-- 1.10.0 debts: the way of the payment that is being booked ("mail", "trade", "hand"); set by Claim.Pay for its one call
+local payHow
+local HOW = { mail = true, trade = true, hand = true }
+Claim.HOW = HOW
+
 local function onSet(x, state, old)
-  if old == "paid" and state ~= "paid" then markPaid(x, false) end
+  if old == "paid" and state ~= "paid" then
+    markPaid(x, false)
+    -- 1.10.0 debts: "Open again" undoes the booking, also one the book made by itself (mail, trade)
+    x.how, x.pa = nil, nil
+  end
   if state == "paid" then
+    x.how, x.pa = payHow or "hand", now()
     -- 1.7.0 fix (new E4): the other open claims on this bounty are declined (receipt 3: no bounty for them)
     local Fe = ns.Feud
     local others = Fe and Fe.Rivals and Fe.Rivals(x) or EMPTY
@@ -944,8 +959,25 @@ local function onSet(x, state, old)
   end
   local code = STATE_CODE[state]
   if code then tell(x, code) end
+  -- 1.10.0 debts: every way of paying ends here (the click, mail, trade): Debt.lua sends the receipt P and the screen
+  -- shows the confirmation
+  if state == "paid" then ns:Fire("DEBT_PAID", x, x.how or "hand") end
 end
 if ns.Feud then ns.Feud.ClaimHook = onSet end
+
+-- 1.10.0 debts: the one function that books a payment (how = "mail" | "trade" | "hand"): "paid" with every rule of the
+-- click (the other open claims on the bounty declined, the bounty taken back, the receipt Q), then DEBT_PAID. Returns
+-- true when the claim changed.
+function Claim.Pay(x, how)
+  local Fe = ns.Feud
+  if not (Fe and Fe.SetClaim) or not HOW[how] then return false end
+  payHow = how
+  local ok, res = pcall(Fe.SetClaim, x, "paid")
+  payHow = nil
+  if not ok then error(res, 0) end
+  if res then Claim.Count("pay." .. how) end
+  return res == true
+end
 
 ---------------------------------------------------------------------------
 -- Start
@@ -956,6 +988,19 @@ ns:On("READY", function()
   if d.earned ~= nil and type(d.earned) ~= "table" then d.earned = nil end
   if d.earned then sanitize(d.earned, now()) end
   sanitizeEnded(d, now())
+  -- 1.10.0 debts: the new fields of the own claims (how, pa = paid at, rd = day of the last reminder); 1.9.0 keeps them
+  -- untouched, a broken one goes
+  if type(d.claims) == "table" then
+    local t = now()
+    for _, c in ipairs(d.claims) do
+      if type(c) == "table" then
+        if c.how ~= nil and not HOW[c.how] then c.how = nil end
+        if c.pa ~= nil and not (finite(c.pa) and c.pa <= t + C.FUTURE) then c.pa = nil end
+        if c.rd ~= nil and not (finite(c.rd) and c.rd >= 0 and c.rd <= dayOf(t) + 1) then c.rd = nil end
+        if c.state ~= "paid" then c.how, c.pa = nil, nil end
+      end
+    end
+  end
   sessionAt = now()
   rewait()
   -- 1.7.0 fix JL-10: the takings back noted for this char go out once the guild is bound (and again for the friends,

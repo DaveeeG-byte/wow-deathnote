@@ -1537,4 +1537,41 @@ L.OPT_SHARE_RANK_TIP = "Bara rang, väg och poängsumma delas, inga kills och in
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dödsfall"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hit kommer dödsfall där det är oklart vem som dödade dig, och misstankar. Med ett klick fastställer du sedan mördaren."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "BELÖNING\nATT BETALA"  -- [max 20]
+L.STAMP_PAIDOUT = "UTBETALD"  -- [max 20]
+L.DEBT_DUE_KICKER = "Hedersskuld"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} fällde {target}. Du är skyldig {name} {gold}."
+L.DEBT_DUE_MANY = "Belöningar att betala: {count}. Du är skyldig {gold} totalt."
+L.DEBT_SHOW = "Visa skulder"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Utbetald"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} betalade dig {gold} för {target}."
+L.DEBT_PAIDOUT_MAIL = "Den väntar i din brevlåda."
+L.DEBT_SETTLED_KICKER = "Skuld betald"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} till {name}."
+L.DEBT_MARK_SETTLED = "betald"
+L.DEBT_HOW_MAIL = "med post"
+L.DEBT_HOW_TRADE = "via handel"
+L.DEBT_HOW_HAND = "för hand"
+L.DEBT_CHAT_BOOKED = "Betalt {way} och bokfört: {gold} till {name} för {target}. Fel? '{button}' öppnar den igen."
+L.DEBT_CHAT_HEARD = "{name} betalade {shooter} {gold} för {target}."
+L.DEBT_CHAT_HALF = "Guld till {name}: boken bokför själv bara med hela namnet. Bocka av med '{button}'."
+L.DEBT_CHAT_SHORT = "{gold} skickat till {name}, {open} återstår. Allt betalt? Då '{button}'."
+L.DEBT_CHAT_TRADE = "Du är skyldig {name} {gold}."
+L.DEBT_REMIND = "Öppna belöningsskulder: {list}"
+L.DEBT_TIP = "Du är skyldig: {gold} ({count})"
+L.DEBT_RECORD = "Hedersskulder: {count} utbetalda, {gold} · öppna: {open}"
+L.DEBT_MORALE_PAID = "betalar pålitligt: {count} utbetalda"
+L.DEBT_MORALE_OPEN = "{count} öppna, den äldsta {time}"
+L.DEBT_BALANCE_OUT = "utbetalt av dig {count}, {gold}"
+L.DEBT_HEAD_OWE = "totalt {gold} · till {people}"
+L.DEBT_HEAD_OWED = "totalt {gold} · från {people}"
+L.DEBT_SHEET_HOW = "Skicka {gold} till {name} med post eller ge det i en handel. Boken ser betalningen och säger till {name}."
+L.DEBT_PREPARE = "Förbered brev"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Betala belöning"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Belöning: {target}"
+L.OPT_DEBT_NOTICE = "Meddelanden om belöningsskulder"  -- [max 44]
+L.OPT_DEBT_REMIND = "Påminn om öppna skulder vid inloggning"  -- [max 44]
 end)

@@ -1150,3 +1150,102 @@ ns:On("AVENGED", OnAvenged)
 ns:On("GUILD_KILL", OnGuildKill)
 ns:On("HUNT_BAGGED", OnBagged)
 ns:On("HUNT_NEW", OnNewHunt)
+
+------------------------------------------------------------------------
+-- 1.10.0 debts: the notices "Bounty due" (the poster: you owe Anna 50g) and "Paid out" (the shooter: Bert paid you).
+-- The frame of "Bounty cashed" (the sum large in red ink, the line, a small line, one button), their own stamps and
+-- kicker, a sound of the stock (DebtUI.lua chooses it: the gong for "due", the coins for "paid out"). Never in combat,
+-- never in an instance or battleground and not before the first-start dialog is answered: such a notice waits (one place
+-- per kind, the newer one takes it) and comes after the fight or in the open world. On the screen it waits in the queue
+-- like every guild notice, stands in the placing mode's place, a click opens what spec.open says, a right click closes
+-- it. Pushed away within SLIP_KEEP seconds it comes back as a plain slip (kicker, sum, line).
+------------------------------------------------------------------------
+STAMPS.due = { img = "nr1", key = "STAMP_DUE", ang = -8, rgb = Look.STAMP_INK[1], text = true }
+STAMPS.paidout = { img = "hunt", key = "STAMP_PAIDOUT", ang = 7, rgb = Look.STAMP_INK[1], text = true }
+Extras.DEBT_KINDS = { "due", "paidout" }
+local debtHeld = {}
+function Extras.DebtHeld()
+  if InCombatLockdown and InCombatLockdown() then return true end
+  if Holding() then return true end
+  local U = ns.Util
+  return U and U.IsOpenWorld and not U.IsOpenWorld() or false
+end
+local function ShowDebt(spec)
+  if type(spec) ~= "table" then return end
+  slipArgs = { spec.kicker, spec.sum or "?", nil, spec.line or "", spec.key, spec.open }
+  Banner(spec.kicker, spec.sum or "?", nil, spec.line or "", spec.kind, true, spec.key, spec.open)
+  banner.payday = true
+  banner.debt = spec.kind
+  curH = PAY_H
+  banner:SetHeight(PAY_H)
+  banner.name:ClearAllPoints()
+  banner.name:SetPoint("TOP", NAME_X_STAMP, NAME_Y)
+  Look.FitText(banner.name, spec.sum or "", Extras.FIT_SUM)
+  local r = Look.RED_INK
+  banner.name:SetTextColor(r[1], r[2], r[3], 1)
+  if not banner.dnPay then
+    banner.dnPay = Look.Text(banner, "body", 10, Look.INK)
+    banner.dnPay:SetWordWrap(false)
+  end
+  local p = banner.dnPay
+  banner.line:ClearAllPoints()
+  banner.line:SetPoint("TOP", 0, -52)
+  banner.line:SetWidth(LINE_W)
+  Look.FitText(banner.line, spec.line or "", Extras.FIT_PAY_LINE)
+  p:ClearAllPoints()
+  p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
+  p:SetWidth(LINE_W)
+  Look.FitText(p, spec.small or "", Extras.FIT_PAY_LINE)
+  p:SetShown(spec.small ~= nil and spec.small ~= "")
+  local b = banner.dnSay
+  if spec.button and ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton then
+    if not b then
+      b = ns.UI.Kit.InkButton(banner, "", Extras.SAY_W, Extras.SAY_H)
+      b:SetPoint("BOTTOM", 0, 6)
+      b:HookScript("OnEnter", function()
+        if banner.anim and banner.anim:IsPlaying() then banner.anim:Stop(); banner:SetAlpha(1); b.paused = true end
+      end)
+      b:HookScript("OnLeave", function()
+        if b.paused then b.paused = nil; if banner.anim then banner.anim:Play() end end
+      end)
+      banner.dnSay = b
+    end
+    b:SetLabel(spec.button[1])
+    local fn = spec.button[2]
+    b.fn = function() pcall(fn) end
+    b:Show()
+  elseif b then
+    b:Hide()
+  end
+  Extras.PlaceBanner()
+  if spec.sound then Look.Alarm(spec.sound) end
+  if spec.quip and banner.dnQuip and banner.dnQuip.text then
+    Look.FitText(banner.dnQuip.text, spec.quip, { sizes = { 11, 10 } })
+    banner.dnQuip:Show()
+  end
+end
+Extras.ShowDebt = ShowDebt
+-- spec = { kind = "due" | "paidout", kicker, sum, line, small, key, open, button = { text, fn }, sound, quip }
+function Extras.Debt(spec)
+  if not ready or type(spec) ~= "table" then return false end
+  if Extras.DebtHeld() then debtHeld[spec.kind or "due"] = spec; return true end
+  Later(ShowDebt, spec)
+  return true
+end
+function Extras.DebtWaiting(kind) return debtHeld[kind] end
+function Extras.DebtRelease()
+  if not ready or Extras.DebtHeld() then return false end
+  local any = false
+  for _, k in ipairs(Extras.DEBT_KINDS) do
+    local s = debtHeld[k]
+    if s then debtHeld[k] = nil; any = true; Later(ShowDebt, s) end
+  end
+  return any
+end
+local function DebtSoon()
+  local A = _G.C_Timer and _G.C_Timer.After
+  if A then A(1, function() pcall(Extras.DebtRelease) end) else pcall(Extras.DebtRelease) end
+end
+ns:RegisterEvent("PLAYER_REGEN_ENABLED", DebtSoon)
+ns:RegisterEvent("ZONE_CHANGED_NEW_AREA", DebtSoon)
+ns:RegisterEvent("PLAYER_ENTERING_WORLD", DebtSoon)

@@ -302,7 +302,23 @@ function FD.OpenData()
     -- owed to me (without it the view stays as in 1.6.4)
     local owe, earned = Feud().Claims(), FD.Earned()
     local ne = FD.EarnedCount()
-    if ne > 0 and #owe > 0 then olist[#olist + 1] = Sec("owe", #owe) end
+    -- 1.10.0 debts: the view reads as a book of debts: the head "You owe" with the sum always, the open debts first
+    -- and the oldest of them on top, what is settled pale below (newest first)
+    local debt = ns.Debt ~= nil
+    if debt then
+      local open, done = {}, {}
+      for _, c in ipairs(owe) do
+        if type(c) == "table" and c.state == "open" then open[#open + 1] = c else done[#done + 1] = c end
+      end
+      table.sort(open, function(a, b)
+        local at, bt = Num(a.t) or 0, Num(b.t) or 0
+        if at ~= bt then return at < bt end
+        return tostring(a.by) < tostring(b.by)
+      end)
+      for _, c in ipairs(done) do open[#open + 1] = c end
+      owe = open
+    end
+    if (ne > 0 or debt) and #owe > 0 then olist[#olist + 1] = Sec("owe", #owe) end
     -- fixer 1.7.0 (JU-02): the key of a row never holds its place in the list (a new entry would move the selection)
     for _, c in ipairs(owe) do
       olist[#olist + 1] = Wrap("claim", c, "claim\0" .. tostring(c.key) .. "\0" .. tostring(c.by) .. "\0" .. tostring(c.t))
@@ -343,9 +359,17 @@ local function BindItem(r, w)
     r.coin:Show()
   elseif w.fdItem == "claim" then
     local c = w.c
-    local sub = Look.Join(Fmt(L.CLAIM_BY, { name = Look.First(c.by) }), k.GF.Gold(c.g), Look.Ago(c.t))
     local open = c.state == "open"
-    k.SetRow(r, w.name, sub, L[STATE_WORD[c.state] or "CLAIM_OPEN"], open and "normal" or "pale", not open)
+    local DU = ns.DebtUI
+    if DU and ns.Debt then
+      -- 1.10.0 debts: "Anna" / "50g · for Grimm Bart · 2 h ago": whom, how much, for whom, since when
+      local sub = Look.Join(k.GF.Gold(c.g), Fmt(L.CLAIM_FOR, { target = w.name }), Look.Ago(c.t))
+      local mark = DU.SettledMark and DU.SettledMark(c) or L[STATE_WORD[c.state] or "CLAIM_OPEN"]
+      k.SetRow(r, Look.First(c.by), sub, mark, open and "normal" or "pale", not open)
+    else
+      local sub = Look.Join(Fmt(L.CLAIM_BY, { name = Look.First(c.by) }), k.GF.Gold(c.g), Look.Ago(c.t))
+      k.SetRow(r, w.name, sub, L[STATE_WORD[c.state] or "CLAIM_OPEN"], open and "normal" or "pale", not open)
+    end
     r.icon:Hide()
     r.coin:Show()
   else
@@ -375,7 +399,17 @@ local function BindSec(r, h)
     r.name:SetPoint("RIGHT", -inset, 0)
   end
   local w = SEC_WORD[h.fdSec] or SEC_WORD.owe
-  k.SetRow(r, k.Spaced(L[w[1]]), L[w[2]], nil, "normal")
+  -- 1.10.0 debts: under the head the sum ("You owe 2 players 130g in all"; "60g are owed to you")
+  local sub = L[w[2]]
+  local D, DU = ns.Debt, ns.DebtUI
+  if D and DU and D.Owed and D.OwedToMe then
+    local list, sum, people
+    if h.fdSec == "earn" then list, sum, people = D.OwedToMe() else list, sum, people = D.Owed() end
+    if #list > 0 then
+      sub = Fmt(h.fdSec == "earn" and L.DEBT_HEAD_OWED or L.DEBT_HEAD_OWE, { people = people, gold = DU.Gold(sum) })
+    end
+  end
+  k.SetRow(r, k.Spaced(L[w[1]]), sub, nil, "normal")
   r.name:SetTextColor(C(Look.INK, Look.TONE.label))
   r.tri:Hide(); r.under:Hide()
   r.tipFn = nil
@@ -728,7 +762,12 @@ function FD.ShowRight()
     local rivalLine = rival and Fmt(rival.state == "paid" and L.CLAIM_RIVAL_PAID or L.CLAIM_RIVAL_OPEN,
       { name = Look.First(rival.by) }) or nil
     local function set(state)
-      if not Fe.SetClaim(c, state) and ns.Util and ns.Util.Print then
+      -- 1.10.0 debts: "paid" by the click goes the one way of every payment (Claim.Pay, how = "hand")
+      local Cl = ns.Claim
+      local done
+      if state == "paid" and type(Cl) == "table" and type(Cl.Pay) == "function" then done = Cl.Pay(c, "hand")
+      else done = Fe.SetClaim(c, state) end
+      if not done and ns.Util and ns.Util.Print then
         local r = FD.Rival(c)
         ns.Util.Print(r and Fmt(r.state == "paid" and L.CLAIM_RIVAL_PAID or L.CLAIM_RIVAL_OPEN, { name = Look.First(r.by) })
           or L.CHAT_CLAIM_UNCHANGED)
@@ -739,6 +778,15 @@ function FD.ShowRight()
       -- 1.7.0 claim: with the wire package "Paid" takes the own bounty back (decision E5); the sheet says so first
       local note = L.CLAIM_NOTE
       local Cl = ns.Claim
+      -- 1.10.0 debts: one sentence what to do now; at the open mailbox the button "Prepare a letter"
+      local D, DU = ns.Debt, ns.DebtUI
+      local prep, prepFn
+      if D and DU then
+        note = Fmt(L.DEBT_SHEET_HOW, { name = Look.First(c.by), gold = k.GF.Gold(c.g) })
+        if D.mail and D.mail.open and DU.FillLetter then
+          prep, prepFn = L.DEBT_PREPARE, function() DU.FillLetter(c) end
+        end
+      end
       if rivalLine then
         Page(L.SHEET_CLAIM, Look.When(c.t), big, small .. "\n" .. state, note .. "\n" .. rivalLine,
           L.ACT_DECLINE, function() set("declined") end)
@@ -756,7 +804,7 @@ function FD.ShowRight()
         if n > 0 then note = note .. "\n" .. Fmt(L.CLAIM_RIVALS, { count = n, button = L.ACT_PAID }) end
         Page(L.SHEET_CLAIM, Look.When(c.t), big, small .. "\n" .. state, note,
           L.ACT_PAID, function() set("paid") end,
-          L.ACT_DECLINE, function() set("declined") end)
+          L.ACT_DECLINE, function() set("declined") end, prep, prepFn)
       end
     elseif rivalLine then
       Page(L.SHEET_CLAIM, Look.When(c.t), big, small .. "\n" .. state, rivalLine)
@@ -1018,7 +1066,11 @@ ns:On("CLAIM_NEW", function(c)
   local line = Fmt(L.CLAIM_LINE, { name = Look.First(c.by), target = name, gold = c.g })
   if ns.Util and ns.Util.Print then ns.Util.Print(line) end
   local X = ns.Extras
-  if X and X.Slip then
+  -- 1.10.0 debts: the notice "Bounty due" (DebtUI.lua) takes the slip's place; without it (before a restart, switch
+  -- off) the slip as in 1.9.0
+  local DU = ns.DebtUI
+  local taken = DU and DU.TakesClaim and DU.TakesClaim()
+  if X and X.Slip and not taken then
     X.Slip(L.BANNER_CLAIM, name, nil, line, c.key, FD.ShowClaims)
   end
   local k = kit()

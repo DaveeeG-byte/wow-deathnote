@@ -1543,4 +1543,41 @@ L.OPT_SHARE_RANK_TIP = "Передаются только ранг, путь и 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Смерти"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Сюда попадают смерти, где неясно, кто тебя убил, и подозрения. Одним кликом ты затем назначаешь убийцу."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "НАГРАДА\nК ОПЛАТЕ"  -- [max 20]
+L.STAMP_PAIDOUT = "ВЫПЛАЧЕНО"  -- [max 20]
+L.DEBT_DUE_KICKER = "Долг чести"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} убил цель {target}. Ты должен {name}: {gold}."
+L.DEBT_DUE_MANY = "Наград к оплате: {count}. Всего ты должен {gold}."
+L.DEBT_SHOW = "Показать долги"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Выплачено"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} выплатил тебе {gold} за {target}."
+L.DEBT_PAIDOUT_MAIL = "Ждёт тебя в почтовом ящике."
+L.DEBT_SETTLED_KICKER = "Долг погашен"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} для {name}."
+L.DEBT_MARK_SETTLED = "погашено"
+L.DEBT_HOW_MAIL = "почтой"
+L.DEBT_HOW_TRADE = "обменом"
+L.DEBT_HOW_HAND = "вручную"
+L.DEBT_CHAT_BOOKED = "Оплачено {way} и записано: {gold} для {name} за {target}. Ошибка? «{button}» откроет снова."
+L.DEBT_CHAT_HEARD = "{name} выплатил {shooter} {gold} за {target}."
+L.DEBT_CHAT_HALF = "Золото для {name}: сама книга записывает только по полному имени. Отметь через «{button}»."
+L.DEBT_CHAT_SHORT = "{name} отправлено {gold}, долг {open}. Оплачено полностью? Тогда «{button}»."
+L.DEBT_CHAT_TRADE = "Ты должен {name}: {gold}."
+L.DEBT_REMIND = "Открытые долги по наградам: {list}"
+L.DEBT_TIP = "Ты должен: {gold} ({count})"
+L.DEBT_RECORD = "Долги чести: выплачено {count}, {gold} · открыто: {open}"
+L.DEBT_MORALE_PAID = "платит надёжно: выплачено {count}"
+L.DEBT_MORALE_OPEN = "открыто {count}, самый старый {time}"
+L.DEBT_BALANCE_OUT = "выплачено тобой {count}, {gold}"
+L.DEBT_HEAD_OWE = "всего {gold} · игрокам: {people}"
+L.DEBT_HEAD_OWED = "всего {gold} · от игроков: {people}"
+L.DEBT_SHEET_HOW = "Отправь {name} {gold} почтой или передай обменом. Книга заметит оплату и сообщит {name}."
+L.DEBT_PREPARE = "Подготовить письмо"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Оплатить награду"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Награда: {target}"
+L.OPT_DEBT_NOTICE = "Уведомления о долгах по наградам"  -- [max 44]
+L.OPT_DEBT_REMIND = "Напоминать об открытых долгах при входе"  -- [max 44]
 end)

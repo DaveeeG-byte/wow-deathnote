@@ -1532,4 +1532,41 @@ L.OPT_SHARE_RANK_TIP = "Só patente, caminho e soma dos pontos são compartilhad
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Mortes"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Aqui chegam as mortes em que não está claro quem matou você, e as suspeitas. Com um clique você define o assassino."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "RECOMPENSA\nA PAGAR"  -- [max 20]
+L.STAMP_PAIDOUT = "PAGA"  -- [max 20]
+L.DEBT_DUE_KICKER = "Dívida de honra"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} abateu {target}. Você deve {gold} a {name}."
+L.DEBT_DUE_MANY = "Recompensas a pagar: {count}. Você deve {gold} no total."
+L.DEBT_SHOW = "Ver dívidas"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Paga"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} pagou {gold} a você por {target}."
+L.DEBT_PAIDOUT_MAIL = "Está esperando na sua caixa de correio."
+L.DEBT_SETTLED_KICKER = "Dívida quitada"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} para {name}."
+L.DEBT_MARK_SETTLED = "quitada"
+L.DEBT_HOW_MAIL = "pelo correio"
+L.DEBT_HOW_TRADE = "em troca"
+L.DEBT_HOW_HAND = "à mão"
+L.DEBT_CHAT_BOOKED = "Pago {way} e anotado: {gold} para {name} por {target}. Errado? \"{button}\" reabre."
+L.DEBT_CHAT_HEARD = "{name} pagou {gold} a {shooter} por {target}."
+L.DEBT_CHAT_HALF = "Ouro para {name}: o livro só anota sozinho com o nome completo. Marque com \"{button}\"."
+L.DEBT_CHAT_SHORT = "{gold} enviados a {name}, faltam {open}. Pago tudo? Então \"{button}\"."
+L.DEBT_CHAT_TRADE = "Você deve {gold} a {name}."
+L.DEBT_REMIND = "Dívidas de recompensas abertas: {list}"
+L.DEBT_TIP = "Você deve: {gold} ({count})"
+L.DEBT_RECORD = "Dívidas de honra: {count} pagas, {gold} · abertas: {open}"
+L.DEBT_MORALE_PAID = "paga em dia: {count} pagas"
+L.DEBT_MORALE_OPEN = "{count} abertas, a mais antiga {time}"
+L.DEBT_BALANCE_OUT = "pagas por você {count}, {gold}"
+L.DEBT_HEAD_OWE = "no total {gold} · a {people}"
+L.DEBT_HEAD_OWED = "no total {gold} · de {people}"
+L.DEBT_SHEET_HOW = "Mande {gold} a {name} pelo correio ou entregue numa troca. O livro vê o pagamento e avisa {name}."
+L.DEBT_PREPARE = "Preparar carta"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Pagar recompensa"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Recompensa: {target}"
+L.OPT_DEBT_NOTICE = "Avisos de dívidas de recompensas"  -- [max 44]
+L.OPT_DEBT_REMIND = "Lembrar dívidas abertas ao entrar"  -- [max 44]
 end)

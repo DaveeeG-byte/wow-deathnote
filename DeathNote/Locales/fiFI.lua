@@ -1538,4 +1538,41 @@ L.OPT_SHARE_RANK_TIP = "Vain arvo, polku ja pistesumma jaetaan, ei tappoja eikä
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Kuolemat"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tänne tulevat kuolemat, joissa ei ole selvää, kuka sinut tappoi, sekä epäilyt. Yhdellä klikkauksella ratkaiset sitten tappajan."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "PALKKIO\nMAKSETTAVA"  -- [max 20]
+L.STAMP_PAIDOUT = "MAKSETTU"  -- [max 20]
+L.DEBT_DUE_KICKER = "Kunniavelka"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} kaatoi kohteen {target}. Olet velkaa: {name}, {gold}."
+L.DEBT_DUE_MANY = "Maksettavia palkkioita: {count}. Olet velkaa yhteensä {gold}."
+L.DEBT_SHOW = "Näytä velat"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Maksettu"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} maksoi sinulle {gold} kohteesta {target}."
+L.DEBT_PAIDOUT_MAIL = "Se odottaa postilaatikossasi."
+L.DEBT_SETTLED_KICKER = "Velka maksettu"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold}: {name}."
+L.DEBT_MARK_SETTLED = "maksettu"
+L.DEBT_HOW_MAIL = "postilla"
+L.DEBT_HOW_TRADE = "kaupalla"
+L.DEBT_HOW_HAND = "käsin"
+L.DEBT_CHAT_BOOKED = "Maksettu {way} ja kirjattu: {gold}, {name}, kohde {target}. Väärin? '{button}' avaa sen uudelleen."
+L.DEBT_CHAT_HEARD = "{name} maksoi pelaajalle {shooter} {gold} kohteesta {target}."
+L.DEBT_CHAT_HALF = "Kultaa pelaajalle {name}: kirja kirjaa itse vain koko nimellä. Merkitse: '{button}'."
+L.DEBT_CHAT_SHORT = "{gold} lähetetty: {name}, avoinna {open}. Kaikki maksettu? Sitten '{button}'."
+L.DEBT_CHAT_TRADE = "Olet velkaa: {name}, {gold}."
+L.DEBT_REMIND = "Avoimet palkkiovelat: {list}"
+L.DEBT_TIP = "Olet velkaa: {gold} ({count})"
+L.DEBT_RECORD = "Kunniavelat: maksettu {count}, {gold} · avoinna: {open}"
+L.DEBT_MORALE_PAID = "maksaa luotettavasti: maksettu {count}"
+L.DEBT_MORALE_OPEN = "avoinna {count}, vanhin {time}"
+L.DEBT_BALANCE_OUT = "sinä maksoit {count}, {gold}"
+L.DEBT_HEAD_OWE = "yhteensä {gold} · pelaajia: {people}"
+L.DEBT_HEAD_OWED = "yhteensä {gold} · pelaajilta: {people}"
+L.DEBT_SHEET_HOW = "Lähetä {gold} postilla tai anna kaupassa: {name}. Kirja huomaa maksun ja kertoo sen: {name}."
+L.DEBT_PREPARE = "Valmistele kirje"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Maksa palkkio"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Palkkio: {target}"
+L.OPT_DEBT_NOTICE = "Ilmoitukset palkkioveloista"  -- [max 44]
+L.OPT_DEBT_REMIND = "Muistuta avoimista veloista kirjautuessa"  -- [max 44]
 end)

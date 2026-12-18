@@ -1545,4 +1545,41 @@ L.OPT_SHARE_RANK_TIP = "只分享等階、路線和點數總和，不傳送擊�
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "死亡"  -- [max 13]
 L.EMPTY_OPEN_SUB = "不確定是誰殺了你的死亡和嫌疑會出現在這裡。然後點一下就能確定兇手。"
+
+-- 1.10.0 debts
+L.STAMP_DUE = "賞金\n應付"  -- [max 20]
+L.STAMP_PAIDOUT = "已付\n賞金"  -- [max 20]
+L.DEBT_DUE_KICKER = "榮譽之債"  -- [max 24]
+L.DEBT_DUE_LINE = "{name}擊殺了{target}。你欠{name}{gold}。"
+L.DEBT_DUE_MANY = "應付賞金：{count}。你共欠{gold}。"
+L.DEBT_SHOW = "查看欠款"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "已付"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name}為{target}付給你{gold}。"
+L.DEBT_PAIDOUT_MAIL = "在你的郵箱裡等著。"
+L.DEBT_SETTLED_KICKER = "欠款已清"  -- [max 24]
+L.DEBT_SETTLED_LINE = "付給{name}{gold}。"
+L.DEBT_MARK_SETTLED = "已清"
+L.DEBT_HOW_MAIL = "郵寄"
+L.DEBT_HOW_TRADE = "交易"
+L.DEBT_HOW_HAND = "手動"
+L.DEBT_CHAT_BOOKED = "已{way}付款並記帳：為{target}付給{name}{gold}。不對？「{button}」可重新打開。"
+L.DEBT_CHAT_HEARD = "{name}為{target}付給{shooter}{gold}。"
+L.DEBT_CHAT_HALF = "寄給{name}的金幣：本書只在名字完整時自動記帳。用「{button}」勾掉。"
+L.DEBT_CHAT_SHORT = "已寄給{name}{gold}，仍欠{open}。已付清？那就「{button}」。"
+L.DEBT_CHAT_TRADE = "你欠{name}{gold}。"
+L.DEBT_REMIND = "未清賞金欠款：{list}"
+L.DEBT_TIP = "你欠：{gold}（{count}）"
+L.DEBT_RECORD = "榮譽之債：已付{count}筆，{gold}·未清：{open}"
+L.DEBT_MORALE_PAID = "付款可靠：已付{count}筆"
+L.DEBT_MORALE_OPEN = "未清{count}筆，最早的{time}"
+L.DEBT_BALANCE_OUT = "你付出{count}筆，{gold}"
+L.DEBT_HEAD_OWE = "共{gold}·給{people}人"
+L.DEBT_HEAD_OWED = "共{gold}·來自{people}人"
+L.DEBT_SHEET_HOW = "把{gold}郵寄給{name}，或在交易中交給他。本書會發現付款並告知{name}。"
+L.DEBT_PREPARE = "準備信件"  -- [max 20]
+L.DEBT_MAIL_HEAD = "支付賞金"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "賞金：{target}"
+L.OPT_DEBT_NOTICE = "賞金欠款提示"  -- [max 44]
+L.OPT_DEBT_REMIND = "登入時提醒未清欠款"  -- [max 44]
 end)

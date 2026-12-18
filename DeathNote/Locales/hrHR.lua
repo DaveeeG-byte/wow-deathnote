@@ -1544,4 +1544,41 @@ L.OPT_SHARE_RANK_TIP = "Dijele se samo rang, put i zbroj bodova, bez ubojstava i
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ovdje stižu smrti kod kojih nije jasno tko te ubio, i sumnje. Jednim klikom zatim određuješ ubojicu."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "UCJENA\nZA ISPLATU"  -- [max 20]
+L.STAMP_PAIDOUT = "ISPLAĆENO"  -- [max 20]
+L.DEBT_DUE_KICKER = "Dug časti"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} je srušio metu {target}. Duguješ {name}: {gold}."
+L.DEBT_DUE_MANY = "Ucjene za isplatu: {count}. Ukupno duguješ {gold}."
+L.DEBT_SHOW = "Prikaži dugove"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Isplaćeno"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} ti je isplatio {gold} za {target}."
+L.DEBT_PAIDOUT_MAIL = "Čeka u tvom poštanskom sandučiću."
+L.DEBT_SETTLED_KICKER = "Dug podmiren"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} za {name}."
+L.DEBT_MARK_SETTLED = "podmireno"
+L.DEBT_HOW_MAIL = "poštom"
+L.DEBT_HOW_TRADE = "trgovinom"
+L.DEBT_HOW_HAND = "ručno"
+L.DEBT_CHAT_BOOKED = "Plaćeno {way} i zapisano: {gold} za {name} za {target}. Pogrešno? „{button}“ ga opet otvara."
+L.DEBT_CHAT_HEARD = "{name} je isplatio {shooter} {gold} za {target}."
+L.DEBT_CHAT_HALF = "Zlato za {name}: knjiga sama bilježi samo s punim imenom. Označi s „{button}“."
+L.DEBT_CHAT_SHORT = "Poslano {name}: {gold}, ostalo {open}. Sve plaćeno? Onda „{button}“."
+L.DEBT_CHAT_TRADE = "Duguješ {name}: {gold}."
+L.DEBT_REMIND = "Otvoreni dugovi za ucjene: {list}"
+L.DEBT_TIP = "Duguješ: {gold} ({count})"
+L.DEBT_RECORD = "Dugovi časti: isplaćeno {count}, {gold} · otvoreno: {open}"
+L.DEBT_MORALE_PAID = "plaća pouzdano: isplaćeno {count}"
+L.DEBT_MORALE_OPEN = "otvoreno {count}, najstariji {time}"
+L.DEBT_BALANCE_OUT = "ti si isplatio {count}, {gold}"
+L.DEBT_HEAD_OWE = "ukupno {gold} · igračima: {people}"
+L.DEBT_HEAD_OWED = "ukupno {gold} · od igrača: {people}"
+L.DEBT_SHEET_HOW = "Pošalji {name} {gold} poštom ili daj u trgovini. Knjiga primijeti uplatu i javi {name}."
+L.DEBT_PREPARE = "Pripremi pismo"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Plati ucjenu"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Ucjena: {target}"
+L.OPT_DEBT_NOTICE = "Obavijesti o dugovima za ucjene"  -- [max 44]
+L.OPT_DEBT_REMIND = "Podsjeti na otvorene dugove pri prijavi"  -- [max 44]
 end)

@@ -65,6 +65,10 @@ local TEXTS = {
         "Gold riecht nicht. Er schon.",
         "Das Buch zahlt nichts. Es freut sich nur.",
       },
+      -- 1.10.0 debts: the notices "Bounty due" and "Paid out", the slip "Debt settled" (DebtUI.lua)
+      debtDue = { "Versprochen ist versprochen.", "Die Gilde hat ein gutes Gedächtnis.", "Gold leihen ist leicht. Zurück nicht." },
+      debtSettled = { "Ehrensache.", "So geht das.", "Das Buch nickt." },
+      debtPaidOut = { "Pünktlich wie ein Uhrwerk.", "Ehrlich verdient, ehrlich bezahlt.", "Zahltag, zweiter Teil." },
       lowbie = {
         "Das Buch schreibt seine Stufe extra klein.",
         "Wir reden nie wieder darüber.",
@@ -198,6 +202,10 @@ local TEXTS = {
         "Gold does not smell. He did.",
         "The book pays nothing. It just enjoys this.",
       },
+      -- 1.10.0 debts: the notices "Bounty due" and "Paid out", the slip "Debt settled" (DebtUI.lua)
+      debtDue = { "A promise is a promise.", "The guild has a long memory.", "Easy to promise. Harder to pay." },
+      debtSettled = { "A matter of honour.", "That is how it is done.", "The book nods." },
+      debtPaidOut = { "Like clockwork.", "Fairly earned, fairly paid.", "Payday, part two." },
       lowbie = {
         "The book will write their level very, very small.",
         "We never speak of this again.",

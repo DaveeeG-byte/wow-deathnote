@@ -236,6 +236,7 @@ function BU.BindRow(r, item)
   else
     local mark
     if item.mine then mark = BU.StateMark(item) or (item.mine == "earned" and L.BU_MARK_EARNED or L.BU_MARK_OWED)
+    elseif item.paid then mark = L.CLAIM_PAID    -- 1.10.0 debts: the poster's receipt came in
     elseif item.with then mark = L.BU_MARK_WITH end
     local by = item.mine == "earned" and L.BU_ROW_MINE or Fmt(L.BU_ROW_BY, { name = First(item.by) })
     local sub = { Look.Join(by, Gold(item.g), Look.Ago(item.t)), Look.Join(by, Gold(item.g)) }
@@ -334,6 +335,9 @@ function BU.Layout(on)
     if (tonumber(bal.paid) or 0) > 0 and L.BU_BALANCE_PAID then
       text = Look.Join(text, Fmt(L.BU_BALANCE_PAID, { paid = bal.paid, gold = Gold(bal.paidG or 0) }))
     end
+    -- 1.10.0 debts: and what you paid out yourself ("2 paid out, 100g")
+    local DU = ns.DebtUI
+    if DU and DU.BalancePart then text = Look.Join(text, DU.BalancePart(bal)) end
     Look.FitText(LP.buBal, text, BU.FIT_BAL)
   end
 end
@@ -505,6 +509,10 @@ function BU.PostedPage(item)
       break
     end
     lines[#lines + 1] = Fmt(L.BU_POSTER_LINE, { name = x.mine and L.BU_YOU or First(x.char), gold = Gold(x.g) })
+    -- 1.10.0 debts: the poster's paying habits, small, only with a history ("pays reliably: 4 paid out")
+    local DU = ns.DebtUI
+    local m = not x.mine and DU and DU.MoraleShort and DU.MoraleShort(x.char) or nil
+    if m then lines[#lines] = Look.Join(lines[#lines], m) end
   end
   -- fixer E6: level and class from the book, else from the ring "Seen"; "unknown" only when no source has them
   local ring = Ring(item.key)

@@ -528,6 +528,21 @@ function P.EncodeReceipt(key, by, t, owner, s, g)
   return msg
 end
 
+-- 1.10.0 debts: payer paid shooter g gold for the kill of key at t (his own bounty; Debt.lua). how: "m" mail, "t" trade,
+-- "h" by hand. Older books drop the unknown kind quietly.
+P.PAID_HOW = { m = "mail", t = "trade", h = "hand" }
+P.PAID_CODE = { mail = "m", trade = "t", hand = "h" }
+function P.EncodePaid(key, by, t, shooter, g, how)
+  if IsSecret(t) or IsSecret(g) or not P.PlainField(key) or not P.PlainField(by) or not P.PlainField(shooter) then return nil end
+  if not P.Finite(t) or type(g) ~= "number" or g ~= math.floor(g) or g < 1 or g > C.BOUNTY_GOLD_MAX then return nil end
+  local code = P.PAID_CODE[how]
+  if not code then return nil end
+  local msg = table.concat({ PROTO, "P", P.Escape(key), P.Escape(by), tostring(math.floor(t)), P.Escape(shooter),
+    tostring(g), code }, "\t")
+  if #msg > C.MAX_MSG then return nil end
+  return msg
+end
+
 -- Canonical key check: "Name-Surname" exactly as Util.KeyFor would build it.
 function P.ValidKey(key)
   if type(key) ~= "string" or #key < 3 or #key > C.MAX_FIELD then return nil end
@@ -562,6 +577,7 @@ end
 
 local FIELDS = { K = 9, R = 9, H = 4, S = 5, J = 9, A = 4, E = 5, Z = 4, B = 6, Y = 4, V = 6, C = 7, Q = 8,
   L = 8, T = 8, W = 6, G = 8, M = 8, X = 4 }
+FIELDS.P = 8   -- 1.10.0 debts: P (paid out)
 -- types with one optional last field: GUID of a hello, book id of J, Z, B, Y
 local OPTIONAL = { H = true, Z = true, J = true, B = true, Y = true, G = true }   -- G: 1.9.0 fixer E1, the ask mark
 
@@ -699,6 +715,20 @@ function P.Decode(text, now, out)
       out.g = int(F[8], 0, C.BOUNTY_GOLD_MAX)
       if not out.g then return nil, "gold" end
     end
+    return out
+  end
+  if kind == "P" then
+    -- 1.10.0 debts: names, the time of the kill (CLAIM_AGE like C), whole gold in range, the way as one letter
+    out.by = P.Unescape(F[4])
+    if not out.by or out.by == "" then return nil, "by" end
+    out.t = int(F[5], now - C.CLAIM_AGE - C.FUTURE, now + C.FUTURE)
+    if not out.t then return nil, "time" end
+    out.shooter = P.Unescape(F[6])
+    if not out.shooter or out.shooter == "" then return nil, "shooter" end
+    out.g = int(F[7], 1, C.BOUNTY_GOLD_MAX)
+    if not out.g then return nil, "gold" end
+    out.how = P.PAID_HOW[F[8]]
+    if not out.how then return nil, "how" end
     return out
   end
   local display = P.Unescape(F[4])
@@ -2262,6 +2292,12 @@ local function answer(ctx, since, send, asked)
     local ok, err = pcall(cx.answer, ctx, send, asked)
     if not ok and ns.ReportError then ns.ReportError(err) end
   end
+  -- 1.10.0 debts: own payments of the last days as P (Debt.lua, capped there)
+  local dx = Guild.DebtExt
+  if dx and dx.answer then
+    local ok, err = pcall(dx.answer, ctx, send)
+    if not ok and ns.ReportError then ns.ReportError(err) end
+  end
   local list = ownKills(since, C.REPLY_MAX)
   for i = 1, #list do send(P.EncodeKill(list[i], "R"), "R") end
   Guild.SendPlaces(list, send)
@@ -2614,6 +2650,14 @@ local function apply(ctx, m, short, full, t, known)
     local px = Guild.PaydayExt
     if px and px.apply then
       local ok, err = pcall(px.apply, ctx, m, short, full, t)
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end
+  elseif kind == "P" then
+    -- 1.10.0 debts (Debt.lua): the sender must be the payer; without Debt.lua (before a restart) nothing happens
+    if not owns(m.by, short, known) then st.dropped = st.dropped + 1; st.lastReason = "by"; return end
+    local dx = Guild.DebtExt
+    if dx and dx.apply then
+      local ok, err = pcall(dx.apply, ctx, m, short, full, t)
       if not ok and ns.ReportError then ns.ReportError(err) end
     end
   elseif kind == "J" or kind == "A" or kind == "E" then

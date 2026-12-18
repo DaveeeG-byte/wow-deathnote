@@ -1531,4 +1531,41 @@ L.OPT_SHARE_RANK_TIP = "Si condividono solo rango, via e somma dei punti, niente
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Morti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Qui arrivano le morti in cui non è chiaro chi ti ha ucciso, e i sospetti. Con un clic stabilisci poi l'assassino."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "TAGLIA\nDA PAGARE"  -- [max 20]
+L.STAMP_PAIDOUT = "PAGATA"  -- [max 20]
+L.DEBT_DUE_KICKER = "Debito d'onore"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} ha abbattuto {target}. Devi {gold} a {name}."
+L.DEBT_DUE_MANY = "Taglie da pagare: {count}. Devi {gold} in tutto."
+L.DEBT_SHOW = "Vedi i debiti"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Pagata"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} ti ha pagato {gold} per {target}."
+L.DEBT_PAIDOUT_MAIL = "Ti aspetta nella cassetta della posta."
+L.DEBT_SETTLED_KICKER = "Debito saldato"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} a {name}."
+L.DEBT_MARK_SETTLED = "saldato"
+L.DEBT_HOW_MAIL = "per posta"
+L.DEBT_HOW_TRADE = "con scambio"
+L.DEBT_HOW_HAND = "a mano"
+L.DEBT_CHAT_BOOKED = "Pagato {way} e segnato: {gold} a {name} per {target}. Sbagliato? «{button}» lo riapre."
+L.DEBT_CHAT_HEARD = "{name} ha pagato {gold} a {shooter} per {target}."
+L.DEBT_CHAT_HALF = "Oro a {name}: il libro segna da solo solo col nome completo. Spunta con «{button}»."
+L.DEBT_CHAT_SHORT = "{gold} inviati a {name}, ne restano {open}. Tutto pagato? Allora «{button}»."
+L.DEBT_CHAT_TRADE = "Devi {gold} a {name}."
+L.DEBT_REMIND = "Debiti di taglie aperti: {list}"
+L.DEBT_TIP = "Devi: {gold} ({count})"
+L.DEBT_RECORD = "Debiti d'onore: {count} pagate, {gold} · aperte: {open}"
+L.DEBT_MORALE_PAID = "paga puntuale: {count} pagate"
+L.DEBT_MORALE_OPEN = "{count} aperte, la più vecchia {time}"
+L.DEBT_BALANCE_OUT = "pagate da te {count}, {gold}"
+L.DEBT_HEAD_OWE = "in tutto {gold} · a {people}"
+L.DEBT_HEAD_OWED = "in tutto {gold} · da {people}"
+L.DEBT_SHEET_HOW = "Manda {gold} a {name} per posta o daglieli con uno scambio. Il libro vede il pagamento e lo dice a {name}."
+L.DEBT_PREPARE = "Prepara lettera"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Paga una taglia"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Taglia: {target}"
+L.OPT_DEBT_NOTICE = "Avvisi sui debiti di taglie"  -- [max 44]
+L.OPT_DEBT_REMIND = "Ricorda i debiti aperti all'accesso"  -- [max 44]
 end)

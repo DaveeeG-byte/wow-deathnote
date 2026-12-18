@@ -1532,4 +1532,41 @@ L.OPT_SHARE_RANK_TIP = "Geteilt werden nur Rang, Weg und Punktesumme, keine Kill
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Tode"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier landen Tode, bei denen unklar ist, wer dich getötet hat, und Verdachtsfälle. Mit einem Klick legst du dann den Täter fest."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "KOPFGELD\nFÄLLIG"  -- [max 20]
+L.STAMP_PAIDOUT = "AUSGEZAHLT"  -- [max 20]
+L.DEBT_DUE_KICKER = "Ehrenschuld"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} hat {target} erlegt. Du schuldest {name} {gold}."
+L.DEBT_DUE_MANY = "Fällige Kopfgelder: {count}. Du schuldest zusammen {gold}."
+L.DEBT_SHOW = "Schulden ansehen"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Ausgezahlt"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} hat dir {gold} für {target} ausgezahlt."
+L.DEBT_PAIDOUT_MAIL = "Es liegt im Briefkasten."
+L.DEBT_SETTLED_KICKER = "Schuld beglichen"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} an {name}."
+L.DEBT_MARK_SETTLED = "beglichen"
+L.DEBT_HOW_MAIL = "per Post"
+L.DEBT_HOW_TRADE = "im Handel"
+L.DEBT_HOW_HAND = "von Hand"
+L.DEBT_CHAT_BOOKED = "{way} bezahlt und gebucht: {gold} an {name} für {target}. Falsch? „{button}“ öffnet es wieder."
+L.DEBT_CHAT_HEARD = "{name} hat {shooter} {gold} für {target} ausgezahlt."
+L.DEBT_CHAT_HALF = "Gold an {name}: von selbst bucht das Buch nur mit vollem Namen. Abhaken mit „{button}“."
+L.DEBT_CHAT_SHORT = "{gold} an {name} geschickt, offen sind {open}. Ganz bezahlt? Dann „{button}“."
+L.DEBT_CHAT_TRADE = "Du schuldest {name} {gold}."
+L.DEBT_REMIND = "Offene Kopfgeld-Schulden: {list}"
+L.DEBT_TIP = "Du schuldest: {gold} ({count})"
+L.DEBT_RECORD = "Ehrenschulden: {count} ausgezahlt, {gold} · offen: {open}"
+L.DEBT_MORALE_PAID = "zahlt verlässlich: {count} ausgezahlt"
+L.DEBT_MORALE_OPEN = "{count} offen, die älteste {time}"
+L.DEBT_BALANCE_OUT = "von dir ausgezahlt {count}, {gold}"
+L.DEBT_HEAD_OWE = "zusammen {gold} · an {people}"
+L.DEBT_HEAD_OWED = "zusammen {gold} · von {people}"
+L.DEBT_SHEET_HOW = "Schick {name} {gold} per Post oder gib es im Handel. Das Buch erkennt die Zahlung und meldet sie {name}."
+L.DEBT_PREPARE = "Brief vorbereiten"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Kopfgeld zahlen"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Kopfgeld: {target}"
+L.OPT_DEBT_NOTICE = "Meldungen zu Kopfgeld-Schulden"  -- [max 44]
+L.OPT_DEBT_REMIND = "Beim Anmelden an offene Schulden erinnern"  -- [max 44]
 end)

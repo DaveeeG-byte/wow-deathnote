@@ -1547,4 +1547,41 @@ L.OPT_SHARE_RANK_TIP = "Yalnızca rütbe, yol ve puan toplamı paylaşılır, ö
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Ölümler"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Seni kimin öldürdüğü belli olmayan ölümler ve şüpheler buraya düşer. Sonra tek tıkla katili belirlersin."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "BORÇ:\nKELLE PARASI"  -- [max 20]
+L.STAMP_PAIDOUT = "ÖDENDİ"  -- [max 20]
+L.DEBT_DUE_KICKER = "Namus borcu"  -- [max 24]
+L.DEBT_DUE_LINE = "{name}, {target} hedefini indirdi. {name} için borcun: {gold}."
+L.DEBT_DUE_MANY = "Ödenecek kelle parası: {count}. Toplam borcun: {gold}."
+L.DEBT_SHOW = "Borçları göster"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Ödendi"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} sana {target} için {gold} ödedi."
+L.DEBT_PAIDOUT_MAIL = "Posta kutunda seni bekliyor."
+L.DEBT_SETTLED_KICKER = "Borç ödendi"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{name}: {gold}."
+L.DEBT_MARK_SETTLED = "ödendi"
+L.DEBT_HOW_MAIL = "posta ile"
+L.DEBT_HOW_TRADE = "takas ile"
+L.DEBT_HOW_HAND = "elle"
+L.DEBT_CHAT_BOOKED = "{way} ödendi ve kaydedildi: {target} için {name}: {gold}. Yanlış mı? '{button}' yeniden açar."
+L.DEBT_CHAT_HEARD = "{name}, {target} için {shooter} adlı oyuncuya {gold} ödedi."
+L.DEBT_CHAT_HALF = "{name} için altın: kitap kendiliğinden yalnızca tam adla kaydeder. '{button}' ile işaretle."
+L.DEBT_CHAT_SHORT = "{name} için {gold} gönderildi, kalan {open}. Hepsi ödendi mi? O zaman '{button}'."
+L.DEBT_CHAT_TRADE = "{name} için borcun: {gold}."
+L.DEBT_REMIND = "Açık kelle parası borçları: {list}"
+L.DEBT_TIP = "Borcun: {gold} ({count})"
+L.DEBT_RECORD = "Namus borçları: ödenen {count}, {gold} · açık: {open}"
+L.DEBT_MORALE_PAID = "güvenilir öder: ödenen {count}"
+L.DEBT_MORALE_OPEN = "açık {count}, en eskisi {time}"
+L.DEBT_BALANCE_OUT = "senin ödediğin {count}, {gold}"
+L.DEBT_HEAD_OWE = "toplam {gold} · oyuncu: {people}"
+L.DEBT_HEAD_OWED = "toplam {gold} · oyuncudan: {people}"
+L.DEBT_SHEET_HOW = "{name} için {gold} tutarını posta ile gönder ya da takasla ver. Kitap ödemeyi görür ve {name} oyuncusuna bildirir."
+L.DEBT_PREPARE = "Mektup hazırla"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Kelle parası öde"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Kelle parası: {target}"
+L.OPT_DEBT_NOTICE = "Kelle parası borcu bildirimleri"  -- [max 44]
+L.OPT_DEBT_REMIND = "Girişte açık borçları hatırlat"  -- [max 44]
 end)

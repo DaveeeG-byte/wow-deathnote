@@ -3770,6 +3770,7 @@ function RS.Build()
   F.killsHit = RS.Hit(S, F.kills, RS.BandTip)
   F.best = RS.Text(S, "type", 11)
   F.bestHit = RS.Hit(S, F.best, function() return { F.best.full or F.best:GetText() } end)
+  F.debt = RS.Text(S, "type", 11)   -- 1.10.0 debts: the line "Debts of honour"
   F.awardLabel = Label(S, L.RECORD_AWARDS)
   F.awardRule = S:CreateTexture(nil, "ARTWORK")
   F.awardRule:SetHeight(1)
@@ -4040,6 +4041,9 @@ function RS.FillFile()
     (tonumber(b.streak) or 0) > 1 and Fmt(L.RECORD_BEST_STREAK, { count = b.streak }) or nil,
     b.quick and Fmt(L.RECORD_BEST_QUICK, { time = RS.Duration(b.quick) }) or nil)
   y = RS.Put(F.best, y, best ~= "" and Fmt(L.RECORD_BEST, { list = best }) or nil, RS.FIT_LINE, 1)
+  -- 1.10.0 debts: "Debts of honour: paid out 5 bounties, 310g · open: 0" (only once something was owed)
+  local okD, debt = pcall(function() return ns.DebtUI and ns.DebtUI.RecordLine and ns.DebtUI.RecordLine() or nil end)
+  y = RS.Put(F.debt, y, okD and debt or nil, RS.FIT_LINE, 1)
   y = y + 4
   -- 1.9.0 overview (U2): the ladder of the ten ranks
   y = RS.FillLadder(F, r, y)
@@ -4649,6 +4653,13 @@ GF.SHARE_OPTIONS = { { "share.revengeButton", "OPT_SHARE_REVENGE", false },
   { "guild.bountyChat", "OPT_BOUNTY_CHAT", false, tip = "OPT_BOUNTY_CHAT_TIP" } }
 -- 1.9.0 overview (U10): with two pages the bounty's line stays on page 1, the button on the payback notice goes to page 2
 GF.SHARE_PAGE1 = { GF.SHARE_OPTIONS[2] }
+-- 1.10.0 debts: the notices "Bounty due", "Paid out", "Settled" and the reminder after the login (DebtUI.lua), both on
+-- by default; only with Debt.lua (after an update without a client restart the file is missing)
+GF.DEBT_OPTIONS = {
+  { "debt.notice", "OPT_DEBT_NOTICE", true },
+  { "debt.remind", "OPT_DEBT_REMIND", true },
+}
+function GF.DebtOn() return type(ns.Debt) == "table" and type(ns.DebtUI) == "table" end
 GF.SHARE_PAGE2 = { GF.SHARE_OPTIONS[1] }
 function GF.SheetOn(i)
   if i == 3 then return HasGuild() end
@@ -5104,6 +5115,7 @@ BuildSettings = function()
     y = expireRow(B2, y)
     y = section(B2, y - 6, L.SET_SEC_WARN)
     y = checks(B2, GF.MORE_WARN, "guild.", y)
+    if GF.DebtOn() then y = checks(B2, GF.DEBT_OPTIONS, nil, y) end   -- 1.10.0 debts
     y = minKillsRow(B2, y, L.SET_F_MINKILLS) - 10
     -- "More": word at the bottom right on both pages, underlined while the second page is open
     S.gmore = WordTab(S.page.foot, L.SET_MORE, 50, function()
@@ -5119,6 +5131,7 @@ BuildSettings = function()
     y = expireRow(B, y)
     y = section(B, y - 6, L.SET_SEC_SHOW)   -- 1.5.0 share
     y = checks(B, GF.SHARE_OPTIONS, nil, y)
+    if GF.DebtOn() then y = checks(B, GF.DEBT_OPTIONS, nil, y) end   -- 1.10.0 debts
   end
   y = section(B2, y, L.SET_SEC_STATUS)
   local function statusLine(anchorY, prev)
@@ -8509,6 +8522,9 @@ local function FillTip(tt, drag)
     -- 1.9.0 overview (U5): the own rank and the way to the next one, while the rap sheet is kept
     local okR, rank = pcall(UX.RankTipLine)
     if okR and rank then tt:AddLine(rank, 0.9, 0.85, 0.7) end
+    -- 1.10.0 debts: "You owe: 130g (2)" while a bounty debt is open
+    local okD, debt = pcall(function() return ns.DebtUI and ns.DebtUI.TipLine and ns.DebtUI.TipLine() or nil end)
+    if okD and debt then tt:AddLine(debt, 1, 0.45, 0.4) end
   end
   tt:AddLine(L.MM_CLICK, 0.8, 0.8, 0.8)
   tt:AddLine(L.MM_MIDDLE, 0.8, 0.8, 0.8)

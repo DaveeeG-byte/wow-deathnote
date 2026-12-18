@@ -501,6 +501,17 @@ local LIMITS = {
   MANUAL_POST_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
   MANUAL_RULES_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
   MANUAL_LIMITS_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
+  -- 1.10.0 debts
+  STAMP_DUE = { max = 20, field = "stamp on the notice, text area 96 px, two lines" },
+  STAMP_PAIDOUT = { max = 20, field = "stamp on the notice, text area 96 px, two lines" },
+  DEBT_DUE_KICKER = { max = 24, field = "message head, spaced, 300 px, Friz 10" },
+  DEBT_PAIDOUT_KICKER = { max = 24, field = "message head, spaced, 300 px, Friz 10" },
+  DEBT_SETTLED_KICKER = { max = 24, field = "message head, spaced, 300 px, Friz 10" },
+  DEBT_SHOW = { max = 20, field = "button 150 px on the notice, Friz 10 (9 when longer)" },
+  DEBT_PREPARE = { max = 20, field = "button 150 px on a sheet, Friz 10 (9 when longer)" },
+  DEBT_MAIL_HEAD = { max = 24, field = "head of the bar at the mailbox, 156 px, Friz 10 (9 when longer)" },
+  OPT_DEBT_NOTICE = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
+  OPT_DEBT_REMIND = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
 }
 -- 1.7.1 fixer (Seite B11): the fields of the manual as UI.lua builds them (GF.HELP_INTRO_HEAD, GF.HELP_ROW,
 -- GF.FIT_NAME26, GF.FitKeyword). Set here in one place, so keys added later get them too. Since 1.7.1 fixer 2 the

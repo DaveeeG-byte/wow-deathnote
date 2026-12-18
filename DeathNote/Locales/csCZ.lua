@@ -1544,4 +1544,41 @@ L.OPT_SHARE_RANK_TIP = "Sdílí se jen hodnost, cesta a součet bodů, žádná 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Sem patří smrti, u kterých není jasné, kdo tě zabil, a podezření. Jedním klikem pak určíš vraha."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "ODMĚNA\nK ZAPLACENÍ"  -- [max 20]
+L.STAMP_PAIDOUT = "VYPLACENO"  -- [max 20]
+L.DEBT_DUE_KICKER = "Čestný dluh"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} sejmul cíl {target}. Dlužíš {name}: {gold}."
+L.DEBT_DUE_MANY = "Odměny k zaplacení: {count}. Celkem dlužíš {gold}."
+L.DEBT_SHOW = "Ukázat dluhy"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Vyplaceno"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} ti vyplatil {gold} za {target}."
+L.DEBT_PAIDOUT_MAIL = "Čeká ve tvé poštovní schránce."
+L.DEBT_SETTLED_KICKER = "Dluh splacen"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} pro {name}."
+L.DEBT_MARK_SETTLED = "splaceno"
+L.DEBT_HOW_MAIL = "poštou"
+L.DEBT_HOW_TRADE = "obchodem"
+L.DEBT_HOW_HAND = "ručně"
+L.DEBT_CHAT_BOOKED = "Zaplaceno {way} a zapsáno: {gold} pro {name} za {target}. Chyba? „{button}“ ho znovu otevře."
+L.DEBT_CHAT_HEARD = "{name} vyplatil {shooter} {gold} za {target}."
+L.DEBT_CHAT_HALF = "Zlato pro {name}: kniha sama zapisuje jen s celým jménem. Odškrtni přes „{button}“."
+L.DEBT_CHAT_SHORT = "Posláno {name}: {gold}, zbývá {open}. Zaplaceno vše? Pak „{button}“."
+L.DEBT_CHAT_TRADE = "Dlužíš {name}: {gold}."
+L.DEBT_REMIND = "Otevřené dluhy za odměny: {list}"
+L.DEBT_TIP = "Dlužíš: {gold} ({count})"
+L.DEBT_RECORD = "Čestné dluhy: vyplaceno {count}, {gold} · otevřené: {open}"
+L.DEBT_MORALE_PAID = "platí spolehlivě: vyplaceno {count}"
+L.DEBT_MORALE_OPEN = "otevřené {count}, nejstarší {time}"
+L.DEBT_BALANCE_OUT = "tebou vyplaceno {count}, {gold}"
+L.DEBT_HEAD_OWE = "celkem {gold} · hráčům: {people}"
+L.DEBT_HEAD_OWED = "celkem {gold} · od hráčů: {people}"
+L.DEBT_SHEET_HOW = "Pošli {name} {gold} poštou nebo je dej v obchodě. Kniha platbu pozná a řekne to {name}."
+L.DEBT_PREPARE = "Připravit dopis"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Zaplatit odměnu"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Odměna: {target}"
+L.OPT_DEBT_NOTICE = "Oznámení o dluzích za odměny"  -- [max 44]
+L.OPT_DEBT_REMIND = "Připomenout otevřené dluhy po přihlášení"  -- [max 44]
 end)

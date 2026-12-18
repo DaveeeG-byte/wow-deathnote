@@ -1544,4 +1544,41 @@ L.OPT_SHARE_RANK_TIP = "Wysyłane są tylko ranga, ścieżka i suma punktów, be
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Zgony"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tu trafiają zgony, przy których nie wiadomo, kto cię zabił, oraz podejrzenia. Jednym kliknięciem ustalasz potem zabójcę."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "NAGRODA\nDO ZAPŁATY"  -- [max 20]
+L.STAMP_PAIDOUT = "WYPŁACONO"  -- [max 20]
+L.DEBT_DUE_KICKER = "Dług honorowy"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} powalił cel {target}. Jesteś winien {name}: {gold}."
+L.DEBT_DUE_MANY = "Nagrody do zapłaty: {count}. Łącznie jesteś winien {gold}."
+L.DEBT_SHOW = "Pokaż długi"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Wypłacono"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} wypłacił ci {gold} za {target}."
+L.DEBT_PAIDOUT_MAIL = "Czeka w twojej skrzynce pocztowej."
+L.DEBT_SETTLED_KICKER = "Dług spłacony"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} dla {name}."
+L.DEBT_MARK_SETTLED = "spłacony"
+L.DEBT_HOW_MAIL = "pocztą"
+L.DEBT_HOW_TRADE = "przez handel"
+L.DEBT_HOW_HAND = "ręcznie"
+L.DEBT_CHAT_BOOKED = "Zapłacono {way} i zapisano: {gold} dla {name} za {target}. Błąd? „{button}” otwiera ponownie."
+L.DEBT_CHAT_HEARD = "{name} wypłacił {shooter} {gold} za {target}."
+L.DEBT_CHAT_HALF = "Złoto dla {name}: księga sama zapisuje tylko przy pełnym imieniu. Odhacz przez „{button}”."
+L.DEBT_CHAT_SHORT = "Wysłano {name}: {gold}, zostało {open}. Wszystko zapłacone? To „{button}”."
+L.DEBT_CHAT_TRADE = "Jesteś winien {name}: {gold}."
+L.DEBT_REMIND = "Otwarte długi za nagrody: {list}"
+L.DEBT_TIP = "Jesteś winien: {gold} ({count})"
+L.DEBT_RECORD = "Długi honorowe: wypłacono {count}, {gold} · otwarte: {open}"
+L.DEBT_MORALE_PAID = "płaci rzetelnie: wypłacono {count}"
+L.DEBT_MORALE_OPEN = "otwarte {count}, najstarszy {time}"
+L.DEBT_BALANCE_OUT = "wypłacone przez ciebie {count}, {gold}"
+L.DEBT_HEAD_OWE = "łącznie {gold} · graczom: {people}"
+L.DEBT_HEAD_OWED = "łącznie {gold} · od graczy: {people}"
+L.DEBT_SHEET_HOW = "Wyślij {name} {gold} pocztą albo daj w handlu. Księga zauważy płatność i powie o tym {name}."
+L.DEBT_PREPARE = "Przygotuj list"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Zapłać nagrodę"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Nagroda: {target}"
+L.OPT_DEBT_NOTICE = "Powiadomienia o długach za nagrody"  -- [max 44]
+L.OPT_DEBT_REMIND = "Przypominaj o długach przy logowaniu"  -- [max 44]
 end)

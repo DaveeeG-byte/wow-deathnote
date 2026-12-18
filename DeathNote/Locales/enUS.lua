@@ -1554,4 +1554,41 @@ L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills a
 -- 1.9.0 unsolved: Unsolved is a view of the Death Log ("Deaths · Unsolved · Filed away" at its top right)
 L.VIEW_DEATHS = "Deaths"  -- [max 13] 1.9.0: first view word at the top right of the Death Log: every death (the list of before, with Players · All · Causes at the bottom left)
 L.EMPTY_OPEN_SUB = "Deaths where it is unclear who killed you land here, and suspicions. One click then settles the killer."  -- 1.9.0: Death Log, view Unsolved, empty: under EMPTY_OPEN_HEAD, two sentences: what lands here and what you do then
+
+-- 1.10.0 debts
+L.STAMP_DUE = "BOUNTY\nDUE"  -- [max 20] stamp on the notice 'Bounty due' (the poster owes the gold now)
+L.STAMP_PAIDOUT = "PAID\nOUT"  -- [max 20] stamp on the notice 'Paid out' (the poster paid the shooter)
+L.DEBT_DUE_KICKER = "Debt of honour"  -- [max 24] kicker of the notice 'Bounty due' (letter-spaced)
+L.DEBT_DUE_LINE = "{name} took down {target}. You owe {name} {gold}."  -- line of the notice 'Bounty due'; {name} = first name of the shooter, {target} = the target, {gold} = '50g'
+L.DEBT_DUE_MANY = "Bounties due: {count}. You owe {gold} in all."  -- line of the notice when several claims came at once; {count} = number, {gold} = the sum
+L.DEBT_SHOW = "Show debts"  -- [max 20] button on the notice 'Bounty due': opens Bounties > Claims
+L.DEBT_PAIDOUT_KICKER = "Paid out"  -- [max 24] kicker of the notice for the shooter when the poster paid (letter-spaced)
+L.DEBT_PAIDOUT_LINE = "{name} paid you {gold} for {target}."  -- line of that notice; {name} = first name of the poster, {gold} = '50g', {target} = the target
+L.DEBT_PAIDOUT_MAIL = "It is waiting in your mailbox."  -- small line of that notice when the poster paid by mail
+L.DEBT_SETTLED_KICKER = "Debt settled"  -- [max 24] kicker of the small slip for the payer (letter-spaced)
+L.DEBT_SETTLED_LINE = "{gold} to {name}."  -- line of that slip; {gold} = '50g', {name} = first name of the shooter
+L.DEBT_MARK_SETTLED = "settled"  -- mark of a debt paid a moment ago (row in Claims, for half a minute)
+L.DEBT_HOW_MAIL = "by mail"  -- way of a payment, in DEBT_CHAT_BOOKED
+L.DEBT_HOW_TRADE = "in a trade"  -- way of a payment, in DEBT_CHAT_BOOKED
+L.DEBT_HOW_HAND = "by hand"  -- way of a payment (ticked off by the player)
+L.DEBT_CHAT_BOOKED = "Paid {way} and booked: {gold} to {name} for {target}. Wrong? '{button}' opens it again."  -- chat after the book booked a payment by itself; {way} = DEBT_HOW_*, {button} = the button word ACT_REOPEN
+L.DEBT_CHAT_HEARD = "{name} paid {shooter} {gold} for {target}."  -- quiet chat line for guild and friends (switch of the news); {name} = the poster, {shooter} = who earned it
+L.DEBT_CHAT_HALF = "Gold to {name}: the book books by itself only with the full name. Tick it off with '{button}'."  -- chat: a letter to a first name only; {button} = ACT_PAID
+L.DEBT_CHAT_SHORT = "{gold} sent to {name}, {open} are open. Paid in full? Then '{button}'."  -- chat: less gold than the debt; {gold} = sent, {open} = the debt, {button} = ACT_PAID
+L.DEBT_CHAT_TRADE = "You owe {name} {gold}."  -- chat when a trade with someone you owe opens
+L.DEBT_REMIND = "Open bounty debts: {list}"  -- chat once after the login; {list} = 'Anna 50g, Bert 80g'
+L.DEBT_TIP = "You owe: {gold} ({count})"  -- line in the minimap tooltip; {gold} = the sum, {count} = number of debts
+L.DEBT_RECORD = "Debts of honour: {count} paid out, {gold} · open: {open}"  -- line on your file (rap sheet); {count} = bounties you paid out, {gold} = their sum, {open} = still open
+L.DEBT_MORALE_PAID = "pays reliably: {count} paid out"  -- small note next to a poster on the sheet of a target; {count} = payments this book heard of
+L.DEBT_MORALE_OPEN = "{count} open, the oldest {time}"  -- the same when a debt of his is open for a week; {time} = '9 days ago'
+L.DEBT_BALANCE_OUT = "you paid out {count}, {gold}"  -- third part of the line at the bottom left of Cashed: what you paid out yourself
+L.DEBT_HEAD_OWE = "in all {gold} · to {people}"  -- under the head 'You owe' in Claims; {gold} = the sum, {people} = how many players (a number)
+L.DEBT_HEAD_OWED = "in all {gold} · from {people}"  -- under the head 'Owed to you'; {people} = how many players (a number)
+L.DEBT_SHEET_HOW = "Send {name} {gold} by mail or hand it over in a trade. The book sees the payment and tells {name}."  -- small print on an open debt's sheet: what to do now
+L.DEBT_PREPARE = "Prepare a letter"  -- [max 20] button on an open debt's sheet while the mailbox is open: fills in name, subject and gold (you send it yourself)
+L.DEBT_MAIL_HEAD = "Pay a bounty"  -- [max 24] head of the small bar next to the mail window
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"  -- button in that bar: one open debt
+L.DEBT_MAIL_SUBJECT = "Bounty: {target}"  -- subject of the letter the book fills in; {target} = the target
+L.OPT_DEBT_NOTICE = "Notices for bounty debts"  -- [max 44] switch on the House Rules sheet Guild: Bounty due, Paid out, Debt settled (on by default)
+L.OPT_DEBT_REMIND = "Remind me of open debts at login"  -- [max 44] switch on the House Rules sheet Guild: one chat line per day (on by default)
 end)

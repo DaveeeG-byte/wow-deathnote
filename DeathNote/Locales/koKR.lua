@@ -1545,4 +1545,41 @@ L.OPT_SHARE_RANK_TIP = "계급, 성향, 점수 합계만 공유하고 처치와 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "죽음"  -- [max 13]
 L.EMPTY_OPEN_SUB = "누가 너를 죽였는지 분명하지 않은 죽음과 혐의가 여기에 온다. 그러면 클릭 한 번으로 범인을 정한다."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "현상금\n지급"  -- [max 20]
+L.STAMP_PAIDOUT = "지급\n완료"  -- [max 20]
+L.DEBT_DUE_KICKER = "명예의 빚"  -- [max 24]
+L.DEBT_DUE_LINE = "{name}님이 {target}을(를) 처치했다. {name}에게 {gold} 빚졌다."
+L.DEBT_DUE_MANY = "지급할 현상금: {count}. 모두 {gold} 빚졌다."
+L.DEBT_SHOW = "빚 보기"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "지급됨"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name}님이 {target} 현상금 {gold}을(를) 지급했다."
+L.DEBT_PAIDOUT_MAIL = "우편함에서 기다리고 있다."
+L.DEBT_SETTLED_KICKER = "빚 청산"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{name}에게 {gold}."
+L.DEBT_MARK_SETTLED = "청산"
+L.DEBT_HOW_MAIL = "우편으로"
+L.DEBT_HOW_TRADE = "거래로"
+L.DEBT_HOW_HAND = "직접"
+L.DEBT_CHAT_BOOKED = "{way} 지급하고 기록함: {target} 건으로 {name}에게 {gold}. 틀렸나? '{button}'(으)로 다시 연다."
+L.DEBT_CHAT_HEARD = "{name}님이 {target} 건으로 {shooter}에게 {gold} 지급했다."
+L.DEBT_CHAT_HALF = "{name}에게 보낸 골드: 책은 전체 이름일 때만 스스로 기록한다. '{button}'(으)로 표시하라."
+L.DEBT_CHAT_SHORT = "{name}에게 {gold} 보냄, 남은 빚 {open}. 다 냈다면 '{button}'."
+L.DEBT_CHAT_TRADE = "{name}에게 {gold} 빚졌다."
+L.DEBT_REMIND = "남은 현상금 빚: {list}"
+L.DEBT_TIP = "줄 것: {gold} ({count})"
+L.DEBT_RECORD = "명예의 빚: 지급 {count}건, {gold} · 남음: {open}"
+L.DEBT_MORALE_PAID = "믿을 만함: 지급 {count}건"
+L.DEBT_MORALE_OPEN = "남음 {count}건, 가장 오래된 것 {time}"
+L.DEBT_BALANCE_OUT = "내가 지급 {count}건, {gold}"
+L.DEBT_HEAD_OWE = "모두 {gold} · {people}명에게"
+L.DEBT_HEAD_OWED = "모두 {gold} · {people}명에게서"
+L.DEBT_SHEET_HOW = "{name}에게 {gold}을(를) 우편으로 보내거나 거래로 건네라. 책이 지급을 알아보고 {name}에게 알린다."
+L.DEBT_PREPARE = "편지 준비"  -- [max 20]
+L.DEBT_MAIL_HEAD = "현상금 지급"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "현상금: {target}"
+L.OPT_DEBT_NOTICE = "현상금 빚 알림"  -- [max 44]
+L.OPT_DEBT_REMIND = "접속할 때 남은 빚 알려 주기"  -- [max 44]
 end)

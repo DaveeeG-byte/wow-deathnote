@@ -18,6 +18,7 @@ local RULES = {
   DeathNoteFlash = { "exception", "the red pulse at the screen's edge: the whole screen, no mouse" },
   DeathNoteMove = { "exception", "the bar of the placing mode itself" },
   DeathNoteMoveEsc = { "exception", "one invisible pixel of the placing mode: Esc ends it even without the bar" },
+  DeathNoteDebtBar = { "exception", "1.10.0 debts: the small bar next to the mail window, only while the mailbox is open; it follows the mail window" },
   DeathNoteStart = { "exception", "the first-start window: once on a new installation (or /dn start), in the middle, dragged but not kept; it asks once and goes" },
 }
 

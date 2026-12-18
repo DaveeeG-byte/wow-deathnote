@@ -1537,4 +1537,41 @@ L.OPT_SHARE_RANK_TIP = "Alleen rang, weg en puntensom gaan mee, geen kills en ge
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Doden"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier komen doden terecht waarbij onduidelijk is wie jou doodde, en verdenkingen. Met één klik leg je dan de dader vast."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "PREMIE\nTE BETALEN"  -- [max 20]
+L.STAMP_PAIDOUT = "UITBETAALD"  -- [max 20]
+L.DEBT_DUE_KICKER = "Ereschuld"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} heeft {target} geveld. Je bent {name} {gold} schuldig."
+L.DEBT_DUE_MANY = "Premies te betalen: {count}. Je bent {gold} schuldig in totaal."
+L.DEBT_SHOW = "Schulden tonen"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Uitbetaald"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} heeft je {gold} betaald voor {target}."
+L.DEBT_PAIDOUT_MAIL = "Het wacht in je brievenbus."
+L.DEBT_SETTLED_KICKER = "Schuld voldaan"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} aan {name}."
+L.DEBT_MARK_SETTLED = "voldaan"
+L.DEBT_HOW_MAIL = "per post"
+L.DEBT_HOW_TRADE = "via handel"
+L.DEBT_HOW_HAND = "met de hand"
+L.DEBT_CHAT_BOOKED = "{way} betaald en geboekt: {gold} aan {name} voor {target}. Fout? '{button}' opent het weer."
+L.DEBT_CHAT_HEARD = "{name} heeft {shooter} {gold} betaald voor {target}."
+L.DEBT_CHAT_HALF = "Goud aan {name}: het boek boekt alleen zelf met de volledige naam. Vink af met '{button}'."
+L.DEBT_CHAT_SHORT = "{gold} gestuurd aan {name}, nog open {open}. Alles betaald? Dan '{button}'."
+L.DEBT_CHAT_TRADE = "Je bent {name} {gold} schuldig."
+L.DEBT_REMIND = "Open premieschulden: {list}"
+L.DEBT_TIP = "Jij bent schuldig: {gold} ({count})"
+L.DEBT_RECORD = "Ereschulden: {count} uitbetaald, {gold} · open: {open}"
+L.DEBT_MORALE_PAID = "betaalt betrouwbaar: {count} uitbetaald"
+L.DEBT_MORALE_OPEN = "{count} open, de oudste {time}"
+L.DEBT_BALANCE_OUT = "door jou uitbetaald {count}, {gold}"
+L.DEBT_HEAD_OWE = "in totaal {gold} · aan {people}"
+L.DEBT_HEAD_OWED = "in totaal {gold} · van {people}"
+L.DEBT_SHEET_HOW = "Stuur {name} {gold} per post of geef het in een handel. Het boek ziet de betaling en meldt het aan {name}."
+L.DEBT_PREPARE = "Brief voorbereiden"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Premie betalen"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Premie: {target}"
+L.OPT_DEBT_NOTICE = "Meldingen over premieschulden"  -- [max 44]
+L.OPT_DEBT_REMIND = "Bij inloggen aan open schulden herinneren"  -- [max 44]
 end)

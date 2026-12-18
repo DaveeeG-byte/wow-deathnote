@@ -1537,4 +1537,41 @@ L.OPT_SHARE_RANK_TIP = "Bare rang, vei og poengsum deles, ingen drap og ingen of
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dødsfall"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Her havner dødsfall der det er uklart hvem som drepte deg, og mistanker. Med ett klikk fastslår du så morderen."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "DUSØR\nFORFALT"  -- [max 20]
+L.STAMP_PAIDOUT = "UTBETALT"  -- [max 20]
+L.DEBT_DUE_KICKER = "Æresgjeld"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} felte {target}. Du skylder {name} {gold}."
+L.DEBT_DUE_MANY = "Dusører forfalt: {count}. Du skylder {gold} totalt."
+L.DEBT_SHOW = "Vis gjeld"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Utbetalt"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} betalte deg {gold} for {target}."
+L.DEBT_PAIDOUT_MAIL = "Den venter i postkassen din."
+L.DEBT_SETTLED_KICKER = "Gjeld betalt"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold} til {name}."
+L.DEBT_MARK_SETTLED = "betalt"
+L.DEBT_HOW_MAIL = "med post"
+L.DEBT_HOW_TRADE = "via handel"
+L.DEBT_HOW_HAND = "for hånd"
+L.DEBT_CHAT_BOOKED = "Betalt {way} og bokført: {gold} til {name} for {target}. Feil? '{button}' åpner den igjen."
+L.DEBT_CHAT_HEARD = "{name} betalte {shooter} {gold} for {target}."
+L.DEBT_CHAT_HALF = "Gull til {name}: boka bokfører selv bare med fullt navn. Kryss av med '{button}'."
+L.DEBT_CHAT_SHORT = "{gold} sendt til {name}, {open} gjenstår. Alt betalt? Da '{button}'."
+L.DEBT_CHAT_TRADE = "Du skylder {name} {gold}."
+L.DEBT_REMIND = "Åpen dusørgjeld: {list}"
+L.DEBT_TIP = "Du skylder: {gold} ({count})"
+L.DEBT_RECORD = "Æresgjeld: {count} utbetalt, {gold} · åpne: {open}"
+L.DEBT_MORALE_PAID = "betaler pålitelig: {count} utbetalt"
+L.DEBT_MORALE_OPEN = "{count} åpne, den eldste {time}"
+L.DEBT_BALANCE_OUT = "utbetalt av deg {count}, {gold}"
+L.DEBT_HEAD_OWE = "totalt {gold} · til {people}"
+L.DEBT_HEAD_OWED = "totalt {gold} · fra {people}"
+L.DEBT_SHEET_HOW = "Send {gold} til {name} med post eller gi det i en handel. Boka ser betalingen og sier fra til {name}."
+L.DEBT_PREPARE = "Forbered brev"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Betal dusør"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Dusør: {target}"
+L.OPT_DEBT_NOTICE = "Meldinger om dusørgjeld"  -- [max 44]
+L.OPT_DEBT_REMIND = "Minn om åpen gjeld ved innlogging"  -- [max 44]
 end)

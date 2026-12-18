@@ -1546,4 +1546,41 @@ L.OPT_SHARE_RANK_TIP = "Csak a rang, az út és a pontösszeg megy át, ölések
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Halálok"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ide kerülnek a halálok, ahol nem világos, ki ölt meg, és a gyanúk. Egy klikkel aztán kijelölöd a gyilkost."
+
+-- 1.10.0 debts
+L.STAMP_DUE = "FIZETENDŐ\nVÉRDÍJ"  -- [max 20]
+L.STAMP_PAIDOUT = "KIFIZETVE"  -- [max 20]
+L.DEBT_DUE_KICKER = "Becsületbeli adósság"  -- [max 24]
+L.DEBT_DUE_LINE = "{name} levadászta: {target}. Tartozol neki ({name}): {gold}."
+L.DEBT_DUE_MANY = "Fizetendő vérdíjak: {count}. Összesen tartozol: {gold}."
+L.DEBT_SHOW = "Adósságok"  -- [max 20]
+L.DEBT_PAIDOUT_KICKER = "Kifizetve"  -- [max 24]
+L.DEBT_PAIDOUT_LINE = "{name} kifizetett neked {gold} összeget ({target})."
+L.DEBT_PAIDOUT_MAIL = "A postaládádban vár."
+L.DEBT_SETTLED_KICKER = "Adósság rendezve"  -- [max 24]
+L.DEBT_SETTLED_LINE = "{gold}: {name}."
+L.DEBT_MARK_SETTLED = "rendezve"
+L.DEBT_HOW_MAIL = "postán"
+L.DEBT_HOW_TRADE = "kereskedéssel"
+L.DEBT_HOW_HAND = "kézzel"
+L.DEBT_CHAT_BOOKED = "Fizetve ({way}) és rögzítve: {gold}, {name}, {target}. Hiba? A(z) „{button}” újra megnyitja."
+L.DEBT_CHAT_HEARD = "{name} kifizetett {gold} összeget neki: {shooter} ({target})."
+L.DEBT_CHAT_HALF = "Arany neki: {name}. A könyv magától csak teljes névvel rögzít. Jelöld: „{button}”."
+L.DEBT_CHAT_SHORT = "Elküldve neki ({name}): {gold}, még nyitott: {open}. Mind kifizetve? Akkor „{button}”."
+L.DEBT_CHAT_TRADE = "Tartozol neki ({name}): {gold}."
+L.DEBT_REMIND = "Nyitott vérdíj-adósságok: {list}"
+L.DEBT_TIP = "Tartozol: {gold} ({count})"
+L.DEBT_RECORD = "Becsületbeli adósságok: kifizetve {count}, {gold} · nyitott: {open}"
+L.DEBT_MORALE_PAID = "megbízhatóan fizet: kifizetve {count}"
+L.DEBT_MORALE_OPEN = "nyitott {count}, a legrégebbi {time}"
+L.DEBT_BALANCE_OUT = "általad kifizetve {count}, {gold}"
+L.DEBT_HEAD_OWE = "összesen {gold} · játékos: {people}"
+L.DEBT_HEAD_OWED = "összesen {gold} · játékostól: {people}"
+L.DEBT_SHEET_HOW = "Küldj neki ({name}) {gold} összeget postán, vagy add oda kereskedéssel. A könyv észreveszi a fizetést és szól neki."
+L.DEBT_PREPARE = "Levél előkészítése"  -- [max 20]
+L.DEBT_MAIL_HEAD = "Vérdíj kifizetése"  -- [max 24]
+L.DEBT_MAIL_BUTTON = "{name} · {gold}"
+L.DEBT_MAIL_SUBJECT = "Vérdíj: {target}"
+L.OPT_DEBT_NOTICE = "Értesítések vérdíj-adósságokról"  -- [max 44]
+L.OPT_DEBT_REMIND = "Belépéskor emlékeztess a nyitott adósságokra"  -- [max 44]
 end)
