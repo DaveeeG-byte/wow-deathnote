@@ -4979,7 +4979,15 @@ BuildSettings = function()
   local AL = sheet()
   AL:Hide()
   S.pageL = AL
-  y = checks(AL, ALERT_OPTIONS)
+  -- 1.10.0 announce: one more switch, the notice board (Notice.lua: only when the client loaded it; after an update
+  -- without a restart the row is not there, as nothing would pop up)
+  local alertOpts = ALERT_OPTIONS
+  if type(ns.Notice) == "table" then
+    alertOpts = {}
+    for i = 1, #ALERT_OPTIONS do alertOpts[i] = ALERT_OPTIONS[i] end
+    alertOpts[#alertOpts + 1] = { "alert.board", "AN_OPT_BOARD", true, tip = "AN_OPT_BOARD_TIP" }
+  end
+  y = checks(AL, alertOpts)
   y = section(AL, y, L.SET_SEC_SOUND)
   S.tone = Stepper(AL, y, L.SET_SOUND, function(d)
     local n = #Look.SOUNDS

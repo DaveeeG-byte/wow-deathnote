@@ -1150,3 +1150,148 @@ ns:On("AVENGED", OnAvenged)
 ns:On("GUILD_KILL", OnGuildKill)
 ns:On("HUNT_BAGGED", OnBagged)
 ns:On("HUNT_NEW", OnNewHunt)
+
+------------------------------------------------------------------------
+-- 1.10.0 announce: the notice board's notice (Notice.lua builds what it says, here it is shown). The slip of the other
+-- notices, as tall as "Bounty cashed": the kicker (BOUNTY or the hit list's word), the gold large in red ink (a call:
+-- the target's name in the name's font), the sentence ("Anna puts 50g on Grimm Bart", { full, short }), a second line
+-- (in your book / level and last seen / the biggest one), and two small buttons: "Into my book" (not when he is in it)
+-- and "Bid too" (BountyUI.OpenPost). It waits like every guild notice (queue), stands where /dn move put the notices,
+-- comes back when a notice without a queue pushes it away within two seconds, a click opens Bounties > Posted (a call:
+-- the hit list), a right click closes it. The quiet sound of the stock (the quill), no new file.
+------------------------------------------------------------------------
+Extras.FIT_BOARD_BIG = { sizes = { 26, 22, 19 }, kind = "type" }
+Extras.FIT_BOARD_NAME = { sizes = { 19, 16, 13 }, kind = "head" }
+Extras.FIT_BOARD_LINE = { sizes = { 10, 9 } }
+Extras.BOARD_BTN_W, Extras.BOARD_BTN_H = 110, 18
+local function BoardHide()
+  if not banner then return end
+  if banner.dnBoardInfo then banner.dnBoardInfo:Hide() end
+  if banner.dnBoardAdopt then banner.dnBoardAdopt:Hide() end
+  if banner.dnBoardBid then banner.dnBoardBid:Hide() end
+end
+do
+  -- every other notice takes the slip back to its plain form (Banner calls Extras.PlainMode first)
+  local plain = Extras.PlainMode
+  Extras.PlainMode = function(...)
+    if banner and banner.board then
+      banner.board = nil
+      BoardHide()
+      curH = BANNER_H
+      banner:SetHeight(BANNER_H)
+      banner.line:ClearAllPoints()
+      banner.line:SetPoint("BOTTOM", 0, 7)
+      banner.line:SetWidth(LINE_W)
+      banner.name:ClearAllPoints()
+      banner.name:SetPoint("TOP", 0, NAME_Y)
+    end
+    return plain(...)
+  end
+end
+local function BoardButton(field, label, fn, x)
+  local b = banner[field]
+  if not (ns.UI and ns.UI.Kit and ns.UI.Kit.InkButton) then return nil end
+  if not b then
+    b = ns.UI.Kit.InkButton(banner, "", Extras.BOARD_BTN_W, Extras.BOARD_BTN_H)
+    -- while the mouse is on it, the notice stays
+    b:HookScript("OnEnter", function()
+      if banner.anim and banner.anim:IsPlaying() then banner.anim:Stop(); banner:SetAlpha(1); b.paused = true end
+    end)
+    b:HookScript("OnLeave", function()
+      if b.paused then b.paused = nil; if banner.anim then banner.anim:Play() end end
+    end)
+    banner[field] = b
+  end
+  b:ClearAllPoints()
+  b:SetPoint("BOTTOM", x, 6)
+  b:SetLabel(label)
+  b.fn = function()
+    local ok, err = pcall(fn)
+    if not ok and ns.ReportError then ns.ReportError(err) end
+    b:Hide()
+  end
+  b:Show()
+  return b
+end
+local function ShowBoard(spec)
+  if type(spec) ~= "table" then return end
+  -- like a slip: pushed away within SLIP_KEEP seconds, it comes back after the notice that pushed it (Extras.ShowPayday)
+  slipArgs = { payday = spec }
+  -- no key: the alarm for the same player stays possible (he in sight weighs more than the notice about him)
+  Banner(spec.kicker or "", "", nil, "", nil, true, nil, spec.open)
+  banner.board = true
+  curH = PAY_H
+  banner:SetHeight(PAY_H)
+  banner.name:ClearAllPoints()
+  banner.name:SetPoint("TOP", 0, NAME_Y)
+  banner.name:SetWidth(NAME_W)
+  if spec.gold then
+    Look.FitText(banner.name, spec.big or "", Extras.FIT_BOARD_BIG)
+    local r = Look.RED_INK
+    banner.name:SetTextColor(r[1], r[2], r[3], 1)
+  else
+    Look.FitText(banner.name, spec.big or "", Extras.FIT_BOARD_NAME)
+    local c = Look.INK
+    banner.name:SetTextColor(c[1], c[2], c[3], 1)
+  end
+  banner.line:ClearAllPoints()
+  banner.line:SetPoint("TOP", 0, -50)
+  banner.line:SetWidth(LINE_W)
+  local line = spec.line or ""
+  if type(line) == "table" then
+    if not Look.FitText(banner.line, line[1] or "", Extras.FIT_BOARD_LINE) then Look.FitText(banner.line, line[2] or "", Extras.FIT_BOARD_LINE) end
+  else
+    Look.FitText(banner.line, line, Extras.FIT_BOARD_LINE)
+  end
+  if not banner.dnBoardInfo then
+    banner.dnBoardInfo = Look.Text(banner, "body", 10, Look.INK)
+    banner.dnBoardInfo:SetWordWrap(false)
+  end
+  local p = banner.dnBoardInfo
+  p:ClearAllPoints()
+  p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
+  p:SetWidth(LINE_W)
+  Look.FitText(p, spec.info or "", Extras.FIT_BOARD_LINE)
+  p:SetShown(type(spec.info) == "string" and spec.info ~= "")
+  -- the two small buttons (only out of combat matters not: they are no secure buttons; the notice never comes in combat)
+  local both = spec.adopt and spec.bid
+  if spec.adopt then BoardButton("dnBoardAdopt", L.ACT_TO_OWN_BOOK, spec.adopt, both and -60 or 0)
+  elseif banner.dnBoardAdopt then banner.dnBoardAdopt:Hide() end
+  if spec.bid then BoardButton("dnBoardBid", L.AN_ACT_BID, spec.bid, both and 60 or 0)
+  elseif banner.dnBoardBid then banner.dnBoardBid:Hide() end
+  Extras.PlaceBanner()
+  Look.Alarm("quiet")
+end
+Extras.ShowBoard = ShowBoard
+do
+  -- a board notice pushed away comes back through the same door as "Bounty cashed" (NextGuild asks Extras.ShowPayday)
+  local pay = Extras.ShowPayday
+  Extras.ShowPayday = function(spec, ...)
+    if type(spec) == "table" and spec.board then return ShowBoard(spec) end
+    return pay(spec, ...)
+  end
+end
+-- is a notice on the screen (or are notices waiting)? Notice.lua then tries again a moment later
+function Extras.BoardBusy()
+  if not ready then return true end
+  if Holding() then return true end
+  return Busy() or Waiting()
+end
+function Extras.Board(spec)
+  if not ready or type(spec) ~= "table" then return false end
+  Later(ShowBoard, spec)
+  return true
+end
+function Extras.BoardShown() return banner ~= nil and banner:IsShown() and banner.board == true end
+do
+  -- the hit list's chat line of 1.2.0 ("3 new targets ...") stays only while the notice board is off or missing
+  local chatNew = ChatNew
+  ChatNew = function(...)
+    local N = ns.Notice
+    if N and N.TakesHunts then
+      local ok, takes = pcall(N.TakesHunts)
+      if ok and takes then return end
+    end
+    return chatNew(...)
+  end
+end

@@ -2646,7 +2646,13 @@ local function apply(ctx, m, short, full, t, known)
       setHook()
       updated()
       -- new targets of others: always one collective notice, also from an answer (1.2.0)
-      if mode ~= "upd" and (res == "new" or res == "add") then noticeNew(m.key, m.by, ctx.src) end
+      if mode ~= "upd" and (res == "new" or res == "add") then
+        noticeNew(m.key, m.by, ctx.src)
+        -- 1.10.0 announce: the notice board (Notice.lua) hears every new call of others on its own, at once
+        if not isOwnChar(m.by) then
+          ns:Fire("HUNT_ARRIVED", { key = m.key, by = m.by, why = m.why, t = m.t, src = ctx.src })
+        end
+      end
     elseif kind == "A" then
       -- a call-off on GUILD also takes back the copy of the same char's release in the friends' book (a friend
       -- who became a guildmate hears neither A nor Z by whisper any more)
