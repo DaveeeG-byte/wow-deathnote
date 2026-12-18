@@ -280,7 +280,7 @@ Switch "Report hit list news: new, taken down" for the messages about new and ta
 switches off, the hit list and your own calls stay visible and usable in the fourth tab as long as there are targets.
 
 ## Bounty (1.2.1)
-Since 1.10.0 every way (the button on the poster, a click on the value or the bounty line, row menu "Post a bounty",
+Since 1.10.0 every way (the word "post" left of the value on the poster, a click on the value or the bounty line, row menu "Post a bounty",
 right-click on the poster, `/dn bounty <name>`) opens the sheet "Post a bounty" (see the section of 1.10.0 below): a whole
 number of gold from 1 to 99999; Enter sets it, empty or 0 takes it back to the book's own value. Not on pardoned
 players (one already posted can be taken back there). `/dn bounty <name> <gold>` posts at once and only takes names from
