@@ -508,29 +508,45 @@ function Debt.OnTradeShow()
   if #list > 0 then ns:Fire("DEBT_TRADE", full, list) end
   return full
 end
--- my gold in the window while the offer changes (TRADE_MONEY_CHANGED: a change undoes every acceptance in the client)
+-- my gold in the window while the offer changes. Fix JN1: once BOTH accepted, that amount is the trade's (tr.final)
+-- until the trade completes or a new one starts (TRADE_SHOW); the client may empty the window (0) before it closes.
+-- Only when an acceptance was taken back (tr.back) AND the gold then changes to a real new value while the window is
+-- open does the trade wait for both to accept again.
 function Debt.OnTradeMoney()
   local tr = Debt.trade
   if not tr or tr.closed then return end
   local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
-  if copper then tr.copper = copper; tr.locked = nil end
+  if not copper then return end
+  if tr.final then
+    if tr.back and copper > 0 and copper ~= tr.final then tr.final, tr.back = nil, nil; tr.copper = copper end
+    return
+  end
+  tr.copper = copper
 end
--- fix N1 (P1): from the acceptance on the amount is held; it is never read again after that, nor at TRADE_CLOSED (the
--- client may give 0 once the window is gone). Gold taken out before the acceptance counts as taken out.
-function Debt.OnTradeAccept(_, mine)
+local function accepted(v) return v == 1 or v == true end
+function Debt.OnTradeAccept(_, mine, theirs)
   local tr = Debt.trade
   if not tr or tr.closed then return end
-  if mine == 0 or mine == false then tr.locked = nil; return end
-  local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
-  if copper then tr.copper = copper end
-  tr.locked = tr.copper or 0
+  tr.sawAccept = true
+  if theirs == nil then theirs = mine end
+  if accepted(mine) and accepted(theirs) then
+    local copper = Util.Num(Util.Call(G("GetPlayerTradeMoney")))
+    if not tr.final or tr.back then
+      if copper and (copper > 0 or not tr.final) then tr.copper = copper end
+      tr.final = tr.copper or 0
+    end
+    tr.back = nil
+  elseif tr.final then
+    tr.back = true       -- an acceptance taken back: the amount holds until the gold really changes
+  end
 end
 function Debt.OnTradeDone()
   local tr = Debt.trade
   Debt.trade = nil
   if not tr then return nil end
   Debt.Count("trade.done")
-  local g = math.floor((tr.locked or tr.copper or 0) / 10000)
+  -- the amount both accepted; without any acceptance event from the client (unmeasured) the last amount seen
+  local g = math.floor(((tr.final) or (not tr.sawAccept and tr.copper) or 0) / 10000)
   if g < 1 then return {} end
   local booked, ask, why = Debt.Book(tr.to, g, "trade")
   ns:Fire("DEBT_MAIL", booked, ask, why, { to = tr.to, g = g, trade = true })
