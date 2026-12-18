@@ -625,7 +625,7 @@ L.ACT_TIE_LOOSE = "Unlink name"  -- [max 14] row menu By guildmate and dialog bu
 L.CONFIRM_TIE_LOOSE = "Unlink {name} from your friend list?\nWhat this name brought into the friends' book is deleted; the next message under this first name links anew."  -- dialog; {name} = full name; \n = line break
 L.CHAT_FRIENDS_TIES = "Linked full names (* = first contact, not proven yet): {list}"  -- chat, /dn friends; {list} = "Berta = Berta Senf, Carla = Carla Klee*"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Name [Surname]> <gold>  post your own bounty (no gold: take it back)"  -- help line (/dn help); bounty = an amount of gold the player promises for the killer's death
+L.HELP_BOUNTY = "/dn bounty <Name [Surname]> <gold>  post your own bounty (0: take it back; no gold: open the sheet)"  -- help line (/dn help; 1.10.0: no gold opens the sheet, 0 takes it back); bounty = an amount of gold the player promises for the killer's death
 L.CHAT_WHO_BOUNTY = "On whom? /dn bounty <Name> <gold>"  -- chat: /dn bounty without a name
 L.CHAT_BOUNTY_SET = "{name}: you posted a bounty of {gold} gold. Guild and friends with Revenge Book see it."  -- chat: own bounty set; {name} = the target, {gold} = whole gold pieces (number)
 L.CHAT_BOUNTY_OFF = "{name}: your bounty is taken back."  -- chat: own bounty taken back; {name} = the target
@@ -1618,6 +1618,8 @@ L.AN_OPT_BOARD = "Show new bounties and hunts as a notice"  -- [max 44] 1.10.0: 
 L.AN_OPT_BOARD_TIP = "When a guildmate or friend posts a bounty or declares open season on somebody, a notice pops up once (never in combat or in an instance; several at once as one). Off: one chat line, under the switch for hit list news."  -- 1.10.0: its tooltip: what pops up when, never in combat or instances, off = one chat line
 L.MANUAL_START_5 = "Notices come by themselves: a guildmate's or friend's death, hit list and bounty news, {banner_rank}, {banner_award}, and {banner_claim} when someone earned your bounty; after your kills, a chat line. Switches: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "post"  -- [max 8] the word POSTER_WORD_POST where it does not fit even at 9 pt (a stamp moved the value to the left); may equal it
+L.POSTER_WORD_CHANGE_SHORT = "change"  -- [max 8] the same for POSTER_WORD_CHANGE
 L.BIND_BOUNTY = "Bounty on my target"  -- key binding (1.10.0): the book on the tab Bounties with the sheet Post a bounty for your hostile target
 L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. None is set at first."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: with the key {k_bounty}, replaces the line above)
 L.POSTER_WORD_POST = "post"  -- [max 14] underlined word in handwriting left of the keyword over the value on a poster (BOOK VALUE / BOUNTY): opens the sheet Post a bounty
@@ -1628,5 +1630,5 @@ L.BU_POST_HEAD_ON = "Bounty on {name}"  -- [max 40] head of the sheet Post a bou
 L.BU_POST_GO_GOLD = "Post {gold}"  -- [max 22] button of the sheet Post a bounty while gold is typed; {gold} = "50g" (MONEY_GOLD)
 L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you have a bounty on him already; {gold} = "50g" (MONEY_GOLD)
 L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
-L.NEWS1100_INPUT = "Posting a bounty is easier: every poster has a button for it that opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
+L.NEWS1100_INPUT = "Posting a bounty is easier: on every poster a word next to the value opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 end)

@@ -605,7 +605,7 @@ L.ACT_TIE_LOOSE = "Desvincular"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Desvincular {name} da sua lista de amigos?\nO que esse nome trouxe para o livro dos amigos será apagado; a próxima mensagem com esse nome vincula de novo."
 L.CHAT_FRIENDS_TIES = "Nomes completos vinculados (* = primeiro contato, ainda não confirmado): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Nome [Sobrenome]> <ouro>  oferecer sua própria recompensa (sem ouro: retirar)"
+L.HELP_BOUNTY = "/dn bounty <Nome [Sobrenome]> <ouro>  oferecer sua própria recompensa (0: retirar; sem ouro: abrir a ficha)"
 L.CHAT_WHO_BOUNTY = "Por quem? /dn bounty <Nome> <ouro>"
 L.CHAT_BOUNTY_SET = "{name}: você ofereceu {gold} de ouro de recompensa. Guilda e amigos com Revenge Book veem."
 L.CHAT_BOUNTY_OFF = "{name}: sua recompensa foi retirada."
@@ -1595,6 +1595,8 @@ L.AN_OPT_BOARD = "Avisar de recompensas e caçadas novas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça."
 L.MANUAL_START_5 = "Avisos também chegam sozinhos: a morte de um membro da guilda ou de um amigo, novidades da lista de caça, recompensas novas, {banner_rank}, {banner_award}, e {banner_claim} quando alguém ganhou sua recompensa; após cada abate seu, uma linha no chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "pôr"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "mudar"  -- [max 8]
 L.BIND_BOUNTY = "Recompensa pelo meu alvo"
 L.MANUAL_LIMITS_4 = "Esc > Opções > Atalhos > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. No início nenhuma está definida."
 L.POSTER_WORD_POST = "oferecer"  -- [max 14]
@@ -1605,5 +1607,5 @@ L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Oferecer {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
-L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: todo cartaz tem um botão que abre a ficha, e digitar no livro não é mais interrompido."
+L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: em todo cartaz uma palavra ao lado do valor abre a ficha, e digitar no livro não é mais interrompido."
 end)

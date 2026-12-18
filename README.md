@@ -47,8 +47,8 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
 `/dn quiet` alarm off/on · `/dn test` test alarm · `/dn move` move the alarm and the notices (`/dn move reset`: back
 to the default places; also `/dn unlock`, `/dn anchors`, German `/dn verschieben`, `/dn anker`) · `/dn guild` guild book status · `/dn friends` friends' book status ·
 `/dn sync` sync guild and friends now · `/dn hunt <Name [Surname]>` put on the hit list (no name: show the hit list) ·
-`/dn calloff <Name [Surname]>` call off your own hunt · `/dn bounty <Name [Surname]> <gold>` post your own bounty (no
-gold or 0: take it back; nothing at all: list your own) · `/dn lang <code|auto>` language of the book (after `/reload`)
+`/dn calloff <Name [Surname]>` call off your own hunt · `/dn bounty <Name [Surname]> <gold>` post your own bounty (0:
+take it back; no gold: open the sheet Post a bounty with the name; nothing at all: list your own) · `/dn lang <code|auto>` language of the book (after `/reload`)
 · `/dn theme <name>` cover of the book (name or id; nothing: show the current cover and the list; after `/reload`;
 also `/dn cover`, `/dn einband`) · `/dn start` the first-start window again (language and cover) · `/dn grudge` the
 notice after an attack on/off (`/dn grudge test`: a test notice with made-up names; German `/dn rachsucht`) · `/dn probe`

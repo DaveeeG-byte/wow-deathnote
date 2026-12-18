@@ -605,7 +605,7 @@ L.ACT_TIE_LOOSE = "Bindung lösen"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Die Bindung an {name} lösen?\nWas dieser Name ins Freundesbuch gebracht hat, wird gelöscht; die nächste Meldung unter diesem Vornamen bindet neu."
 L.CHAT_FRIENDS_TIES = "Gebundene volle Namen (* = erster Kontakt, noch nicht belegt): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn kopfgeld <Name [Nachname]> <Gold>  eigenes Kopfgeld ausloben (ohne Gold: zurücknehmen)"
+L.HELP_BOUNTY = "/dn kopfgeld <Name [Nachname]> <Gold>  eigenes Kopfgeld ausloben (0: zurücknehmen; ohne Gold: Blatt öffnen)"
 L.CHAT_WHO_BOUNTY = "Auf wen? /dn kopfgeld <Name> <Gold>"
 L.CHAT_BOUNTY_SET = "{name}: {gold} Gold Kopfgeld ausgelobt. Gilde und Freunde mit Revenge Book sehen es."
 L.CHAT_BOUNTY_OFF = "{name}: dein Kopfgeld ist zurückgenommen."
@@ -1596,6 +1596,8 @@ L.AN_OPT_BOARD = "Neue Kopfgelder und Jagden als Meldung"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste."
 L.MANUAL_START_5 = "Von selbst kommen auch Meldungen beim Tod eines Kollegen oder Freundes, zur Abschussliste und zu neuen Kopfgeldern, {banner_rank}, {banner_award} und {banner_claim}, wenn jemand dein Kopfgeld verdient hat; nach jedem eigenen Kill eine Chatzeile. Schalter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "ausloben"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "ändern"  -- [max 8]
 L.BIND_BOUNTY = "Kopfgeld auf mein Ziel"
 L.MANUAL_LIMITS_4 = "Esc > Optionen > Tastaturbelegung > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Belegt ist anfangs keine."
 L.POSTER_WORD_POST = "ausloben"  -- [max 14]
@@ -1606,5 +1608,5 @@ L.BU_POST_HEAD_ON = "Kopfgeld auf {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "{gold} ausloben"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
-L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: jedes Plakat hat dafür einen Knopf, der das Blatt öffnet, und Tippen im Buch bricht nicht mehr ab."
+L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: auf jedem Plakat öffnet ein Wort neben dem Wert das Blatt, und Tippen im Buch bricht nicht mehr ab."
 end)

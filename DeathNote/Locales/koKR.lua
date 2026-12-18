@@ -618,7 +618,7 @@ L.ACT_TIE_LOOSE = "연결 해제"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "{name}의 연결을 친구 목록에서 해제할까?\n이 이름이 친구 수첩에 가져온 것은 지워지고, 이 이름으로 오는 다음 메시지가 새로 연결된다."
 L.CHAT_FRIENDS_TIES = "연결된 전체 이름 (* = 첫 접촉, 아직 확인 안 됨): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <이름 [성]> <골드>  내 현상금 걸기 (골드 없이: 철회)"
+L.HELP_BOUNTY = "/dn bounty <이름 [성]> <골드>  내 현상금 걸기 (0: 철회, 골드 없이: 시트 열기)"
 L.CHAT_WHO_BOUNTY = "누구에게? /dn bounty <이름> <골드>"
 L.CHAT_BOUNTY_SET = "{name}: 현상금 {gold}골드를 걸었다. Revenge Book을 쓰는 길드원과 친구가 본다."
 L.CHAT_BOUNTY_OFF = "{name}: 네 현상금을 철회했다."
@@ -1608,6 +1608,8 @@ L.AN_OPT_BOARD = "새 현상금과 척살령 알림"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄."
 L.MANUAL_START_5 = "메시지는 저절로도 온다: 길드원이나 친구의 죽음, 척살 명단 소식, 새 현상금, {banner_rank}, {banner_award}, 그리고 누군가 네 현상금을 받을 자격을 얻으면 {banner_claim}. 네가 처치할 때마다 채팅 한 줄이 온다. 스위치: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "걸기"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "변경"  -- [max 8]
 L.BIND_BOUNTY = "내 대상에 현상금"
 L.MANUAL_LIMITS_4 = "Esc > 설정 > 단축키 > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. 처음에는 아무것도 지정되어 있지 않다."
 L.POSTER_WORD_POST = "걸기"  -- [max 14]
@@ -1618,5 +1620,5 @@ L.BU_POST_HEAD_ON = "{name} 현상금"  -- [max 40]
 L.BU_POST_GO_GOLD = "{gold} 걸기"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "{gold}로 변경"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}(왼쪽 위 또는 수배서): 이름, 1~99999 골드, Enter. 어느 수첩에도 없는 이름은 네 수첩에 들어간다."
-L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에 시트를 여는 버튼이 있고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
+L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에서 값 옆의 단어가 시트를 열고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
 end)

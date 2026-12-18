@@ -137,6 +137,17 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   if BM.focus then BM.focus:ClearFocus() end
   ns.UI.ClosePanel(); W.tick()
 
+  -- the sheet of a sighting (Wanted > Seen, FeudUI.lua) has had "Post a bounty" since 1.9.0: it opens the same sheet
+  local FD = ns.FeudUI
+  if FD and FD.SeenBounty then
+    FD.SeenBounty({ key = key }); W.tick()
+    check(code .. " Gesehen: Kopfgeld ausloben oeffnet dasselbe Blatt", R:IsShown() and R.name:GetText() == "Grimm Bart" and BM.focus == R.gold)
+    if BM.focus then BM.focus:ClearFocus() end
+    ns.UI.ClosePanel(); W.tick()
+  else
+    check(code .. " Gesehen: FeudUI.SeenBounty da", false)
+  end
+
   -- a pardoned entry: no button (no bounty allowed)
   local k2 = W.kill("Milde", "Gnade")
   ns.Store.Get(k2).status = "pardoned"

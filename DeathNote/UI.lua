@@ -1882,6 +1882,13 @@ function GF.PostButton(E, item)
   local lw = math.ceil(Look.TextW(E.bountyLabel) or 0)
   local room = math.floor(176 + (tonumber(p) or 0) - lw / 2 - GF.POST_WORD_GAP - 18)
   local w = math.max(30, math.min(GF.POST_WORD_MAX, room))
+  -- (fix N1 b) where the word does not fit even at the smallest size (a stamp moved the value to the left), the
+  -- language's short word takes its place
+  local short = own and L.POSTER_WORD_CHANGE_SHORT or L.POSTER_WORD_POST_SHORT
+  if type(short) == "string" and short ~= "" then
+    local need = GF.MeasureAt(b.text, word, GF.POST_WORD_FIT.sizes[#GF.POST_WORD_FIT.sizes]) or 0
+    if need > w then word = short end
+  end
   b:SetSize(w, GF.POST_WORD_H)
   b.text:SetWidth(w)
   Look.FitText(b.text, word, GF.POST_WORD_FIT)
@@ -5743,8 +5750,11 @@ function GF.EscLayer()
     e = CreateFrame("Frame", "DeathNoteSheetEsc", UIParent)
     e:SetSize(1, 1)
     e:Hide()
-    e:SetScript("OnHide", function()
+    e:SetScript("OnHide", function(self)
       if GF.escQuiet then return end
+      -- (hunt O8) the client also runs OnHide when a parent is hidden (Alt+Z, a cinematic): then the frame itself is
+      -- still shown and nothing closes; only its own hide (the Esc of CloseSpecialWindows) closes the sheet
+      if self:IsShown() then return end
       -- the client's Esc: the sheet closes, the book stays; the book back on the list after this frame
       if F and F:IsShown() and state.panel and GF.ESC_SHEETS[state.panel] then
         Look.Sound("click")

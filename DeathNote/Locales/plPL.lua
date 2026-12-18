@@ -617,7 +617,7 @@ L.ACT_TIE_LOOSE = "Odłącz imię"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Odłączyć {name} od listy znajomych?\nTo, co ta postać wniosła do księgi znajomych, zostanie usunięte; następna wiadomość pod tym imieniem połączy na nowo."
 L.CHAT_FRIENDS_TIES = "Połączone pełne nazwy (* = pierwszy kontakt, jeszcze niepotwierdzone): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Imię [Nazwisko]> <złoto>  wyznacz własną nagrodę (bez kwoty: wycofaj)"
+L.HELP_BOUNTY = "/dn bounty <Imię [Nazwisko]> <złoto>  wyznacz własną nagrodę (0: wycofaj; bez kwoty: otwórz kartę)"
 L.CHAT_WHO_BOUNTY = "Za kogo? /dn bounty <Imię> <złoto>"
 L.CHAT_BOUNTY_SET = "{name}: wyznaczasz nagrodę {gold}g. Gildia i znajomi z Revenge Book ją widzą."
 L.CHAT_BOUNTY_OFF = "{name}: twoja nagroda wycofana."
@@ -1607,6 +1607,8 @@ L.AN_OPT_BOARD = "Pokazuj nowe nagrody i polowania"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Gdy ktoś z gildii lub znajomy wyznaczy nagrodę albo ogłosi polowanie, raz pojawi się komunikat (nigdy w walce ani w instancjach; kilka naraz jako jeden). Wyłączone: jedna linia na czacie, pod przełącznikiem listy."
 L.MANUAL_START_5 = "Komunikaty przychodzą też same: o zgonie członka gildii lub znajomego, nowości z listy do odstrzału, nowe nagrody, „{banner_rank}”, „{banner_award}” i „{banner_claim}”, gdy ktoś zasłużył na twoją nagrodę; po każdym własnym zabójstwie wiersz na czacie. Przełączniki: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "wyznacz"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "zmień"  -- [max 8]
 L.BIND_BOUNTY = "Nagroda za mój cel"
 L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}”, „{k_add}”, „{k_hunt}”, „{k_alarm}”, „{k_help}, {k_bounty}”. Na początku żaden nie jest ustawiony."
 L.POSTER_WORD_POST = "wyznacz"  -- [max 14]
@@ -1617,5 +1619,5 @@ L.BU_POST_HEAD_ON = "Nagroda za {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Wyznacz {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Zmień na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (w lewym górnym rogu lub na liście gończym): imię, od 1 do 99999 złota, Enter. Imię spoza wszystkich ksiąg trafia do twojej."
-L.NEWS1100_INPUT = "Wyznaczanie nagrody jest prostsze: każdy list gończy ma przycisk, który otwiera kartę, a pisanie w księdze już się nie przerywa."
+L.NEWS1100_INPUT = "Wyznaczanie nagrody jest prostsze: na każdym liście gończym słowo obok wartości otwiera kartę, a pisanie w księdze już się nie przerywa."
 end)

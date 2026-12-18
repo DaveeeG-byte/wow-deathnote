@@ -618,7 +618,7 @@ L.ACT_TIE_LOOSE = "解除绑定"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "解除{name}与好友名单的绑定？\n这个名字带进好友记仇本的内容将被删除；之后以这个名字发来的下一条消息会重新绑定。"
 L.CHAT_FRIENDS_TIES = "已绑定的完整名字（* = 首次接触，尚未确认）：{list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <名字 [姓氏]> <金币>  悬赏你自己的赏金（不写金额：撤回）"
+L.HELP_BOUNTY = "/dn bounty <名字 [姓氏]> <金币>  悬赏你自己的赏金（0：撤回；不写金额：打开详情）"
 L.CHAT_WHO_BOUNTY = "悬赏谁？/dn bounty <名字> <金币>"
 L.CHAT_BOUNTY_SET = "{name}：你悬赏了{gold}金币。装有Revenge Book的公会成员和好友都能看到。"
 L.CHAT_BOUNTY_OFF = "{name}：你的赏金已撤回。"
@@ -1608,6 +1608,8 @@ L.AN_OPT_BOARD = "将新赏金和追杀显示为通知"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "公会成员或好友设置赏金或发布追杀时，会弹出一次通知（战斗中和副本里不弹；同时来的合为一条）。关闭后：按追杀名单动态的设置在聊天中提示一行。"
 L.MANUAL_START_5 = "提示也会自动出现：公会成员或好友死亡、追杀名单的消息、新赏金、{banner_rank}、{banner_award}，以及有人赢得你的赏金时的{banner_claim}；每次你自己击杀后有一行聊天。开关：{rules}，{sheet_guild}，{more}，{sheet_record}。"  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "悬赏"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "修改"  -- [max 8]
 L.BIND_BOUNTY = "悬赏我的目标"
 L.MANUAL_LIMITS_4 = "Esc > 选项 > 按键设置 > Revenge Book：{k_toggle}、{k_add}、{k_hunt}、{k_alarm}、{k_help}, {k_bounty}。一开始都没有设置。"
 L.POSTER_WORD_POST = "悬赏"  -- [max 14]
@@ -1618,5 +1620,5 @@ L.BU_POST_HEAD_ON = "悬赏：{name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "悬赏{gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "改为{gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通缉令上）：名字、1到99999金币、回车。不在任何本子里的名字会记入你的记仇本。"
-L.NEWS1100_INPUT = "设置赏金更简单了：每张通缉令上都有打开详情的按钮，在记仇本里打字也不会再被打断。"
+L.NEWS1100_INPUT = "设置赏金更简单了：每张通缉令上数值旁的一个词会打开详情，在记仇本里打字也不会再被打断。"
 end)

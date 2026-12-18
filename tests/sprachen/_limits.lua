@@ -513,6 +513,8 @@ local LIMITS = {
   OPT_DEBT_NOTICE = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
   OPT_DEBT_REMIND = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
   -- 1.10.0 input
+  POSTER_WORD_POST_SHORT = { max = 8, field = "underlined word left of the keyword when a stamp moved the value to the left: about 33 px, hand 9" },
+  POSTER_WORD_CHANGE_SHORT = { max = 8, field = "underlined word left of the keyword when a stamp moved the value to the left: about 33 px, hand 9" },
   POSTER_WORD_POST = { max = 14, field = "underlined word, hand 13/11/10, left of the keyword over the value, at most 110 px (less when shifted by a stamp), tooltip when cut" },
   POSTER_WORD_CHANGE = { max = 14, field = "underlined word, hand 13/11/10, left of the keyword over the value, at most 110 px (less when shifted by a stamp), tooltip when cut" },
   POSTER_BOUNTY_CHANGE = { max = 24, field = "tooltip of the word POSTER_WORD_CHANGE on the poster" },

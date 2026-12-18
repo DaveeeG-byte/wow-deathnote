@@ -619,7 +619,7 @@ L.ACT_TIE_LOOSE = "Leválasztás"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Leválasztod ezt a nevet a barátlistádról: {name}?\nAmit ez a név a baráti könyvbe hozott, törlődik; a következő üzenet ezen a keresztnéven újra összekapcsol."
 L.CHAT_FRIENDS_TIES = "Összekapcsolt teljes nevek (* = első kapcsolat, még nem igazolt): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Név [Vezetéknév]> <arany>  saját vérdíj kitűzése (összeg nélkül: visszavonás)"
+L.HELP_BOUNTY = "/dn bounty <Név [Vezetéknév]> <arany>  saját vérdíj kitűzése (0: visszavonás; összeg nélkül: a lap megnyitása)"
 L.CHAT_WHO_BOUNTY = "Kire? /dn bounty <Név> <arany>"
 L.CHAT_BOUNTY_SET = "{name}: {gold} arany vérdíjat tűztél ki. A Revenge Book-os céhtársak és barátok látják."
 L.CHAT_BOUNTY_OFF = "{name}: a vérdíjadat visszavontad."
@@ -1609,6 +1609,8 @@ L.AN_OPT_BOARD = "Új vérdíjak és vadászatok jelzése"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint."
 L.MANUAL_START_5 = "Üzenetek maguktól is jönnek: egy céhtárs vagy barát halálakor, a halállista híreiről, új vérdíjakról, {banner_rank}, {banner_award}, valamint {banner_claim}, ha valaki megszerezte a vérdíjadat; minden saját ölés után egy csevegősor. Kapcsolók: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "kitűz"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "módosít"  -- [max 8]
 L.BIND_BOUNTY = "Vérdíj a célpontomra"
 L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Kezdetben egyik sincs beállítva."
 L.POSTER_WORD_POST = "kitűz"  -- [max 14]
@@ -1619,5 +1621,5 @@ L.BU_POST_HEAD_ON = "Vérdíj: {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Kitűzés: {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Módosítás: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (bal felül vagy a plakáton): név, 1–99999 arany, Enter. Egy név, amely egyik könyvben sincs, a tiédbe kerül."
-L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton van egy gomb, amely megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
+L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton az érték melletti szó megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
 end)

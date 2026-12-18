@@ -604,7 +604,7 @@ L.ACT_TIE_LOOSE = "Scollega nome"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Scollegare {name} dalla tua lista amici?\nCiò che questo nome ha portato nel libro degli amici viene cancellato; il prossimo messaggio con questo nome lo ricollega."
 L.CHAT_FRIENDS_TIES = "Nomi completi collegati (* = primo contatto, non ancora confermato): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Nome [Cognome]> <oro>  metti una tua taglia (senza oro: ritirala)"
+L.HELP_BOUNTY = "/dn bounty <Nome [Cognome]> <oro>  metti una tua taglia (0: ritirala; senza oro: apri il foglio)"
 L.CHAT_WHO_BOUNTY = "Su chi? /dn bounty <Nome> <oro>"
 L.CHAT_BOUNTY_SET = "{name}: hai messo una taglia di {gold} oro. Gilda e amici con Revenge Book la vedono."
 L.CHAT_BOUNTY_OFF = "{name}: la tua taglia è ritirata."
@@ -1594,6 +1594,8 @@ L.AN_OPT_BOARD = "Avvisa di nuove taglie e cacce"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando un compagno di gilda o un amico mette una taglia o apre la caccia, compare un avviso una volta (mai in combattimento né nelle istanze; più insieme in uno solo). Spento: una riga in chat, sotto l'opzione della lista nera."
 L.MANUAL_START_5 = "Arrivano anche avvisi da soli: la morte di un compagno di gilda o di un amico, novità della lista nera, nuove taglie, {banner_rank}, {banner_award}, e {banner_claim} quando qualcuno ha guadagnato la tua taglia; dopo ogni tua uccisione, una riga in chat. Interruttori: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "metti"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "cambia"  -- [max 8]
 L.BIND_BOUNTY = "Taglia sul mio bersaglio"
 L.MANUAL_LIMITS_4 = "Esc > Opzioni > Assegnazione tasti > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. All'inizio nessuno è assegnato."
 L.POSTER_WORD_POST = "metti"  -- [max 14]
@@ -1604,5 +1606,5 @@ L.BU_POST_HEAD_ON = "Taglia su {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Metti {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Porta a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (in alto a sinistra o su un manifesto): nome, da 1 a 99999 oro, Invio. Un nome che non è in nessun libro entra nel tuo."
-L.NEWS1100_INPUT = "Mettere una taglia è più facile: ogni manifesto ha un pulsante che apre il foglio, e scrivere nel libro non si interrompe più."
+L.NEWS1100_INPUT = "Mettere una taglia è più facile: su ogni manifesto una parola accanto al valore apre il foglio, e scrivere nel libro non si interrompe più."
 end)

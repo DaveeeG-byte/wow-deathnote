@@ -617,7 +617,7 @@ L.ACT_TIE_LOOSE = "Odvoji ime"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Odvojiti {name} od popisa prijatelja?\nŠto je to ime unijelo u knjigu prijatelja, bit će obrisano; sljedeća poruka pod tim imenom ponovno povezuje."
 L.CHAT_FRIENDS_TIES = "Povezana puna imena (* = prvi kontakt, još nije potvrđeno): {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Ime [Prezime]> <zlato>  raspiši vlastitu ucjenu (bez iznosa: povuci)"
+L.HELP_BOUNTY = "/dn bounty <Ime [Prezime]> <zlato>  raspiši vlastitu ucjenu (0: povuci; bez iznosa: otvori list)"
 L.CHAT_WHO_BOUNTY = "Na koga? /dn bounty <Ime> <zlato>"
 L.CHAT_BOUNTY_SET = "{name}: tvoja ucjena od {gold}g je raspisana. Ceh i prijatelji s Revenge Bookom je vide."
 L.CHAT_BOUNTY_OFF = "{name}: tvoja ucjena je povučena."
@@ -1607,6 +1607,8 @@ L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
 L.MANUAL_START_5 = "Poruke stižu i same: o smrti člana ceha ili prijatelja, novosti s popisa za odstrel, nove ucjene, „{banner_rank}”, „{banner_award}” i „{banner_claim}” kad netko zaradi tvoju ucjenu; nakon svakog vlastitog ubojstva redak u chatu. Prekidači: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "raspiši"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "izmijeni"  -- [max 8]
 L.BIND_BOUNTY = "Ucjena za moju metu"
 L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}”, „{k_add}”, „{k_hunt}”, „{k_alarm}”, „{k_help}, {k_bounty}”. Na početku nijedna nije postavljena."
 L.POSTER_WORD_POST = "raspiši"  -- [max 14]
@@ -1617,5 +1619,5 @@ L.BU_POST_HEAD_ON = "Ucjena za {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Raspiši {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
-L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: svaka tjeralica ima gumb koji otvara list, a pisanje u knjizi više se ne prekida."
+L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: na svakoj tjeralici riječ pokraj vrijednosti otvara list, a pisanje u knjizi više se ne prekida."
 end)

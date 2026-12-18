@@ -604,7 +604,7 @@ L.ACT_TIE_LOOSE = "Délier le nom"  -- [max 14]
 L.CONFIRM_TIE_LOOSE = "Délier {name} de ta liste d'amis ?\nCe que ce nom a apporté au carnet des amis est effacé ; le prochain message sous ce prénom crée un nouveau lien."
 L.CHAT_FRIENDS_TIES = "Noms complets liés (* = premier contact, pas encore prouvé) : {list}"
 -- Bounty, revenge taken back, avenged for you (1.2.1) ---------------------------------------------
-L.HELP_BOUNTY = "/dn bounty <Prénom [Nom]> <or>  mettre ta propre prime (sans montant : la retirer)"
+L.HELP_BOUNTY = "/dn bounty <Prénom [Nom]> <or>  mettre ta propre prime (0 : la retirer ; sans montant : ouvrir la fiche)"
 L.CHAT_WHO_BOUNTY = "Sur qui ? /dn bounty <Nom> <or>"
 L.CHAT_BOUNTY_SET = "{name} : tu offres une prime de {gold} po. Ta guilde et tes amis avec Revenge Book la voient."
 L.CHAT_BOUNTY_OFF = "{name} : ta prime est retirée."
@@ -1594,6 +1594,8 @@ L.AN_OPT_BOARD = "Annoncer nouvelles primes et chasses"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quand un membre de la guilde ou un ami met une prime ou ouvre la chasse, une annonce s'affiche une fois (jamais en combat ni en instance ; plusieurs à la fois en une seule). Désactivé : une ligne dans le chat, sous l'option de la liste de chasse."
 L.MANUAL_START_5 = "Des messages arrivent aussi tout seuls : mort d'un membre de la guilde ou d'un ami, nouvelles de la liste de chasse, nouvelles primes, {banner_rank}, {banner_award}, et {banner_claim} quand quelqu'un a gagné ta prime ; après chacun de tes kills, une ligne de chat. Interrupteurs : {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.POSTER_WORD_POST_SHORT = "mettre"  -- [max 8]
+L.POSTER_WORD_CHANGE_SHORT = "changer"  -- [max 8]
 L.BIND_BOUNTY = "Prime sur ma cible"
 L.MANUAL_LIMITS_4 = "Échap > Options > Raccourcis > Revenge Book : {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Aucune n'est attribuée au départ."
 L.POSTER_WORD_POST = "mettre"  -- [max 14]
@@ -1604,5 +1606,5 @@ L.BU_POST_HEAD_ON = "Prime sur {name}"  -- [max 40]
 L.BU_POST_GO_GOLD = "Mettre {gold}"  -- [max 22]
 L.BU_POST_CHANGE_GOLD = "Passer à {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (en haut à gauche ou sur une affiche) : nom, 1 à 99999 or, Entrée. Un nom absent de tout carnet entre dans le tien."
-L.NEWS1100_INPUT = "Mettre une prime est plus simple : chaque affiche a un bouton qui ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
+L.NEWS1100_INPUT = "Mettre une prime est plus simple : sur chaque affiche, un mot à côté de la valeur ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
 end)
