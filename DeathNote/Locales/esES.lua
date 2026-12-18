@@ -1595,6 +1595,10 @@ L.AN_OPT_BOARD = "Avisar de recompensas y cazas nuevas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Cuando alguien de tu hermandad o un amigo pone una recompensa o abre la caza, aparece un aviso una vez (nunca en combate ni en mazmorras; varios a la vez, en uno solo). Desactivado: una línea en el chat, bajo la opción de la lista negra."
 L.MANUAL_START_5 = "También llegan avisos solos: la muerte de un compañero de hermandad o de un amigo, novedades de la lista negra, recompensas nuevas, {banner_rank}, {banner_award}, y {banner_claim} cuando alguien se ha ganado tu recompensa; tras cada baja propia, una línea de chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Recompensa por mi objetivo"
+L.MANUAL_LIMITS_4 = "Esc > Opciones > Asignación de teclas > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Al principio no hay ninguna asignada."
+L.POSTER_WORD_POST = "poner"  -- [max 14]
+L.POSTER_WORD_CHANGE = "cambiar"  -- [max 14]
 L.NEWS1100_HEAD = "Nuevo en 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Cambiar recompensa"  -- [max 24]
 L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]

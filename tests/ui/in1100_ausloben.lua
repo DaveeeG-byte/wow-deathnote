@@ -31,6 +31,8 @@ end
 for _, code in ipairs({ "deDE", "enUS" }) do
   local W = X.world(code)
   local ns, L, BM = W.ns, W.L, W.BM
+  -- Grip.lua is a logic file (the client's own unit functions): loaded as tests/mock_wow loads them
+  if not ns.Grip then assert(loadfile(DIR .. "/DeathNote/Grip.lua"))("DeathNote", ns); ns.Grip.SetNames() end
   BM.measure = true
   local F = ns.F
   local key = W.kill("Grimm", "Bart")
@@ -40,18 +42,16 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   ns.UI.ShowEnemy(key); W.tick()
   local B = E.postBounty
   check(code .. " Plakat: Knopf unter dem Foto sichtbar", B ~= nil and B:IsVisible(), B and tostring(B:IsShown()))
-  check(code .. " Plakat: Knopf sagt Kopfgeld ausloben", B and B.text:GetText() == L.ACT_BOUNTY, B and B.text:GetText())
-  -- the button stands in the column of the details, after the last one, above the word over the value
+  check(code .. " Plakat: Wort sagt ausloben", B and B.text:GetText() == L.POSTER_WORD_POST, B and B.text:GetText())
+  -- fix N1: the word stands left of the keyword over the value, inside the poster's margin, not on the value
   local bl, bb, br, bt = BM.RectUI(B)
-  local il = BM.RectUI(E.info[1])
-  local _, _, _, lt = BM.RectUI(E.bountyLabel)
-  local lowest
-  for i = 1, 4 do
-    if E.info[i]:IsShown() and (E.info[i]:GetText() or "") ~= "" then local _, b0 = BM.RectUI(E.info[i]); lowest = b0 end
-  end
-  check(code .. " Plakat: Knopf unter den Angaben, ueber dem Wort des Werts", bl and il and math.abs(bl - il) < 0.5
-    and (not lowest or bt <= lowest) and lt and bb >= lt - 0.5,
-    ("knopf %s..%s letzte Zeile unten %s wort oben %s"):format(tostring(bb), tostring(bt), tostring(lowest), tostring(lt)))
+  local ll, lb, lr, lt = BM.RectUI(E.bountyLabel)
+  local pl = BM.RectUI(E)
+  local _, _, _, vt = BM.RectUI(E.bounty)
+  check(code .. " Plakat: Wort links neben dem Kennwort des Werts", bl and ll and br <= ll + 0.5 and bl >= pl + 17.5
+    and math.abs((bb + bt) / 2 - (lb + lt) / 2) < 3 and bb >= vt - 2,
+    ("wort %s..%s/%s..%s kennwort %s..%s/%s..%s wert oben %s"):format(bl, br, bb, bt, ll, lr, lb, lt, tostring(vt)))
+  check(code .. " Plakat: Wort ist unterstrichen (Verweis)", B.ul ~= nil and B.ul:IsShown())
   -- the button opens the sheet: name in the head, focus in the gold, the poster's field stays hidden
   W.click(B)
   local R = RP.bountyPost
@@ -85,7 +85,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
 
   -- with an own bounty: "Change bounty", "Change to 100g", "Take yours back"
   ns.UI.ShowEnemy(key); W.tick()
-  check(code .. " Plakat: Knopf sagt Kopfgeld aendern", B.text:GetText() == L.POSTER_BOUNTY_CHANGE, B.text:GetText())
+  check(code .. " Plakat: Wort sagt aendern", B.text:GetText() == L.POSTER_WORD_CHANGE, B.text:GetText())
   W.click(B)
   check(code .. " Blatt: eigener Betrag im Feld", R.gold:GetText() == "100", R.gold:GetText())
   check(code .. " Knopf: Auf 100g aendern", R.go.text:GetText() == F(L.BU_POST_CHANGE_GOLD, { gold = F(L.MONEY_GOLD, { count = 100 }) }),
@@ -131,8 +131,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   -- menu is the way); with a free line it opens the sheet like on the own poster
   local full = true
   for i = 1, 4 do if (E.info[i]:GetText() or "") == "" then full = false end end
-  check(code .. " Abschussliste: Knopf da, oder alle Linien belegt", (B:IsVisible() and B.bountyKey == "Frei-Wild") or (not B.free and not B:IsShown()), tostring(full))
-  if B:IsVisible() then W.click(B) else ns.BountyUI.OpenPost("Frei-Wild"); W.tick() end
+  check(code .. " Abschussliste: Wort da, auch wenn alle Linien belegt sind", B:IsVisible() and B.bountyKey == "Frei-Wild", tostring(full))
+  W.click(B)
   check(code .. " Abschussliste: Blatt mit dem Namen", R:IsShown() and R.name:GetText() == "Frei Wild", R.name:GetText())
   if BM.focus then BM.focus:ClearFocus() end
   ns.UI.ClosePanel(); W.tick()
@@ -156,6 +156,29 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. " /dn bounty Name Gold: setzt sofort", ns.Guild.OwnBounty(key) == 30)
   ns.HandleSlash("bounty Grimm Bart 0"); W.tick()
   check(code .. " /dn bounty Name 0: nimmt zurueck", ns.Guild.OwnBounty(key) == nil)
+
+  -- the key binding "Bounty on my target" (fix N3): book on the tab Bounties with the sheet for the hostile target,
+  -- without a target the sheet empty with the keyboard in the name; also in combat (the book is no protected frame)
+  check(code .. " Taste: Bindings.xml kennt DEATHNOTE_BOUNTY", (function()
+    local h = io.open(DIR .. "/DeathNote/Bindings.xml"); local t = h:read("*a"); h:close()
+    return t:find('DeathNote_Binding("BOUNTY")', 1, true) ~= nil end)())
+  check(code .. " Taste: Name im Tastenfenster", rawget(W.G, "BINDING_NAME_DEATHNOTE_BOUNTY") == L.BIND_BOUNTY or rawget(_G, "BINDING_NAME_DEATHNOTE_BOUNTY") == L.BIND_BOUNTY)
+  if BM.focus then BM.focus:ClearFocus() end
+  ns.UI.ClosePanel(); W.tick()
+  ns:Fire("TOGGLE_UI"); W.tick()
+  W.AM.AddEnemy("target", { name = "Grimm", surname = "Bart", guid = "Player-93-GrimmBart", class = "MAGE", level = 40 })
+  W.AM.inCombat, BM.combat = true, true
+  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY"); W.tick()
+  check(code .. " Taste mit Ziel (im Kampf): Buch, Reiter Kopfgeld, Blatt mit Name, Fokus im Gold", W.kit().Frames():IsShown()
+    and ns.UI.Kit.state.filter == "bounty" and R:IsShown() and R.name:GetText() == "Grimm Bart" and BM.focus == R.gold, R.name:GetText())
+  W.AM.inCombat, BM.combat = false, false
+  if BM.focus then BM.focus:ClearFocus() end
+  ns.UI.ClosePanel(); W.tick()
+  W.AM.units.target = nil
+  (rawget(W.G, "DeathNote_Binding") or _G.DeathNote_Binding)("BOUNTY"); W.tick()
+  check(code .. " Taste ohne Ziel: Blatt leer, Fokus im Namen", R:IsShown() and R.name:GetText() == "" and BM.focus == R.name)
+  if BM.focus then BM.focus:ClearFocus() end
+  ns.UI.ClosePanel(); W.tick()
 
   local n, er = W.errs()
   check(code .. ": keine Fehler", n == 0, er)

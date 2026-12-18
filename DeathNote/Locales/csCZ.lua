@@ -1607,6 +1607,10 @@ L.AN_OPT_BOARD = "Ukazovat nové odměny a hony jako zprávu"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Když člen guildy nebo přítel vypíše odměnu nebo vyhlásí hon, jednou se objeví zpráva (nikdy v boji ani v instancích; několik naráz jako jedna). Vypnuto: jeden řádek v chatu, pod přepínačem seznamu."
 L.MANUAL_START_5 = "Zprávy chodí i samy: o smrti člena guildy nebo přítele, novinky ze seznamu na odstřel, nové odměny, „{banner_rank}“, „{banner_award}“ a „{banner_claim}“, když si někdo vysloužil tvou odměnu; po každém vlastním zabití řádek v chatu. Přepínače: „{rules}“, „{sheet_guild}“, „{more}“, „{sheet_record}“."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Odměna na můj cíl"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}“, „{k_add}“, „{k_hunt}“, „{k_alarm}“, „{k_help}, {k_bounty}“. Zpočátku není nastavená žádná."
+L.POSTER_WORD_POST = "vypsat"  -- [max 14]
+L.POSTER_WORD_CHANGE = "změnit"  -- [max 14]
 L.NEWS1100_HEAD = "Novinka 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Změnit odměnu"  -- [max 24]
 L.BU_POST_HEAD_ON = "Odměna na {name}"  -- [max 40]

@@ -1606,6 +1606,10 @@ L.AN_OPT_BOARD = "Показывать новые награды и охоты" 
 L.AN_OPT_BOARD_TIP = "Когда согильдиец или друг назначает награду или объявляет охоту, один раз появляется извещение (никогда в бою и в подземельях; несколько сразу одним). Выключено: строка в чате, под переключателем списка на отстрел."
 L.MANUAL_START_5 = "Сообщения приходят и сами: о смерти согильдийца или друга, новости списка на отстрел, новые награды, «{banner_rank}», «{banner_award}» и «{banner_claim}», когда кто-то заработал твою награду; после каждого своего убийства — строка в чате. Переключатели: «{rules}», «{sheet_guild}», «{more}», «{sheet_record}»."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Награда за мою цель"
+L.MANUAL_LIMITS_4 = "Esc > Настройки > Назначение клавиш > Revenge Book: «{k_toggle}», «{k_add}», «{k_hunt}», «{k_alarm}», «{k_help}, {k_bounty}». Сначала ни одна не назначена."
+L.POSTER_WORD_POST = "назначить"  -- [max 14]
+L.POSTER_WORD_CHANGE = "изменить"  -- [max 14]
 L.NEWS1100_HEAD = "Новое в 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Изменить награду"  -- [max 24]
 L.BU_POST_HEAD_ON = "Награда за {name}"  -- [max 40]

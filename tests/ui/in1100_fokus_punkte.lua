@@ -51,7 +51,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
 
   -- (b) Esc: field, then sheet, then book; for every sheet with a field
   local sheets = {
-    { "Kopfgeld ausloben", function() ns.BountyUI.OpenPost(key) end, function() return RP.bountyPost end },
+    -- fix N2: the sheet Post a bounty is a short dialog: Esc in its field closes it at once
+    { "Kopfgeld ausloben", function() ns.BountyUI.OpenPost(key) end, function() return RP.bountyPost end, true },
     { "Auf die Abschussliste", function()
         ns.UI.ShowEnemy(key); W.tick(); ns.UI.OpenRelease(key)
         local R = RP.release
@@ -67,10 +68,14 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     if box then
       check(code .. " (e) " .. s[1] .. ": Tasten gesperrt beim Tippen", BM.BindingsBlocked())
       boxEsc(W, box)
-      check(code .. " (b) " .. s[1] .. ": 1. Esc nimmt nur dem Feld den Fokus", not box:HasFocus() and sheet:IsShown() and F:IsShown())
+      if s[4] then
+        check(code .. " (b) " .. s[1] .. ": 1. Esc schliesst das Blatt in einem Schritt", not box:HasFocus() and not sheet:IsShown() and F:IsShown())
+      else
+        check(code .. " (b) " .. s[1] .. ": 1. Esc nimmt nur dem Feld den Fokus", not box:HasFocus() and sheet:IsShown() and F:IsShown())
+      end
       check(code .. " (e) " .. s[1] .. ": danach Tasten frei", not BM.BindingsBlocked())
     end
-    esc(W)
+    if not s[4] then esc(W) end
     check(code .. " (b) " .. s[1] .. ": 2. Esc schliesst das Blatt, das Buch bleibt", not sheet:IsShown() and F:IsShown()
       and ns.UI.Kit.state.panel == nil, tostring(ns.UI.Kit.state.panel))
     check(code .. " (b) " .. s[1] .. ": rechts wieder eine Seite", P:IsShown() or RP.empty:IsShown())

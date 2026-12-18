@@ -1600,6 +1600,10 @@ L.AN_OPT_BOARD = "Nieuwe premies en jachten als melding"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Als een guildgenoot of vriend een premie uitlooft of iemand vogelvrij verklaart, verschijnt één keer een melding (nooit in gevecht of in instances; meerdere tegelijk als één). Uit: één chatregel, onder de schakelaar van de dodenlijst."
 L.MANUAL_START_5 = "Er komen ook vanzelf meldingen: bij de dood van een guildgenoot of vriend, over de dodenlijst, nieuwe premies, {banner_rank}, {banner_award}, en {banner_claim} als iemand je premie heeft verdiend; na elke eigen kill een chatregel. Schakelaars: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Premie op mijn doelwit"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. In het begin is er geen ingesteld."
+L.POSTER_WORD_POST = "uitloven"  -- [max 14]
+L.POSTER_WORD_CHANGE = "wijzigen"  -- [max 14]
 L.NEWS1100_HEAD = "Nieuw in 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Premie wijzigen"  -- [max 24]
 L.BU_POST_HEAD_ON = "Premie op {name}"  -- [max 40]

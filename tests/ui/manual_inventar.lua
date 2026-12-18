@@ -92,7 +92,7 @@ return {
   { "Cashed: the last 50 cashed bounties this book knows, own balance", "1.9.0", "bounty", "MANUAL_BOUNTY_1" },
   { "button Post a bounty: name and gold, also a name in no book (into the own book by hand), who sees it, why refused", "1.9.0", "bounty", "MANUAL_BOUNTY_2" },
   { "post a bounty (1 to 99999 gold); taking back: its own button on the sheet, 0 still works", "1.2.1", "bounty", "MANUAL_BOUNTY_2" },
-  { "the button Post a bounty under the poster's photo (Change bounty with an own one); value, bounty line, row menu and right click open the same sheet; the target in its head, Enter posts", "1.10.0", "bounty", "MANUAL_BOUNTY_2" },
+  { "the underlined word post (change with an own one) left of the keyword over the value; value, bounty line, row menu and right click open the same sheet; the target in its head, Enter posts, Esc closes it", "1.10.0", "bounty", "MANUAL_BOUNTY_2" },
   { "BOOK VALUE and BOUNTY as two words on the poster", "1.7.0", "bounty", "MANUAL_BOUNTY_3" },
   { "the target's sheet in Posted: posters, Into my book, change and take back yours", "1.9.0", "bounty", "MANUAL_BOUNTY_4" },
   { "bounties expire like calls", "1.2.1", "bounty", "MANUAL_BOUNTY_4" },
@@ -141,6 +141,7 @@ return {
   { "limits of the client: no combat log, no stealth, no distance", "1.0", "limits", "MANUAL_LIMITS_1" },
   { "/dn help lists the commands; /dn move", "1.0", "limits", "MANUAL_LIMITS_3" },
   { "key bindings: book, target into book, target on hit list, alarm, call for help", "1.5.0", "limits", "MANUAL_LIMITS_4" },
+  { "key binding Bounty on my target: the book on Bounties with the sheet for the hostile target", "1.10.0", "limits", "MANUAL_LIMITS_4" },
   { "the manual itself: contents, chapters, ? opens the chapter of the open view", "1.7.1", "start", "MANUAL_INTRO" },
   -- 1.10.0 announce
   { "notice board: a new bounty or hit list call of guildmates and friends pops up once; switch on the sheet Alert", "1.10.0", "start", "MANUAL_START_5" },

@@ -1600,6 +1600,10 @@ L.AN_OPT_BOARD = "Vis nye dusører og jagter som besked"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Når en guildkammerat eller ven udlover dusør eller udlyser jagt, dukker en besked op én gang (aldrig i kamp eller i instanser; flere på én gang bliver til én). Fra: én chatlinje, under indstillingen for jagtlisten."
 L.MANUAL_START_5 = "Beskeder kommer også af sig selv: når en guildkammerat eller ven dør, nyt fra jagtlisten, nye dusører, {banner_rank}, {banner_award} og {banner_claim}, når nogen har tjent din dusør; efter hvert eget drab en chatlinje. Kontakter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Dusør på mit mål"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Ingen er sat fra start."
+L.POSTER_WORD_POST = "udlov"  -- [max 14]
+L.POSTER_WORD_CHANGE = "ændr"  -- [max 14]
 L.NEWS1100_HEAD = "Nyt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Ændr dusør"  -- [max 24]
 L.BU_POST_HEAD_ON = "Dusør på {name}"  -- [max 40]

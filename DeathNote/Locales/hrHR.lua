@@ -1607,6 +1607,10 @@ L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
 L.MANUAL_START_5 = "Poruke stižu i same: o smrti člana ceha ili prijatelja, novosti s popisa za odstrel, nove ucjene, „{banner_rank}”, „{banner_award}” i „{banner_claim}” kad netko zaradi tvoju ucjenu; nakon svakog vlastitog ubojstva redak u chatu. Prekidači: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Ucjena za moju metu"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: „{k_toggle}”, „{k_add}”, „{k_hunt}”, „{k_alarm}”, „{k_help}, {k_bounty}”. Na početku nijedna nije postavljena."
+L.POSTER_WORD_POST = "raspiši"  -- [max 14]
+L.POSTER_WORD_CHANGE = "promijeni"  -- [max 14]
 L.NEWS1100_HEAD = "Novo u 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Promijeni ucjenu"  -- [max 24]
 L.BU_POST_HEAD_ON = "Ucjena za {name}"  -- [max 40]

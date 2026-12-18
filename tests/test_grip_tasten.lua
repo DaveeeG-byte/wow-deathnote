@@ -40,7 +40,8 @@ test("Bindings.xml: fünf Tasten (1.6.0: Hilferuf), eigene Abteilung, keine Stan
     local what = body:match('^DeathNote_Binding%("(%u+)"%)$')
     ok(what and name == "DEATHNOTE_" .. what, body)
   end
-  eq(table.concat(names, ","), "DEATHNOTE_TOGGLE,DEATHNOTE_ADD,DEATHNOTE_HUNT,DEATHNOTE_ALARM,DEATHNOTE_HELP")
+  -- 1.10.0 input: the sixth key, Bounty on my target
+  eq(table.concat(names, ","), "DEATHNOTE_TOGGLE,DEATHNOTE_ADD,DEATHNOTE_HUNT,DEATHNOTE_ALARM,DEATHNOTE_HELP,DEATHNOTE_BOUNTY")
   local code = x:gsub("<!%-%-.-%-%->", "")
   no(code:find("[Kk]ey[12]?%s*=") or code:find("default", 1, true), "keine Standardbelegung")
   -- the game loads the file by itself: it is not in the TOC (an XML file of the TOC would be read as a UI file)

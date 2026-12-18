@@ -1607,6 +1607,10 @@ L.AN_OPT_BOARD = "Показувати нові нагороди й полюва
 L.AN_OPT_BOARD_TIP = "Коли гільдієць або друг призначає нагороду чи оголошує полювання, один раз з'являється сповіщення (ніколи в бою і в підземеллях; кілька разом одним). Вимкнено: рядок у чаті, під перемикачем списку на відстріл."
 L.MANUAL_START_5 = "Повідомлення приходять і самі: про смерть гільдійця чи друга, новини списку на відстріл, нові нагороди, «{banner_rank}», «{banner_award}» і «{banner_claim}», коли хтось заробив твою нагороду; після кожного власного вбивства — рядок у чаті. Перемикачі: «{rules}», «{sheet_guild}», «{more}», «{sheet_record}»."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Нагорода за мою ціль"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: «{k_toggle}», «{k_add}», «{k_hunt}», «{k_alarm}», «{k_help}, {k_bounty}». Спершу жодну не призначено."
+L.POSTER_WORD_POST = "призначити"  -- [max 14]
+L.POSTER_WORD_CHANGE = "змінити"  -- [max 14]
 L.NEWS1100_HEAD = "Нове в 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Змінити нагороду"  -- [max 24]
 L.BU_POST_HEAD_ON = "Нагорода за {name}"  -- [max 40]

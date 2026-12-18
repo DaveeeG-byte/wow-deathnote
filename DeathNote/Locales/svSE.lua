@@ -1600,6 +1600,10 @@ L.AN_OPT_BOARD = "Visa nya belöningar och jakter som notis"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller jakt dyker en notis upp en gång (aldrig i strid eller i instanser; flera på en gång blir en). Av: en chattrad, under inställningen för jaktlistan."
 L.MANUAL_START_5 = "Meddelanden kommer också av sig själva: när en guildkompis eller vän dör, nytt från jaktlistan, nya belöningar, {banner_rank}, {banner_award} och {banner_claim} när någon har tjänat in din belöning; efter varje eget kill en chattrad. Brytare: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Belöning på mitt mål"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Ingen är inställd från början."
+L.POSTER_WORD_POST = "utlys"  -- [max 14]
+L.POSTER_WORD_CHANGE = "ändra"  -- [max 14]
 L.NEWS1100_HEAD = "Nytt i 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Ändra belöning"  -- [max 24]
 L.BU_POST_HEAD_ON = "Belöning på {name}"  -- [max 40]

@@ -1609,6 +1609,10 @@ L.AN_OPT_BOARD = "Új vérdíjak és vadászatok jelzése"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Ha egy céhtárs vagy barát vérdíjat tűz ki vagy vadászatot ír ki, egyszer megjelenik egy értesítés (harcban és instanciákban soha; több egyszerre egyként). Ki: egy chatsor, a halállista-hírek kapcsolója szerint."
 L.MANUAL_START_5 = "Üzenetek maguktól is jönnek: egy céhtárs vagy barát halálakor, a halállista híreiről, új vérdíjakról, {banner_rank}, {banner_award}, valamint {banner_claim}, ha valaki megszerezte a vérdíjadat; minden saját ölés után egy csevegősor. Kapcsolók: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Vérdíj a célpontomra"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Kezdetben egyik sincs beállítva."
+L.POSTER_WORD_POST = "kitűz"  -- [max 14]
+L.POSTER_WORD_CHANGE = "módosít"  -- [max 14]
 L.NEWS1100_HEAD = "Új az 1.10.0-ban:"
 L.POSTER_BOUNTY_CHANGE = "Vérdíj módosítása"  -- [max 24]
 L.BU_POST_HEAD_ON = "Vérdíj: {name}"  -- [max 40]

@@ -148,7 +148,7 @@ UX.MANUAL_WORDS = {
   chron_guild = "GLOG_HEAD", holders = "GLOG_VIEW_HOLDERS", avengers = "GLOG_VIEW_AVENGERS", card = "GLOG_VIEW_CARD",
   size = "SET_BOOK_SIZE", language = "SET_LANGUAGE", cover = "SET_THEME", settled = "SET_SETTLED",
   grudge_sec = "SET_SEC_GRUDGE", opt_scene = "OPT_SCENE", theme_1 = "THEME_NOTEBOOK", theme_2 = "THEME_HARBOR", theme_3 = "THEME_TRADE", theme_4 = "THEME_PARCHMENT",
-  k_toggle = "BIND_TOGGLE", k_add = "BIND_ADD", k_hunt = "BIND_HUNT", k_alarm = "BIND_ALARM", k_help = "BIND_HELP",
+  k_toggle = "BIND_TOGGLE", k_add = "BIND_ADD", k_hunt = "BIND_HUNT", k_alarm = "BIND_ALARM", k_help = "BIND_HELP", k_bounty = "BIND_BOUNTY",
   state_open = "STATE_OPEN", state_even = "STATE_EVEN", state_ahead = "STATE_AHEAD",
   path_r = "PATH_R", path_e = "PATH_E", path_j = "PATH_J", path_s = "PATH_S", awards = "RECORD_AWARDS",
   settled_sec = "SECTION_SETTLED", pardoned_sec = "SECTION_PARDONED",
@@ -1862,20 +1862,34 @@ function GF.EndBounty(ed, save)
 end
 
 -- 1.10.0 input: the button under the photo for this poster's target (item with key and status), or hidden
-GF.POST_BTN_W, GF.POST_BTN_H = 116, 14
+-- 1.10.0 input (fix N1): the way to post a bounty stands at one fixed place on every poster that allows one: an
+-- underlined word in handwriting left of the keyword over the value (BOOK VALUE / BOUNTY), "post" or with an own bounty
+-- "change"; the value itself stays clickable. Left of the keyword because its right is the stamp's place (REVENGE
+-- TAKEN); the room runs from the poster's margin (x 20) to the keyword, a word too wide gets smaller, then a tooltip.
+GF.POST_WORD_FIT = { sizes = { 13, 11, 10, 9 } }
+GF.POST_WORD_GAP, GF.POST_WORD_MAX, GF.POST_WORD_H, GF.POST_WORD_DY = 6, 110, 14, -2
 function GF.PostButton(E, item)
   local b = E.postBounty
   if not b then return end
   local key = GF.MayBounty(item) and item.key or nil
   b.bountyKey = key
-  -- only on a free line: with every line of the details taken, the value (click) and the row menu stay the way
-  if key and b.free then
-    local own = GCall("OwnBounty", key)
-    b:SetLabel(own and (L.POSTER_BOUNTY_CHANGE or L.ACT_BOUNTY) or L.ACT_BOUNTY)
-    b:Show()
-  else
-    b:Hide()
-  end
+  if not key then b:Hide(); return end
+  local own = GCall("OwnBounty", key)
+  local word = own and L.POSTER_WORD_CHANGE or L.POSTER_WORD_POST
+  if type(word) ~= "string" then word = L.ACT_BOUNTY end
+  -- the keyword's left edge in the poster (centre 176 + its shift), the room left of it down to the margin
+  local p = E.bountyX or 0
+  local lw = math.ceil(Look.TextW(E.bountyLabel) or 0)
+  local room = math.floor(176 + (tonumber(p) or 0) - lw / 2 - GF.POST_WORD_GAP - 18)
+  local w = math.max(30, math.min(GF.POST_WORD_MAX, room))
+  b:SetSize(w, GF.POST_WORD_H)
+  b.text:SetWidth(w)
+  Look.FitText(b.text, word, GF.POST_WORD_FIT)
+  b:ClearAllPoints()
+  -- a little under the keyword's middle: clear of the hit list word under the photo (it ends at y -211)
+  b:SetPoint("RIGHT", E.bountyLabel, "LEFT", -GF.POST_WORD_GAP, GF.POST_WORD_DY)
+  GF.InkLink(b, function() return { own and (L.POSTER_BOUNTY_CHANGE or L.ACT_BOUNTY) or L.ACT_BOUNTY } end, true)
+  b:Show()
 end
 
 -- at the end of every poster: an open input only for exactly this killer (otherwise cancel), else the value is visible
@@ -2026,14 +2040,12 @@ function UX.BuildPoster()
   E.bountyLineHit:SetScript("OnLeave", CandLeave)
   E.bountyLineHit:SetScript("OnClick", function() Look.Sound("click"); GF.EditBounty(E.current and E.current.key) end)
   E.bountyLineHit:Hide()
-  -- 1.10.0 input: a visible button "Post a bounty" (with an own one "Change bounty") on every poster that allows one
-  -- (own book, guild and friends' book, hit list). Under the photo lie the hit list word and the stamps of the photo,
-  -- so it stands in the column of the details, on a free ruled line after the last one (SetInfo); the details never
-  -- give way for it
-  E.postBounty = InkButton(E, L.ACT_BOUNTY, GF.POST_BTN_W, GF.POST_BTN_H, function(self)
+  -- 1.10.0 input: the word left of the keyword over the value (GF.PostButton places and fills it)
+  E.postBounty = WordButton(E, "", "hand", 13)
+  E.postBounty:SetScript("OnClick", function(self)
+    Look.Sound("click")
     if self.bountyKey then GF.EditBounty(self.bountyKey) end
   end)
-  E.postBounty:SetPoint("TOPLEFT", E.info[INFO_LINES], "BOTTOMLEFT", 0, -3)
   E.postBounty.inPart = true   -- (tests: a part of 1.10.0)
   E.postBounty:Hide()
   E.avengedHit = CreateFrame("Button", nil, E)
@@ -2648,13 +2660,6 @@ local function SetInfo(E, info, optional)
     end
   end
   for i = shown + 1, INFO_LINES do E.info[i]:SetText("") end
-  -- 1.10.0 input: the button "Post a bounty" takes a free ruled line after the details (never one of them)
-  if E.postBounty then
-    E.postBounty.free = shown < room
-    E.postBounty:ClearAllPoints()
-    if shown > 0 then E.postBounty:SetPoint("TOPLEFT", E.info[shown], "BOTTOMLEFT", 0, -2)
-    else E.postBounty:SetPoint("TOPLEFT", E.tally, "BOTTOMLEFT", 0, -3) end
-  end
   -- 1.2.2: a truncated line (ellipsis) also shows the whole details in the tooltip
   for i = 1, shown do if not dropped and Truncated(E.info[i]) then dropped = true end end
   for i = 1, INFO_LINES do E.info[i].tipOwner = dropped and E.infoHit or nil end
@@ -2680,6 +2685,7 @@ end
 -- bounty block; with a revenge stamp it moves to the left, the stamp stands next to it
 local function PlaceBounty(E, shifted)
   local x = shifted and -62 or 0
+  E.bountyX = x   -- 1.10.0 input: GF.PostButton measures the room left of the keyword from it
   E.bountyLabel:ClearAllPoints()
   E.bountyLabel:SetPoint("TOP", x, -212)
   E.bounty:ClearAllPoints()

@@ -1595,6 +1595,10 @@ L.AN_OPT_BOARD = "Avisar de recompensas e caçadas novas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça."
 L.MANUAL_START_5 = "Avisos também chegam sozinhos: a morte de um membro da guilda ou de um amigo, novidades da lista de caça, recompensas novas, {banner_rank}, {banner_award}, e {banner_claim} quando alguém ganhou sua recompensa; após cada abate seu, uma linha no chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Recompensa pelo meu alvo"
+L.MANUAL_LIMITS_4 = "Esc > Opções > Atalhos > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. No início nenhuma está definida."
+L.POSTER_WORD_POST = "oferecer"  -- [max 14]
+L.POSTER_WORD_CHANGE = "mudar"  -- [max 14]
 L.NEWS1100_HEAD = "Novo na 1.10.0:"
 L.POSTER_BOUNTY_CHANGE = "Mudar recompensa"  -- [max 24]
 L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]

@@ -1601,6 +1601,10 @@ L.AN_OPT_BOARD = "Uudet palkkiot ja jahdit ilmoituksena"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kun kiltalainen tai kaveri asettaa palkkion tai julistaa jahdin, ilmoitus näkyy kerran (ei koskaan taistelussa eikä instansseissa; monta kerralla yhtenä). Pois: yksi chat-rivi tappolistan uutisten asetuksen mukaan."
 L.MANUAL_START_5 = "Ilmoituksia tulee myös itsestään: kiltalaisen tai kaverin kuolemasta, tappolistan uutisista, uusista palkkioista, {banner_rank}, {banner_award} ja {banner_claim}, kun joku on ansainnut palkkiosi; jokaisen oman tapon jälkeen chat-rivi. Kytkimet: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Palkkio kohteelleni"
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. Mitään ei ole asetettu aluksi."
+L.POSTER_WORD_POST = "aseta"  -- [max 14]
+L.POSTER_WORD_CHANGE = "muuta"  -- [max 14]
 L.NEWS1100_HEAD = "Uutta 1.10.0:ssa:"
 L.POSTER_BOUNTY_CHANGE = "Muuta palkkiota"  -- [max 24]
 L.BU_POST_HEAD_ON = "Palkkio: {name}"  -- [max 40]

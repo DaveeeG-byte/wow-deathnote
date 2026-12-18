@@ -766,7 +766,12 @@ local function BuildPost()
     eb:SetMaxLetters(maxLetters)
     Look.Font(eb, "hand", size or 16)
     eb:SetTextColor(C(Look.INK))
-    eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    -- 1.10.0 input (fix N2): the sheet is a short dialog: Esc in its field closes it in one step, the book stays
+    eb:SetScript("OnEscapePressed", function(self)
+      self:ClearFocus()
+      local kk = kit()
+      if kk and kk.state.panel == "bounty" then kk.ClosePanel() end
+    end)
     eb:SetScript("OnEnterPressed", function(self) self:ClearFocus(); BU.DoPost() end)
     eb:SetScript("OnTextChanged", function() BU.FillPost(true) end)
     if Look.TypingScript then Look.TypingScript(eb) end

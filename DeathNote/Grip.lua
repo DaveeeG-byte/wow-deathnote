@@ -8,6 +8,8 @@ local ADDON, ns = ...
 --           changes it later: releasing again with another reason replaces it)
 --   ALARM   alarm off / on (as /dn quiet)
 --   HELP    1.6.0 call: a help call with my place to guild, group and friends (Call.lua)
+--   BOUNTY  1.10.0 input: the book on the tab Bounties with the sheet "Post a bounty" for the hostile target (without
+--           one: the sheet empty, the keyboard in the name); like TOGGLE also in combat (the book is no protected frame)
 -- Feedback: one chat line and the same words as a small line in the middle of the screen (UIErrorsFrame).
 -- The texts of the key binding window: BINDING_HEADER_DEATHNOTE (the addon's title from the TOC, so a new display
 -- name follows by itself) and BINDING_NAME_DEATHNOTE_* (from the language table).
@@ -19,8 +21,9 @@ local L, Fmt = ns.L, ns.F
 local Grip = {}
 ns.Grip = Grip
 
-Grip.BINDINGS = { "TOGGLE", "ADD", "HUNT", "ALARM", "HELP" }
-Grip.NAME_KEYS = { TOGGLE = "BIND_TOGGLE", ADD = "BIND_ADD", HUNT = "BIND_HUNT", ALARM = "BIND_ALARM", HELP = "BIND_HELP" }
+Grip.BINDINGS = { "TOGGLE", "ADD", "HUNT", "ALARM", "HELP", "BOUNTY" }
+Grip.NAME_KEYS = { TOGGLE = "BIND_TOGGLE", ADD = "BIND_ADD", HUNT = "BIND_HUNT", ALARM = "BIND_ALARM", HELP = "BIND_HELP",
+  BOUNTY = "BIND_BOUNTY" }
 
 -- the small line in the middle of the screen (when the client has it) and the chat line
 local function say(text)
@@ -150,7 +153,22 @@ function Grip.Run(what)
   elseif what == "ADD" then Grip.AddTarget("target")
   elseif what == "HUNT" then Grip.HuntTarget("target")
   elseif what == "ALARM" then Grip.ToggleAlarm()
-  elseif what == "HELP" and ns.Call and ns.Call.Trigger then ns.Call.Trigger() end
+  elseif what == "HELP" and ns.Call and ns.Call.Trigger then ns.Call.Trigger()
+  elseif what == "BOUNTY" then Grip.BountyTarget("target") end
+end
+
+-- 1.10.0 input: the sheet "Post a bounty" for the target. A target in a book opens with its entry (name, own amount);
+-- a hostile player in no book with his name filled in; without a hostile target the sheet is empty (keyboard in the
+-- name). Without BountyUI.lua (never since 1.9.0) it stays silent.
+function Grip.BountyTarget(unit)
+  local BU = ns.BountyUI
+  if not (BU and type(BU.OpenFor) == "function") then return false end
+  local key = Grip.EnemyOf(unit)
+  local G, S = ns.Guild, ns.Store
+  local known = key and ((S and S.Get and S.Get(key)) or (G and G.Get and G.Get(key, "all"))
+    or (G and G.Hunt and G.Hunt(key, "all")) or (G and G.HasBounty and G.HasBounty(key)))
+  BU.OpenFor(known and key or nil)
+  return true
 end
 
 -- the one global the bindings call (Bindings.xml); an error is reported, never raised into the key handler

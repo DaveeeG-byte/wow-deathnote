@@ -1618,8 +1618,12 @@ L.AN_OPT_BOARD = "Show new bounties and hunts as a notice"  -- [max 44] 1.10.0: 
 L.AN_OPT_BOARD_TIP = "When a guildmate or friend posts a bounty or declares open season on somebody, a notice pops up once (never in combat or in an instance; several at once as one). Off: one chat line, under the switch for hit list news."  -- 1.10.0: its tooltip: what pops up when, never in combat or instances, off = one chat line
 L.MANUAL_START_5 = "Notices come by themselves: a guildmate's or friend's death, hit list and bounty news, {banner_rank}, {banner_award}, and {banner_claim} when someone earned your bounty; after your kills, a chat line. Switches: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
 -- 1.10.0 input
+L.BIND_BOUNTY = "Bounty on my target"  -- key binding (1.10.0): the book on the tab Bounties with the sheet Post a bounty for your hostile target
+L.MANUAL_LIMITS_4 = "Esc > Options > Key Bindings > Revenge Book: {k_toggle}, {k_add}, {k_hunt}, {k_alarm}, {k_help}, {k_bounty}. None is set at first."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: with the key {k_bounty}, replaces the line above)
+L.POSTER_WORD_POST = "post"  -- [max 14] underlined word in handwriting left of the keyword over the value on a poster (BOOK VALUE / BOUNTY): opens the sheet Post a bounty
+L.POSTER_WORD_CHANGE = "change"  -- [max 14] the same word when you have a bounty on him already (tooltip: POSTER_BOUNTY_CHANGE)
 L.NEWS1100_HEAD = "New in 1.10.0:"  -- chat: the start of the line once per account after the update to 1.10.0 (the sentences NEWS1100_* follow)
-L.POSTER_BOUNTY_CHANGE = "Change bounty"  -- [max 24] button under the photo of a poster when you posted a bounty on him (else ACT_BOUNTY); opens the sheet Post a bounty
+L.POSTER_BOUNTY_CHANGE = "Change bounty"  -- [max 24] tooltip of the word POSTER_WORD_CHANGE on a poster: you have a bounty on him already
 L.BU_POST_HEAD_ON = "Bounty on {name}"  -- [max 40] head of the sheet Post a bounty with a target set, 320 px, Morpheus 26/22/19/16; {name} = the target's name
 L.BU_POST_GO_GOLD = "Post {gold}"  -- [max 22] button of the sheet Post a bounty while gold is typed; {gold} = "50g" (MONEY_GOLD)
 L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you have a bounty on him already; {gold} = "50g" (MONEY_GOLD)
