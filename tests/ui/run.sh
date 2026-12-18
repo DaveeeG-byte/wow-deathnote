@@ -218,7 +218,7 @@ if [ "$src" = "$adir" ] && [ -f "$adir/Notice.lua" ]; then
   done
 fi
 # 1.10.0 input: the keyboard focus survives every refresh, Esc field > sheet > book, the one way to post a bounty
-for t in tests/ui/in1100_*.lua tests/ui/jo1100_0[125]_*.lua; do   # jo1100: proofs of the hunt O (fixed in input)
+for t in tests/ui/in1100_*.lua tests/ui/jo1100_0[125]_*.lua tests/ui/jn1100_05_*.lua; do   # jo1100, jn1100: proofs of the hunts (fixed in input)
   luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }
   [ "$src" = "$adir" ] || continue   # (the texture loop above reset $1: the red probe folder is in $src)
   out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT"; }
