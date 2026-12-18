@@ -1547,4 +1547,12 @@ L.OPT_SHARE_RANK_TIP = "Yalnızca rütbe, yol ve puan toplamı paylaşılır, ö
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Ölümler"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Seni kimin öldürdüğü belli olmayan ölümler ve şüpheler buraya düşer. Sonra tek tıkla katili belirlersin."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0'da yeni:"
+L.POSTER_BOUNTY_CHANGE = "Kelle parasını değiştir"  -- [max 24]
+L.BU_POST_HEAD_ON = "{name} için kelle parası"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} koy"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "{gold} olarak değiştir"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (sol üstte ya da afişte): isim, 1 ile 99999 altın, Enter. Hiçbir defterde olmayan isim seninkine girer."
+L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte sayfayı açan bir düğme var ve defterde yazarken artık kesilmez."
 end)

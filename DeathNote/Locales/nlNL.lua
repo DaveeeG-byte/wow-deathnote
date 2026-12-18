@@ -1537,4 +1537,12 @@ L.OPT_SHARE_RANK_TIP = "Alleen rang, weg en puntensom gaan mee, geen kills en ge
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Doden"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier komen doden terecht waarbij onduidelijk is wie jou doodde, en verdenkingen. Met één klik leg je dan de dader vast."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nieuw in 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Premie wijzigen"  -- [max 24]
+L.BU_POST_HEAD_ON = "Premie op {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} uitloven"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
+L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: elke affiche heeft een knop die het blad opent, en typen in het boek wordt niet meer afgebroken."
 end)

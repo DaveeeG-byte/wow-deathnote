@@ -1537,4 +1537,12 @@ L.OPT_SHARE_RANK_TIP = "Kun rang, vej og pointsum deles, ingen drab og ingen ofr
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dødsfald"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Her lander dødsfald, hvor det er uklart, hvem der dræbte dig, og mistanker. Med ét klik fastlægger du så morderen."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nyt i 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Ændr dusør"  -- [max 24]
+L.BU_POST_HEAD_ON = "Dusør på {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Udlov {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Ændr til {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 guld, Enter. Et navn, der ikke står i nogen bog, havner i din."
+L.NEWS1100_INPUT = "Det er lettere at udlove en dusør: hver plakat har en knap, der åbner arket, og skrivning i bogen bliver ikke længere afbrudt."
 end)

@@ -1544,4 +1544,12 @@ L.OPT_SHARE_RANK_TIP = "Dijele se samo rang, put i zbroj bodova, bez ubojstava i
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ovdje stižu smrti kod kojih nije jasno tko te ubio, i sumnje. Jednim klikom zatim određuješ ubojicu."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novo u 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Promijeni ucjenu"  -- [max 24]
+L.BU_POST_HEAD_ON = "Ucjena za {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Raspiši {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
+L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: svaka tjeralica ima gumb koji otvara list, a pisanje u knjizi više se ne prekida."
 end)

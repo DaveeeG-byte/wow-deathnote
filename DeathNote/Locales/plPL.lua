@@ -1544,4 +1544,12 @@ L.OPT_SHARE_RANK_TIP = "Wysyłane są tylko ranga, ścieżka i suma punktów, be
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Zgony"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tu trafiają zgony, przy których nie wiadomo, kto cię zabił, oraz podejrzenia. Jednym kliknięciem ustalasz potem zabójcę."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nowość w 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Zmień nagrodę"  -- [max 24]
+L.BU_POST_HEAD_ON = "Nagroda za {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Wyznacz {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Zmień na {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "„{post_new}” (w lewym górnym rogu lub na liście gończym): imię, od 1 do 99999 złota, Enter. Imię spoza wszystkich ksiąg trafia do twojej."
+L.NEWS1100_INPUT = "Wyznaczanie nagrody jest prostsze: każdy list gończy ma przycisk, który otwiera kartę, a pisanie w księdze już się nie przerywa."
 end)

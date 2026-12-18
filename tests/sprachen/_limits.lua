@@ -501,6 +501,11 @@ local LIMITS = {
   MANUAL_POST_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
   MANUAL_RULES_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
   MANUAL_LIMITS_5_HEAD = { max = 14, field = "keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word" },
+  -- 1.10.0 input
+  POSTER_BOUNTY_CHANGE = { max = 24, field = "button 116 px under the poster's photo, Friz 10 (9 when longer, tooltip when cut)" },
+  BU_POST_HEAD_ON = { max = 40, field = "page head, 320 px, Morpheus 26/22/19/16" },
+  BU_POST_GO_GOLD = { max = 22, field = "button 124 px, Friz 10 (9 when longer, tooltip when cut)" },
+  BU_POST_CHANGE_GOLD = { max = 22, field = "button 124 px, Friz 10 (9 when longer, tooltip when cut)" },
 }
 -- 1.7.1 fixer (Seite B11): the fields of the manual as UI.lua builds them (GF.HELP_INTRO_HEAD, GF.HELP_ROW,
 -- GF.FIT_NAME26, GF.FitKeyword). Set here in one place, so keys added later get them too. Since 1.7.1 fixer 2 the

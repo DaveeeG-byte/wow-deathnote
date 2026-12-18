@@ -1554,4 +1554,12 @@ L.OPT_SHARE_RANK_TIP = "Only rank, path and sum of points are shared, no kills a
 -- 1.9.0 unsolved: Unsolved is a view of the Death Log ("Deaths · Unsolved · Filed away" at its top right)
 L.VIEW_DEATHS = "Deaths"  -- [max 13] 1.9.0: first view word at the top right of the Death Log: every death (the list of before, with Players · All · Causes at the bottom left)
 L.EMPTY_OPEN_SUB = "Deaths where it is unclear who killed you land here, and suspicions. One click then settles the killer."  -- 1.9.0: Death Log, view Unsolved, empty: under EMPTY_OPEN_HEAD, two sentences: what lands here and what you do then
+-- 1.10.0 input
+L.NEWS1100_HEAD = "New in 1.10.0:"  -- chat: the start of the line once per account after the update to 1.10.0 (the sentences NEWS1100_* follow)
+L.POSTER_BOUNTY_CHANGE = "Change bounty"  -- [max 24] button under the photo of a poster when you posted a bounty on him (else ACT_BOUNTY); opens the sheet Post a bounty
+L.BU_POST_HEAD_ON = "Bounty on {name}"  -- [max 40] head of the sheet Post a bounty with a target set, 320 px, Morpheus 26/22/19/16; {name} = the target's name
+L.BU_POST_GO_GOLD = "Post {gold}"  -- [max 22] button of the sheet Post a bounty while gold is typed; {gold} = "50g" (MONEY_GOLD)
+L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you have a bounty on him already; {gold} = "50g" (MONEY_GOLD)
+L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
+L.NEWS1100_INPUT = "Posting a bounty is easier: every poster has a button for it that opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 end)

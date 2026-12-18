@@ -729,6 +729,20 @@ function BU.Check(name, goldText)
   return key or false, name, gold, nil
 end
 
+-- 1.10.0 input: the sheet made clearer. A preset target stands in the head ("Bounty on Grimm Bart"); the gold field is
+-- large, framed, focused, shows a pale "50" while empty and takes digits only; below it quick picks 10 · 50 · 100 · 500;
+-- the button says what happens ("Post 50g", "Change to 50g"); with an own bounty "Take yours back" is a button of its
+-- own (0 or an empty field still take it back). Enter posts, Esc leaves the field, a second Esc the sheet.
+BU.QUICK = { 10, 50, 100, 500 }
+BU.GOLD_HINT = "50"
+BU.FIT_POST_HEAD = { sizes = { 26, 22, 19, 16 } }
+BU.FIT_POST_BTN = { sizes = { 10, 9 } }
+-- only the digits of a text (the field takes no other key; a pasted "50g" keeps its 50)
+function BU.Digits(t)
+  t = tostring(t or "")
+  if Look.Secret(t) then return "" end
+  return (t:gsub("%D", ""))
+end
 local function BuildPost()
   local k = kit()
   local _, _, RP = k.Frames()
@@ -736,39 +750,74 @@ local function BuildPost()
   RP.bountyPost = R
   R.head = k.SheetHead(R, L.ACT_POST_BOUNTY)
   local nameL = k.Label(R, L.BU_POST_NAME)
-  nameL:SetPoint("TOPLEFT", 34, -76)
-  local function Box(maxLetters)
-    local eb = CreateFrame("EditBox", nil, R)
+  nameL:SetPoint("TOPLEFT", 34, -70)
+  local function Box(parent, maxLetters, size)
+    local eb = CreateFrame("EditBox", nil, parent)
     eb:SetHeight(20)
     eb:SetAutoFocus(false)
     eb:SetMaxLetters(maxLetters)
-    Look.Font(eb, "hand", 16)
+    Look.Font(eb, "hand", size or 16)
     eb:SetTextColor(C(Look.INK))
-    local ul = eb:CreateTexture(nil, "BACKGROUND")
-    ul:SetColorTexture(C(Look.INK, 0.35))
-    ul:SetHeight(1)
-    ul:SetPoint("BOTTOMLEFT", 0, 1); ul:SetPoint("BOTTOMRIGHT", 0, 1)
     eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     eb:SetScript("OnEnterPressed", function(self) self:ClearFocus(); BU.DoPost() end)
     eb:SetScript("OnTextChanged", function() BU.FillPost(true) end)
     if Look.TypingScript then Look.TypingScript(eb) end
     return eb
   end
-  R.name = Box(60)
-  R.name:SetPoint("TOPLEFT", 34, -92)
-  R.name:SetPoint("TOPRIGHT", R, "TOPRIGHT", -34, -92)
+  R.name = Box(R, 60)
+  R.name:SetPoint("TOPLEFT", 34, -86)
+  R.name:SetPoint("TOPRIGHT", R, "TOPRIGHT", -34, -86)
+  local ul = R.name:CreateTexture(nil, "BACKGROUND")
+  ul:SetColorTexture(C(Look.INK, 0.35))
+  ul:SetHeight(1)
+  ul:SetPoint("BOTTOMLEFT", 0, 1); ul:SetPoint("BOTTOMRIGHT", 0, 1)
   R.name:SetScript("OnTabPressed", function() R.gold:SetFocus() end)
   local goldL = k.Label(R, L.BU_POST_GOLD)
-  goldL:SetPoint("TOPLEFT", 34, -130)
-  R.gold = Box(6)
-  R.gold:SetPoint("TOPLEFT", 34, -146)
-  R.gold:SetWidth(120)
+  goldL:SetPoint("TOPLEFT", 34, -120)
+  -- the gold field: a framed box (the fill of the text box of Back up the book), large hand, a pale hint while empty
+  local frame = CreateFrame("Frame", nil, R, "BackdropTemplate")
+  frame:SetPoint("TOPLEFT", 34, -136)
+  frame:SetSize(132, 36)
+  frame:SetBackdrop({ bgFile = Look.TEX.white, edgeFile = Look.TEX.white, edgeSize = 1 })
+  frame:SetBackdropColor(C(Look.COLOR.editFill))
+  frame:SetBackdropBorderColor(C(Look.INK, 0.6))
+  frame:EnableMouse(true)
+  R.goldFrame = frame
+  R.gold = Box(frame, 6, 26)
+  R.gold:SetPoint("TOPLEFT", 8, -2)
+  R.gold:SetPoint("BOTTOMRIGHT", -8, 2)
+  if R.gold.SetNumeric then R.gold:SetNumeric(true) end   -- ForeverRecipes/Filters/RecipeFilters.lua:390
+  frame:SetScript("OnMouseDown", function() R.gold:SetFocus() end)
   R.gold:SetScript("OnTabPressed", function() R.name:SetFocus() end)
+  R.gold:SetScript("OnTextChanged", function(self, user)
+    -- digits only: anything else typed or pasted is not taken (no error line for it)
+    local t = self:GetText() or ""
+    if user and not Look.Secret(t) and t:find("%D") then self:SetText(BU.Digits(t)); return end
+    BU.FillPost(true)
+  end)
+  R.hint = Look.Text(frame, "hand", 26, Look.INK)
+  R.hint:SetPoint("LEFT", 9, 0)
+  R.hint:SetTextColor(C(Look.INK, Look.TONE.hint))
+  R.hint:SetText(BU.GOLD_HINT)
   R.unit = Look.Text(R, "type", 13, Look.INK)
-  R.unit:SetPoint("LEFT", R.gold, "RIGHT", 8, 0)
+  R.unit:SetPoint("LEFT", frame, "RIGHT", 8, 0)
+  R.unit:SetWidth(170)
+  R.unit:SetJustifyH("LEFT")
   R.unit:SetText(L.BU_POST_UNIT)
+  -- quick picks: fill the field, the focus stays in it
+  R.quick = {}
+  for i, g in ipairs(BU.QUICK) do
+    local b = k.InkButton(R, tostring(g), 52, 20, function()
+      R.gold:SetText(tostring(g))
+      R.gold:SetFocus()
+      BU.FillPost(true)
+    end)
+    b:SetPoint("TOPLEFT", 34 + (i - 1) * 60, -180)
+    b.gold = g
+    R.quick[i] = b
+  end
   R.sees = Look.Text(R, "type", 13, Look.INK)
-  R.sees:SetPoint("TOPLEFT", 34, -186)
+  R.sees:SetPoint("TOPLEFT", 34, -214)
   R.sees:SetWidth(312)
   R.sees:SetJustifyH("LEFT")
   R.new = Look.Text(R, "type", 11, Look.INK)
@@ -785,14 +834,45 @@ local function BuildPost()
   R.msg:SetPoint("BOTTOM", 0, 44)
   R.msg:SetWidth(330)
   R.msg:SetMaxLines(2)
-  R.go = k.InkButton(R, L.BU_POST_GO, 104, 22, function() BU.DoPost() end)
-  R.go:SetPoint("BOTTOM", -57, 12)
-  R.back = k.InkButton(R, L.BTN_BACK, 104, 22, function() k.ClosePanel() end)
-  R.back:SetPoint("BOTTOM", 57, 12)
+  R.go = k.InkButton(R, L.BU_POST_GO, 124, 22, function() BU.DoPost() end)
+  R.take = k.InkButton(R, L.BU_TAKEBACK, 104, 22, function() BU.TakeBack() end)
+  R.back = k.InkButton(R, L.BTN_BACK, 84, 22, function() k.ClosePanel() end)
   return R
 end
 BU.FIT_POST_LINE = { sizes = { 13, 11 }, lines = 2, wrapFirst = true }
 BU.FIT_POST_SMALL = { sizes = { 11, 10 }, lines = 3, wrapFirst = true }
+
+-- the buttons at the foot: "Post 50g" | "Change to 50g" (follows the field), "Take yours back" only with an own bounty
+function BU.PostButtons(R, own)
+  local g = tonumber(BU.Digits(R.gold:GetText()))
+  local label
+  if g and g > 0 and L.BU_POST_GO_GOLD then
+    label = Fmt(own and L.BU_POST_CHANGE_GOLD or L.BU_POST_GO_GOLD, { gold = Gold(g) })
+  else
+    label = L.BU_POST_GO
+  end
+  R.go:SetLabel(label)
+  R.take:SetShown(own and true or false)
+  R.go:ClearAllPoints(); R.take:ClearAllPoints(); R.back:ClearAllPoints()
+  if own then
+    R.go:SetPoint("BOTTOMLEFT", 22, 12)
+    R.take:SetPoint("BOTTOM", 18, 12)
+    R.back:SetPoint("BOTTOMRIGHT", -22, 12)
+  else
+    R.go:SetPoint("BOTTOM", -57, 12)
+    R.back:SetPoint("BOTTOM", 67, 12)
+  end
+end
+
+-- the own bounty on the name in the field (or nil)
+function BU.PostOwn(R)
+  local name = Trim(R.name:GetText())
+  if name == "" then return nil end
+  local G = ns.Guild
+  local key = G and G.FindTarget and G.FindTarget(name)
+  local own = key and G.OwnBounty and G.OwnBounty(key)
+  return own and key or nil, own
+end
 
 -- live: called while typing (only the hint lines change, the red line goes)
 function BU.FillPost(live)
@@ -817,6 +897,9 @@ function BU.FillPost(live)
   else
     R.new:SetText("")
   end
+  local gt = R.gold:GetText() or ""
+  R.hint:SetShown(gt == "")
+  BU.PostButtons(R, BU.PostOwn(R) ~= nil)
   if live then R.msg:SetText("") end
 end
 
@@ -840,11 +923,47 @@ function BU.OpenPost(key)
     name = BU.TargetName() or ""
   end
   R:Show()
+  -- 1.10.0 input: a preset target is the head ("Bounty on Grimm Bart"); without one the head says what the sheet is
+  if name ~= "" and L.BU_POST_HEAD_ON then
+    Look.FitText(R.head, Fmt(L.BU_POST_HEAD_ON, { name = name }), BU.FIT_POST_HEAD)
+  else
+    Look.FitText(R.head, L.ACT_POST_BOUNTY, BU.FIT_POST_HEAD)
+  end
   R.name:SetText(name)
   R.gold:SetText(gold)
   R.msg:SetText("")
   BU.FillPost()
-  if name == "" then R.name:SetFocus() else R.gold:SetFocus() end
+  if name == "" then R.name:SetFocus() else R.gold:SetFocus(); R.gold:HighlightText() end
+end
+
+-- 1.10.0 input: the sheet for a name typed somewhere (/dn bounty <name>, the key binding without a target): the book
+-- opens on the tab Bounties with the sheet, the name in its field, the focus in the gold
+function BU.OpenFor(key, name)
+  local UIm = ns.UI
+  if UIm and UIm.Open then UIm.Open() end
+  local k = kit()
+  if not k then return end
+  if k.state.filter ~= "bounty" and UIm and UIm.SetFilter then UIm.SetFilter("bounty") end
+  BU.OpenPost(key)
+  local _, _, RP = k.Frames()
+  local R = RP and RP.bountyPost
+  if R and not key and type(name) == "string" and name ~= "" then
+    R.name:SetText(name)
+    Look.FitText(R.head, Fmt(L.BU_POST_HEAD_ON, { name = name }), BU.FIT_POST_HEAD)
+    BU.FillPost()
+    R.gold:SetFocus()
+  end
+  return R
+end
+
+-- the own bounty taken back with its own button (the same way as 0 in the field)
+function BU.TakeBack()
+  local k = kit()
+  local _, _, RP = k.Frames()
+  local R = RP and RP.bountyPost
+  if not R then return end
+  R.gold:SetText("")
+  return BU.DoPost()
 end
 
 function BU.DoPost()

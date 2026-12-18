@@ -122,7 +122,7 @@ UX.MANUAL = {
 -- version: bring tests/ui/manual_inventar.lua up to date, change the chapters it touches in all 21 languages, then set it.
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
-UI.MANUAL_CHECKED = "1.9.0"
+UI.MANUAL_CHECKED = "1.10.0"
 for i, c in ipairs(UX.MANUAL) do
   local K = "MANUAL_" .. (c.key or c.id:upper())
   c.index, c.title, c.paras = i, K .. "_TITLE", {}
@@ -1797,8 +1797,23 @@ function GF.PlaceBountyLine(E, idx, rows, aidx, arows, sum)
   end
 end
 
+-- 1.10.0 input: the one way to post a bounty is the sheet of BountyUI.lua (BountyUI.OpenPost): the click on the value,
+-- the bounty line, the button on the poster, the row menu and the right click on the poster all open it with the name
+-- set and the focus in the gold. Only without that file (never since 1.9.0, kept defensive) the poster's own field.
+function GF.PostSheet(key)
+  local BU = ns.BountyUI
+  if not (BU and type(BU.OpenPost) == "function" and type(key) == "string" and GF.CanBounty()) then return false end
+  local ok, err = pcall(BU.OpenPost, key)
+  if not ok then
+    if ns.ReportError then ns.ReportError(err) end
+    return false
+  end
+  return true
+end
+
 -- input in place of the large value: Enter sets, empty or 0 takes back, Esc or losing focus cancels
 function GF.EditBounty(key)
+  if GF.PostSheet(key) then return end
   local E = P and P.enemy
   if not (E and GF.CanBounty() and type(key) == "string" and E.current and E.current.key == key and E:IsVisible()) then return end
   if not GF.MayBounty(E.current) then return end
@@ -1844,6 +1859,23 @@ function GF.EndBounty(ed, save)
     end
   end
   UI.Refresh()
+end
+
+-- 1.10.0 input: the button under the photo for this poster's target (item with key and status), or hidden
+GF.POST_BTN_W, GF.POST_BTN_H = 116, 14
+function GF.PostButton(E, item)
+  local b = E.postBounty
+  if not b then return end
+  local key = GF.MayBounty(item) and item.key or nil
+  b.bountyKey = key
+  -- only on a free line: with every line of the details taken, the value (click) and the row menu stay the way
+  if key and b.free then
+    local own = GCall("OwnBounty", key)
+    b:SetLabel(own and (L.POSTER_BOUNTY_CHANGE or L.ACT_BOUNTY) or L.ACT_BOUNTY)
+    b:Show()
+  else
+    b:Hide()
+  end
 end
 
 -- at the end of every poster: an open input only for exactly this killer (otherwise cancel), else the value is visible
@@ -1994,6 +2026,16 @@ function UX.BuildPoster()
   E.bountyLineHit:SetScript("OnLeave", CandLeave)
   E.bountyLineHit:SetScript("OnClick", function() Look.Sound("click"); GF.EditBounty(E.current and E.current.key) end)
   E.bountyLineHit:Hide()
+  -- 1.10.0 input: a visible button "Post a bounty" (with an own one "Change bounty") on every poster that allows one
+  -- (own book, guild and friends' book, hit list). Under the photo lie the hit list word and the stamps of the photo,
+  -- so it stands in the column of the details, on a free ruled line after the last one (SetInfo); the details never
+  -- give way for it
+  E.postBounty = InkButton(E, L.ACT_BOUNTY, GF.POST_BTN_W, GF.POST_BTN_H, function(self)
+    if self.bountyKey then GF.EditBounty(self.bountyKey) end
+  end)
+  E.postBounty:SetPoint("TOPLEFT", E.info[INFO_LINES], "BOTTOMLEFT", 0, -3)
+  E.postBounty.inPart = true   -- (tests: a part of 1.10.0)
+  E.postBounty:Hide()
   E.avengedHit = CreateFrame("Button", nil, E)
   E.avengedHit:SetSize(192, 13)
   E.avengedHit:SetScript("OnEnter", CandEnter)
@@ -2606,6 +2648,13 @@ local function SetInfo(E, info, optional)
     end
   end
   for i = shown + 1, INFO_LINES do E.info[i]:SetText("") end
+  -- 1.10.0 input: the button "Post a bounty" takes a free ruled line after the details (never one of them)
+  if E.postBounty then
+    E.postBounty.free = shown < room
+    E.postBounty:ClearAllPoints()
+    if shown > 0 then E.postBounty:SetPoint("TOPLEFT", E.info[shown], "BOTTOMLEFT", 0, -2)
+    else E.postBounty:SetPoint("TOPLEFT", E.tally, "BOTTOMLEFT", 0, -3) end
+  end
   -- 1.2.2: a truncated line (ellipsis) also shows the whole details in the tooltip
   for i = 1, shown do if not dropped and Truncated(E.info[i]) then dropped = true end end
   for i = 1, INFO_LINES do E.info[i].tipOwner = dropped and E.infoHit or nil end
@@ -2748,6 +2797,7 @@ local function FillEnemy(e)
   if not E.bountyHit.key and bsum <= 0 then E.bountyHit.tip = GF.BookValueTip(false) end
   E.bountyHit:SetShown(E.bountyHit.tip ~= nil)
   GF.BountySlot(E, e.key)
+  GF.PostButton(E, e)
 
   FillLines(E, e.deaths or {}, UX.DeathLine, UX.DeathTip,
             e.status == "suspect" and L.POSTER_ONLY_SUSPECT or L.POSTER_NO_DEEDS)
@@ -2914,6 +2964,7 @@ local function FillGuild(g)
   E.bountyHit.key, E.bountyHit.tip = nil, nil
   E.bountyHit:Hide()
   GF.BountySlot(E, g.key)
+  GF.PostButton(E, g)
 
   if only then
     -- who entered him and when, oldest first
@@ -3045,6 +3096,7 @@ function GF.FillHunt(h)
   E.bountyHit.key, E.bountyHit.tip = nil, nil
   E.bountyHit:Hide()
   GF.BountySlot(E, h.key)
+  GF.PostButton(E, h)
   E.fileLabel:SetText(Spaced(L.POSTER_CALLS))
   FillLines(E, type(h.releases) == "table" and h.releases or {}, UX.HuntLine, UX.HuntTip, L.POSTER_NOBODY_LEFT)
   E.noteLabel:SetText(Spaced(L.POSTER_LAST))

@@ -1532,4 +1532,12 @@ L.OPT_SHARE_RANK_TIP = "Geteilt werden nur Rang, Weg und Punktesumme, keine Kill
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Tode"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hier landen Tode, bei denen unklar ist, wer dich getötet hat, und Verdachtsfälle. Mit einem Klick legst du dann den Täter fest."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Neu in 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Kopfgeld ändern"  -- [max 24]
+L.BU_POST_HEAD_ON = "Kopfgeld auf {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} ausloben"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
+L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: jedes Plakat hat dafür einen Knopf, der das Blatt öffnet, und Tippen im Buch bricht nicht mehr ab."
 end)

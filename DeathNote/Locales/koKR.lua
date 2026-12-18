@@ -1545,4 +1545,12 @@ L.OPT_SHARE_RANK_TIP = "계급, 성향, 점수 합계만 공유하고 처치와 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "죽음"  -- [max 13]
 L.EMPTY_OPEN_SUB = "누가 너를 죽였는지 분명하지 않은 죽음과 혐의가 여기에 온다. 그러면 클릭 한 번으로 범인을 정한다."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0 새 기능:"
+L.POSTER_BOUNTY_CHANGE = "현상금 변경"  -- [max 24]
+L.BU_POST_HEAD_ON = "{name} 현상금"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} 걸기"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "{gold}로 변경"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new}(왼쪽 위 또는 수배서): 이름, 1~99999 골드, Enter. 어느 수첩에도 없는 이름은 네 수첩에 들어간다."
+L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에 시트를 여는 버튼이 있고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
 end)

@@ -1,4 +1,4 @@
-# Revenge Book 1.9.0
+# Revenge Book 1.10.0
 
 An addon for WoW Forever (Interface 16001). In open-world PvP it writes down who killed you, shows your killers as a
 book and warns you when one of them is in sight again. Confirmed kills are shared silently with your guildmates (the
@@ -280,10 +280,12 @@ Switch "Report hit list news: new, taken down" for the messages about new and ta
 switches off, the hit list and your own calls stay visible and usable in the fourth tab as long as there are targets.
 
 ## Bounty (1.2.1)
-Click the bounty on the poster (or row menu "Post a bounty", right-click on the poster, `/dn bounty`): a whole number
-of gold from 1 to 99999; Enter sets it, empty or 0 takes it back to the book's own value, Esc cancels. Not on pardoned
-players (one already posted can be taken back there). `/dn bounty` only takes names from a book (first name and
-surname as the game shows them; a typo posts nothing), with no arguments it lists your own. When a killer is struck
+Since 1.10.0 every way (the button on the poster, a click on the value or the bounty line, row menu "Post a bounty",
+right-click on the poster, `/dn bounty <name>`) opens the sheet "Post a bounty" (see the section of 1.10.0 below): a whole
+number of gold from 1 to 99999; Enter sets it, empty or 0 takes it back to the book's own value. Not on pardoned
+players (one already posted can be taken back there). `/dn bounty <name> <gold>` posts at once and only takes names from
+a book (first name and surname as the game shows them; a typo posts nothing), `/dn bounty <name> 0` takes it back, with
+no arguments it lists your own. When a killer is struck
 from your own book and is in no other book and not on the hit list, your bounty on them goes too.
 
 A posted bounty shows on the killer's poster (own book, guild and friends' book, hit list) as a line
@@ -345,6 +347,21 @@ as there is something either way; the number on "Claims" counts the open claims 
 the tab counts suspicions and open cases only, never claims: a claim on your bounty shows as the slip "Bounty due" and
 under Claims (1.9.0: see "Unsolved in the Death Log"). Data and messages: see the guild protocol below.
 
+## Posting a bounty: the input (1.10.0)
+**Typing is no longer cut off.** The book rebuilt its right page at every sighting and guild message and hid the poster
+for a moment; the game takes the keyboard from a hidden field, so the bounty field on the poster cancelled itself while
+you typed. A refresh now never hides the surface that holds the keyboard focus (the list and the rest of the page still
+refresh). Esc in a sheet with a field (Post a bounty, Put on hit list, Read in, Back up) leaves the field first, then
+closes the sheet, then the book.
+
+**One way to post.** Every poster that allows a bounty (own book, guild and friends' book, hit list) has the button
+"Post a bounty" ("Change bounty" when one is yours) on the ruled line after its details; that button, the value, the
+bounty line, the row menu, the right click and `/dn bounty <name>` all open the same sheet with the name set and the
+keyboard in the gold. The sheet names the target in its head ("Bounty on Grimm Bart"), the gold field is framed, shows
+a pale 50 while empty and takes digits only; quick picks 10, 50, 100, 500; the button says what happens ("Post 50g",
+"Change to 50g"); "Take yours back" is a button of its own. After posting: a chat line and Bounties > Posted with the
+target. The poster's own small field of 1.2.1 is only used when BountyUI.lua is missing.
+
 ## Bounties tab (1.9.0)
 The third tab, "Bounties" (between Death Log and Guild & Friends), is always there, also empty (then its page says what
 will stand there and how to post one). Its number counts the targets with a standing bounty (own, guild, friends; one
@@ -366,7 +383,7 @@ and in plain words who will see it ("Seen by 12 in the guild and 3 friends with 
 book, friends who answered; nobody: it says so). A name in no book goes into your own book by hand first (the rules of
 `/dn add`: without a surname the realm is the second part of the key). Refused, with the reason in red on the sheet: no
 name or digits in it, an amount outside 1 to 99999, your own characters, guildmates or friends with the book, a pardoned
-one, more than 20 of your own. The old ways stay (the value on the poster, the row menu, `/dn bounty`).
+one, more than 20 of your own. The old ways lead to this sheet since 1.10.0 (the value on the poster, the row menu, `/dn bounty <name>`).
 
 **Cashed**: the last 50 cashed bounties this book knows, newest first, one row per kill: your own killing blows on
 bounties of others, claims on your bounties, and what guild and friends cashed (heard through `V`), with who took part.

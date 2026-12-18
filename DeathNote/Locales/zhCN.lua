@@ -1545,4 +1545,12 @@ L.OPT_SHARE_RANK_TIP = "只分享等阶、路线和点数总和，不发送击�
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "死亡"  -- [max 13]
 L.EMPTY_OPEN_SUB = "不确定是谁杀了你的死亡和嫌疑会出现在这里。然后点一下就能确定凶手。"
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0新功能："
+L.POSTER_BOUNTY_CHANGE = "修改赏金"  -- [max 24]
+L.BU_POST_HEAD_ON = "悬赏：{name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "悬赏{gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "改为{gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通缉令上）：名字、1到99999金币、回车。不在任何本子里的名字会记入你的记仇本。"
+L.NEWS1100_INPUT = "设置赏金更简单了：每张通缉令上都有打开详情的按钮，在记仇本里打字也不会再被打断。"
 end)

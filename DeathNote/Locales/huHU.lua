@@ -1546,4 +1546,12 @@ L.OPT_SHARE_RANK_TIP = "Csak a rang, az út és a pontösszeg megy át, ölések
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Halálok"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ide kerülnek a halálok, ahol nem világos, ki ölt meg, és a gyanúk. Egy klikkel aztán kijelölöd a gyilkost."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Új az 1.10.0-ban:"
+L.POSTER_BOUNTY_CHANGE = "Vérdíj módosítása"  -- [max 24]
+L.BU_POST_HEAD_ON = "Vérdíj: {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Kitűzés: {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Módosítás: {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (bal felül vagy a plakáton): név, 1–99999 arany, Enter. Egy név, amely egyik könyvben sincs, a tiédbe kerül."
+L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton van egy gomb, amely megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
 end)

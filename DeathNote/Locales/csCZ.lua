@@ -1544,4 +1544,12 @@ L.OPT_SHARE_RANK_TIP = "Sdílí se jen hodnost, cesta a součet bodů, žádná 
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Smrti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Sem patří smrti, u kterých není jasné, kdo tě zabil, a podezření. Jedním klikem pak určíš vraha."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novinka 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Změnit odměnu"  -- [max 24]
+L.BU_POST_HEAD_ON = "Odměna na {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Vypsat {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Změnit na {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "„{post_new}“ (vlevo nahoře nebo na plakátu): jméno, 1 až 99999 zlata, Enter. Jméno, které není v žádné knize, se dostane do tvé."
+L.NEWS1100_INPUT = "Vypsat odměnu je snazší: každý plakát má tlačítko, které otevře list, a psaní v knize se už nepřerušuje."
 end)

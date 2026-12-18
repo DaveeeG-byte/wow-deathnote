@@ -1532,4 +1532,12 @@ L.OPT_SHARE_RANK_TIP = "Só patente, caminho e soma dos pontos são compartilhad
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Mortes"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Aqui chegam as mortes em que não está claro quem matou você, e as suspeitas. Com um clique você define o assassino."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novo na 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Mudar recompensa"  -- [max 24]
+L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Oferecer {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
+L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: todo cartaz tem um botão que abre a ficha, e digitar no livro não é mais interrompido."
 end)

@@ -1538,4 +1538,12 @@ L.OPT_SHARE_RANK_TIP = "Vain arvo, polku ja pistesumma jaetaan, ei tappoja eikä
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Kuolemat"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Tänne tulevat kuolemat, joissa ei ole selvää, kuka sinut tappoi, sekä epäilyt. Yhdellä klikkauksella ratkaiset sitten tappajan."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Uutta 1.10.0:ssa:"
+L.POSTER_BOUNTY_CHANGE = "Muuta palkkiota"  -- [max 24]
+L.BU_POST_HEAD_ON = "Palkkio: {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Aseta {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
+L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa on painike, joka avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
 end)

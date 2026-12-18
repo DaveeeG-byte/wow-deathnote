@@ -1537,4 +1537,12 @@ L.OPT_SHARE_RANK_TIP = "Bara rang, väg och poängsumma delas, inga kills och in
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Dödsfall"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Hit kommer dödsfall där det är oklart vem som dödade dig, och misstankar. Med ett klick fastställer du sedan mördaren."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nytt i 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Ändra belöning"  -- [max 24]
+L.BU_POST_HEAD_ON = "Belöning på {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Utlys {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
+L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: varje affisch har en knapp som öppnar bladet, och skrivandet i boken avbryts inte längre."
 end)

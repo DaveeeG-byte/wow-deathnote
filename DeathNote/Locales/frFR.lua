@@ -1531,4 +1531,12 @@ L.OPT_SHARE_RANK_TIP = "Seuls le rang, la voie et la somme des points sont parta
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Morts"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Ici arrivent les morts où l'on ne sait pas qui t'a tué, et les soupçons. D'un clic, tu désignes ensuite le tueur."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nouveau en 1.10.0 :"
+L.POSTER_BOUNTY_CHANGE = "Changer la prime"  -- [max 24]
+L.BU_POST_HEAD_ON = "Prime sur {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Mettre {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Passer à {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (en haut à gauche ou sur une affiche) : nom, 1 à 99999 or, Entrée. Un nom absent de tout carnet entre dans le tien."
+L.NEWS1100_INPUT = "Mettre une prime est plus simple : chaque affiche a un bouton qui ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
 end)

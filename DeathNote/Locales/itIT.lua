@@ -1531,4 +1531,12 @@ L.OPT_SHARE_RANK_TIP = "Si condividono solo rango, via e somma dei punti, niente
 -- 1.9.0 unsolved
 L.VIEW_DEATHS = "Morti"  -- [max 13]
 L.EMPTY_OPEN_SUB = "Qui arrivano le morti in cui non è chiaro chi ti ha ucciso, e i sospetti. Con un clic stabilisci poi l'assassino."
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novità 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Cambia la taglia"  -- [max 24]
+L.BU_POST_HEAD_ON = "Taglia su {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Metti {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Porta a {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (in alto a sinistra o su un manifesto): nome, da 1 a 99999 oro, Invio. Un nome che non è in nessun libro entra nel tuo."
+L.NEWS1100_INPUT = "Mettere una taglia è più facile: ogni manifesto ha un pulsante che apre il foglio, e scrivere nel libro non si interrompe più."
 end)
