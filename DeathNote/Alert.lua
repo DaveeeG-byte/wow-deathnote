@@ -1797,8 +1797,8 @@ function Look.Wanted(key, guild)
       local c = type(x) == "table" and x.char
       if type(c) == "string" and not Look.Secret(c) and not Look.GCall("IsOwnChar", c) and not Look.Muted(c) then
         w.hunters[#w.hunters + 1] = c
-        if type(x.why) == "string" and x.why ~= "" and not Look.Secret(x.why) and (not newest or (x.t or 0) >= newest) then
-          w.why, newest = x.why, x.t or 0
+        if type(x.why) == "string" and x.why ~= "" and not Look.Secret(x.why) and (not newest or (type(x.t) == "number" and x.t or 0) >= newest) then
+          w.why, newest = x.why, type(x.t) == "number" and x.t or 0
         end
       end
     end
@@ -1832,7 +1832,8 @@ function Look.WantedLine(w, short)
     end
     s = Fmt(L.AN_ALERT_MANY, { names = names, gold = GoldText(w.ogold) })
   end
-  if w.own > 0 then
+  -- short == 2 (fix O4): without your own part beside the others' (the head carries the sum of all)
+  if w.own > 0 and not (short == 2 and s) then
     s = s and Fmt(L.AN_ALERT_WITH_YOU, { text = s, gold = GoldText(w.own) }) or Fmt(L.AN_ALERT_YOU, { gold = GoldText(w.own) })
   end
   if s then return s end
@@ -1871,6 +1872,7 @@ local SetName, SetLine
 Look.FIT_NAME_WANTED = { sizes = { 19, 16, 13 } }
 Look.FIT_WANTED = { sizes = { 11, 10 } }
 Look.FIT_WANTED_LAST = { sizes = { 11, 10 }, must = true }
+Look.FIT_WANTED_TWO = { sizes = { 10 }, lines = 2, wrapFirst = true, must = true }   -- fix O4: the last step
 Look.FIT_WLINE = { sizes = { 11, 10 } }
 Look.FIT_WLINE_LAST = { sizes = { 11, 10 }, must = true }
 SetName = function(e)
@@ -1926,24 +1928,52 @@ SetLine = function(e, guild)
   end
   -- 1.10.0 announce: the wanted version (Look.Wanted); every refresh asks again, so a bounty or call that comes or
   -- goes while the alarm stands turns it into the one or the other
-  local w = popup.wanted and Look.Wanted(e.key, guild) or nil
-  popup.wantedInfo = w
-  if popup.wanted and WantedMode(w ~= nil) then SetName(e) end
-  if w then
+  -- fix O6 (hunt 1.10.0): the wanted version is new code at the seam of the alarm: any fault in it is reported and the
+  -- alarm shows in its form of 1.9.0, it never stays away
+  local w
+  if popup.wanted then
+    local okW, ww = pcall(Look.Wanted, e.key, guild)
+    if okW then w = ww elseif ns.ReportError then ns.ReportError(ww) end
+  end
+  local function wanted()
+    popup.wantedInfo = w
+    if WantedMode(true) then SetName(e) end
     Look.FitText(popup.title, Look.WantedTitle(w), Look.FIT_TITLE)
-    -- never cut: the whole line, then one name and a short reason, last the call without its reason (smallest font)
-    if not Look.FitText(popup.wanted, Look.WantedLine(w), Look.FIT_WANTED)
-      and not Look.FitText(popup.wanted, Look.WantedLine(w, true), Look.FIT_WANTED_LAST) then
-      Look.FitText(popup.wanted, Look.WantedLine(w, 2), Look.FIT_WANTED_LAST)
+    local level = lt and (Look.HEX[warn and "warn" or "onCover"] .. lt .. "|r") or ""
+    -- never cut (fix O4): the whole line, then one name "+n" and a short reason, then without your own part (the head
+    -- has the sum) or without the reason, in the smallest size; last that on two lines, and the line below gives way
+    local steps = { { Look.WantedLine(w), Look.FIT_WANTED }, { Look.WantedLine(w, true), Look.FIT_WANTED_LAST },
+      { Look.WantedLine(w, 2), Look.FIT_WANTED_LAST } }
+    local fitted = false
+    for _, st in ipairs(steps) do
+      if Look.FitText(popup.wanted, st[1], st[2]) then fitted = true; break end
     end
+    if not fitted then
+      Look.FitText(popup.wanted, steps[3][1], Look.FIT_WANTED_TWO)
+      Look.FitText(popup.line, level, Look.FIT_WLINE_LAST)
+      popup.line:SetShown(false)
+      return
+    end
+    popup.line:SetShown(true)
     local function wbase(drop)
       if guild == "hunt" then return HuntLineFor(e, drop) end
       if guild then return GuildLineFor(e) end
       -- the own book: its hit list part stays while the line above names the gold; a hunt call alone is said above
       return w.gold > 0 and OwnLine(e, drop) or LineFor(e, drop)
     end
-    WantedSecond(e, guild, w, lead, lt and (Look.HEX[warn and "warn" or "onCover"] .. lt .. "|r") or "", wbase, guild and 2 or 3)
-    return
+    WantedSecond(e, guild, w, lead, level, wbase, guild and 2 or 3)
+  end
+  if w then
+    local okF, err = pcall(wanted)
+    if okF then return end
+    if ns.ReportError then ns.ReportError(err) end
+    w = nil
+  end
+  popup.wantedInfo = nil
+  popup.line:SetShown(true)
+  if popup.wanted then
+    local okM, errM = pcall(WantedMode, false)
+    if okM and errM then SetName(e) end
   end
   -- Text line in two lines at most; if it does not fit, first the place gives way, then "last" (own book)
   -- or the long reason, then the second name (hit list); last of all 10 pt

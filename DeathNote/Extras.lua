@@ -1285,7 +1285,7 @@ end
 Extras.FIT_BOARD_BIG = { sizes = { 26, 22, 19 }, kind = "type" }
 Extras.FIT_BOARD_NAME = { sizes = { 19, 16, 13 }, kind = "head" }
 Extras.FIT_BOARD_LINE = { sizes = { 10, 9 } }
-Extras.FIT_BOARD_LINE2 = { sizes = { 10, 9 }, lines = 2, wrapFirst = true }
+Extras.FIT_BOARD_LINE2 = { sizes = { 10, 9 }, lines = 2, wrapFirst = true, must = true }
 Extras.BOARD_BTN_W, Extras.BOARD_BTN_H = 110, 18
 local function BoardHide()
   if not banner then return end
@@ -1378,8 +1378,16 @@ local function ShowBoard(spec)
   p:ClearAllPoints()
   p:SetPoint("TOP", banner.line, "BOTTOM", 0, -3)
   p:SetWidth(LINE_W)
-  Look.FitText(p, spec.info or "", Extras.FIT_BOARD_LINE)
-  p:SetShown(not two and type(spec.info) == "string" and spec.info ~= "")
+  -- fix O4 (hunt 1.10.0): the second line is never cut either: { full, short } (level and last seen, then the level), and
+  -- without buttons below it (the notice for several) it may take two lines
+  local info, infoShort = spec.info, spec.info
+  if type(info) == "table" then info, infoShort = info[1], info[2] or info[1] end
+  info, infoShort = type(info) == "string" and info or "", type(infoShort) == "string" and infoShort or ""
+  if not Look.FitText(p, info, Extras.FIT_BOARD_LINE) and not Look.FitText(p, infoShort, Extras.FIT_BOARD_LINE)
+    and not (spec.adopt or spec.bid) and not two then
+    Look.FitText(p, infoShort, Extras.FIT_BOARD_LINE2)
+  end
+  p:SetShown(not two and info ~= "")
   -- the two small buttons (only out of combat matters not: they are no secure buttons; the notice never comes in combat)
   local both = spec.adopt and spec.bid
   if spec.adopt then BoardButton("dnBoardAdopt", L.ACT_TO_OWN_BOOK, spec.adopt, both and -60 or 0)

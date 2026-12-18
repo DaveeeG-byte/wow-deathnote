@@ -307,7 +307,8 @@ local function info(key, e, h)
     parts[#parts + 1] = Fmt(L.POSTER_LAST_SEEN_IN, { zone = ls.zone, time = K.Ago(ls.t) or "" })
   end
   if #parts == 0 then return nil end
-  return K.Join(parts[1], parts[2])
+  -- fix O4: { full, short }: the level alone when the place does not fit (Extras.ShowBoard)
+  return { K.Join(parts[1], parts[2]), parts[1] }
 end
 
 local function openPosted(key)
