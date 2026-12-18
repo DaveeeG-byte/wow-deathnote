@@ -30,9 +30,10 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     W.bounty(key, "Anna", 50)
     sight(W, "Grimm", "Bart")
     local p = shown(W)
-    local want = F(L.ALERT_BOUNTY_BY, { gold = ns.UI.Kit.GF.Gold(50), name = "Anna" })
-    check(code .. ": eigener Alarm nennt Annas Kopfgeld", p and tostring(p.line._text):find(want, 1, true) ~= nil,
-      p and p.line._text)
+    -- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
+    local want = F(L.AN_ALERT_ONE, { gold = ns.UI.Kit.GF.Gold(50), name = "Anna" })
+    check(code .. ": eigener Alarm nennt Annas Kopfgeld", p and tostring(p.wanted._text):find(want, 1, true) ~= nil,
+      p and p.wanted._text)
     check(code .. ": Titel wie immer (eigenes Buch)", p and p.title._text ~= L.ALERT_TITLE_BOUNTY)
     -- two posters: the sum and the biggest one "+1"
     closeAlarm(W)
@@ -40,9 +41,9 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     W.tick(200)
     sight(W, "Grimm", "Bart")
     p = shown(W)
-    local two = F(L.ALERT_BOUNTY_BY, { gold = ns.UI.Kit.GF.Gold(350), name = F(L.NAMES_PLUS, { name = "Bert", count = 1 }) })
-    check(code .. ": mehrere: Summe und groesster Auslober", p and tostring(p.line._text):find(two, 1, true) ~= nil,
-      p and p.line._text)
+    local two = F(L.AN_ALERT_MANY, { gold = ns.UI.Kit.GF.Gold(350), names = "Bert, Anna" })
+    check(code .. ": mehrere: Summe und groesster Auslober", p and tostring(p.wanted._text):find(two, 1, true) ~= nil,
+      p and p.wanted._text)
     local n, e = W.errs()
     check(code .. ": (1) keine Fehler", n == 0, e)
   end
@@ -57,9 +58,10 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     sight(W, "Kalt", "Herz")
     local p = shown(W)
     check(code .. ": Nur-Kopfgeld-Ziel: Alarm", p ~= nil)
-    check(code .. ": eigener Titel", p and p.title._text == L.ALERT_TITLE_BOUNTY, p and p.title._text)
-    local want = F(L.ALERT_BOUNTY_BY, { gold = ns.UI.Kit.GF.Gold(80), name = "Anna" })
-    check(code .. ": Zeile ist das Kopfgeld", p and tostring(p.line._text):find(want, 1, true) ~= nil, p and p.line._text)
+    -- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
+    check(code .. ": eigener Titel", p and p.title._text == F(L.AN_ALERT_TITLE_BOUNTY, { gold = ns.UI.Kit.GF.Gold(80) }), p and p.title._text)
+    local want = F(L.AN_ALERT_ONE, { gold = ns.UI.Kit.GF.Gold(80), name = "Anna" })
+    check(code .. ": Zeile ist das Kopfgeld", p and tostring(p.wanted._text):find(want, 1, true) ~= nil, p and p.wanted._text)
     -- the shared cooldown: no second popup right away
     closeAlarm(W)
     sight(W, "Kalt", "Herz", "nameplate1")

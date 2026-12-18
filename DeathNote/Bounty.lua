@@ -428,6 +428,15 @@ function X.HalfOf(full)
   return half
 end
 
+-- 1.10.0 announce: a bounty of others that is new to this book's data (a new one, or raised): BOUNTY_ARRIVED with
+-- { key, by, g, prev, t, src } for the notice board (Notice.lua). Never for an own char as the poster (also another
+-- char of the account), never for a repeat in a sync (that one changed nothing above and returned before). Notice.lua
+-- remembers what it reported, so a bounty heard again after the data were lost is not news there either.
+local function arrived(ctx, m, prev)
+  if Guild.IsOwnChar and Guild.IsOwnChar(m.by) then return end
+  ns:Fire("BOUNTY_ARRIVED", { key = m.key, by = m.by, g = m.g, prev = prev, t = m.t, src = ctx.src })
+end
+
 local function applyB(ctx, m, short, full, t)
   local st, tb = ctx.stats, ctx.bounty
   if not tb then return end
@@ -453,9 +462,12 @@ local function applyB(ctx, m, short, full, t)
   local owner = short:lower()
   local via = owner ~= m.by:lower() and short or nil
   if have then
+    local was = have.g
     have.g, have.t, have.via = m.g, m.t, via
     if m.b then have.b = m.b end
     B.updated()
+    -- 1.10.0 announce: a raised bounty is news (a lowered one or the same amount again is not)
+    if m.g > was then arrived(ctx, m, was) end
     return
   end
   -- the same owner under another spelling of his char: replaced, does not count twice
@@ -476,9 +488,11 @@ local function applyB(ctx, m, short, full, t)
     x = {}
     tb[m.key] = x
   end
-  if replace then x[replace] = nil end
+  local was
+  if replace then was = x[replace] and x[replace].g; x[replace] = nil end
   x[m.by] = { g = m.g, t = m.t, b = m.b, via = via }
   B.updated()
+  if not was or m.g > was then arrived(ctx, m, was) end
   -- final fix 1.9.0 (G1, hunt ja25): a message of another book never renames an own entry. An entry by hand without
   -- surname learns its full name only from the own sighting (Store.Promote); a bounty of others on a namesake with the
   -- same first name leaves the own entry and the own bounty where they are (two targets until the own book sees him).

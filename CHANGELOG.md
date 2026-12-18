@@ -23,6 +23,20 @@
 ### Not measured in the game
 - Filling the mail fields, the name form a letter needs, the end of a trade and the trade partner's name (see README,
   Debts and paying out).
+- **Notice board**: a new bounty or hit list call of a guildmate or friend pops up once as a notice ("Anna puts 50g on
+  Grimm Bart", the gold large, "Into my book", "Bid too"); a raise counts, a repeat does not, also after `/reload`.
+  One notice for a wave (logging in, a sync), at most one per 60 s, never in combat or inside. Switch on the sheet Alert
+  (on); off: one chat line. Who posts sees how many got it.
+- **Wanted version of the alarm**: a target with a posted bounty (others' and yours) or, in a book, a call of others
+  gets the head "BOUNTY 130g" (or the hit list's word) and a line of its own: "Anna has put 50g on him"; coins before
+  the alarm sound, the pulse in the warning colour. The alarm rings exactly when it did.
+
+### Changed
+- The bounty no longer stands at the end of the alarm's line when the line of its own names it.
+
+### Not measured in the game
+- The coins before the alarm sound (timing 0.35 s), the edge pulse in the warning colour (the edge picture made grey).
+- `IsInInstance` for holding the notice inside (used by the stock elsewhere; a missing function counts as outside).
 
 ## 1.9.0 (2026-12-04)
 

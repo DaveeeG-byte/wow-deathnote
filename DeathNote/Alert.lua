@@ -491,6 +491,7 @@ Look.QUIET_SOUND, Look.QUIET_LEVEL = "feder", 1
 Look.PAYDAY_SOUND = "muenzen"     -- 1.9.0 bounty: the coins of "Bounty cashed" (muenzen_1..5.ogg)
 -- 1.9.0 overview: the sound of a new rank or notch (Look.Alarm("rank")): a file of the stock, no new one
 Look.RANK_SOUND, Look.RANK_LEVEL = "gong", 3
+Look.WANTED_LEAD = 0.35           -- 1.10.0 announce: seconds between the coins and the alarm sound (wanted version)
 
 -- kind: "alert" (alarm, guild alarm), "revenge" (own sound of the revenge notice), "preview" (sample in the
 -- house rules, not throttled, also with the main switch off), "quiet" (1.3.0: Look.QUIET_SOUND; never the loud
@@ -526,6 +527,18 @@ function Look.Alarm(kind)
     local ok, will = pcall(PlaySoundFile, Look.SoundFile(Look.QUIET_SOUND, Look.QUIET_LEVEL), ch)
     if ok and not Look.Secret(will) and will ~= false then return Look.QUIET_SOUND end
     return nil
+  end
+  -- 1.10.0 announce: the wanted version of the alarm: the coins of "Bounty cashed" at their quietest as a short lead,
+  -- the player's own alarm sound a moment later (the one sound of this alarm: the gap above counts once). Coins the
+  -- client does not know yet (before a restart) play nothing; the alarm sound comes all the same.
+  if kind == "wanted" then
+    pcall(PlaySoundFile, Look.SoundFile(Look.PAYDAY_SOUND, 1), ch)
+    local After = C_Timer and C_Timer.After
+    if After then
+      After(Look.WANTED_LEAD, function() lastPlay = nil; Look.Alarm("alert"); lastPlay = GetTime() end)
+      return "wanted"
+    end
+    kind = "alert"
   end
   if not s.builtin then
     local ok, will, handle = pcall(PlaySoundFile, Look.SoundFile(s.key, vol), ch)
@@ -1266,6 +1279,7 @@ local function BuildFlash()
   t:SetAllPoints()
   Look.Skin(t, "edge")
   t:SetBlendMode("ADD")
+  flash.tex = t
   flash:SetAlpha(0)
   flash:Hide()
   -- a calm pulse; for rank 1 a second, weaker one
@@ -1283,8 +1297,22 @@ local function BuildFlash()
   flash.single, flash.double = g1, g2
 end
 
-local function Flash(strong)
+-- 1.10.0 announce: gold = the pulse of the wanted version in a second colour (the theme's warning colour on the
+-- edge picture made grey; the same animation, nothing new runs)
+local function Flash(strong, gold)
   if not flash then BuildFlash() end
+  local t = flash.tex
+  if t and (t.dnGold or false) ~= (gold or false) then
+    t.dnGold = gold and true or false
+    if gold then
+      local c = Look.COLOR.warn
+      t:SetDesaturated(true)
+      t:SetVertexColor(c[1], c[2], c[3], 1)
+    else
+      t:SetDesaturated(false)
+      t:SetVertexColor(1, 1, 1, 1)
+    end
+  end
   flash.single:Stop(); flash.double:Stop()
   flash:SetAlpha(0)
   flash:Show()
@@ -1414,6 +1442,15 @@ local function Build()
   popup.line:SetJustifyH("LEFT")
   popup.line:SetWidth(W - 86 - 12)
   popup.line:SetMaxLines(2)
+  -- 1.10.0 announce: the line of the wanted version ("Anna has put 50g on him"), between name and line; hidden in
+  -- every other alarm (the line then hangs under the name as before)
+  popup.wanted = Look.Text(popup, "body", 11, Look.COLOR.warn)
+  popup.wanted:SetPoint("TOPLEFT", popup.name, "BOTTOMLEFT", 0, -5)
+  popup.wanted:SetPoint("RIGHT", popup, "RIGHT", -12, 0)
+  popup.wanted:SetJustifyH("LEFT")
+  popup.wanted:SetWidth(W - 86 - 12)
+  popup.wanted:SetWordWrap(false)
+  popup.wanted:Hide()
 
   popup.hint = Look.Text(popup, "body", 10, Look.COLOR.hint)
   popup.hint:SetPoint("BOTTOMLEFT", 86, 8)
@@ -1725,6 +1762,91 @@ function Look.OthersBountyText(key, short)
   return Fmt(L.ALERT_BOUNTY_BY, { gold = gold, name = name })
 end
 
+-- 1.10.0 announce: the wanted version of the alarm. A target with a posted bounty (of others, never of a muted friend;
+-- with them the own one of the logged-in char) or a call to the hunt by others gets its own head ("BOUNTY 50g", "HUNT
+-- CALL") and a line of its own that says who put how much on him ("Anna has put 50g on him"). Only the look changes:
+-- whether and when the alarm rings stays as in 1.9.0. The victim alarm keeps its calm look (it is no hunt).
+-- Returns nil or { gold (all), ogold (others), own, others = { chars, biggest first }, hunters = { chars }, why }.
+local function GoldText(n)
+  local GF = ns.UI and ns.UI.Kit and ns.UI.Kit.GF
+  return (GF and GF.Gold) and GF.Gold(n) or Fmt(L.MONEY_GOLD, { count = n })
+end
+function Look.Wanted(key, guild)
+  if type(key) ~= "string" or Look.Secret(key) or guild == "victim" then return nil end
+  local w = { gold = 0, ogold = 0, own = 0, others = {}, hunters = {} }
+  local sum, rows = Look.OthersBounty(key)
+  if sum > 0 then
+    for i = 1, #rows do
+      local r = rows[i]
+      if type(r) == "table" and type(r.char) == "string" and not Look.Secret(r.char) and not Look.Secret(r.g)
+        and not Look.Muted(r.char) then
+        local g = math.floor(tonumber(r.g) or 0)
+        if g > 0 then w.others[#w.others + 1] = r.char; w.ogold = w.ogold + g end
+      end
+    end
+  end
+  local X = ns.Bounty
+  if type(X) == "table" and type(X.Own) == "function" then
+    local ok, g = pcall(X.Own, key)
+    if ok and not Look.Secret(g) and type(g) == "number" and g >= 1 then w.own = math.floor(g) end
+  end
+  local h = Look.HasGuild() and Look.GCall("Hunt", key, "all")
+  if type(h) == "table" and not h.hidden and type(h.releases) == "table" then
+    local newest
+    for _, x in ipairs(h.releases) do
+      local c = type(x) == "table" and x.char
+      if type(c) == "string" and not Look.Secret(c) and not Look.GCall("IsOwnChar", c) and not Look.Muted(c) then
+        w.hunters[#w.hunters + 1] = c
+        if type(x.why) == "string" and x.why ~= "" and not Look.Secret(x.why) and (not newest or (x.t or 0) >= newest) then
+          w.why, newest = x.why, x.t or 0
+        end
+      end
+    end
+  end
+  w.gold = w.ogold + w.own
+  if w.gold <= 0 and #w.hunters == 0 then return nil end
+  -- the alarm of a hit list target without gold stays as it was: its head already says it, and its line is the call
+  -- (who called, why) in front of everything else
+  if guild == "hunt" and w.gold <= 0 then return nil end
+  return w
+end
+-- the head: "BOUNTY 50g" (all of it), a hunt call without gold "HUNT CALL"
+function Look.WantedTitle(w)
+  if w.gold > 0 then return Fmt(L.AN_ALERT_TITLE_BOUNTY, { gold = GoldText(w.gold) }) end
+  return L.AN_ALERT_TITLE_HUNT
+end
+-- the line of its own: "Anna has put 50g on him", "Anna, Bert +1 have put 130g on him", "You have put 50g on him",
+-- "Anna has put 50g on him, you 20g", without gold "Anna calls for the hunt: <reason>". short: one name ("Anna +2")
+-- and a short reason, the step before the smaller font
+function Look.WantedLine(w, short)
+  local s
+  local n = #w.others
+  if n == 1 then
+    s = Fmt(L.AN_ALERT_ONE, { name = Look.First(w.others[1]), gold = GoldText(w.ogold) })
+  elseif n > 1 then
+    local names
+    if short then names = Fmt(L.NAMES_PLUS, { name = Look.First(w.others[1]), count = n - 1 })
+    else
+      names = Look.First(w.others[1]) .. ", " .. Look.First(w.others[2])
+      if n > 2 then names = Fmt(L.NAMES_PLUS, { name = names, count = n - 2 }) end
+    end
+    s = Fmt(L.AN_ALERT_MANY, { names = names, gold = GoldText(w.ogold) })
+  end
+  if w.own > 0 then
+    s = s and Fmt(L.AN_ALERT_WITH_YOU, { text = s, gold = GoldText(w.own) }) or Fmt(L.AN_ALERT_YOU, { gold = GoldText(w.own) })
+  end
+  if s then return s end
+  local k = #w.hunters
+  if k == 0 then return "" end
+  local name = Look.First(w.hunters[1])
+  if k > 1 then name = Fmt(L.NAMES_PLUS, { name = name, count = k - 1 }) end
+  -- short == 2 (the last step): without the reason, the call alone
+  if w.why and short ~= 2 then
+    return Fmt(L.AN_ALERT_HUNT, { name = name, reason = short and Look.ShortWhy(w.why, Look.WHY_SHORT) or w.why })
+  end
+  return Fmt(L.AN_ALERT_HUNT_PLAIN, { name = name })
+end
+
 -- guild: false (own book), true (guild/friends), "hunt" (hit list target), "victim" (1.3.0: own victim) or "bounty"
 -- (1.7.0: known only by a bounty of others)
 local function GuildTitle(e, guild)
@@ -1744,14 +1866,84 @@ local SetName, SetLine
 -- The only ways to write popup.name and popup.line (1.2.2): every refresh (ENEMY_UPDATED, GUILD_UPDATED,
 -- ENEMY_REKEYED) goes through them, so the name keeps shrinking instead of being cut and the line keeps the
 -- level in front (from popup.levelText/levelWarn, set by Fill), the order of what gives way and the fitting.
+-- 1.10.0 announce: in the wanted version the name starts one step smaller (its line of its own needs the room) and the
+-- line below it has one line; both fields stay where they are in every other alarm
+Look.FIT_NAME_WANTED = { sizes = { 19, 16, 13 } }
+Look.FIT_WANTED = { sizes = { 11, 10 } }
+Look.FIT_WANTED_LAST = { sizes = { 11, 10 }, must = true }
+Look.FIT_WLINE = { sizes = { 11, 10 } }
+Look.FIT_WLINE_LAST = { sizes = { 11, 10 }, must = true }
 SetName = function(e)
-  Look.FitText(popup.name, Look.Name(e), Look.FIT_NAME)
+  Look.FitText(popup.name, Look.Name(e), popup.wanted and popup.wanted.on and Look.FIT_NAME_WANTED or Look.FIT_NAME)
+end
+-- switches the popup between the wanted version and the plain one (fields, head); true when it changed
+local function WantedMode(on)
+  local wf = popup.wanted
+  if (wf.on or false) == (on or false) then return false end
+  wf.on = on and true or false
+  popup.line:ClearAllPoints()
+  if on then
+    wf:Show()
+    popup.line:SetPoint("TOPLEFT", wf, "BOTTOMLEFT", 0, -2)
+  else
+    wf:Hide()
+    Look.FitText(wf, "", Look.FIT_WANTED)
+    popup.line:SetPoint("TOPLEFT", popup.name, "BOTTOMLEFT", 0, -6)
+    -- back to the head of the plain alarm (Fill keeps it)
+    if popup.baseTitle then Look.FitText(popup.title, popup.baseTitle, popup.baseTitleFit or Look.FIT_TITLE) end
+  end
+  popup.line:SetPoint("RIGHT", popup, "RIGHT", -12, 0)
+  return true
+end
+-- the second line of the wanted version: the line of before without the bounty at its end (it stands above now); one
+-- line, what gives way gives way in the same order. Nothing of it said twice: a target known only by the bounty or
+-- the hunt call has only its level (and for a hit list target where he was seen last).
+local function WantedSecond(e, guild, w, lead, level, base, top)
+  local cands = {}
+  if guild == "bounty" then
+    cands[1] = level
+  else
+    local steps = (guild and guild ~= "hunt") and 0 or top
+    for drop = 0, steps do cands[#cands + 1] = lead .. base(drop) end
+    -- one line only: before anything is cut, the hit list's part goes (own book), then all but the count of the deeds,
+    -- last the level alone (nothing is ever cut in the alarm: no tooltip there)
+    if not guild then
+      cands[#cands + 1] = lead .. LineFor(e, top)
+      cands[#cands + 1] = lead .. Look.Tally(e)
+    end
+    cands[#cands + 1] = level
+  end
+  for i, s in ipairs(cands) do
+    local last = i == #cands
+    if Look.FitText(popup.line, s, last and Look.FIT_WLINE_LAST or Look.FIT_WLINE) or last then break end
+  end
 end
 SetLine = function(e, guild)
   local lt, warn = popup.levelText, popup.levelWarn
   local lead = ""
   if lt then
     lead = Look.HEX[warn and "warn" or "onCover"] .. lt .. "|r · "
+  end
+  -- 1.10.0 announce: the wanted version (Look.Wanted); every refresh asks again, so a bounty or call that comes or
+  -- goes while the alarm stands turns it into the one or the other
+  local w = popup.wanted and Look.Wanted(e.key, guild) or nil
+  popup.wantedInfo = w
+  if popup.wanted and WantedMode(w ~= nil) then SetName(e) end
+  if w then
+    Look.FitText(popup.title, Look.WantedTitle(w), Look.FIT_TITLE)
+    -- never cut: the whole line, then one name and a short reason, last the call without its reason (smallest font)
+    if not Look.FitText(popup.wanted, Look.WantedLine(w), Look.FIT_WANTED)
+      and not Look.FitText(popup.wanted, Look.WantedLine(w, true), Look.FIT_WANTED_LAST) then
+      Look.FitText(popup.wanted, Look.WantedLine(w, 2), Look.FIT_WANTED_LAST)
+    end
+    local function wbase(drop)
+      if guild == "hunt" then return HuntLineFor(e, drop) end
+      if guild then return GuildLineFor(e) end
+      -- the own book: its hit list part stays while the line above names the gold; a hunt call alone is said above
+      return w.gold > 0 and OwnLine(e, drop) or LineFor(e, drop)
+    end
+    WantedSecond(e, guild, w, lead, lt and (Look.HEX[warn and "warn" or "onCover"] .. lt .. "|r") or "", wbase, guild and 2 or 3)
+    return
   end
   -- Text line in two lines at most; if it does not fit, first the place gives way, then "last" (own book)
   -- or the long reason, then the second name (hit list); last of all 10 pt
@@ -1795,7 +1987,9 @@ local function Fill(e, unit, how, guild)
   local nr1 = rank == 1
   -- 1.2.2: a long title in another language shrinks step by step instead of being cut (288 px)
   popup.title:SetWidth(W - 86 - 10)
-  Look.FitText(popup.title, guild and GuildTitle(e, guild) or HeaderFor(e, rank), nr1 and Look.FIT_TITLE_NR1 or Look.FIT_TITLE)
+  -- 1.10.0 announce: the plain head is kept, the wanted version (SetLine) goes back to it when its reason goes
+  popup.baseTitle, popup.baseTitleFit = guild and GuildTitle(e, guild) or HeaderFor(e, rank), nr1 and Look.FIT_TITLE_NR1 or Look.FIT_TITLE
+  Look.FitText(popup.title, popup.baseTitle, popup.baseTitleFit)
   -- 1.3.0: the victim alarm is a calmer note: its head in the cover's writing colour instead of red
   local tc = guild == "victim" and Look.COLOR.onCover or Look.COLOR.accentOnCover
   popup.title:SetTextColor(tc[1], tc[2], tc[3], tc[4] or 1)
@@ -1852,8 +2046,10 @@ local function Show(e, unit, how, silent, guild, quiet)
     if quiet then
       Look.Alarm("quiet")
     else
-      Look.Alarm("alert")
-      if Look.Setting("alert.flash", true) then Flash(nr1) end
+      -- 1.10.0 announce: the wanted version: a short lead of coins before the player's alarm sound, the pulse in gold
+      local w = popup.wantedInfo ~= nil
+      Look.Alarm(w and "wanted" or "alert")
+      if Look.Setting("alert.flash", true) then Flash(nr1, w) end
     end
   end
   if hideTimer then hideTimer:Cancel() end

@@ -263,13 +263,13 @@ Targets trigger the alarm (own switch, on by default); the alarm shows the targe
 higher than yours, in warning colour with the gap ("Level 63 (+3)", skull: "Level ??"). In the fourth tab ("Guild &
 Friends") the hit list is the first view as soon as there is a call (without calls the view does not exist); the source
 (All, Guild, Friends) can be picked as soon as there is a guild and a friend with Revenge Book. New targets from others
-arrive as one chat line; every new target that is in sight right now gets the alarm (own switch "Warn about hit list
+arrive as one chat line (1.10.0: as a notice while the notice board is on, see "Notice board and bounty alarm"); every new target that is in sight right now gets the alarm (own switch "Warn about hit list
 targets", even when the news switch is off). Since 1.7.0 the same switch also covers a player known only by a bounty
 another one posted whose other alarms stay silent (in no book, or listed by hand, guild alarm off, a suspect, under
 the threshold): the alarm "Bounty on him" names the bounty, with the usual cooldown, open world only, never for your own
 characters or guildmates, a pardoned one, a hidden hit list target, a bounty of your own alone or one of a muted friend,
 nor for a player of your own book while the alarm is off (`/dn quiet`);
-when he comes onto the guild book or the hit list while it stands, it becomes that alarm. Every alarm names a bounty of
+when he comes onto the guild book or the hit list while it stands, it becomes that alarm. Every alarm (1.10.0: the plain alarm; with a bounty the alarm takes its wanted version, see "Notice board and bounty alarm") names a bounty of
 others at the end of its line ("50g bounty from Anna"; several: the total and "Bert +1"; when the line is too long,
 first the hit list part goes, then the "+1"), and the line follows a bounty that comes or goes while it stands.
 "Hide for me" (row menu) takes a target out of the alarm and moves it,
@@ -292,7 +292,7 @@ amounts in the line's tooltip; if the line is too wide, the name is shortened. W
 and guild give way first, then the bounty line; "Last seen" stays. On your own poster the total is written large in red
 ink. In the lists a small coin sits next to the killer (gone once the bounty has expired).
 
-Shared with guild and friends who have Revenge Book, independent of the hit list; no window, no sound when one arrives.
+Shared with guild and friends who have Revenge Book, independent of the hit list; no window, no sound when one arrives (1.10.0: a notice, see "Notice board and bounty alarm").
 Everyone sends only their own, nobody passes anything on, everyone takes back only their own. At most 20 of your own per
 character, not on your own characters, guildmates or friends with Revenge Book (also on receipt: a bounty on the receiver,
 their characters, or guildmates and friends they have heard with Revenge Book under their full name is dropped). Bounties
@@ -439,6 +439,47 @@ remember and pay, and that the guild sees who pays.
   fills "Name Surname"), the end of a trade (`UI_INFO_MESSAGE` with `ERR_TRADE_COMPLETE`) and the trade partner's name
   (`UnitName("NPC")`). Without any of them that way stays silent; Mark as paid always works. The probe keeps
   `probe.debt` (which pieces the client has, what was booked how) at logout.
+## Notice board and bounty alarm (1.10.0)
+**The notice board.** When a guildmate or friend with the book posts a bounty or puts somebody on the hit list, the
+book shows it once as a notice: the kicker BOUNTY (a call: the hit list's word, German ZUR JAGD), the gold large in red
+ink (a call: the target's name), the sentence "Anna puts 50g on Grimm Bart" ("Anna raises it to 80g on Grimm Bart";
+when others posted too: "now 130g in all"; a call: "Anna declares open season on Grimm Bart: <reason>"; a call and a
+bounty of one player at once: one sentence), a second line ("In your book: 2× killed", else level and where he was
+seen last) and two small buttons: "Into my book" (not when he is in it) and "Bid too" (the sheet "Post a bounty" with
+his name). A click opens Bounties > Posted with him chosen (a call: the hit list), a right click closes it; it waits
+like every guild notice, stands where `/dn move` put the notices, and comes back when a notice without a queue pushes
+it away within two seconds. The sound is the quiet quill of the stock. A raised bounty counts as new, a lowered one or
+a repeat in a sync does not; what the book reported stays reported after `/reload` and on the next day
+(`DeathNoteDB.announce.seen`: per target and poster the gold reported and when, at most 300, 30 days, cleaned when the
+book loads; an older book ignores it). Not annoying: what arrives in the first 40 seconds after logging in or in one
+wave is one notice ("3 new bounties, 240g in all" · "Highest: 100g on Grimm Bart from Anna"); in the running game at
+most one notice per 60 seconds (more gather in the next one); never in combat (after it), never in an instance,
+battleground or arena (when you are out), never over another notice (after it); never for your own characters as the
+poster, a muted friend, a target hidden for you, a pardoned one, your own characters or guildmates as the target. A
+target the alarm shows right now gets no notice. Switch "Show new bounties and hunts as a notice" (House Rules, sheet
+Alert, on). Off: one quiet chat line per bounty (more than three at once: one line with the sum) under "Report hit list news"; calls
+keep their chat line of 1.2.0. Who posts a bounty gets, after the chat line of 1.2.1, a second one with how many got it
+("Seen by 12 in the guild and 3 friends with Revenge Book", the words of the sheet). Inside: `Bounty.lua` and `Sync.lua`
+fire `BOUNTY_ARRIVED` and `HUNT_ARRIVED` for data new to the book (never for an own character as poster), `Notice.lua`
+gathers and decides, `Extras.Board` shows. No new message kind.
+
+**The wanted version of the alarm.** A target with a posted bounty (of others, never of a muted friend; with them your
+own) or, when he is in a book, a call of others on the hit list gets its own head: "BOUNTY 130g" (all of it; German
+KOPFGELD), without gold the hit list's word. Below the name, in a line of its own in the warning colour, never cut:
+"Anna has put 50g on him" (several: "Anna, Bert +1 have put 130g on him", yours too: "…, you 20g", only yours: "You
+have put 50g on him", a call: "Bert declared open season: <reason>"); when it does not fit, one name and a short
+reason, last the call without its reason. The line of before stays below it in one line (the bounty no longer at its
+end: nothing twice; what gives way: the place, "last", the hit list part, then all but the count of the deeds, last
+the level alone). A short lead of coins plays before your alarm sound, and the edge pulse takes the warning colour.
+It follows a bounty that comes or goes while the alarm stands. Whether and when the alarm rings is exactly as in
+1.9.0 (cooldown, open world, `/dn quiet`, threshold, switches, pardoned, hidden, muted friends; a test counts the
+alarms per player over a random run against the real code of v1.9.0). A hit list target without gold keeps its alarm
+of 1.9.0 (its head already says it), the victim alarm keeps its calm look, the sample of the placing mode stays the
+plain sample (same size and anchor).
+
+Without the new file (an update while the game ran: the client loads `Notice.lua` only after a restart) no notice
+comes, the switch is not on the sheet, bounties arrive silently and calls with their chat line as in 1.9.0; the
+wanted version of the alarm is there (it lives in `Alert.lua`).
 
 ## Revenge (1.2.1)
 "Note revenge" counts one revenge by hand; for about 8 seconds afterwards the same button reads "Undo" and takes back

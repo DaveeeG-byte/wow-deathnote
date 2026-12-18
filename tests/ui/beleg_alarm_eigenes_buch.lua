@@ -78,7 +78,8 @@ local h = ns.Guild.Hunt(k2, "all")
 local erwaehnt = false
 if p and p:IsShown() and h then
   -- language neutral: the popup text (title or line) equals that of a pure hit list target or names the poster
-  local line, title = tostring(p.line._text or ""), tostring(p.title._text or "")
+  -- 1.10.0 announce: a call of others on a target of the own book stands in the line of its own (popup.wanted)
+  local line, title = tostring(p.line._text or "") .. " " .. tostring(p.wanted and p.wanted._text or ""), tostring(p.title._text or "")
   erwaehnt = line:find("Kollege", 1, true) ~= nil or line:find("Gilde jagt ihn", 1, true) ~= nil
 end
 H.erwartet("Vorbedingung: Alarm fuer den eigenen Gesuchten", popupFor("Beides"))

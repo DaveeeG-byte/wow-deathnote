@@ -23,7 +23,9 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": Alarm aus: Gegner aus dem eigenen Buch mit Kopfgeld still", shown(W) == nil)
   sight(W, "Kalt", "Herz", "nameplate2")
   local p = shown(W)
-  check(code .. ": Alarm aus: Nur-Kopfgeld-Ziel laeutet weiter (Schalter Abschussliste)", p ~= nil and p.title._text == W.L.ALERT_TITLE_BOUNTY)
+  -- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
+  check(code .. ": Alarm aus: Nur-Kopfgeld-Ziel laeutet weiter (Schalter Abschussliste)", p ~= nil
+    and p.title._text == W.F(W.L.AN_ALERT_TITLE_BOUNTY, { gold = W.ns.UI.Kit.GF.Gold(40) }))
   local n, e = W.errs()
   check(code .. ": keine Fehler", n == 0, e)
 end

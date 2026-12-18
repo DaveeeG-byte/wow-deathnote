@@ -20,8 +20,9 @@ local function sight(W, name, surname, token)
   W.tick()
 end
 local function shown(W) local p = W.popup(); return p and p:IsShown() and p or nil end
+-- 1.10.0 announce: the wanted version names the bounty in a line of its own (popup.wanted) and in its head
 local function names(W, p, gold, who)
-  return p and tostring(p.line._text):find(W.F(W.L.ALERT_BOUNTY_BY, { gold = W.ns.UI.Kit.GF.Gold(gold), name = who }), 1, true) ~= nil
+  return p and tostring(p.wanted._text):find(W.F(W.L.AN_ALERT_ONE, { gold = W.ns.UI.Kit.GF.Gold(gold), name = who }), 1, true) ~= nil
 end
 
 -- Gegenprobe: ganz unbekannt -> der Alarm kommt (so ist es gebaut)

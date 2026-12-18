@@ -119,4 +119,6 @@ Debt.lua
 DebtUI.lua
 # 1.6.4 move: the placing mode (/dn move): samples of the alarm and the notices to drag, their places kept
 Place.lua
+# 1.10.0 announce: the notice board (a new bounty or hit list call of guildmates and friends pops up once)
+Notice.lua
 Humor.lua
