@@ -71,6 +71,18 @@ AM.FireEvent("PLAYER_REGEN_ENABLED"); W.tick(1.5)
 check("nach dem Kampf: da", shown() == "due", shown())
 close()
 
+-- (3b) L11: in an instance it waits too, in the open world it comes
+local inst = function() return true, "party" end
+rawset(W.G, "IsInInstance", inst); _G.IsInInstance = inst
+claim("Gerd Moos", 15, 30, "Rabe-Schwarz")
+W.tick(DU.DUE_DELAY + 0.5)
+check("in der Instanz: keine Meldung, wartet", shown() == nil and ns.Extras.DebtWaiting("due") ~= nil, shown())
+local open = function() return false, "none" end
+rawset(W.G, "IsInInstance", open); _G.IsInInstance = open
+AM.FireEvent("ZONE_CHANGED_NEW_AREA"); W.tick(1.5)
+check("draussen: da", shown() == "due", shown())
+close()
+
 -- (4) switch off: the old slip as in 1.9.0
 ns.Store.Setting("debt.notice", false)
 claim("Emil Eiche", 10, 30, "Rabe-Schwarz")
@@ -89,7 +101,7 @@ local firstClaim
 for _, w in ipairs(data) do if w.fdItem == "claim" then firstClaim = w.c; break end end
 check("aelteste offene Schuld oben", firstClaim == c2, firstClaim and firstClaim.by)
 local list, sum, people = D.Owed()
-check("Summe der offenen", #list == 5 and sum == 190, sum)
+check("Summe der offenen", #list == 6 and sum == 205, sum)
 check("Kopf mit Summe", W.find(F(L.DEBT_HEAD_OWE, { people = people, gold = Gold(sum) })) ~= nil)
 check("Zeile: Name des Schuetzen", W.find("Bert") ~= nil)
 ns.Claim.Pay(c2, "hand"); W.tick(0.5)

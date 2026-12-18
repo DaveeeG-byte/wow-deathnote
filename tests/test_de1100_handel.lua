@@ -77,4 +77,46 @@ H.lauf("(5) N6 (P4): ein vorbereiteter Brief gilt nur fuer den naechsten Brief",
   H.erwartet("nach einem Brief an jemand anderen: nichts mehr vorbereitet", Dt.mail.prep == nil)
 end)
 
+H.lauf("(6) L11: Flut-Deckel fuer P (IN_MAX je Absender und Minute)", function()
+  local W = D.welt()
+  local a, b, c = D.drei(W, 50)
+  local t = D.claims(b)[1].t
+  local text = c.ns.Guild.Proto.EncodePaid(D.KEY, "Berta Senf", t, "Anton Wurst", 50, "hand")
+  for _ = 1, c.ns.Debt.IN_MAX + 2 do H.gilde(c, text, "Berta Senf-Forever") end
+  local s = c.ns.Debt.Session()
+  H.erwartet("ueber dem Deckel verworfen", (s["drop.flood"] or 0) == 2, s["drop.flood"])
+  H.erwartet("eine Quittung", #D.heard(c) == 1)
+end)
+
+H.lauf("(7) L11: Deckel der gehoerten Quittungen beim Laden (HEARD_MAX)", function()
+  local W = D.welt()
+  local heard = {}
+  for i = 1, 110 do
+    heard[i] = { key = D.KEY, by = "Berta Senf", to = "Anton Wurst", t = time() - i * 60, g = 5, how = "hand" }
+  end
+  local c = W.client("Cora", "Klee", D.G, { db = { debts = { heard = heard } } })
+  c.login(); W.run(5)
+  H.erwartet("hoechstens HEARD_MAX, die neuesten", #c.env.DeathNoteDB.debts.heard == c.ns.Debt.HEARD_MAX
+    and c.env.DeathNoteDB.debts.heard[1].t == heard[1].t, #c.env.DeathNoteDB.debts.heard)
+end)
+
+H.lauf("(8) L11: Antwort auf ein Hallo: eigene Zahlungen nur ANSWER_DAYS Tage, hoechstens ANSWER_MAX", function()
+  local W = D.welt()
+  local b = W.client("Berta", "Senf", D.G)
+  b.login(); W.run(30)
+  local me = "Berta Senf"
+  local cs = b.env.DeathNoteDB.claims or {}
+  b.env.DeathNoteDB.claims = cs
+  for i = 1, 8 do
+    cs[#cs + 1] = { key = D.KEY, by = "Anton Wurst", t = time() - i * 3600, g = 10, char = me, state = "paid",
+      how = "hand", pa = time() - (i == 1 and 8 * 86400 or i * 60) }
+  end
+  local sent = {}
+  b.ns.Guild.DebtExt.answer({}, function(text) sent[#sent + 1] = text; return true end)
+  H.erwartet("hoechstens ANSWER_MAX", #sent == b.ns.Debt.ANSWER_MAX, #sent)
+  local old = false
+  for _, x in ipairs(sent) do if x:find("\t" .. tostring(cs[1].t) .. "\t", 1, true) then old = true end end
+  H.erwartet("die Zahlung von vor 8 Tagen nicht", not old)
+end)
+
 H.fertig()
