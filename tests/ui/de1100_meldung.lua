@@ -104,6 +104,10 @@ local list, sum, people = D.Owed()
 check("Summe der offenen", #list == 6 and sum == 205, sum)
 check("Kopf mit Summe", W.find(F(L.DEBT_HEAD_OWE, { people = people, gold = Gold(sum) })) ~= nil)
 check("Zeile: Name des Schuetzen", W.find("Bert") ~= nil)
+-- O7: a whole sentence with the plural forms of the book, never a bare number
+check("Kopf: ein Satz, Einzahl", F(L.DEBT_HEAD_OWE, { people = 1, gold = "40g" }) == "Du schuldest 1 Spieler zusammen 40g")
+check("Kopf: ein Satz, Mehrzahl", F(L.DEBT_HEAD_OWE, { people = 2, gold = "130g" }) == "Du schuldest 2 Spielern zusammen 130g")
+check("Kopf Dir steht zu: Einzahl", F(L.DEBT_HEAD_OWED, { people = 1, gold = "40g" }) == "1 Spieler schuldet dir zusammen 40g")
 ns.Claim.Pay(c2, "hand"); W.tick(0.5)
 check("Zettel Schuld beglichen", banner():IsShown() and nospace(banner().kicker._text) == nospace(L.DEBT_SETTLED_KICKER),
   banner().kicker._text)

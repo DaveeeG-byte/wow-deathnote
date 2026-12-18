@@ -1581,8 +1581,8 @@ L.DEBT_TIP = "You owe: {gold} ({count})"  -- line in the minimap tooltip; {gold}
 L.DEBT_RECORD = "Debts of honour: {count} paid out, {gold} · open: {open}"  -- line on your file (rap sheet); {count} = bounties you paid out, {gold} = their sum, {open} = still open
 L.DEBT_MORALE_PAID = "pays reliably: {count} paid out"  -- small note next to a poster on the sheet of a target; {count} = payments this book heard of
 L.DEBT_BALANCE_OUT = "you paid out {count}, {gold}"  -- third part of the line at the bottom left of Cashed: what you paid out yourself
-L.DEBT_HEAD_OWE = "in all {gold} · to {people}"  -- under the head 'You owe' in Claims; {gold} = the sum, {people} = how many players (a number)
-L.DEBT_HEAD_OWED = "in all {gold} · from {people}"  -- under the head 'Owed to you'; {people} = how many players (a number)
+L.DEBT_HEAD_OWE = "You owe {people} {people|player|players} {gold} in all"  -- under the head 'You owe' in Claims: one sentence; {gold} = the sum, {people} = how many players (plural form)
+L.DEBT_HEAD_OWED = "{people} {people|player owes|players owe} you {gold} in all"  -- under the head 'Owed to you': one sentence; {people} = how many players (plural form)
 L.DEBT_SHEET_HOW = "Send {name} {gold} by mail or hand it over in a trade. The book sees the payment and tells {name}."  -- small print on an open debt's sheet: what to do now
 L.DEBT_PREPARE = "Prepare a letter"  -- [max 20] button on an open debt's sheet while the mailbox is open: fills in name, subject and gold (you send it yourself)
 L.DEBT_MAIL_HEAD = "Pay a bounty"  -- [max 24] head of the small bar next to the mail window
