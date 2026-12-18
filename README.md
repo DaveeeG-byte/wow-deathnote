@@ -447,7 +447,8 @@ remember and pay, and that the guild sees who pays.
   taken back, the receipt goes out); "Open again" undoes any of them.
 - **Receipt and honour**: the shooter gets the notice "Paid out" ("Bert paid you 50g for Grimm Bart", "It is waiting
   in your mailbox", the coins). You get the slip "Debt settled". Guild and friends get one quiet chat line under the
-  news switch and see the row in Cashed as paid. Paying habits as a line, not a pillory: next to a poster on a
+  news switch and see the row in Cashed as paid; the line "cashed" of that kill in the guild chronicle says "paid"
+  (the same line, nothing twice). Paying habits as a line, not a pillory: next to a poster on a
   target's sheet "pays reliably: 4 paid out" (only what is good: about others the book never says "open", a missed
   receipt or an older book would stand there by mistake), on your own file "Debts of honour: 5 paid out, 310g · open:
   0", in Cashed "you paid out 2, 100g". Only from what the book heard.

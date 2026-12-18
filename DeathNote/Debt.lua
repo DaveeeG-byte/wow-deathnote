@@ -360,6 +360,9 @@ local function applyHeard(ctx, m)
   table.insert(x.heard, 1, rec)
   Debt.Sanitize(db(), now())
   Debt.Count("recv.P.heard")
+  -- N5: the chronicle line "cashed" of this kill says "paid" (the same line, nothing twice)
+  local GL = ns.GuildLog
+  if GL and GL.MarkPaid then pcall(GL.MarkPaid, m.key, m.shooter, m.t) end
   ns:Fire("DEBT_HEARD", rec, e)
 end
 

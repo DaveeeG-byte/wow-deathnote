@@ -46,6 +46,17 @@ H.lauf("(2) Von Hand: eine Funktion, DEBT_PAID, P an die Gilde, Schuetze bucht b
   H.erwartet("Cora: Kassiert zeigt bezahlt", hist[1] and hist[1].paid ~= nil and hist[1].parts[1].state == "paid")
   local own = b.ns.Debt.OwnTally()
   H.erwartet("Berta: eigene Bilanz 1 ausgezahlt, 50g", own.n == 1 and own.g == 50 and own.open == 0)
+  -- N5: the chronicle line "cashed" of this kill says paid; no second line
+  local ring = c.env.DeathNoteDB.glog and c.env.DeathNoteDB.glog.ring
+  local gl = c.ns.GuildLog
+  local cashed = {}
+  for _, e in ipairs(type(ring) == "table" and ring or {}) do if e.k == "cashed" then cashed[#cashed + 1] = e end end
+  if #cashed == 0 and gl and gl.DB then
+    for _, e in ipairs(gl.DB().ring or {}) do if e.k == "cashed" then cashed[#cashed + 1] = e end end
+  end
+  H.erwartet("Chronik: eine Zeile kassiert, bezahlt", #cashed == 1 and cashed[1].paid == true, #cashed)
+  H.erwartet("Chronik-Satz sagt bezahlt", cashed[1] and gl.Sentence(cashed[1]):find(c.ns.L.CLAIM_PAID, 1, true) ~= nil,
+    cashed[1] and gl.Sentence(cashed[1]))
   H.erwartet("keine Fehler", #M.errors == 0, M.errors[1])
 end)
 
