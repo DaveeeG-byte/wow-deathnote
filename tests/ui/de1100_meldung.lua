@@ -162,6 +162,29 @@ combat(false)
 check("Brief vorbereitet", DU.FillLetter(c3) == true and got.SendMailNameEditBox == "Cora Dill" and got.SendMailMoneyGold == "20"
   and got.SendMailSubjectEditBox == F(L.DEBT_MAIL_SUBJECT, { target = "Taeter Lamm" }) and clicked == 1 and D.mail.prep == c3,
   tostring(got.SendMailNameEditBox) .. " " .. tostring(got.SendMailMoneyGold))
+-- (10) JN6: paid by mail, the one chat line also says that the own bounty is taken back; JN8: by hand the line of
+-- FeudUI.lua says it (as in 1.9.0)
+local function ownClaim(key, name, by, g)
+  ns.Guild.SetBounty(key, g)
+  local own = ns.Store.DB().bounty[key][me]
+  return ns.Feud.AddClaim(key, name, by, time() - 60, g, me, math.floor(own.t0 or own.t))
+end
+local cm = ownClaim("Dieb-Grau", "Dieb Grau", "Hans Holz", 30)
+W.tick(DU.DUE_DELAY + 0.5); close()
+AM.chat = {}
+D.Book("Hans Holz", 30, "mail"); W.tick(1)
+check("Post: gebucht", cm.state == "paid" and cm.how == "mail")
+check("Post: eine Zeile sagt, das eigene Kopfgeld ist zurueckgenommen", W.chatCount(F(L.CHAT_BOUNTY_OFF, { name = "Dieb Grau" })) == 1,
+  AM.chat[#AM.chat])
+check("Post: keine zweite Zeile aus FeudUI", W.chatCount(F(L.CHAT_CLAIM_SETTLED, { target = "Dieb Grau", gold = Gold(30), name = "Hans" })) == 0)
+close()
+local ch = ownClaim("Fuchs-Rot", "Fuchs Rot", "Ida Ilm", 20)
+W.tick(DU.DUE_DELAY + 0.5); close()
+AM.chat = {}
+ns.Claim.Pay(ch, "hand"); W.tick(1)
+check("von Hand: die Zeile aus FeudUI wie in 1.9.0", W.chatCount(F(L.CHAT_CLAIM_SETTLED, { target = "Fuchs Rot", gold = Gold(20), name = "Ida" })) == 1,
+  AM.chat[#AM.chat])
+close()
 local n, e = W.errs()
 check("keine Fehler", n == 0, e)
 X.done("de1100_meldung")

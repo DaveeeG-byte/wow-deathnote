@@ -1573,6 +1573,7 @@ L.DEBT_HOW_MAIL = "by mail"  -- way of a payment, in DEBT_CHAT_BOOKED
 L.DEBT_HOW_TRADE = "in a trade"  -- way of a payment, in DEBT_CHAT_BOOKED
 L.DEBT_HOW_HAND = "by hand"  -- way of a payment (ticked off by the player)
 L.DEBT_CHAT_BOOKED = "Paid {way} and booked: {gold} to {name} for {target}. Wrong? '{button}' opens it again."  -- chat after the book booked a payment by itself; {way} = DEBT_HOW_*, {button} = the button word ACT_REOPEN
+L.DEBT_CHAT_LATER = "Guild and friends drop it as soon as {char} is online."  -- added to DEBT_CHAT_BOOKED when the bounty was another own char's: {char} = that char (first name)
 L.DEBT_CHAT_HEARD = "{name} paid {shooter} {gold} for {target}."  -- quiet chat line for guild and friends (switch of the news); {name} = the poster, {shooter} = who earned it
 L.DEBT_CHAT_HALF = "Gold to {name}: the book books by itself only with the full name. Tick it off with '{button}'."  -- chat: a letter to a first name only; {button} = ACT_PAID
 L.DEBT_CHAT_SHORT = "{gold} sent to {name}, {open} are open. Paid in full? Then '{button}'."  -- chat: less gold than the debt; {gold} = sent, {open} = the debt, {button} = ACT_PAID

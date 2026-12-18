@@ -210,6 +210,11 @@ ns:On("DEBT_RECEIVED", Safe(function(x) DU.OnEarnedPaid(x); Refresh() end))
 ---------------------------------------------------------------------------
 local HOW_WORD = { mail = "DEBT_HOW_MAIL", trade = "DEBT_HOW_TRADE", hand = "DEBT_HOW_HAND" }
 DU.HOW_WORD = HOW_WORD
+-- fix JN6: what "paid" did to the own bounty (Claim.lua fires CLAIM_SETTLED before DEBT_PAID)
+local settledInfo = setmetatable({}, { __mode = "k" })
+ns:On("CLAIM_SETTLED", function(c, took, later)
+  if type(c) == "table" then settledInfo[c] = { took = took == true, later = Str(later) } end
+end)
 -- fix L8: the payments of one moment (one letter over three debts) give one chat line and one slip with the sum
 DU.SETTLED_DELAY = 0.2
 function DU.Settled(list, how)
@@ -219,10 +224,23 @@ function DU.Settled(list, how)
   local gold = Gold(sum)
   local name = Several(list, function(c) return First(c.by) end)
   local target = Several(list, Target)
-  -- booked by the book itself: one chat line with the way and the way back
+  -- booked by the book itself: one chat line with the way and the way back; fix JN6: and what became of the own
+  -- bounty (taken back; another own char's: guild and friends drop it at that char's next login), as the line of a
+  -- payment by hand says it (FeudUI.OnSettled stays silent for mail and trade)
   if how == "mail" or how == "trade" then
-    Print(Fmt(L.DEBT_CHAT_BOOKED, { way = L[HOW_WORD[how]], gold = gold, name = name, target = target,
-      button = L.ACT_REOPEN }))
+    local text = Fmt(L.DEBT_CHAT_BOOKED, { way = L[HOW_WORD[how]], gold = gold, name = name, target = target,
+      button = L.ACT_REOPEN })
+    local took, later = {}, {}
+    for _, c in ipairs(list) do
+      local s = settledInfo[c]
+      if s and s.took then
+        took[#took + 1] = c
+        if s.later then later[#later + 1] = s.later end
+      end
+    end
+    if #took > 0 then text = text .. " " .. Fmt(L.CHAT_BOUNTY_OFF, { name = Several(took, Target) }) end
+    if #later > 0 then text = text .. " " .. Fmt(L.DEBT_CHAT_LATER, { char = Several(later, First) }) end
+    Print(text)
   end
   local X = ns.Extras
   if NoticeOn() and X and X.Slip then
