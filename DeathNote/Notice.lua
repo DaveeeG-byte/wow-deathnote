@@ -180,15 +180,25 @@ local function add(key, by, src)
 end
 
 local flush
-local function plan()
-  if planned or #order == 0 then return end
-  local t = gt()
-  local due = t + Notice.GATHER
+-- the earliest moment the next notice may show: the quiet after logging in and the gap after the last notice
+local function earliest(t)
+  local due = t
   if loginAt and t - loginAt < Notice.LOGIN_QUIET then due = math.max(due, loginAt + Notice.LOGIN_QUIET) end
   if lastAt and t - lastAt < Notice.GAP then due = math.max(due, lastAt + Notice.GAP) end
+  return due
+end
+-- fix L3 (hunt 1.10.0): every plan has its number; a flush from elsewhere (the end of a fight, a retry) makes older
+-- timers stale, and a stale timer shows nothing
+local planId = 0
+local function plan(soon)
+  if planned or #order == 0 then return end
+  local t = gt()
+  local due = math.max(earliest(t), t + (soon and 0.1 or Notice.GATHER))
   planned = true
+  planId = planId + 1
+  local id = planId
   local After = C_Timer and C_Timer.After
-  if After then After(due - t, flush) else flush() end
+  if After then After(due - t, function() if id == planId then flush() end end) else flush() end
 end
 
 -- a bounty of others arrived (Bounty.lua): row = { key, by, g, prev, t, src }
@@ -367,6 +377,7 @@ end
 
 flush = function()
   planned = false
+  planId = planId + 1
   if #order == 0 then return end
   local X = ns.Extras
   local on = Notice.On() and X and X.Board
@@ -397,6 +408,9 @@ flush = function()
     if inCombat() then held = "combat"; return end
     if inInstance() then held = "instance"; return end
     if X.BoardBusy and X.BoardBusy() then later(Notice.RETRY); return end
+    -- fix L3: the gap of Notice.GAP (and the quiet after logging in) is checked when it would show, not only when it
+    -- was planned: too early, it is planned again for the first allowed moment
+    if earliest(gt()) > gt() then plan(true); return end
   end
   held = nil
   pending, order = {}, {}
