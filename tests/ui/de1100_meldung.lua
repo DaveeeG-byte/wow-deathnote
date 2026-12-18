@@ -1,0 +1,125 @@
+-- 1.10.0 debts: the notice "Bounty due" (one, several at once, in combat it waits, switch off: the old slip), the
+-- notice "Paid out" for the shooter, the slip "Debt settled", the book of debts (open first, oldest on top, the sum
+-- under the head, the sentence on the sheet), the reminder once per session, the lines for the minimap and the own file.
+-- Names made up. Usage: luajit tests/ui/de1100_meldung.lua <project>
+local X = dofile((arg[0]:match("^(.*)/") or ".") .. "/_cu170.lua")
+local check = X.check
+local W = X.world("deDE")
+local ns, L, F, BM, AM = W.ns, W.L, W.F, W.BM, W.AM
+for _, f in ipairs({ "Debt.lua", "DebtUI.lua" }) do BM.Load(X.DIR .. "/DeathNote/" .. f, ns) end
+local DU, D = ns.DebtUI, ns.Debt
+check("Debt.lua und DebtUI.lua geladen", type(D) == "table" and type(DU) == "table")
+local Gold = function(g) return ns.UI.Kit.GF.Gold(g) end
+local me = ns.Util.PlayerFullName()
+local banner = function() return rawget(BM.G, "DeathNoteBanner") end
+local function shown() local b = banner(); return b and b:IsShown() and b.debt or nil end
+local function close() local b = banner(); if b then b:Hide() end; W.tick(1) end
+local nb = 0
+local function claim(by, g, ago, key)
+  nb = nb + 1   -- every claim on a bounty of its own (paying one declines the others on the same bounty)
+  return ns.Feud.AddClaim(key or "Taeter-Lamm", "Taeter Lamm", by, time() - (ago or 60), g, me, time() - 30 * 86400 + nb)
+end
+local function nospace(s) return (tostring(s):gsub("%s", "")) end
+local function combat(on)
+  local fn = function() return on end
+  _G.InCombatLockdown = fn
+  rawset(W.G, "InCombatLockdown", fn)
+end
+
+-- (1) one claim: the notice "Bounty due"
+close()
+local c1 = claim("Anna Wurst", 50, 60)
+W.tick(DU.DUE_DELAY + 0.5)
+check("eine Meldung Kopfgeld faellig", shown() == "due", shown())
+local b = banner()
+check("Summe gross", b and b.name._text == Gold(50), b and b.name._text)
+check("Satz: wer, wen, wie viel", b and b.line._text == F(L.DEBT_DUE_LINE, { name = "Anna", target = "Taeter Lamm", gold = Gold(50) }),
+  b and b.line._text)
+check("Stempel KOPFGELD FAELLIG", b and b.stampText:IsShown() and b.stampText._text == L.STAMP_DUE, b and b.stampText._text)
+check("Knopf Schulden ansehen", b and b.dnSay and b.dnSay:IsShown() and b.dnSay.text._text == L.DEBT_SHOW)
+check("kein alter Zettel", not (b and nospace(b.kicker._text) == nospace(L.BANNER_CLAIM)))
+W.click(b.dnSay); W.settle()
+check("Klick: Kopfgeld > Ansprueche offen", ns.BountyUI.view == "claims")
+close()
+
+-- (2) a login wave: two claims at once, one notice with the sum
+local c2 = claim("Bert Klee", 80, 3 * 86400, "Rabe-Schwarz")
+local c3 = claim("Cora Dill", 20, 2 * 86400, "Rabe-Schwarz")
+W.tick(DU.DUE_DELAY + 0.5)
+b = banner()
+check("eine Meldung fuer zwei", shown() == "due" and b.name._text == Gold(100), b and b.name._text)
+check("Satz mit Zahl und Summe", b.line._text == F(L.DEBT_DUE_MANY, { count = 2, gold = Gold(100) }), b.line._text)
+close()
+
+-- (3) in combat it waits, after the fight it comes
+combat(true)
+local c4 = claim("Dora Lind", 30, 30, "Rabe-Schwarz")
+W.tick(DU.DUE_DELAY + 0.5)
+check("im Kampf: keine Meldung", shown() == nil, shown())
+check("im Kampf: wartet", ns.Extras.DebtWaiting("due") ~= nil)
+combat(false)
+AM.FireEvent("PLAYER_REGEN_ENABLED"); W.tick(1.5)
+check("nach dem Kampf: da", shown() == "due", shown())
+close()
+
+-- (4) switch off: the old slip as in 1.9.0
+ns.Store.Setting("debt.notice", false)
+claim("Emil Eiche", 10, 30, "Rabe-Schwarz")
+W.tick(DU.DUE_DELAY + 0.5)
+b = banner()
+check("Schalter aus: keine neue Meldung, der alte Zettel", shown() == nil and b:IsShown() and nospace(b.kicker._text) == nospace(L.BANNER_CLAIM),
+  b and b.kicker._text)
+ns.Store.Setting("debt.notice", true)
+close()
+
+-- (5) the book of debts: open first, oldest on top; the sum under the head
+if not rawget(BM.G, "DeathNoteFrame"):IsShown() then W.open() end
+W.tab("bounty"); ns.BountyUI.SetView("claims"); W.settle()
+local data = ns.FeudUI.OpenData()
+local firstClaim
+for _, w in ipairs(data) do if w.fdItem == "claim" then firstClaim = w.c; break end end
+check("aelteste offene Schuld oben", firstClaim == c2, firstClaim and firstClaim.by)
+local list, sum, people = D.Owed()
+check("Summe der offenen", #list == 5 and sum == 190, sum)
+check("Kopf mit Summe", W.find(F(L.DEBT_HEAD_OWE, { people = people, gold = Gold(sum) })) ~= nil)
+check("Zeile: Name des Schuetzen", W.find("Bert") ~= nil)
+ns.Claim.Pay(c2, "hand"); W.tick(0.5)
+check("Zettel Schuld beglichen", banner():IsShown() and nospace(banner().kicker._text) == nospace(L.DEBT_SETTLED_KICKER),
+  banner().kicker._text)
+W.settle()
+data = ns.FeudUI.OpenData()
+local last
+for _, w in ipairs(data) do if w.fdItem == "claim" then last = w.c end end
+check("bezahlt wandert nach unten", last == c2, last and last.by)
+check("Stempelwort beglichen an der Zeile", DU.SettledMark(c2) == L.DEBT_MARK_SETTLED)
+close()
+
+-- (6) the shooter: Paid out
+local x = W.earned and nil
+local rec = { key = "Grimm-Bart", name = "Grimm Bart", owner = "Berta Senf", char = me, t = time() - 600, g = 40,
+  via = "guild", state = "open", at = time() }
+table.insert(ns.Claim.Earned(), 1, rec)
+rec.state = "paid"; rec.how = "mail"
+ns:Fire("EARNED_CHANGED", rec, "open")
+W.tick(DU.PAIDOUT_DELAY + 0.5)
+b = banner()
+check("Meldung Ausgezahlt", shown() == "paidout", shown())
+check("Satz und Briefkasten", b.line._text == F(L.DEBT_PAIDOUT_LINE, { name = "Berta", gold = Gold(40), target = "Grimm Bart" })
+  and b.dnPay._text == L.DEBT_PAIDOUT_MAIL, b.line._text)
+close()
+ns:Fire("EARNED_CHANGED", rec, "open")
+W.tick(DU.PAIDOUT_DELAY + 0.5)
+check("nur einmal", shown() == nil)
+
+-- (7) the reminder: once per session
+DU.reminded = false
+AM.chat = {}
+check("Erinnerung kommt", DU.Remind() == true and W.chatHas(F(L.DEBT_REMIND, { list = "Cora " .. Gold(20) })), AM.chat[#AM.chat])
+check("nicht zweimal", DU.Remind() == false)
+
+-- (8) lines for the minimap and the own file
+check("Minimap-Zeile", DU.TipLine() == F(L.DEBT_TIP, { gold = Gold(select(2, D.Owed())), count = #D.Owed() }), DU.TipLine())
+check("Akte: Ehrenschulden", DU.RecordLine() ~= nil and DU.RecordLine():find(Gold(80), 1, true) ~= nil, DU.RecordLine())
+local n, e = W.errs()
+check("keine Fehler", n == 0, e)
+X.done("de1100_meldung")

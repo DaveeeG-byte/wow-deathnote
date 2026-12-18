@@ -1249,3 +1249,11 @@ end
 ns:RegisterEvent("PLAYER_REGEN_ENABLED", DebtSoon)
 ns:RegisterEvent("ZONE_CHANGED_NEW_AREA", DebtSoon)
 ns:RegisterEvent("PLAYER_ENTERING_WORLD", DebtSoon)
+-- every other notice clears the mark of a debt notice (the stock's notices call Extras.PlainMode first)
+do
+  local plain = Extras.PlainMode
+  function Extras.PlainMode()
+    if banner then banner.debt = nil end
+    return plain()
+  end
+end
