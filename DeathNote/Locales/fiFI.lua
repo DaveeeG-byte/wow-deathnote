@@ -1600,4 +1600,12 @@ L.AN_ACT_BID = "Korota"  -- [max 14]
 L.AN_OPT_BOARD = "Uudet palkkiot ja jahdit ilmoituksena"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kun kiltalainen tai kaveri asettaa palkkion tai julistaa jahdin, ilmoitus näkyy kerran (ei koskaan taistelussa eikä instansseissa; monta kerralla yhtenä). Pois: yksi chat-rivi tappolistan uutisten asetuksen mukaan."
 L.MANUAL_START_5 = "Ilmoituksia tulee myös itsestään: kiltalaisen tai kaverin kuolemasta, tappolistan uutisista, uusista palkkioista, {banner_rank}, {banner_award} ja {banner_claim}, kun joku on ansainnut palkkiosi; jokaisen oman tapon jälkeen chat-rivi. Kytkimet: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Uutta 1.10.0:ssa:"
+L.POSTER_BOUNTY_CHANGE = "Muuta palkkiota"  -- [max 24]
+L.BU_POST_HEAD_ON = "Palkkio: {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Aseta {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
+L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa on painike, joka avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
 end)

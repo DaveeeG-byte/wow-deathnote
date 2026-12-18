@@ -543,9 +543,18 @@ local function slashBounty(rest)
     Util.Print(L.CHAT_BOUNTY_BAD); return
   else
     name = rest
+    amount = nil
   end
   -- names carry no digits: a digit in the name part is a wrongly written amount
   if name and name:find("%d") then Util.Print(L.CHAT_BOUNTY_BAD); return end
+  -- 1.10.0 input: a name without an amount opens the sheet "Post a bounty" with the name in it (0 still takes back)
+  local BU = ns.BountyUI
+  if not amount and BU and type(BU.OpenFor) == "function" then
+    local k0 = G.FindTarget(name)
+    local known = k0 and ((Store and Store.Get(k0)) or G.Get(k0, "all") or G.Hunt(k0, "all") or (G.HasBounty and G.HasBounty(k0)))
+    local ok = pcall(BU.OpenFor, known and k0 or nil, name)
+    if ok then return end
+  end
   local key = G.FindTarget(name)
   if not key then Util.Print(Fmt(L.CHAT_HUNT_UNKNOWN, { name = name })); return end
   local inBook = (Store and Store.Get(key)) or G.Get(key, "all") or G.Hunt(key, "all")

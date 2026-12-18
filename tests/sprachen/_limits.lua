@@ -512,6 +512,11 @@ local LIMITS = {
   DEBT_MAIL_HEAD = { max = 24, field = "head of the bar at the mailbox, 156 px, Friz 10 (9 when longer)" },
   OPT_DEBT_NOTICE = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
   OPT_DEBT_REMIND = { max = 44, field = "check box label, 280 px, Friz 11, one line" },
+  -- 1.10.0 input
+  POSTER_BOUNTY_CHANGE = { max = 24, field = "button 116 px under the poster's photo, Friz 10 (9 when longer, tooltip when cut)" },
+  BU_POST_HEAD_ON = { max = 40, field = "page head, 320 px, Morpheus 26/22/19/16" },
+  BU_POST_GO_GOLD = { max = 22, field = "button 124 px, Friz 10 (9 when longer, tooltip when cut)" },
+  BU_POST_CHANGE_GOLD = { max = 22, field = "button 124 px, Friz 10 (9 when longer, tooltip when cut)" },
 }
 -- 1.7.1 fixer (Seite B11): the fields of the manual as UI.lua builds them (GF.HELP_INTRO_HEAD, GF.HELP_ROW,
 -- GF.FIT_NAME26, GF.FitKeyword). Set here in one place, so keys added later get them too. Since 1.7.1 fixer 2 the

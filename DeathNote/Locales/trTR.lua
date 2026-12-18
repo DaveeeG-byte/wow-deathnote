@@ -1609,4 +1609,12 @@ L.AN_ACT_BID = "Sen de koy"  -- [max 14]
 L.AN_OPT_BOARD = "Yeni kelle paraları ve avları bildir"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Bir lonca arkadaşın ya da arkadaşın kelle parası koyduğunda veya avı başlattığında bir kez bildirim çıkar (savaşta ve zindanlarda asla; aynı anda gelenler tek bildirim). Kapalı: av listesi haberleri ayarına göre tek bir sohbet satırı."
 L.MANUAL_START_5 = "Mesajlar kendiliğinden de gelir: bir lonca üyesi ya da arkadaş ölünce, av listesi haberlerinde, yeni kelle paralarında, {banner_rank}, {banner_award} ve biri kelle paranı hak edince {banner_claim}; her kendi öldürmenden sonra bir sohbet satırı. Düğmeler: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0'da yeni:"
+L.POSTER_BOUNTY_CHANGE = "Kelle parasını değiştir"  -- [max 24]
+L.BU_POST_HEAD_ON = "{name} için kelle parası"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} koy"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "{gold} olarak değiştir"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (sol üstte ya da afişte): isim, 1 ile 99999 altın, Enter. Hiçbir defterde olmayan isim seninkine girer."
+L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte sayfayı açan bir düğme var ve defterde yazarken artık kesilmez."
 end)

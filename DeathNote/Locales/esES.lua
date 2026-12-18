@@ -1594,4 +1594,12 @@ L.AN_ACT_BID = "Pujar"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas y cazas nuevas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Cuando alguien de tu hermandad o un amigo pone una recompensa o abre la caza, aparece un aviso una vez (nunca en combate ni en mazmorras; varios a la vez, en uno solo). Desactivado: una línea en el chat, bajo la opción de la lista negra."
 L.MANUAL_START_5 = "También llegan avisos solos: la muerte de un compañero de hermandad o de un amigo, novedades de la lista negra, recompensas nuevas, {banner_rank}, {banner_award}, y {banner_claim} cuando alguien se ha ganado tu recompensa; tras cada baja propia, una línea de chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nuevo en 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Cambiar recompensa"  -- [max 24]
+L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Poner {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Cambiar a {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (arriba a la izquierda o en un cartel): nombre, de 1 a 99999 de oro, Intro. Un nombre que no está en ningún libro entra en el tuyo."
+L.NEWS1100_INPUT = "Poner una recompensa es más fácil: cada cartel tiene un botón que abre la ficha, y escribir en el libro ya no se corta."
 end)

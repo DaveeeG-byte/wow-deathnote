@@ -37,6 +37,25 @@
 ### Not measured in the game
 - The coins before the alarm sound (timing 0.35 s), the edge pulse in the warning colour (the edge picture made grey).
 - `IsInInstance` for holding the notice inside (used by the stock elsewhere; a missing function counts as outside).
+- **A button "Post a bounty" on every poster** that allows one ("Change bounty" when one is yours), on the ruled line
+  after the details. It, the value, the bounty line, the row menu, the right click and `/dn bounty <name>` all open the
+  sheet "Post a bounty" with the name set and the keyboard in the gold.
+- The sheet: the target in its head, a framed gold field with a pale 50, digits only, quick picks 10 · 50 · 100 · 500,
+  a button that says what happens ("Post 50g", "Change to 50g") and "Take yours back" as a button of its own.
+
+### Changed
+- `/dn bounty <name>` without an amount opens the sheet (before: it took your bounty back); `… 0` still takes it back.
+- Esc in a sheet with a field closes the field, then the sheet, then the book (before: field, then the whole book).
+- The line after the update is built from up to three sentences (`news1100`).
+
+### Fixed
+- **The bounty field threw you out while typing**: every refresh of the book (each sighting, guild message, claim) hid
+  and showed the poster, and the game takes the keyboard from a hidden field. A refresh now never hides a surface that
+  holds the keyboard focus; the note on the poster keeps its focus too.
+
+### Not measured in the game
+- That the client takes and gives back the keyboard exactly as the test mock does (focus model in `tests/ui/mock.lua`).
+- Esc order with the game's own windows open at the same time.
 
 ## 1.9.0 (2026-12-04)
 

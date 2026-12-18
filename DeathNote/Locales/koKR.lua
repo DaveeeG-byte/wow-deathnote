@@ -1607,4 +1607,12 @@ L.AN_ACT_BID = "나도 걸기"  -- [max 14]
 L.AN_OPT_BOARD = "새 현상금과 척살령 알림"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "길드원이나 친구가 현상금을 걸거나 척살령을 내리면 알림이 한 번 뜬다 (전투 중과 인스턴스에서는 뜨지 않고, 여러 개는 하나로 묶인다). 끄면: 척살 명단 소식 설정에 따라 채팅 한 줄."
 L.MANUAL_START_5 = "메시지는 저절로도 온다: 길드원이나 친구의 죽음, 척살 명단 소식, 새 현상금, {banner_rank}, {banner_award}, 그리고 누군가 네 현상금을 받을 자격을 얻으면 {banner_claim}. 네가 처치할 때마다 채팅 한 줄이 온다. 스위치: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0 새 기능:"
+L.POSTER_BOUNTY_CHANGE = "현상금 변경"  -- [max 24]
+L.BU_POST_HEAD_ON = "{name} 현상금"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} 걸기"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "{gold}로 변경"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new}(왼쪽 위 또는 수배서): 이름, 1~99999 골드, Enter. 어느 수첩에도 없는 이름은 네 수첩에 들어간다."
+L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에 시트를 여는 버튼이 있고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
 end)

@@ -122,7 +122,7 @@ UX.MANUAL = {
 -- version: bring tests/ui/manual_inventar.lua up to date, change the chapters it touches in all 21 languages, then set it.
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
-UI.MANUAL_CHECKED = "1.9.0"
+UI.MANUAL_CHECKED = "1.10.0"
 for i, c in ipairs(UX.MANUAL) do
   local K = "MANUAL_" .. (c.key or c.id:upper())
   c.index, c.title, c.paras = i, K .. "_TITLE", {}
@@ -1797,8 +1797,23 @@ function GF.PlaceBountyLine(E, idx, rows, aidx, arows, sum)
   end
 end
 
+-- 1.10.0 input: the one way to post a bounty is the sheet of BountyUI.lua (BountyUI.OpenPost): the click on the value,
+-- the bounty line, the button on the poster, the row menu and the right click on the poster all open it with the name
+-- set and the focus in the gold. Only without that file (never since 1.9.0, kept defensive) the poster's own field.
+function GF.PostSheet(key)
+  local BU = ns.BountyUI
+  if not (BU and type(BU.OpenPost) == "function" and type(key) == "string" and GF.CanBounty()) then return false end
+  local ok, err = pcall(BU.OpenPost, key)
+  if not ok then
+    if ns.ReportError then ns.ReportError(err) end
+    return false
+  end
+  return true
+end
+
 -- input in place of the large value: Enter sets, empty or 0 takes back, Esc or losing focus cancels
 function GF.EditBounty(key)
+  if GF.PostSheet(key) then return end
   local E = P and P.enemy
   if not (E and GF.CanBounty() and type(key) == "string" and E.current and E.current.key == key and E:IsVisible()) then return end
   if not GF.MayBounty(E.current) then return end
@@ -1844,6 +1859,23 @@ function GF.EndBounty(ed, save)
     end
   end
   UI.Refresh()
+end
+
+-- 1.10.0 input: the button under the photo for this poster's target (item with key and status), or hidden
+GF.POST_BTN_W, GF.POST_BTN_H = 116, 14
+function GF.PostButton(E, item)
+  local b = E.postBounty
+  if not b then return end
+  local key = GF.MayBounty(item) and item.key or nil
+  b.bountyKey = key
+  -- only on a free line: with every line of the details taken, the value (click) and the row menu stay the way
+  if key and b.free then
+    local own = GCall("OwnBounty", key)
+    b:SetLabel(own and (L.POSTER_BOUNTY_CHANGE or L.ACT_BOUNTY) or L.ACT_BOUNTY)
+    b:Show()
+  else
+    b:Hide()
+  end
 end
 
 -- at the end of every poster: an open input only for exactly this killer (otherwise cancel), else the value is visible
@@ -1994,6 +2026,16 @@ function UX.BuildPoster()
   E.bountyLineHit:SetScript("OnLeave", CandLeave)
   E.bountyLineHit:SetScript("OnClick", function() Look.Sound("click"); GF.EditBounty(E.current and E.current.key) end)
   E.bountyLineHit:Hide()
+  -- 1.10.0 input: a visible button "Post a bounty" (with an own one "Change bounty") on every poster that allows one
+  -- (own book, guild and friends' book, hit list). Under the photo lie the hit list word and the stamps of the photo,
+  -- so it stands in the column of the details, on a free ruled line after the last one (SetInfo); the details never
+  -- give way for it
+  E.postBounty = InkButton(E, L.ACT_BOUNTY, GF.POST_BTN_W, GF.POST_BTN_H, function(self)
+    if self.bountyKey then GF.EditBounty(self.bountyKey) end
+  end)
+  E.postBounty:SetPoint("TOPLEFT", E.info[INFO_LINES], "BOTTOMLEFT", 0, -3)
+  E.postBounty.inPart = true   -- (tests: a part of 1.10.0)
+  E.postBounty:Hide()
   E.avengedHit = CreateFrame("Button", nil, E)
   E.avengedHit:SetSize(192, 13)
   E.avengedHit:SetScript("OnEnter", CandEnter)
@@ -2606,6 +2648,13 @@ local function SetInfo(E, info, optional)
     end
   end
   for i = shown + 1, INFO_LINES do E.info[i]:SetText("") end
+  -- 1.10.0 input: the button "Post a bounty" takes a free ruled line after the details (never one of them)
+  if E.postBounty then
+    E.postBounty.free = shown < room
+    E.postBounty:ClearAllPoints()
+    if shown > 0 then E.postBounty:SetPoint("TOPLEFT", E.info[shown], "BOTTOMLEFT", 0, -2)
+    else E.postBounty:SetPoint("TOPLEFT", E.tally, "BOTTOMLEFT", 0, -3) end
+  end
   -- 1.2.2: a truncated line (ellipsis) also shows the whole details in the tooltip
   for i = 1, shown do if not dropped and Truncated(E.info[i]) then dropped = true end end
   for i = 1, INFO_LINES do E.info[i].tipOwner = dropped and E.infoHit or nil end
@@ -2748,6 +2797,7 @@ local function FillEnemy(e)
   if not E.bountyHit.key and bsum <= 0 then E.bountyHit.tip = GF.BookValueTip(false) end
   E.bountyHit:SetShown(E.bountyHit.tip ~= nil)
   GF.BountySlot(E, e.key)
+  GF.PostButton(E, e)
 
   FillLines(E, e.deaths or {}, UX.DeathLine, UX.DeathTip,
             e.status == "suspect" and L.POSTER_ONLY_SUSPECT or L.POSTER_NO_DEEDS)
@@ -2914,6 +2964,7 @@ local function FillGuild(g)
   E.bountyHit.key, E.bountyHit.tip = nil, nil
   E.bountyHit:Hide()
   GF.BountySlot(E, g.key)
+  GF.PostButton(E, g)
 
   if only then
     -- who entered him and when, oldest first
@@ -3045,6 +3096,7 @@ function GF.FillHunt(h)
   E.bountyHit.key, E.bountyHit.tip = nil, nil
   E.bountyHit:Hide()
   GF.BountySlot(E, h.key)
+  GF.PostButton(E, h)
   E.fileLabel:SetText(Spaced(L.POSTER_CALLS))
   FillLines(E, type(h.releases) == "table" and h.releases or {}, UX.HuntLine, UX.HuntTip, L.POSTER_NOBODY_LEFT)
   E.noteLabel:SetText(Spaced(L.POSTER_LAST))
@@ -3263,7 +3315,7 @@ function UX.ShowCaseOrEnemy(item, index)
   else
     PosterMode(false)
     FillEnemy(item)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   end
 end
 
@@ -4387,12 +4439,35 @@ function RS.Show()
   return dropped
 end
 
+-- 1.10.0 input: the boxes of the poster a player types in. The client takes the keyboard focus from a box as soon as
+-- it or a parent is hidden (and fires OnEditFocusLost first): a refresh that hid the poster and showed it again broke
+-- off every input on it (the bounty field threw the player out while he typed, at every sighting in a full zone).
+function GF.PosterTyping(E)
+  E = E or (P and P.enemy)
+  if not E then return false end
+  for _, box in ipairs({ E.note, E.bountyEdit }) do
+    if box and box.HasFocus and box:HasFocus() then return true end
+  end
+  return false
+end
+-- the poster shown by this pass of ShowRight (the branches call this instead of P.enemy:Show())
+GF.enemyShown = false
+function GF.ShowEnemyPoster()
+  GF.enemyShown = true
+  P.enemy:Show()
+end
+
 -- true if ShowRight had to set a selection first (then refresh the rows once)
 local picked = false
 ShowRight = function()
   if state.panel then return end
   local n = #data
-  P.enemy:Hide(); P.death:Hide(); RP.empty:Hide()
+  -- 1.10.0 input: a refresh never hides the surface a player types in. The poster stays shown while one of its boxes
+  -- holds the focus; when this pass shows another surface after all, it is hidden at the end (a real change of view)
+  local typing = GF.PosterTyping(P.enemy)
+  GF.enemyShown = false
+  if not typing then P.enemy:Hide() end
+  P.death:Hide(); RP.empty:Hide()
   if P.record then P.record:Hide() end
   if P.feud then P.feud:Hide() end   -- design fix 1.6.0: the sheet of FeudUI.lua (guild, claim, filed)
   if P.bounty then P.bounty:Hide() end   -- 1.9.0 bounty: the sheet of BountyUI.lua
@@ -4470,7 +4545,7 @@ ShowRight = function()
     if entry then
       PosterMode(false)
       FillGuild(entry)
-      P.enemy:Show()
+      GF.ShowEnemyPoster()
     else
       ShowEmpty(EmptyKind())
     end
@@ -4480,14 +4555,14 @@ ShowRight = function()
     if not h then h = data[1]; state.hselected = h.key; picked = true end
     PosterMode(false)
     GF.FillHunt(h)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   elseif state.filter == "guild" then
     local g
     for i = 1, n do if data[i].key == state.gselected then g = data[i]; break end end
     if not g then g = data[1]; state.gselected = g.key; picked = true end
     PosterMode(false)
     FillGuild(g)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   else
     local e
     for i = 1, n do if not data[i].ovHead and data[i].key == state.selected then e = data[i]; break end end
@@ -4497,8 +4572,9 @@ ShowRight = function()
     end
     PosterMode(false)
     FillEnemy(e)
-    P.enemy:Show()
+    GF.ShowEnemyPoster()
   end
+  if typing and not GF.enemyShown then P.enemy:Hide() end
 end
 -- 1.5.0 scene: the chronicle stays open over refreshes while its poster is the selected one
 GF.ShowRightBase = ShowRight
@@ -5630,6 +5706,61 @@ function GF.SetPanel(p)
   if GL and type(GL.Ribbon) == "function" then
     local ok, err = pcall(GL.Ribbon, p)
     if not ok and ns.ReportError then ns.ReportError(err) end
+  end
+  local ok, err = pcall(GF.EscLayer)
+  if not ok and ns.ReportError then ns.ReportError(err) end
+end
+
+-- 1.10.0 input: Esc in a sheet with a field closes first the field (the box's own OnEscapePressed), then the sheet,
+-- then the book. The client hides every shown frame named in UISpecialFrames at one Esc, so while such a sheet is open
+-- the book leaves that list and a small named frame takes its place; its hide (the Esc) closes the sheet, and the book
+-- goes back into the list one frame later (never while the client still walks the list).
+GF.ESC_SHEETS = { bounty = true, release = true, import = true, export = true }
+GF.ESC_NAME = "DeathNoteSheetEsc"
+local function SpecialIndex(list, name)
+  for i = 1, #list do if list[i] == name then return i end end
+end
+local function BookBackOnList()
+  local list = UISpecialFrames
+  if type(list) ~= "table" then return end
+  local i = SpecialIndex(list, GF.ESC_NAME)
+  if i then table.remove(list, i) end
+  if not SpecialIndex(list, "DeathNoteFrame") then tinsert(list, "DeathNoteFrame") end
+end
+function GF.EscLayer()
+  local list = UISpecialFrames
+  if type(list) ~= "table" or not F then return end
+  local want = F:IsShown() and state.panel ~= nil and GF.ESC_SHEETS[state.panel] == true
+  local e = GF.escFrame
+  if not e then
+    if not want then return end
+    e = CreateFrame("Frame", "DeathNoteSheetEsc", UIParent)
+    e:SetSize(1, 1)
+    e:Hide()
+    e:SetScript("OnHide", function()
+      if GF.escQuiet then return end
+      -- the client's Esc: the sheet closes, the book stays; the book back on the list after this frame
+      if F and F:IsShown() and state.panel and GF.ESC_SHEETS[state.panel] then
+        Look.Sound("click")
+        UI.ClosePanel()
+      end
+      C_Timer.After(0, function() if not (GF.escFrame and GF.escFrame:IsShown()) then BookBackOnList() end end)
+    end)
+    GF.escFrame = e
+  end
+  if want then
+    local i = SpecialIndex(list, "DeathNoteFrame")
+    if i then table.remove(list, i) end
+    if not SpecialIndex(list, GF.ESC_NAME) then tinsert(list, GF.ESC_NAME) end
+    if not e:IsShown() then e:Show() end
+  elseif e:IsShown() then
+    GF.escQuiet = true
+    e:Hide()
+    GF.escQuiet = false
+    BookBackOnList()
+  else
+    -- after the Esc itself (the frame hid already): the timer above puts the book back
+    if not SpecialIndex(list, GF.ESC_NAME) and not SpecialIndex(list, "DeathNoteFrame") then BookBackOnList() end
   end
 end
 
@@ -8209,10 +8340,12 @@ local function Build()
       if ok and (w or 0) + (p or 0) == 0 and UX.TabCount("journal") > 0 then pcall(SetFilter, "journal") end
     end
     if dirty then Refresh() end
+    pcall(GF.EscLayer)    -- 1.10.0 input: a sheet with a field open again: Esc closes it first
   end)
   F:SetScript("OnHide", function()
     UX.StopPlatePoll()
     HideMenu()
+    pcall(GF.EscLayer)    -- 1.10.0 input: the book closed: it is on the Esc list again, the sheet's stand-in leaves
     if P and P.enemy and P.enemy.note:HasFocus() then P.enemy.note:ClearFocus() end
     if LP and LP.search:HasFocus() then LP.search:ClearFocus() end
   end)

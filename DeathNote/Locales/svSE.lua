@@ -1599,4 +1599,12 @@ L.AN_ACT_BID = "Bjud över"  -- [max 14]
 L.AN_OPT_BOARD = "Visa nya belöningar och jakter som notis"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "När en guildkompis eller vän utlyser en belöning eller jakt dyker en notis upp en gång (aldrig i strid eller i instanser; flera på en gång blir en). Av: en chattrad, under inställningen för jaktlistan."
 L.MANUAL_START_5 = "Meddelanden kommer också av sig själva: när en guildkompis eller vän dör, nytt från jaktlistan, nya belöningar, {banner_rank}, {banner_award} och {banner_claim} när någon har tjänat in din belöning; efter varje eget kill en chattrad. Brytare: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nytt i 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Ändra belöning"  -- [max 24]
+L.BU_POST_HEAD_ON = "Belöning på {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Utlys {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
+L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: varje affisch har en knapp som öppnar bladet, och skrivandet i boken avbryts inte längre."
 end)

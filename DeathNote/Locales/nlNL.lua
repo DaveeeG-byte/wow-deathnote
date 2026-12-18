@@ -1599,4 +1599,12 @@ L.AN_ACT_BID = "Bied mee"  -- [max 14]
 L.AN_OPT_BOARD = "Nieuwe premies en jachten als melding"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Als een guildgenoot of vriend een premie uitlooft of iemand vogelvrij verklaart, verschijnt één keer een melding (nooit in gevecht of in instances; meerdere tegelijk als één). Uit: één chatregel, onder de schakelaar van de dodenlijst."
 L.MANUAL_START_5 = "Er komen ook vanzelf meldingen: bij de dood van een guildgenoot of vriend, over de dodenlijst, nieuwe premies, {banner_rank}, {banner_award}, en {banner_claim} als iemand je premie heeft verdiend; na elke eigen kill een chatregel. Schakelaars: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Nieuw in 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Premie wijzigen"  -- [max 24]
+L.BU_POST_HEAD_ON = "Premie op {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} uitloven"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
+L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: elke affiche heeft een knop die het blad opent, en typen in het boek wordt niet meer afgebroken."
 end)

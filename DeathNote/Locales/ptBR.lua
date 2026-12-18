@@ -1594,4 +1594,12 @@ L.AN_ACT_BID = "Dar lance"  -- [max 14]
 L.AN_OPT_BOARD = "Avisar de recompensas e caçadas novas"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Quando alguém da guilda ou um amigo oferece uma recompensa ou abre a caçada, um aviso aparece uma vez (nunca em combate nem em instâncias; vários de uma vez, em um só). Desligado: uma linha no chat, sob a opção da lista de caça."
 L.MANUAL_START_5 = "Avisos também chegam sozinhos: a morte de um membro da guilda ou de um amigo, novidades da lista de caça, recompensas novas, {banner_rank}, {banner_award}, e {banner_claim} quando alguém ganhou sua recompensa; após cada abate seu, uma linha no chat. Interruptores: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novo na 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Mudar recompensa"  -- [max 24]
+L.BU_POST_HEAD_ON = "Recompensa por {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Oferecer {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
+L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: todo cartaz tem um botão que abre a ficha, e digitar no livro não é mais interrompido."
 end)

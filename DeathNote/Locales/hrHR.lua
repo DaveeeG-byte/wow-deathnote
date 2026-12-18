@@ -1606,4 +1606,12 @@ L.AN_ACT_BID = "Dodaj i ti"  -- [max 14]
 L.AN_OPT_BOARD = "Prikaži nove ucjene i lovove kao poruku"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Kad član ceha ili prijatelj raspiše ucjenu ili lov, jednom se pojavi poruka (nikad u borbi ni u instancama; više odjednom kao jedna). Isključeno: jedan redak u chatu, pod prekidačem popisa."
 L.MANUAL_START_5 = "Poruke stižu i same: o smrti člana ceha ili prijatelja, novosti s popisa za odstrel, nove ucjene, „{banner_rank}”, „{banner_award}” i „{banner_claim}” kad netko zaradi tvoju ucjenu; nakon svakog vlastitog ubojstva redak u chatu. Prekidači: „{rules}”, „{sheet_guild}”, „{more}”, „{sheet_record}”."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Novo u 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Promijeni ucjenu"  -- [max 24]
+L.BU_POST_HEAD_ON = "Ucjena za {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "Raspiši {gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
+L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: svaka tjeralica ima gumb koji otvara list, a pisanje u knjizi više se ne prekida."
 end)

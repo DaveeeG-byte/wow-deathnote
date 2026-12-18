@@ -1595,4 +1595,12 @@ L.AN_ACT_BID = "Mitbieten"  -- [max 14]
 L.AN_OPT_BOARD = "Neue Kopfgelder und Jagden als Meldung"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "Setzt ein Gildie oder Freund ein Kopfgeld aus oder ruft zur Jagd, kommt einmal eine Meldung (nie im Kampf, nie in Instanzen; mehrere auf einmal als eine). Aus: eine Chatzeile unter dem Schalter für die Abschussliste."
 L.MANUAL_START_5 = "Von selbst kommen auch Meldungen beim Tod eines Kollegen oder Freundes, zur Abschussliste und zu neuen Kopfgeldern, {banner_rank}, {banner_award} und {banner_claim}, wenn jemand dein Kopfgeld verdient hat; nach jedem eigenen Kill eine Chatzeile. Schalter: {rules}, {sheet_guild}, {more}, {sheet_record}."  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "Neu in 1.10.0:"
+L.POSTER_BOUNTY_CHANGE = "Kopfgeld ändern"  -- [max 24]
+L.BU_POST_HEAD_ON = "Kopfgeld auf {name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "{gold} ausloben"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
+L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: jedes Plakat hat dafür einen Knopf, der das Blatt öffnet, und Tippen im Buch bricht nicht mehr ab."
 end)

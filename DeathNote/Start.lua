@@ -161,7 +161,12 @@ end
 -- 1.9.0 bounty: the line of 1.9.0 (the tab Bounties) under settings.news190, after the chain of 1.8.0 for whoever has
 -- not seen that one yet; only once BountyUI.lua is loaded (a new file: after an update while the game ran it comes
 -- with the restart, and so does the line).
-Start.NEWS = "news190"
+-- 1.10.0: the line of 1.10.0 under settings.news1100, after the chain of 1.9.0 for whoever has not seen that one yet;
+-- made of up to three sentences, one per package (NEWS1100_INPUT, NEWS1100_ANNOUNCE, NEWS1100_DEBTS): a missing key
+-- is skipped, and a part with need = a function that says false is skipped too (a new file not loaded before the
+-- restart: no sentence promises what is not there yet).
+Start.NEWS = "news1100"
+Start.NEWS_190 = "news190"
 Start.NEWS_180 = "news180"
 Start.NEWS_171 = "news171"
 Start.NEWS_170 = "news170"
@@ -206,6 +211,23 @@ function Start.NewsLine190()
     rules = L.HEAD_RULES, sheet = L.SHEET_GUILD,   -- fixer D4: "Share my rank" stands on the sheet Guild
     unsolved = L.TAB_UNSOLVED, log = L.TAB_DEATHLOG })   -- package 3: Unsolved is a view of the Death Log
 end
+Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" }, { key = "NEWS1100_ANNOUNCE" }, { key = "NEWS1100_DEBTS" } }
+function Start.NewsLine1100()
+  local L = ns.L
+  local out = {}
+  for _, part in ipairs(Start.NEWS1100_PARTS) do
+    local text = rawget(L, part.key)
+    local ok = type(text) == "string" and text ~= ""
+    if ok and type(part.need) == "function" then
+      local fine, yes = pcall(part.need)
+      ok = fine and yes == true
+    end
+    if ok then out[#out + 1] = text end
+  end
+  if #out == 0 then return nil end
+  local head = rawget(L, "NEWS1100_HEAD")
+  return (type(head) == "string" and head ~= "" and (head .. " ") or "") .. table.concat(out, " ")
+end
 function Start.News()
   local st = Settings()
   if not st or st[Start.NEWS] ~= nil then return end
@@ -215,10 +237,18 @@ function Start.News()
     return
   end
   state.newsWait = false
+  if st[Start.NEWS_190] == nil then Start.News190(st) end
+  if st[Start.NEWS_190] == nil then return end
+  local line = Start.NewsLine1100()
+  if line then Print(line) end
+  Set(Start.NEWS, true)
+end
+-- the chain up to 1.9.0 (as 1.9.0 told it); sets news190 once its line went out (only with BountyUI.lua loaded)
+function Start.News190(st)
   if st[Start.NEWS_180] == nil then Start.News180(st) end
   if st[Start.NEWS_180] == nil or not ns.BountyUI then return end
   Print(Start.NewsLine190())
-  Set(Start.NEWS, true)
+  Set(Start.NEWS_190, true)
 end
 -- the chain up to 1.8.0 (as 1.8.0 told it); sets news180 once its line went out
 function Start.News180(st)
@@ -313,6 +343,7 @@ ns:On("READY", function()
     state.armed = "dialog"
     -- a new installation knows 1.6.0 from the start: no news line, now or later (the first-start window greets)
     if st[Start.NEWS] == nil then st[Start.NEWS] = true end
+    if st[Start.NEWS_190] == nil then st[Start.NEWS_190] = true end
     if st[Start.NEWS_180] == nil then st[Start.NEWS_180] = true end
     if st[Start.NEWS_171] == nil then st[Start.NEWS_171] = true end
     if st[Start.NEWS_170] == nil then st[Start.NEWS_170] = true end

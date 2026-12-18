@@ -1607,4 +1607,12 @@ L.AN_ACT_BID = "跟着加价"  -- [max 14]
 L.AN_OPT_BOARD = "将新赏金和追杀显示为通知"  -- [max 44]
 L.AN_OPT_BOARD_TIP = "公会成员或好友设置赏金或发布追杀时，会弹出一次通知（战斗中和副本里不弹；同时来的合为一条）。关闭后：按追杀名单动态的设置在聊天中提示一行。"
 L.MANUAL_START_5 = "提示也会自动出现：公会成员或好友死亡、追杀名单的消息、新赏金、{banner_rank}、{banner_award}，以及有人赢得你的赏金时的{banner_claim}；每次你自己击杀后有一行聊天。开关：{rules}，{sheet_guild}，{more}，{sheet_record}。"  -- 1.10.0 announce: new bounties among the notices that come by themselves
+-- 1.10.0 input
+L.NEWS1100_HEAD = "1.10.0新功能："
+L.POSTER_BOUNTY_CHANGE = "修改赏金"  -- [max 24]
+L.BU_POST_HEAD_ON = "悬赏：{name}"  -- [max 40]
+L.BU_POST_GO_GOLD = "悬赏{gold}"  -- [max 22]
+L.BU_POST_CHANGE_GOLD = "改为{gold}"  -- [max 22]
+L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通缉令上）：名字、1到99999金币、回车。不在任何本子里的名字会记入你的记仇本。"
+L.NEWS1100_INPUT = "设置赏金更简单了：每张通缉令上都有打开详情的按钮，在记仇本里打字也不会再被打断。"
 end)
