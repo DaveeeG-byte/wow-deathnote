@@ -78,6 +78,11 @@ function Notice.IsNew(kind, key, by, g)
   return kind == "B" and (g or 0) > r.g
 end
 
+function Notice.Forget(kind, key, by)
+  local seen = store()
+  if seen then seen[Notice.Id(kind, key, by)] = nil end
+end
+
 function Notice.Mark(kind, key, by, g)
   local seen = store()
   if not seen then return end
@@ -208,7 +213,9 @@ function Notice.OnBounty(row)
   if not g or g < 1 then return end
   if row.prev and g <= row.prev then return end
   if not Notice.Allowed(row.key, row.by) then return end
-  if not Notice.IsNew("B", row.key, row.by, g) then return end
+  -- fix L4: a fresh bounty (the old one of this poster ended as the book ends it) is news whatever was reported before
+  if row.fresh then Notice.Forget("B", row.key, row.by)
+  elseif not Notice.IsNew("B", row.key, row.by, g) then return end
   local x = add(row.key, row.by, row.src)
   if not x then return end
   x.g = math.floor(g)
@@ -223,7 +230,9 @@ end
 function Notice.OnHunt(row)
   if type(row) ~= "table" or not Str(row.key) or not Str(row.by) then return end
   if not Notice.Allowed(row.key, row.by) then return end
-  if not Notice.IsNew("J", row.key, row.by) then return end
+  -- fix L4: Sync.lua fires only for a call new to the book (this poster had none on him: a first one, or a new one after
+  -- a call-off, a complete answer without it, expiry); a repeat never comes here, so it is always news
+  Notice.Forget("J", row.key, row.by)
   local x = add(row.key, row.by, row.src)
   if not x then return end
   x.hunt = true
