@@ -266,6 +266,7 @@ function Probe.Run(verbose, opts)
   -- 1.6.0 deaths: deaths by creatures and the world (Fates.lua): per kind, name secret or empty, NPC id missing
   local keepPve = db and type(db.probe) == "table" and type(db.probe.pve) == "table" and db.probe.pve or nil
   local keepMove = db and type(db.probe) == "table" and type(db.probe.move) == "table" and db.probe.move or nil
+  local keepFaces = db and type(db.probe) == "table" and type(db.probe.faces) == "table" and db.probe.faces or nil
   if ns.Fates and ns.Fates.ProbeSnapshot then
     local okf, fp = pcall(ns.Fates.ProbeSnapshot, keepPve)
     if okf and type(fp) == "table" then out.pve = fp end
@@ -302,6 +303,7 @@ function Probe.Run(verbose, opts)
       if okc and type(live) == "table" then out.call = out.call or {}; out.call.live = live end
     end
     if not out.pve and keepPve then out.pve = keepPve end
+    if keepFaces then out.faces = keepFaces end   -- 2.0.0 face
     -- 1.6.4 move: the placing mode's counters (Place.lua) stay as they are
     if keepMove then out.move = keepMove end
   end
@@ -392,6 +394,98 @@ function Probe.Run(verbose, opts)
       if h and h.text then Util.Print(Fmt(L.PROBE_GUILDBOOK, { text = h.text }) .. (h.detail and (" (" .. h.detail .. ")") or "")) end
     end
     Util.Print(L.PROBE_SAVED)
+  end
+  return out
+end
+
+---------------------------------------------------------------------------
+-- 2.0.0 face: "/dn probe faces": which pictures of a race this client has (the sheet of the old character creation, the
+-- race atlases) and what GetPlayerInfoByGUID says about players never seen. Asked twice (the client may have to fetch
+-- them first: again after Probe.FACE_WAIT seconds). DeathNoteDB.probe.faces; no name and no GUID is stored.
+---------------------------------------------------------------------------
+Probe.FACE_WAIT = 4
+Probe.FACE_RACES = { "Human", "Dwarf", "NightElf", "Gnome", "Draenei", "Orc", "Scourge", "Tauren", "Troll", "BloodElf", "Skyborne" }
+
+-- kind of a value, never the value: "<secret>", "nil", "empty", "text", else its type
+local function kindOf(v)
+  if IsSecret(v) then return "<secret>" end
+  if v == nil then return "nil" end
+  if type(v) == "string" then return v == "" and "empty" or "text" end
+  return type(v)
+end
+-- class, race and sex are no secret of a person here: plain values stay; the name only as its kind
+local function guidAnswer(guid)
+  local fn = rawget(_G, "GetPlayerInfoByGUID")
+  if type(fn) ~= "function" then return { api = false } end
+  local ok, _, class, _, race, sex, name = pcall(fn, guid)
+  if not ok then return { error = true } end
+  return { class = S(class) or "nil", race = S(race) or "nil", sex = S(sex) or "nil", name = kindOf(name) }
+end
+-- players the client never saw: the ids right after my own (the same realm, other people)
+local function strangers()
+  local out = {}
+  local guid = Call(rawget(_G, "UnitGUID"), "player")
+  if IsSecret(guid) or type(guid) ~= "string" then return out end
+  local head, id = guid:match("^(Player%-%d+%-)(%x+)$")
+  local n = id and #id <= 8 and tonumber(id, 16)
+  if not n then return out end
+  for i = 1, 3 do out[i] = head .. ("%08X"):format((n + i) % 4294967296) end
+  return out
+end
+local function fullAnswer(a) return type(a.race) == "string" and a.race ~= "nil" and a.race ~= "<secret>" and type(a.sex) == "number" end
+
+function Probe.Faces()
+  local db = ns.Store and ns.Store.DB()
+  local Look = ns.Look
+  if not (db and Look and Look.FaceProof) then return nil end
+  local out = { t = time(), guid = {}, races = {} }
+  local p = Look.FaceProof(true)
+  out.sheet, out.real, out.bogus, out.atlasApi = p.sheet or false, S(p.real), S(p.bogus), p.atlas
+  local found, all, missing = 0, 0, {}
+  for _, race in ipairs(Probe.FACE_RACES) do
+    for sex = 2, 3 do
+      all = all + 1
+      local name = Look.RaceAtlas(race, sex)
+      out.races[race .. sex] = name or false
+      if name then found = found + 1 else missing[#missing + 1] = race .. sex end
+    end
+  end
+  out.atlas = found
+  -- players of my book by GUID (seen once), then strangers
+  local asked = {}
+  local n = 0
+  for _, e in pairs(type(db.enemies) == "table" and db.enemies or {}) do
+    if type(e) == "table" and type(e.guid) == "string" and not IsSecret(e.guid) then
+      n = n + 1
+      asked[#asked + 1] = { guid = e.guid, who = "book" }
+      if n >= 3 then break end
+    end
+  end
+  for _, g in ipairs(strangers()) do asked[#asked + 1] = { guid = g, who = "stranger" } end
+  for i, a in ipairs(asked) do out.guid[i] = { who = a.who, first = guidAnswer(a.guid) } end
+  if type(db.probe) ~= "table" then db.probe = {} end
+  db.probe.faces = out
+  -- technical lines, no translation (as the other probes)
+  local function ans(a) return a == nil and "-" or ("%s/%s/%s"):format(tostring(a.set), tostring(a.id), tostring(a.file)) end
+  Util.Print(("probe faces: sheet %s (set/id/file: real %s, bogus %s) · atlas api %s, pictures %d of %d%s"):format(
+    tostring(out.sheet), ans(p.real), ans(p.bogus), tostring(out.atlasApi), found, all,
+    #missing > 0 and found > 0 and (" (missing " .. table.concat(missing, ", ") .. ")") or ""))
+  local function count(key)
+    local book, bookAll, str, strAll = 0, 0, 0, 0
+    for _, g in ipairs(out.guid) do
+      local full = g[key] and fullAnswer(g[key])
+      if g.who == "book" then bookAll = bookAll + 1; if full then book = book + 1 end
+      else strAll = strAll + 1; if full then str = str + 1 end end
+    end
+    return ("race and sex by GUID: book %d of %d, never seen %d of %d"):format(book, bookAll, str, strAll)
+  end
+  Util.Print("probe faces: " .. count("first"))
+  local T = rawget(_G, "C_Timer")
+  if type(T) == "table" and T.After and #asked > 0 then
+    T.After(Probe.FACE_WAIT, function()
+      for i, a in ipairs(asked) do out.guid[i].again = guidAnswer(a.guid) end
+      Util.Print(("probe faces, after %d s: "):format(Probe.FACE_WAIT) .. count("again") .. ". " .. ns.L.PROBE_SAVED)
+    end)
   end
   return out
 end

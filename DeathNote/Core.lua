@@ -658,6 +658,7 @@ function ns.HandleSlash(msg)
       if ns.Call and ns.Call.ProbeNet then ns.Call.ProbeNet() end
       return
     end
+    if rest:lower() == "faces" then if ns.Probe then ns.Probe.Faces() end return end   -- 2.0.0 face
     if ns.Probe then ns.Probe.Run(true, { combatlog = rest:lower() == "combatlog" }) end
   elseif cmd == "debug" then
     local on = not (Store and Store.Setting("debug"))
