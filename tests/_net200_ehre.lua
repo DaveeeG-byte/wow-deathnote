@@ -87,11 +87,12 @@ function N.world()
     return #due
   end
 
-  -- name becomes wanted (n victims of g guilds on d days; default 5, 3, 2) for all clients or the given one
-  function W.wanted(name, n, g, d, only)
+  -- name becomes wanted (n victims of g guilds on d days; default 5, 3, 2) for all clients or the given one; first = number
+  -- of the first victim. A kill counts from then on only: wanted() first, then some time, then the kill.
+  function W.wanted(name, n, g, d, only, first)
     for _, c in ipairs(only and { only } or W.clients) do
       for i = 1, n or 5 do
-        local ok, why = c.R.Hear("V" .. N.word(i) .. " Opfer", { name = name, class = "ROGUE", level = 60, guild = "Nacht",
+        local ok, why = c.R.Hear("V" .. N.word((first or 0) + i) .. " Opfer", { name = name, class = "ROGUE", level = 60, guild = "Nacht",
           guid = nil, t = time() - 60 - ((i - 1) % (d or 2)) * 86400, map = 1434, vl = 40, vg = "Gilde " .. N.word((i - 1) % (g or 3)),
           vk = 9, fe = 0, cr = 0, rp = 0 }, { level = 60 })
         if not ok then error("not heard: " .. tostring(why), 2) end

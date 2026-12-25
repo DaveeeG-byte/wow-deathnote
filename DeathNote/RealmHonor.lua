@@ -47,8 +47,11 @@ local C = {
   CLAIMS_PER_DAY = 6,         -- kills of one avenger per day
   SAME_TARGET = 3,            -- of these on the same target (one counts: the first one that is confirmed)
   WITNESS_PER_DAY = 20,       -- W of one person per day
-  WITNESSES = 8,              -- persons kept per kill
-  MAX_CLAIMS = 40, MAX_AVENGERS = 200, MAX_LOOSE = 300, EVICT = 10, MAX_ROWS = 50,
+  WITNESSES = 4,              -- persons kept per kill
+  MAX_CLAIMS = 48,            -- per avenger: CLAIMS_PER_DAY on the 8 days that HEAR_DAYS can touch, so none that may
+                              -- still come again is ever dropped
+  START_STEP = 10,            -- avengers looked through per frame at the start
+  MAX_AVENGERS = 150, MAX_LOOSE = 300, EVICT = 10, MAX_ROWS = 50,
   MAX_OWN = 60, LETTER = 6, LETTER_GAP = 21600,   -- own statements kept; said again per login, not within 6 hours
   THANKS_PER_DAY = 10, THANKS_PER_CATCH = 20, MAX_THANKS = 100, THANKS_DAYS = 14,
   FRESH = 900,                -- a kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
@@ -84,13 +87,19 @@ local function keyOf(name)
   return key
 end
 local function nameOf(key) return (key:gsub("%-", " ", 1)) end
-local function isKey(key) return type(key) == "string" and not IsSecret(key) and keyOf(nameOf(key)) == key end
+local sound = {}   -- keys looked at while the table is repaired (the same few hundred names come thousands of times)
+local function isKey(key)
+  if type(key) ~= "string" or IsSecret(key) then return false end
+  local x = sound[key]
+  if x == nil then x = keyOf(nameOf(key)) == key; sound[key] = x end
+  return x
+end
 -- a key or a full name -> key
 local function anyKey(v)
   v = Str(v)
   if not v then return nil end
   if v:find(" ", 1, true) then return (Realm.SenderKey(v)) end
-  return isKey(v) and v or nil
+  return keyOf(nameOf(v)) == v and v or nil
 end
 local function myName() return Str(Util.PlayerFullName()) end
 local function myKey() local n = myName(); return n and keyOf(n) or nil end
@@ -99,6 +108,7 @@ local function myKey() local n = myName(); return n and keyOf(n) or nil end
 -- State
 ---------------------------------------------------------------------------
 local hd                  -- DeathNoteDB.realm.honor while the realm part runs
+local job                 -- the start is still looking through the avengers (Honor.Init)
 local started, wired, lettered = false, false, false
 local sums = {}           -- avenger -> figures (sumOf), valid while now < till
 local lists, listTill = {}, 0   -- the built board per span
@@ -171,6 +181,13 @@ local function values(av)
 end
 Honor.Values = values   -- for tests
 
+local function close(av, c, v)
+  if c.v or not v then return end
+  c.v = v
+  av.op, av.on = (av.op or 0) + v, (av.on or 0) + 1
+  if c.g == 2 then av.om = (av.om or 0) + 1 end
+  for _, how in pairs(c.w) do if how == 2 then av.od = (av.od or 0) + 1; break end end
+end
 -- what is old enough stands for good, what is older goes; true while anything of the avenger is left
 local function settle(av, at)
   local c1 = av.c[1]
@@ -179,12 +196,7 @@ local function settle(av, at)
     for i = #av.c, 1, -1 do
       local c = av.c[i]
       if c.t <= at - C.SETTLE_DAYS * DAY then
-        if not c.v and v[i] then
-          c.v = v[i]
-          av.op, av.on = (av.op or 0) + v[i], (av.on or 0) + 1
-          if c.g == 2 then av.om = (av.om or 0) + 1 end
-          for _, how in pairs(c.w) do if how == 2 then av.od = (av.od or 0) + 1; break end end
-        end
+        close(av, c, v[i])
         if not c.v or c.t <= at - C.KEEP_DAYS * DAY then table.remove(av.c, i) end
       end
     end
@@ -201,10 +213,10 @@ local function add(s, c, v)
 end
 
 -- { week, all, open, first (his first confirmed kill of this calendar week), till }
-local function sumOf(ak, at)
+local function sumOf(ak, at, av)   -- av: only while the start runs (hd is not there yet)
   local x = sums[ak]
   if x and at < x.till then return x end
-  local av = hd.av[ak]
+  av = av or hd.av[ak]
   if not av then return nil end
   if not settle(av, at) then hd.av[ak], sums[ak] = nil, nil; return nil end
   local v = values(av)
@@ -360,7 +372,7 @@ function hearing.A(who, d, at)
     hd.av[who] = av
   end
   if #av.c >= C.MAX_CLAIMS then
-    if not av.c[1].v then return false, "full" end
+    close(av, av.c[1], values(av)[1])   -- the oldest one stands from now on
     table.remove(av.c, 1)
   end
   av.class, av.tier, av.path = class, tier > 0 and tier or nil, tier > 0 and path or nil
@@ -852,14 +864,10 @@ local function cleanList(r, field, most, good)
   r[field] = out
 end
 
-function Honor.Sanitize(r, at)
+-- repairs everything but the avengers, who come in pieces (Honor.Init)
+local function cleanHead(r, at)
   if type(r) ~= "table" then r = {} end
   if type(r.av) ~= "table" then r.av = {} end
-  local n = 0
-  for ak, av in pairs(r.av) do
-    n = n + 1
-    if n > 2 * C.MAX_AVENGERS or not cleanAvenger(ak, av, at) then r.av[ak] = nil end
-  end
   cleanList(r, "loose", C.MAX_LOOSE, function(x)
     return isKey(x.k) and isKey(x.s) and isKey(x.p) and (x.h == 1 or x.h == 2) and goodTime(x.t, at) and x.t > at - C.SETTLE_DAYS * DAY
   end)
@@ -876,16 +884,36 @@ function Honor.Sanitize(r, at)
   return r
 end
 
-function Honor.Init(d)
-  hd, sums, lists, listTill, first, saw, thanked, strikes = nil, {}, {}, 0, nil, {}, {}, {}
+-- The start: C.START_STEP avengers per frame, until the last one the board knows nobody. atOnce = true: all in one go.
+function Honor.Init(d, atOnce)
+  hd, job, sums, lists, listTill, first, saw, thanked, strikes, sound = nil, nil, {}, {}, 0, nil, {}, {}, {}, {}
   local r = type(d) == "table" and d.realm
   if type(r) ~= "table" or not Realm.Enabled() then return end
-  r.honor = Honor.Sanitize(r.honor, now())
-  hd = r.honor
+  local at, me, keys, i = now(), {}, {}, 0
+  r.honor = cleanHead(r.honor, at)
+  local h = r.honor
+  for ak in pairs(h.av) do keys[#keys + 1] = ak end
+  job = me
+  local After = not atOnce and _G.C_Timer and _G.C_Timer.After
+  local function step()
+    if job ~= me then return end   -- another start or the switch came in between
+    for _ = 1, After and C.START_STEP or #keys do
+      i = i + 1
+      local ak = keys[i]
+      if ak == nil then break end
+      if i > 2 * C.MAX_AVENGERS or not cleanAvenger(ak, h.av[ak], at) then h.av[ak] = nil
+      else sumOf(ak, at, h.av[ak]) end   -- so that the first board needs no figures any more
+    end
+    if i < #keys then return After(0, step) end
+    hd, job, sound = h, nil, {}
+    if next(h.av) then changed() end
+    letter()
+  end
+  step()
 end
 
 local function start()
-  if not Realm.Enabled() then hd = nil; return end
+  if not Realm.Enabled() then hd, job = nil, nil; return end
   if not started then
     started = true
     ns:On("OWN_KILL", onOwnKill)
@@ -895,10 +923,10 @@ local function start()
       if afterFight then afterFight = false; changed() end
     end)
   end
-  if not hd then Honor.Init(ns.Store.DB()) end
   wire()
+  if not hd and not job then Honor.Init(ns.Store.DB()) end
   letter()
 end
 
-ns:On("READY", function() hd = nil; start() end)
+ns:On("READY", function() hd, job = nil, nil; start() end)
 ns:On("REALM_STATE", start)
