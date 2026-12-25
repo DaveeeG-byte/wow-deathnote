@@ -151,7 +151,8 @@ end
 
 -- completeness (source): the places that make an edit box, per file, as this test knows them. A new place turns this
 -- red: give the new box its case in CASES (the world check below finds it), then raise the number here.
-local SITES = { ["UI.lua"] = 5, ["BountyUI.lua"] = 1, ["GuildLogUI.lua"] = 1, ["ShareUI.lua"] = 1 }
+local SITES = { ["UI.lua"] = 5, ["BountyUI.lua"] = 1, ["GuildLogUI.lua"] = 1, ["ShareUI.lua"] = 1,
+  ["RealmBountyUI.lua"] = 1 }   -- (2.0.0: its case with the same events is in reachb200_aushang.lua, this world has no realm part)
 local have = {}
 local p = io.popen('ls "' .. DIR .. '/DeathNote/"*.lua')
 for path in p:lines() do

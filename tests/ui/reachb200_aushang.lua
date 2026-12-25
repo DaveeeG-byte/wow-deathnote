@@ -40,6 +40,23 @@ for _, theme in ipairs(B.THEMES) do
   check(T .. "a pick fills the field, the line goes", R.gold._text == "10" and R.msg._text == "" and R.go._alpha == 1 and R.go.text._text == F(L.BU_POST_GO_GOLD, { gold = "10g" }))
   W.bounty("Anna Apfel", 30)
   check(T .. "news meanwhile: sheet, text and focus stay", R:IsVisible() and R.gold._text == "10" and R.gold:HasFocus())
+  -- the events of in1100_fokus.lua (every one refreshes the book) and those of the reach
+  for _, ev in ipairs({
+    { "a sighting", function() ns:Fire("ENEMY_UPDATED", B.KEY, "seen") end },
+    { "GUILD_UPDATED", function() ns:Fire("GUILD_UPDATED") end },
+    { "CLAIMS_CHANGED", function() ns:Fire("CLAIMS_CHANGED", {}) end },
+    { "EARNED_CHANGED", function() ns:Fire("EARNED_CHANGED", {}, "sent") end },
+    { "PAYDAY_HELP", function() ns:Fire("PAYDAY_HELP", B.KEY, "Anna Wurst", "Bert Wurst", _G.time()) end },
+    { "a death", function() W.kill("Cora", "Zorn", 1) end },
+    { "the book changed", function() ns:Fire("ENEMY_UPDATED", B.KEY, "edit") end },
+    { "an alarm", function() ns.Alert.Test() end },
+    { "the list of the reach", function() W.gank("Noch Einer", 5, 3, 2); W.pass() end },
+    { "REALM_STATE", function() ns:Fire("REALM_STATE", "live") end },
+  }) do
+    ev[2](); W.tick(1)
+    check(T .. "after " .. ev[1] .. ": box, focus, text stay", W.BM.focus == R.gold and R.gold:IsVisible() and R.gold._text == "10",
+      tostring(R.gold:IsVisible()) .. " " .. tostring(R.gold._text))
+  end
   R.gold._scripts.OnEscapePressed(R.gold); W.settle()
   check(T .. "Esc closes the sheet, the book stays", not R:IsVisible() and W.shown("DeathNoteFrame") and W.button(L.REACHB_POST) ~= nil and #W.B.OwnList() == 0)
   W.press(L.REACHB_POST)
