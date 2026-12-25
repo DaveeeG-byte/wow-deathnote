@@ -654,7 +654,7 @@ local function hear(sender, deed, meta)
   end
   if not k then
     if nKillers >= C.MAX_KILLERS then evict(at) end
-    k = { name = d.name, level = d.level, lt = d.t, last = d.t, victims = {}, days = {} }
+    k = { name = (d.key:gsub("%-", " ", 1)), level = d.level, lt = d.t, last = d.t, victims = {}, days = {} }
     rd.killers[d.key] = k
     nKillers = nKillers + 1
   end

@@ -34,6 +34,7 @@ test("killer: full name, the key fits, never the sender himself", function()
   refused("name", "Aa Bb", { name = "Grimm |cffZorn" }); refused("name", "Aa Bb", { name = "Gr1mm Zorn" })
   refused("key", "Ab Bb", { key = "Grimm-Zorm" }); refused("self", "Ac Bb", { name = "Ac Bb" })
   ok((K.hear("Ad Bb", { key = "Grimm-Zorn" })))
+  ok((K.hear("Ae Bb", { name = "klein zorn" }))); eq(_G.DeathNoteDB.realm.killers["Klein-Zorn"].name, "Klein Zorn")
 end)
 
 test("time: not ahead, not older than 14 days", function()
