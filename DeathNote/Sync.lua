@@ -1560,7 +1560,6 @@ local owns = P.Owns
 -- API. The own char is taken out once (a guildmate with the same first name stays in). (1.2.1: a row is a small
 -- array, [1] surname, [2] count, [3] GUID: three named fields cost twice the memory on every read of the roster)
 local roster, rosterAt, rosterN
-local rosterWhole = false   -- 2.0.0: the last read gave a name for every member (else a missing one says nothing)
 -- name and GUID of a roster row (GetGuildRosterInfo: guid is the 17th value, as OpenMap/Map/Friends.lua and
 -- ElvUI/Game/Shared/Modules/DataTexts/Guild.lua read it; 1.2.1)
 local function nameAndGuid(...) return (...), (select(17, ...)) end
@@ -1600,7 +1599,7 @@ local function readRoster()
     end
   end
   roster = n > 0 and r or nil
-  rosterWhole = n > 0 and named == n
+  Guild.rosterWhole = n > 0 and named == n   -- 2.0.0: a name for every member (else a missing one says nothing)
 end
 local function rosterNow()
   if not rosterAt or GetTime() - rosterAt >= C.ROSTER_TTL then readRoster() end
@@ -3380,7 +3379,7 @@ function Guild.SurelyNoMate(full)
   if not inGuild() then return true end
   local f, s = splitName(full)
   local r = s and rosterNow()
-  if not r or not rosterWhole then return false end
+  if not r or not Guild.rosterWhole then return false end
   local x = r[f:lower()]
   return not x or not (x[""] or x[s:lower()])
 end
