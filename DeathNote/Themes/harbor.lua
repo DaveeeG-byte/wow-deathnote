@@ -53,9 +53,13 @@ ns.Theme.Register("harbor", {
     pin     = "harbor_dagger.tga",
     tape    = "harbor_nail.tga",   -- brass nails (tinted) where the black book has tape
     silhouette = "harbor_face.tga",  -- 2.0.0 face: a head under a tricorn
+    board  = "harbor_board.tga",   -- 2.0.0 reach: two crossed cutlasses
+    strike = "harbor_strike.tga",  -- 2.0.0 reach: the cut of a sabre
   },
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey, paper and page as in the black book
   tint = {
+    board   = "#5f4310",           -- 2.0.0 reach
+    strike  = "#8e1420",
     cover   = "#253d4a",           -- mean #15232a
     mugshot = "#f6eccf",
     page    = "#eef2e4",           -- mean #cac4a8

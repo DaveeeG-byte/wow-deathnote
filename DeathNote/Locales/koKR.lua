@@ -1750,4 +1750,40 @@ L.MANUAL_REACH_3 = "플레이어에게 죽은 일과 수배자에게 한 복수�
 L.MANUAL_REACH_4_HEAD = "수배 전단"  -- [max 14]
 L.MANUAL_REACH_4 = "줄을 누르면 전단이 열리고, 해골은 가장 나쁜 자를 표시한다. 필터와 레벨은 목록 아래에 있다. {hide}: 이름을 네 목록에서 빼고, 필터로 되돌린다."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "복수자들"  -- [max 20]
+L.AV_WEEK = "이번 주"  -- [max 14]
+L.AV_ALL = "전체"  -- [max 14]
+L.AV_CATCHES = "{count}회 처단"
+L.AV_YOU = "나"
+L.AV_YOU_NONE = "아직 처단 없음"
+L.AV_OPEN_N = "증인 없음 {count}"
+L.AV_OPEN = "아직 증인 없음: {count}. 함께 참여하는 파티원이 확인하거나 현상금이 지급되면 인정된다."
+L.AV_HOW = "{wanted}에 있는 자를 처치하라. 함께 참여하는 파티원이 곁에 있으면 증인이 되고, 너는 게시판에 오른다."
+L.AV_L_CATCHES = "처단 기록"  -- [max 20]
+L.AV_GONE = "이제 수배 아님"
+L.AV_WITNESS = "증인 {count}명"
+L.AV_PAID = "현상금 지급됨"
+L.AV_NOWITNESS = "아직 증인 없음"
+L.AV_OLDER = "그 이전 {count}건."
+L.AV_B_FIRST = "이번 주 첫 처단"  -- [max 24]
+L.AV_B_FIRST_TIP = "월요일 이후 내 주변에서 처음 확인된 처단."
+L.AV_B_MOST = "Most Wanted 처치"  -- [max 24]
+L.AV_B_PAID = "현상금 수령"  -- [max 24]
+L.AV_B_THREE = "서로 다른 셋"  -- [max 24]
+L.AV_B_COUNT = "처단 {count}회 달성"  -- [max 24]
+L.AV_THANK = "고마워"  -- [max 14]
+L.AV_THANKED = "감사 전함"  -- [max 18]
+L.AV_THANK_TIP = "이 처단은 네 복수도 되었다. 감사는 복수자만 본다."
+L.AV_THANK_FAIL = "지금은 되지 않았다. 잠시 후 다시 해 보라."
+L.AV_GOT = "{name}의 감사"
+L.AV_GOT_MORE = "{name} 외 {count}명의 감사"
+L.STAMP_CATCH = "확인됨"  -- [max 20]
+L.AV_BANNER_LINE = "네 처단이 확인되었다. 게시판에 올랐다."
+L.EMPTY_AVENGERS_HEAD = "이번 주에는 아직 확인된 처단이 없다."
+L.EMPTY_AVENGERS_SUB = "수배자는 바로 옆에 있다."
+L.EMPTY_AVENGERSALL_HEAD = "아직 확인된 처단이 없다."
+L.MANUAL_REACH_5_HEAD = "게시판"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers}: 수배자를 처치한 자들을 보여 준다. 증인이나 지급된 현상금이 확인한 것만 인정된다: 1점, Most Wanted는 2점. 그 처단이 네 복수도 되었다면 {reach_thank}: 한 번만 누르면 된다."
+-- <<< 2.0.0 reach avengers
 end)

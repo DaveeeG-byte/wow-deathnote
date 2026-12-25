@@ -1749,4 +1749,40 @@ L.MANUAL_REACH_3 = "Šalju se tvoje smrti od igrača i osveta nad traženima, s 
 L.MANUAL_REACH_4_HEAD = "PLAKAT"  -- [max 14]
 L.MANUAL_REACH_4 = "Klik na redak otvara njegov plakat, lubanja označava najgore. Filtar i razine stoje ispod popisa. {hide} uklanja ime s tvojeg popisa, filtar ga vraća."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Osvetnici"  -- [max 20]
+L.AV_WEEK = "Tjedan"  -- [max 14]
+L.AV_ALL = "Ukupno"  -- [max 14]
+L.AV_CATCHES = "{count} {count|ulov|ulova|ulova}"
+L.AV_YOU = "Ti"
+L.AV_YOU_NONE = "još nema ulova"
+L.AV_OPEN_N = "bez svjedoka: {count}"
+L.AV_OPEN = "Još bez svjedoka: {count}. Računa se čim to potvrdi netko iz tvoje skupine tko također sudjeluje, ili kad se ucjena isplati."
+L.AV_HOW = "Ubij nekoga tko stoji pod {wanted}. Ako je ondje član skupine koji također sudjeluje, on ti je svjedok i ti si na ploči."
+L.AV_L_CATCHES = "ULOVI"  -- [max 20]
+L.AV_GONE = "više se ne traži"
+L.AV_WITNESS = "{count} {count|svjedok|svjedoka|svjedoka}"
+L.AV_PAID = "ucjena isplaćena"
+L.AV_NOWITNESS = "još bez svjedoka"
+L.AV_OLDER = "I starijih: {count}."
+L.AV_B_FIRST = "Prvi u tjednu"  -- [max 24]
+L.AV_B_FIRST_TIP = "Prvi potvrđeni ulov u tvojoj blizini od ponedjeljka."
+L.AV_B_MOST = "Ubijen Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Ucjena naplaćena"  -- [max 24]
+L.AV_B_THREE = "Tri različita"  -- [max 24]
+L.AV_B_COUNT = "Ulova već {count}"  -- [max 24]
+L.AV_THANK = "Hvala"  -- [max 14]
+L.AV_THANKED = "Zahvaljeno"  -- [max 18]
+L.AV_THANK_TIP = "Ovaj je ulov osvetio i tebe. Tvoju zahvalu vidi samo osvetnik."
+L.AV_THANK_FAIL = "Sada nije uspjelo. Pokušaj opet za koji trenutak."
+L.AV_GOT = "{name} ti zahvaljuje"
+L.AV_GOT_MORE = "{name} i još {count} zahvaljuju ti"
+L.STAMP_CATCH = "POTVRĐENO"  -- [max 20]
+L.AV_BANNER_LINE = "Tvoj je ulov potvrđen. Na ploči je."
+L.EMPTY_AVENGERS_HEAD = "Ovaj tjedan još nema potvrđenog ulova."
+L.EMPTY_AVENGERS_SUB = "Traženi su odmah do ovoga."
+L.EMPTY_AVENGERSALL_HEAD = "Još nema potvrđenog ulova."
+L.MANUAL_REACH_5_HEAD = "PLOČA"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje tko je ubio tražene. Računa se samo ono što potvrdi svjedok ili isplaćena ucjena: jedan bod, za Most Wanted dva. Ako je ulov osvetio i tebe, {reach_thank} je jedan klik."
+-- <<< 2.0.0 reach avengers
 end)

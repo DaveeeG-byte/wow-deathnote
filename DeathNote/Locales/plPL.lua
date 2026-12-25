@@ -1749,4 +1749,40 @@ L.MANUAL_REACH_3 = "Wysyłane są twoje śmierci z rąk graczy i zemsta na poszu
 L.MANUAL_REACH_4_HEAD = "PLAKAT"  -- [max 14]
 L.MANUAL_REACH_4 = "Kliknięcie wiersza otwiera jego plakat, czaszka oznacza najgorszych. Filtr i poziomy są pod listą. {hide} usuwa imię z twojej listy, filtr je przywraca."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Mściciele"  -- [max 20]
+L.AV_WEEK = "Tydzień"  -- [max 14]
+L.AV_ALL = "Ogółem"  -- [max 14]
+L.AV_CATCHES = "{count} {count|zdobycz|zdobycze|zdobyczy}"
+L.AV_YOU = "Ty"
+L.AV_YOU_NONE = "jeszcze bez zdobyczy"
+L.AV_OPEN_N = "bez świadka: {count}"
+L.AV_OPEN = "Jeszcze bez świadka: {count}. Liczy się, gdy potwierdzi to ktoś z twojej grupy, kto też bierze udział, albo nagroda zostanie wypłacona."
+L.AV_HOW = "Zabij kogoś, kto jest w {wanted}. Jeśli jest przy tym członek grupy, który też bierze udział, to twój świadek, a ty trafiasz na tablicę."
+L.AV_L_CATCHES = "ZDOBYCZE"  -- [max 20]
+L.AV_GONE = "już nieposzukiwany"
+L.AV_WITNESS = "{count} {count|świadek|świadkowie|świadków}"
+L.AV_PAID = "nagroda wypłacona"
+L.AV_NOWITNESS = "jeszcze bez świadka"
+L.AV_OLDER = "I starsze: {count}."
+L.AV_B_FIRST = "Pierwsza w tygodniu"  -- [max 24]
+L.AV_B_FIRST_TIP = "Pierwsza potwierdzona zdobycz w pobliżu od poniedziałku."
+L.AV_B_MOST = "Zabity Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Nagroda odebrana"  -- [max 24]
+L.AV_B_THREE = "Trzech różnych"  -- [max 24]
+L.AV_B_COUNT = "Zdobycze: już {count}"  -- [max 24]
+L.AV_THANK = "Dziękuję"  -- [max 14]
+L.AV_THANKED = "Podziękowano"  -- [max 18]
+L.AV_THANK_TIP = "Ta zdobycz pomściła też ciebie. Twoje podziękowanie widzi tylko mściciel."
+L.AV_THANK_FAIL = "Teraz się nie udało. Spróbuj za chwilę jeszcze raz."
+L.AV_GOT = "{name} dziękuje ci"
+L.AV_GOT_MORE = "{name} i jeszcze {count} dziękują ci"
+L.STAMP_CATCH = "POTWIERDZONE"  -- [max 20]
+L.AV_BANNER_LINE = "Twoja zdobycz jest potwierdzona. Jest na tablicy."
+L.EMPTY_AVENGERS_HEAD = "W tym tygodniu nie ma jeszcze potwierdzonej zdobyczy."
+L.EMPTY_AVENGERS_SUB = "Poszukiwani są tuż obok."
+L.EMPTY_AVENGERSALL_HEAD = "Nie ma jeszcze potwierdzonej zdobyczy."
+L.MANUAL_REACH_5_HEAD = "TABLICA"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje, kto zabijał poszukiwanych. Liczy się tylko to, co potwierdzi świadek lub wypłacona nagroda: jeden punkt, za Most Wanted dwa. Jeśli zdobycz pomściła też ciebie, {reach_thank} to jedno kliknięcie."
+-- <<< 2.0.0 reach avengers
 end)

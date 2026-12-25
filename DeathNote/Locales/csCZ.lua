@@ -1749,4 +1749,40 @@ L.MANUAL_REACH_3 = "Posílají se tvá úmrtí rukou hráčů a pomsta na hledan
 L.MANUAL_REACH_4_HEAD = "PLAKÁT"  -- [max 14]
 L.MANUAL_REACH_4 = "Kliknutí na řádek otevře jeho plakát, lebka značí nejhorší. Filtr a úrovně jsou pod seznamem. {hide} odebere jméno z tvého seznamu, filtr ho vrátí."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Mstitelé"  -- [max 20]
+L.AV_WEEK = "Týden"  -- [max 14]
+L.AV_ALL = "Celkem"  -- [max 14]
+L.AV_CATCHES = "{count} {count|úlovek|úlovky|úlovků}"
+L.AV_YOU = "Ty"
+L.AV_YOU_NONE = "zatím žádný úlovek"
+L.AV_OPEN_N = "beze svědka: {count}"
+L.AV_OPEN = "Zatím beze svědka: {count}. Počítá se, jakmile to potvrdí někdo z tvé skupiny, kdo se také účastní, nebo bude vyplacena odměna."
+L.AV_HOW = "Skol někoho, kdo je v části {wanted}. Je-li u toho člen skupiny, který se také účastní, je tvým svědkem a ty jsi na tabuli."
+L.AV_L_CATCHES = "ÚLOVKY"  -- [max 20]
+L.AV_GONE = "už není hledaný"
+L.AV_WITNESS = "{count} {count|svědek|svědci|svědků}"
+L.AV_PAID = "odměna vyplacena"
+L.AV_NOWITNESS = "zatím beze svědka"
+L.AV_OLDER = "A starší: {count}."
+L.AV_B_FIRST = "První v týdnu"  -- [max 24]
+L.AV_B_FIRST_TIP = "První potvrzený úlovek v tvém dosahu od pondělí."
+L.AV_B_MOST = "Skolen Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Odměna vybrána"  -- [max 24]
+L.AV_B_THREE = "Tři různí"  -- [max 24]
+L.AV_B_COUNT = "Úlovků už {count}"  -- [max 24]
+L.AV_THANK = "Děkuji"  -- [max 14]
+L.AV_THANKED = "Poděkováno"  -- [max 18]
+L.AV_THANK_TIP = "Tenhle úlovek pomstil i tebe. Tvé díky vidí jen mstitel."
+L.AV_THANK_FAIL = "Teď se to nepovedlo. Zkus to za chvíli znovu."
+L.AV_GOT = "{name} ti děkuje"
+L.AV_GOT_MORE = "{name} a další ({count}) ti děkují"
+L.STAMP_CATCH = "POTVRZENO"  -- [max 20]
+L.AV_BANNER_LINE = "Tvůj úlovek je potvrzený. Je na tabuli."
+L.EMPTY_AVENGERS_HEAD = "Tento týden zatím žádný potvrzený úlovek."
+L.EMPTY_AVENGERS_SUB = "Hledaní jsou hned vedle."
+L.EMPTY_AVENGERSALL_HEAD = "Zatím žádný potvrzený úlovek."
+L.MANUAL_REACH_5_HEAD = "TABULE"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} ukazuje, kdo skolil hledané. Počítá se jen to, co potvrdí svědek nebo vyplacená odměna: jeden bod, za Most Wanted dva. Pokud úlovek pomstil i tebe, {reach_thank} je jedno kliknutí."
+-- <<< 2.0.0 reach avengers
 end)

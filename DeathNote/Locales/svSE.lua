@@ -1742,4 +1742,40 @@ L.MANUAL_REACH_3 = "Det som skickas är dina dödsfall genom spelare och hämnd 
 L.MANUAL_REACH_4_HEAD = "AFFISCHEN"  -- [max 14]
 L.MANUAL_REACH_4 = "Ett klick på en rad öppnar affischen, en dödskalle märker ut de värsta. Filter och nivåer står under listan. {hide} tar bort ett namn från din lista, filtret hämtar tillbaka det."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Hämnarna"  -- [max 20]
+L.AV_WEEK = "Vecka"  -- [max 14]
+L.AV_ALL = "Totalt"  -- [max 14]
+L.AV_CATCHES = "{count} {count|fångst|fångster}"
+L.AV_YOU = "Du"
+L.AV_YOU_NONE = "ingen fångst än"
+L.AV_OPEN_N = "{count} utan vittne"
+L.AV_OPEN = "Ännu utan vittne: {count}. Det räknas så snart någon i din grupp som också är med bekräftar det, eller belöningen betalas ut."
+L.AV_HOW = "Fäll någon som står under {wanted}. Är en gruppmedlem som också är med där, är han ditt vittne och du står på tavlan."
+L.AV_L_CATCHES = "FÅNGSTER"  -- [max 20]
+L.AV_GONE = "inte längre efterlyst"
+L.AV_WITNESS = "{count} {count|vittne|vittnen}"
+L.AV_PAID = "belöning utbetald"
+L.AV_NOWITNESS = "inget vittne än"
+L.AV_OLDER = "Och {count} äldre."
+L.AV_B_FIRST = "Veckans första"  -- [max 24]
+L.AV_B_FIRST_TIP = "Den första bekräftade fångsten i din närhet sedan måndag."
+L.AV_B_MOST = "Fällde en Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Belöning inkasserad"  -- [max 24]
+L.AV_B_THREE = "Tre olika"  -- [max 24]
+L.AV_B_COUNT = "{count} fångster nådda"  -- [max 24]
+L.AV_THANK = "Tacka"  -- [max 14]
+L.AV_THANKED = "Tackat"  -- [max 18]
+L.AV_THANK_TIP = "Den här fångsten hämnades dig också. Bara hämnaren ser ditt tack."
+L.AV_THANK_FAIL = "Det gick inte just nu. Försök igen om en stund."
+L.AV_GOT = "{name} tackar dig"
+L.AV_GOT_MORE = "{name} och {count} till tackar dig"
+L.STAMP_CATCH = "BEKRÄFTAT"  -- [max 20]
+L.AV_BANNER_LINE = "Din fångst är bekräftad. Den står på tavlan."
+L.EMPTY_AVENGERS_HEAD = "Ingen bekräftad fångst den här veckan."
+L.EMPTY_AVENGERS_SUB = "De efterlysta finns precis bredvid."
+L.EMPTY_AVENGERSALL_HEAD = "Ingen bekräftad fångst än."
+L.MANUAL_REACH_5_HEAD = "TAVLAN"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} visar vem som fällt efterlysta. Bara det som ett vittne eller en utbetald belöning bekräftar räknas: en poäng, för en Most Wanted två. Om en fångst hämnades dig räcker ett klick på {reach_thank}."
+-- <<< 2.0.0 reach avengers
 end)

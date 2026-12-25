@@ -51,6 +51,7 @@ Locales\trTR.lua
 # 1.3.0: the show words of each theme (Locale.RegisterWords), before Theme.lua
 Locales\Themes\harbor.lua
 Locales\Themes\trade.lua
+Locales\Themes\parchment.lua
 
 # 1.3.0: the theme core, then one data file per theme (Theme.Register). Theme words: Locales\Themes\<id>.lua.
 Theme.lua
@@ -125,6 +126,8 @@ FeudUI.lua
 BountyUI.lua
 # 2.0.0 reach: the tab "in reach" (only while the realm part is there): first question, the wanted players, rules
 RealmUI.lua
+# 2.0.0 reach: its view Avengers (the board of RealmHonor.lua), the notice of an own confirmed catch
+RealmHonorUI.lua
 # 1.10.0 debts: bounty debts (data and rules), then what the player sees of them
 Debt.lua
 DebtUI.lua

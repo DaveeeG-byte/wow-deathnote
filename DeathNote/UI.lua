@@ -188,6 +188,7 @@ UX.MANUAL_WORDS = {
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
   tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
+  reach_avengers = "REACH_V_AVENGERS", reach_thank = "AV_THANK",
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
@@ -197,7 +198,7 @@ UX.MANUAL_BY_ID = {}
 for i, c in ipairs(UX.MANUAL) do UX.MANUAL_BY_ID[c.id] = i end
 -- 2.0.0 reach: the chapter of the tab "in reach", after the bounties, only while the tab is there. The page of the manual
 -- is built once: afterwards the list of chapters stays as it is until the next /reload
-UX.MANUAL_REACH = { id = "reach", n = 4 }
+UX.MANUAL_REACH = { id = "reach", n = 5 }
 UX.ManualKeys(UX.MANUAL_REACH)
 function UX.ReachChapter()
   if UX.helpBuilt then return end

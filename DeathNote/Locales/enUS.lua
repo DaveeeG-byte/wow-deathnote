@@ -1760,4 +1760,40 @@ L.MANUAL_REACH_3 = "Sent are your deaths by players and revenge on the wanted, w
 L.MANUAL_REACH_4_HEAD = "THE POSTER"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_4 = "A click on a row opens his poster, a skull marks the worst. Filter and levels stand below the list. {hide} takes a name off your list, the filter brings it back."  -- manual paragraph, 232 px wide, wraps; at most three sentences: row, poster, filter, hiding
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "The Avengers"  -- [max 20] head of the board, 270 px, Morpheus 22 (19, 16), a word of the covers
+L.AV_WEEK = "This week"  -- [max 14] view word under the head, Friz 11 (10, 9)
+L.AV_ALL = "All time"  -- [max 14] view word under the head, Friz 11 (10, 9)
+L.AV_CATCHES = "{count} {count|catch|catches}"  -- how many wanted players he took down (confirmed)
+L.AV_YOU = "You"  -- start of my own line at the foot of the board: "You · Place 3 · 2 catches"
+L.AV_YOU_NONE = "no catch yet"  -- the same line without a catch
+L.AV_OPEN_N = "{count} without a witness"  -- on that line: kills of mine nobody has confirmed yet
+L.AV_OPEN = "Still without a witness: {count}. It counts as soon as somebody from your group who takes part confirms it, or the bounty is paid out."  -- my sheet: what is missing; {count} = such kills. A witness is a group member who saw it and takes part, too
+L.AV_HOW = "Take down somebody who stands under {wanted}. If a group member who takes part is there, he is your witness, and you are on the board."  -- my sheet without a catch: how to get on the board; {wanted} = the view word Wanted
+L.AV_L_CATCHES = "CATCHES"  -- [max 20] label, 296 px, letter-spaced, Friz 10
+L.AV_GONE = "no longer wanted"  -- in the place of the target's name once he is off the list
+L.AV_WITNESS = "{count} {count|witness|witnesses}"  -- at a catch: how many witnesses
+L.AV_PAID = "bounty paid out"  -- at a catch: the bounty was paid out
+L.AV_NOWITNESS = "no witness yet"  -- at a catch of mine: not confirmed yet
+L.AV_OLDER = "And {count} older."  -- under the catches: more that are too old to be listed
+L.AV_B_FIRST = "First of the week"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_FIRST_TIP = "The first confirmed catch in your reach since Monday."  -- tooltip of that badge
+L.AV_B_MOST = "Took a Most Wanted"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_PAID = "Cashed a bounty"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_THREE = "Three different ones"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_COUNT = "{count} catches reached"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_THANK = "Thank"  -- [max 14] ink button at a catch, 76 px, Friz 10 (9 when longer)
+L.AV_THANKED = "Thanked"  -- [max 18] word in the place of the button, 100 px, Friz 10 (9 when longer)
+L.AV_THANK_TIP = "This catch avenged you, too. Only the avenger sees your thanks."  -- tooltip of the button: he caught somebody who had killed me
+L.AV_THANK_FAIL = "That did not work just now. Try again in a moment."  -- under the catch when sending did not work
+L.AV_GOT = "{name} thanks you"  -- quiet line at my own catch
+L.AV_GOT_MORE = "{name} and {count} more thank you"  -- the same for several: {name} and {count} more
+L.STAMP_CATCH = "CONFIRMED"  -- [max 20] stamp on the notice, text area 96 px, two lines
+L.AV_BANNER_LINE = "Your catch is confirmed. It is on the board."  -- line of the notice after my own confirmed catch
+L.EMPTY_AVENGERS_HEAD = "No confirmed catch this week yet."  -- empty page, this week
+L.EMPTY_AVENGERS_SUB = "The wanted ones are right next door."  -- under it; the button below leads to Wanted
+L.EMPTY_AVENGERSALL_HEAD = "No confirmed catch yet."  -- empty page, all time
+L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two. If a catch avenged you, {reach_thank} is one click."  -- manual paragraph: what counts, the points (1 and 2), saying thanks
+-- <<< 2.0.0 reach avengers
 end)

@@ -1751,4 +1751,40 @@ L.MANUAL_REACH_3 = "Elküldi a játékosok általi haláleseteidet és a bosszú
 L.MANUAL_REACH_4_HEAD = "A PLAKÁT"  -- [max 14]
 L.MANUAL_REACH_4 = "Kattintás egy sorra megnyitja a plakátját, koponya jelöli a legrosszabbakat. A szűrő és a szintek a lista alatt vannak. {hide} leveszi a nevet a listádról, a szűrő visszahozza."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "A bosszúállók"  -- [max 20]
+L.AV_WEEK = "Hét"  -- [max 14]
+L.AV_ALL = "Összes"  -- [max 14]
+L.AV_CATCHES = "{count} elfogás"
+L.AV_YOU = "Te"
+L.AV_YOU_NONE = "még nincs elfogás"
+L.AV_OPEN_N = "{count} tanú nélkül"
+L.AV_OPEN = "Még tanú nélkül: {count}. Akkor számít, ha valaki a csoportodból, aki szintén részt vesz, megerősíti, vagy a vérdíjat kifizetik."
+L.AV_HOW = "Ejts el valakit, aki itt áll: {wanted}. Ha ott van egy csoporttárs, aki szintén részt vesz, ő a tanúd, és felkerülsz a táblára."
+L.AV_L_CATCHES = "ELFOGÁSOK"  -- [max 20]
+L.AV_GONE = "már nem körözött"
+L.AV_WITNESS = "{count} tanú"
+L.AV_PAID = "vérdíj kifizetve"
+L.AV_NOWITNESS = "még nincs tanú"
+L.AV_OLDER = "És {count} régebbi."
+L.AV_B_FIRST = "A hét első elfogása"  -- [max 24]
+L.AV_B_FIRST_TIP = "Az első megerősített elfogás a közeledben hétfő óta."
+L.AV_B_MOST = "Most Wanted elejtve"  -- [max 24]
+L.AV_B_PAID = "Vérdíj felvéve"  -- [max 24]
+L.AV_B_THREE = "Három különböző"  -- [max 24]
+L.AV_B_COUNT = "{count} elfogás megvan"  -- [max 24]
+L.AV_THANK = "Kösz"  -- [max 14]
+L.AV_THANKED = "Megköszönve"  -- [max 18]
+L.AV_THANK_TIP = "Ez az elfogás téged is megbosszult. A köszönetedet csak a bosszúálló látja."
+L.AV_THANK_FAIL = "Ez most nem sikerült. Próbáld újra egy kicsit később."
+L.AV_GOT = "{name} köszöni neked"
+L.AV_GOT_MORE = "{name} és még {count} köszöni neked"
+L.STAMP_CATCH = "MEGERŐSÍTVE"  -- [max 20]
+L.AV_BANNER_LINE = "Az elfogásod megerősítve. Fent van a táblán."
+L.EMPTY_AVENGERS_HEAD = "Ezen a héten még nincs megerősített elfogás."
+L.EMPTY_AVENGERS_SUB = "A körözöttek itt vannak a szomszédban."
+L.EMPTY_AVENGERSALL_HEAD = "Még nincs megerősített elfogás."
+L.MANUAL_REACH_5_HEAD = "A TÁBLA"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers}: itt látod, ki ejtett el körözötteket. Csak az számít, amit tanú vagy kifizetett vérdíj erősít meg: egy pont, Most Wanted után kettő. Ha egy elfogás téged is megbosszult, a {reach_thank} egy kattintás."
+-- <<< 2.0.0 reach avengers
 end)

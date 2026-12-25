@@ -50,8 +50,12 @@ ns.Theme.Register("trade", {
     cover = "g_cover.tga",         -- grey kit cover, tinted to hardboard brown
     pin   = "trade_clamp.tga",
     silhouette = "trade_face.tga",  -- 2.0.0 face: the head printed on a form
+    board  = "trade_board.tga",   -- 2.0.0 reach: a certificate in a clip
+    strike = "trade_strike.tga",  -- 2.0.0 reach: a ballpoint pen, there and back
   },
   tint = {
+    board   = "#1c3c78",           -- 2.0.0 reach
+    strike  = "#1c3c78",
     cover = "#775b3f",             -- mean #443424
     page  = "#f6f0c0",             -- mean #d0c38d, yellow carbon paper
     paper = "#f8f3e6",             -- mean #c2b594, index card

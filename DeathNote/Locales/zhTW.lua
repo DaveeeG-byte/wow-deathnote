@@ -1750,4 +1750,40 @@ L.MANUAL_REACH_3 = "傳送的是你被玩家殺死的紀錄和對通緝者的復
 L.MANUAL_REACH_4_HEAD = "海報"  -- [max 14]
 L.MANUAL_REACH_4 = "點擊一行會打開他的海報，骷髏標出最惡劣的人。篩選和等級在名單下方。{hide}把名字從你的名單上移走，用篩選可以找回來。"
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "復仇者"  -- [max 20]
+L.AV_WEEK = "本週"  -- [max 14]
+L.AV_ALL = "全部"  -- [max 14]
+L.AV_CATCHES = "{count}次擒獲"
+L.AV_YOU = "你"
+L.AV_YOU_NONE = "還沒有擒獲"
+L.AV_OPEN_N = "{count}次尚無證人"
+L.AV_OPEN = "尚無證人：{count}。只要隊伍中同樣參與的人作證，或賞金已付，就算數。"
+L.AV_HOW = "擊倒一名列在{wanted}中的人。如果有同樣參與的隊友在場，他就是你的證人，你就能上榜。"
+L.AV_L_CATCHES = "擒獲"  -- [max 20]
+L.AV_GONE = "已不再通緝"
+L.AV_WITNESS = "{count}名證人"
+L.AV_PAID = "賞金已付"
+L.AV_NOWITNESS = "尚無證人"
+L.AV_OLDER = "另有{count}次更早的。"
+L.AV_B_FIRST = "本週首擒"  -- [max 24]
+L.AV_B_FIRST_TIP = "週一以來你附近第一次得到證實的擒獲。"
+L.AV_B_MOST = "擊倒頭號通緝"  -- [max 24]
+L.AV_B_PAID = "賞金到手"  -- [max 24]
+L.AV_B_THREE = "三名不同目標"  -- [max 24]
+L.AV_B_COUNT = "達成{count}次擒獲"  -- [max 24]
+L.AV_THANK = "感謝"  -- [max 14]
+L.AV_THANKED = "已致謝"  -- [max 18]
+L.AV_THANK_TIP = "這次擒獲也替你報了仇。只有復仇者能看到你的感謝。"
+L.AV_THANK_FAIL = "剛才沒有成功，請稍後再試。"
+L.AV_GOT = "{name}感謝你"
+L.AV_GOT_MORE = "{name}和另外{count}人感謝你"
+L.STAMP_CATCH = "已證實"  -- [max 20]
+L.AV_BANNER_LINE = "你的擒獲已得到證實，已經上榜。"
+L.EMPTY_AVENGERS_HEAD = "本週還沒有得到證實的擒獲。"
+L.EMPTY_AVENGERS_SUB = "通緝的人就在隔壁一頁。"
+L.EMPTY_AVENGERSALL_HEAD = "還沒有得到證實的擒獲。"
+L.MANUAL_REACH_5_HEAD = "榜單"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers}顯示誰擊倒了通緝者。只有證人或已付的賞金證實的才算數：一分，頭號通緝兩分。如果某次擒獲也替你報了仇，點一下{reach_thank}即可。"
+-- <<< 2.0.0 reach avengers
 end)

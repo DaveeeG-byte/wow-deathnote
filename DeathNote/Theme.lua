@@ -97,7 +97,9 @@ Theme.LOOK_NAMES = { ink = "INK", accent = "RED", accentSmall = "RED_INK", accen
 -- textures of the theme; value: file in Media\ ("paper.tga") or a client path ("Interface\\...")
 Theme.TEXTURES = { "paper", "page", "cover", "ink", "mugshot", "edge", "check", "pin", "skull", "tape", "tri",
   "border", "coin", "gear", "slip",
-  "silhouette" }   -- 2.0.0 face: the photo of somebody of whom the book knows neither race nor class (white, tinted)
+  "silhouette",    -- 2.0.0 face: the photo of somebody of whom the book knows neither race nor class (white, tinted)
+  "board",         -- 2.0.0 reach: the picture over the board of the avengers (white, tinted)
+  "strike" }       -- 2.0.0 reach: the stroke over the photo of somebody just caught (white, tinted)
 -- tints (SetVertexColor after the texture): every texture key plus "stamp" (all stamp pictures); absent = none
 Theme.TINTS = { "stamp" }
 for _, k in ipairs(Theme.TEXTURES) do Theme.TINTS[#Theme.TINTS + 1] = k end
@@ -106,7 +108,7 @@ Theme.STAMPS = { "nr1", "rache", "pardon", "suspect", "guild", "hunt" }
 -- fallback colours: shown instead of a texture whose file is missing (name = texture key or a variant)
 Theme.FALLBACKS = { "paper", "page", "cover", "coverDark", "ink", "inkRed", "mugshot", "mugshotDark", "edge",
   "check", "pin", "skull", "tape", "tri", "gear", "stamp", "stampNotice", "white", "classes", "icon", "slip",
-  "silhouette",
+  "silhouette", "board", "strike",
   "tab", "tabOn", "rail" }   -- 1.8.0 band: the band's pictures (the mean colour of each picture)
 -- 1.8.0 band: the look of the band (field band); every key optional, a theme without the field keeps the black book's
 -- band (glaze tabFill, red line under the active tab). Pictures are files in Media\ with their own colours (no tint):

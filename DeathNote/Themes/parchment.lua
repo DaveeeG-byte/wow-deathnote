@@ -2,7 +2,7 @@
 -- page and notice slip of aged parchment (ochre yellow-brown, faint foxing, a thin scorched seam), sepia ink, stamps of
 -- run seal red ink, a wax seal instead of the thumbtack, yellowed tape.
 -- Pure data. Every value left out comes from the base theme "notebook" (fonts but the band's, tones, tape, the height chart).
--- No words of its own: the cover speaks the words of the black book (no words field, no Locales\Themes file).
+-- Words: those of the black book, but for the head of the board of the avengers (2.0.0, Locales\Themes\parchment.lua).
 -- Fields: see the schema in Theme.lua. Contrast of every role: tests/ui/gesamtschau.lua and tests/test_theme_parchment.lua.
 local _, ns = ...
 if not (ns.Theme and ns.Theme.Register) then return end
@@ -57,9 +57,13 @@ ns.Theme.Register("parchment", {
     cover = "g_cover.tga",         -- grey kit cover, tinted to dark warm leather
     pin   = "parchment_seal.tga",
     silhouette = "parchment_face.tga",  -- 2.0.0 face: a cut-out profile
+    board  = "parchment_board.tga",   -- 2.0.0 reach: a poster with a lawman's star
+    strike = "parchment_strike.tga",  -- 2.0.0 reach: a cross of two quill strokes
   },
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey; paper, page and slip keep their own colours
   tint = {
+    board   = "#6a3d08",           -- 2.0.0 reach
+    strike  = "#160c04",
     cover   = "#4e3a24",           -- dark warm leather: every class colour of the game as the alarm name keeps 3:1 (fixer F2)
     mugshot = "#fff2d4",           -- the height chart yellowed (light: the stamp ink on the photo keeps its contrast)
     tape    = "#ead8ac",           -- the tape yellowed
@@ -90,6 +94,7 @@ ns.Theme.Register("parchment", {
     tabOn       = "#d4bd8eff",
     rail        = "#543e27ff",
   },
+  words = "parchment",
   -- no sound of its own: "feder" (quill) is the quiet sound of settled scores (Look.QUIET_SOUND), as the alarm it
   -- would make the two alike; the black book's alarm stays
   -- 1.8.0 band: tabs as leather flaps sewn to the band (the active one a flap of parchment), a stitched leather strip

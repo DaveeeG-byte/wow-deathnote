@@ -1743,4 +1743,40 @@ L.MANUAL_REACH_3 = "Lähetetään kuolemasi pelaajien käsissä ja kostot etsity
 L.MANUAL_REACH_4_HEAD = "JULISTE"  -- [max 14]
 L.MANUAL_REACH_4 = "Rivin napsautus avaa julisteen, pääkallo merkitsee pahimmat. Suodatin ja tasot ovat listan alla. {hide} poistaa nimen listaltasi, suodatin palauttaa sen."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Kostajat"  -- [max 20]
+L.AV_WEEK = "Viikko"  -- [max 14]
+L.AV_ALL = "Kaikki"  -- [max 14]
+L.AV_CATCHES = "{count} {count|saalis|saalista}"
+L.AV_YOU = "Sinä"
+L.AV_YOU_NONE = "ei saalista vielä"
+L.AV_OPEN_N = "ilman todistajaa: {count}"
+L.AV_OPEN = "Vielä ilman todistajaa: {count}. Se lasketaan heti, kun joku ryhmästäsi, joka on myös mukana, vahvistaa sen tai palkkio maksetaan."
+L.AV_HOW = "Kaada joku, joka on kohdassa {wanted}. Jos paikalla on ryhmäläinen, joka on myös mukana, hän on todistajasi ja pääset taululle."
+L.AV_L_CATCHES = "SAALIIT"  -- [max 20]
+L.AV_GONE = "ei enää etsitty"
+L.AV_WITNESS = "{count} {count|todistaja|todistajaa}"
+L.AV_PAID = "palkkio maksettu"
+L.AV_NOWITNESS = "ei vielä todistajaa"
+L.AV_OLDER = "Ja {count} vanhempaa."
+L.AV_B_FIRST = "Viikon ensimmäinen"  -- [max 24]
+L.AV_B_FIRST_TIP = "Ensimmäinen vahvistettu saalis lähistöllä maanantain jälkeen."
+L.AV_B_MOST = "Kaatoi Most Wantedin"  -- [max 24]
+L.AV_B_PAID = "Palkkio lunastettu"  -- [max 24]
+L.AV_B_THREE = "Kolme eri kohdetta"  -- [max 24]
+L.AV_B_COUNT = "{count} saalista täynnä"  -- [max 24]
+L.AV_THANK = "Kiitä"  -- [max 14]
+L.AV_THANKED = "Kiitetty"  -- [max 18]
+L.AV_THANK_TIP = "Tämä saalis kosti sinunkin puolestasi. Vain kostaja näkee kiitoksesi."
+L.AV_THANK_FAIL = "Se ei onnistunut juuri nyt. Yritä hetken päästä uudelleen."
+L.AV_GOT = "{name} kiittää sinua"
+L.AV_GOT_MORE = "{name} ja {count} muuta kiittävät sinua"
+L.STAMP_CATCH = "VAHVISTETTU"  -- [max 20]
+L.AV_BANNER_LINE = "Saaliisi on vahvistettu. Se on taululla."
+L.EMPTY_AVENGERS_HEAD = "Ei vielä vahvistettua saalista tällä viikolla."
+L.EMPTY_AVENGERS_SUB = "Etsityt ovat aivan vieressä."
+L.EMPTY_AVENGERSALL_HEAD = "Ei vielä vahvistettua saalista."
+L.MANUAL_REACH_5_HEAD = "TAULU"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} näyttää, kuka on kaatanut etsittyjä. Vain todistajan tai maksetun palkkion vahvistama lasketaan: yksi piste, Most Wantedista kaksi. Jos saalis kosti sinun puolestasi, {reach_thank} on yksi napsautus."
+-- <<< 2.0.0 reach avengers
 end)

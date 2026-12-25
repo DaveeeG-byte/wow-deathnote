@@ -1736,4 +1736,40 @@ L.MANUAL_REACH_3 = "Vengono inviate le tue morti per mano di giocatori e la vend
 L.MANUAL_REACH_4_HEAD = "IL MANIFESTO"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic su una riga apre il suo manifesto, un teschio segna i peggiori. Filtro e livelli stanno sotto la lista. {hide} toglie un nome dalla tua lista, il filtro lo riporta."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "I vendicatori"  -- [max 20]
+L.AV_WEEK = "Settimana"  -- [max 14]
+L.AV_ALL = "Totale"  -- [max 14]
+L.AV_CATCHES = "{count} {count|cattura|catture}"
+L.AV_YOU = "Tu"
+L.AV_YOU_NONE = "ancora nessuna cattura"
+L.AV_OPEN_N = "{count} senza testimone"
+L.AV_OPEN = "Ancora senza testimone: {count}. Conta appena lo conferma qualcuno del tuo gruppo che partecipa, o la taglia viene pagata."
+L.AV_HOW = "Abbatti qualcuno che sta sotto {wanted}. Se c'è un compagno di gruppo che partecipa, è il tuo testimone e tu sei sulla bacheca."
+L.AV_L_CATCHES = "CATTURE"  -- [max 20]
+L.AV_GONE = "non più ricercato"
+L.AV_WITNESS = "{count} {count|testimone|testimoni}"
+L.AV_PAID = "taglia pagata"
+L.AV_NOWITNESS = "ancora nessun testimone"
+L.AV_OLDER = "E {count} più {count|vecchia|vecchie}."
+L.AV_B_FIRST = "Prima della settimana"  -- [max 24]
+L.AV_B_FIRST_TIP = "La prima cattura confermata alla tua portata da lunedì."
+L.AV_B_MOST = "Preso un Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Taglia riscossa"  -- [max 24]
+L.AV_B_THREE = "Tre diversi"  -- [max 24]
+L.AV_B_COUNT = "{count} catture raggiunte"  -- [max 24]
+L.AV_THANK = "Grazie"  -- [max 14]
+L.AV_THANKED = "Ringraziato"  -- [max 18]
+L.AV_THANK_TIP = "Questa cattura ha vendicato anche te. Solo il vendicatore vede il tuo grazie."
+L.AV_THANK_FAIL = "Adesso non ha funzionato. Riprova tra un momento."
+L.AV_GOT = "{name} ti ringrazia"
+L.AV_GOT_MORE = "{name} e {count} {count|altro|altri} ti ringraziano"
+L.STAMP_CATCH = "CONFERMATO"  -- [max 20]
+L.AV_BANNER_LINE = "La tua cattura è confermata. È sulla bacheca."
+L.EMPTY_AVENGERS_HEAD = "Nessuna cattura confermata questa settimana."
+L.EMPTY_AVENGERS_SUB = "I ricercati sono qui accanto."
+L.EMPTY_AVENGERSALL_HEAD = "Ancora nessuna cattura confermata."
+L.MANUAL_REACH_5_HEAD = "LA BACHECA"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} mostra chi ha abbattuto ricercati. Conta solo ciò che conferma un testimone o una taglia pagata: un punto, due per un Most Wanted. Se una cattura ha vendicato te, {reach_thank} è un clic."
+-- <<< 2.0.0 reach avengers
 end)

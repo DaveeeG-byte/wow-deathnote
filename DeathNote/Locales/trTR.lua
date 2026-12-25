@@ -1752,4 +1752,40 @@ L.MANUAL_REACH_3 = "Oyuncuların elinden ölümlerin ve arananlardan aldığın 
 L.MANUAL_REACH_4_HEAD = "AFİŞ"  -- [max 14]
 L.MANUAL_REACH_4 = "Bir satıra tıklamak afişini açar, kuru kafa en kötüleri işaretler. Süzgeç ve seviyeler listenin altındadır. {hide} bir ismi listenden kaldırır, süzgeç geri getirir."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "İntikamcılar"  -- [max 20]
+L.AV_WEEK = "Hafta"  -- [max 14]
+L.AV_ALL = "Toplam"  -- [max 14]
+L.AV_CATCHES = "{count} av"
+L.AV_YOU = "Sen"
+L.AV_YOU_NONE = "henüz av yok"
+L.AV_OPEN_N = "tanıksız: {count}"
+L.AV_OPEN = "Henüz tanıksız: {count}. Grubundan, kendisi de katılan biri onaylayınca ya da ödül ödenince sayılır."
+L.AV_HOW = "{wanted} altında duran birini indir. Yanında kendisi de katılan bir grup üyesi varsa tanığın odur ve panoya çıkarsın."
+L.AV_L_CATCHES = "AVLAR"  -- [max 20]
+L.AV_GONE = "artık aranmıyor"
+L.AV_WITNESS = "{count} tanık"
+L.AV_PAID = "ödül ödendi"
+L.AV_NOWITNESS = "henüz tanık yok"
+L.AV_OLDER = "Ve {count} eski av."
+L.AV_B_FIRST = "Haftanın ilki"  -- [max 24]
+L.AV_B_FIRST_TIP = "Pazartesiden beri yakınındaki ilk onaylı av."
+L.AV_B_MOST = "Most Wanted indirildi"  -- [max 24]
+L.AV_B_PAID = "Ödül alındı"  -- [max 24]
+L.AV_B_THREE = "Üç farklı hedef"  -- [max 24]
+L.AV_B_COUNT = "{count} ava ulaşıldı"  -- [max 24]
+L.AV_THANK = "Sağ ol"  -- [max 14]
+L.AV_THANKED = "Teşekkür edildi"  -- [max 18]
+L.AV_THANK_TIP = "Bu av senin de intikamını aldı. Teşekkürünü yalnız intikamcı görür."
+L.AV_THANK_FAIL = "Şu an olmadı. Birazdan yeniden dene."
+L.AV_GOT = "{name} sana teşekkür ediyor"
+L.AV_GOT_MORE = "{name} ve {count} kişi daha sana teşekkür ediyor"
+L.STAMP_CATCH = "ONAYLANDI"  -- [max 20]
+L.AV_BANNER_LINE = "Avın onaylandı. Panoda yerini aldı."
+L.EMPTY_AVENGERS_HEAD = "Bu hafta henüz onaylı av yok."
+L.EMPTY_AVENGERS_SUB = "Arananlar hemen yan sayfada."
+L.EMPTY_AVENGERSALL_HEAD = "Henüz onaylı av yok."
+L.MANUAL_REACH_5_HEAD = "PANO"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers}, arananları kimin indirdiğini gösterir. Yalnız bir tanığın ya da ödenen ödülün onayladığı sayılır: bir puan, Most Wanted için iki. Bir av senin de intikamını aldıysa {reach_thank} tek tıktır."
+-- <<< 2.0.0 reach avengers
 end)

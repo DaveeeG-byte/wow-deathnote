@@ -76,8 +76,11 @@ ns.Theme.Register("notebook", {
     gear    = "Interface\\Buttons\\UI-OptionsButton",  -- house rules button
     slip    = "slip.tga",       -- 1.3.0: torn-out strip of a page under the on-screen notice (no tint: falls back to tint.paper)
     silhouette = "notebook_face.tga",  -- 2.0.0 face: a shadowed head
+    board  = "notebook_board.tga",   -- 2.0.0 reach: a list, the first name struck out, a tick
+    strike = "notebook_strike.tga",  -- 2.0.0 reach: a thick stroke of ink
   },
-  tint = {},                    -- the black book's textures carry their own colours
+  -- the black book's textures carry their own colours; 2.0.0 reach: only the two white ones take a tint
+  tint = { board = "#820707", strike = "#1a1512" },
   stamp = {
     -- German: the pictures with burnt-in text (as 1.1.0); every other language the frame plus the text
     baked = { nr1 = "stamp_nr1.tga", rache = "stamp_rache.tga", pardon = "stamp_pardon.tga",
@@ -112,6 +115,9 @@ ns.Theme.Register("notebook", {
     tabOn       = { 0.20, 0.19, 0.18, 1 },
     rail        = { 0.30, 0.28, 0.25, 1 },
     silhouette  = { 0.45, 0.44, 0.42, 1 },
+    -- 2.0.0 reach: a client that does not have the new pictures yet shows nothing (never a block of colour)
+    board       = { 0, 0, 0, 0 },
+    strike      = { 0, 0, 0, 0 },
   },
   -- role -> kind in Locale.FONTS: title Skurri, head and hand Morpheus, body Friz Quadrata, type Nimrod;
   -- 1.8.0 band: the book title on the band in Skurri and the tabs in Friz Quadrata as before (no own fonts)

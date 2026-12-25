@@ -1742,4 +1742,40 @@ L.MANUAL_REACH_3 = "Verzonden worden je doden door spelers en wraak op gezochten
 L.MANUAL_REACH_4_HEAD = "HET AFFICHE"  -- [max 14]
 L.MANUAL_REACH_4 = "Een klik op een regel opent zijn affiche, een schedel merkt de ergsten. Filter en levels staan onder de lijst. {hide} haalt een naam van je lijst, het filter brengt hem terug."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "De wrekers"  -- [max 20]
+L.AV_WEEK = "Week"  -- [max 14]
+L.AV_ALL = "Totaal"  -- [max 14]
+L.AV_CATCHES = "{count} {count|vangst|vangsten}"
+L.AV_YOU = "Jij"
+L.AV_YOU_NONE = "nog geen vangst"
+L.AV_OPEN_N = "{count} zonder getuige"
+L.AV_OPEN = "Nog zonder getuige: {count}. Het telt zodra iemand uit je groep die ook meedoet het bevestigt, of de premie is uitbetaald."
+L.AV_HOW = "Haal iemand neer die onder {wanted} staat. Is er een groepslid dat ook meedoet, dan is hij je getuige en sta je op het bord."
+L.AV_L_CATCHES = "VANGSTEN"  -- [max 20]
+L.AV_GONE = "niet meer gezocht"
+L.AV_WITNESS = "{count} {count|getuige|getuigen}"
+L.AV_PAID = "premie uitbetaald"
+L.AV_NOWITNESS = "nog geen getuige"
+L.AV_OLDER = "En {count} oudere."
+L.AV_B_FIRST = "Eerste van de week"  -- [max 24]
+L.AV_B_FIRST_TIP = "De eerste bevestigde vangst in de buurt sinds maandag."
+L.AV_B_MOST = "Most Wanted geveld"  -- [max 24]
+L.AV_B_PAID = "Premie geïnd"  -- [max 24]
+L.AV_B_THREE = "Drie verschillende"  -- [max 24]
+L.AV_B_COUNT = "{count} vangsten gehaald"  -- [max 24]
+L.AV_THANK = "Bedankt"  -- [max 14]
+L.AV_THANKED = "Bedankt gezegd"  -- [max 18]
+L.AV_THANK_TIP = "Deze vangst heeft jou ook gewroken. Alleen de wreker ziet je dank."
+L.AV_THANK_FAIL = "Dat lukte nu niet. Probeer het zo nog eens."
+L.AV_GOT = "{name} bedankt je"
+L.AV_GOT_MORE = "{name} en nog {count} bedanken je"
+L.STAMP_CATCH = "BEVESTIGD"  -- [max 20]
+L.AV_BANNER_LINE = "Je vangst is bevestigd. Hij staat op het bord."
+L.EMPTY_AVENGERS_HEAD = "Nog geen bevestigde vangst deze week."
+L.EMPTY_AVENGERS_SUB = "De gezochten staan hiernaast."
+L.EMPTY_AVENGERSALL_HEAD = "Nog geen bevestigde vangst."
+L.MANUAL_REACH_5_HEAD = "HET BORD"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} toont wie gezochten heeft neergehaald. Alleen wat een getuige of een uitbetaalde premie bevestigt, telt: één punt, voor een Most Wanted twee. Heeft een vangst jou gewroken, dan is {reach_thank} één klik."
+-- <<< 2.0.0 reach avengers
 end)

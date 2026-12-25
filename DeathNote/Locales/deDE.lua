@@ -1738,4 +1738,40 @@ L.MANUAL_REACH_3 = "Gesendet werden deine Tode durch Spieler und die Rache an Ge
 L.MANUAL_REACH_4_HEAD = "DAS PLAKAT"  -- [max 14]
 L.MANUAL_REACH_4 = "Ein Klick auf eine Zeile öffnet sein Plakat, ein Totenkopf markiert die Schlimmsten. Filter und Stufen stehen unter der Liste. {hide} nimmt einen Namen von deiner Liste, der Filter holt ihn zurück."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Die Rächer"  -- [max 20]
+L.AV_WEEK = "Woche"  -- [max 14]
+L.AV_ALL = "Gesamt"  -- [max 14]
+L.AV_CATCHES = "{count} {count|Fang|Fänge}"
+L.AV_YOU = "Du"
+L.AV_YOU_NONE = "noch kein Fang"
+L.AV_OPEN_N = "{count} noch ohne Zeugen"
+L.AV_OPEN = "Noch ohne Zeugen: {count}. Das zählt, sobald jemand aus deiner Gruppe, der auch mitmacht, es bestätigt oder das Kopfgeld ausgezahlt ist."
+L.AV_HOW = "Erlege jemanden, der unter {wanted} steht. Ist ein Mitspieler dabei, der auch mitmacht, ist er dein Zeuge, und du stehst auf der Tafel."
+L.AV_L_CATCHES = "FÄNGE"  -- [max 20]
+L.AV_GONE = "nicht mehr gesucht"
+L.AV_WITNESS = "{count} {count|Zeuge|Zeugen}"
+L.AV_PAID = "Kopfgeld ausgezahlt"
+L.AV_NOWITNESS = "noch ohne Zeugen"
+L.AV_OLDER = "Dazu {count} ältere."
+L.AV_B_FIRST = "Erster der Woche"  -- [max 24]
+L.AV_B_FIRST_TIP = "Der erste bestätigte Fang in deiner Reichweite seit Montag."
+L.AV_B_MOST = "Most Wanted erlegt"  -- [max 24]
+L.AV_B_PAID = "Kopfgeld kassiert"  -- [max 24]
+L.AV_B_THREE = "Drei verschiedene"  -- [max 24]
+L.AV_B_COUNT = "{count} Fänge geschafft"  -- [max 24]
+L.AV_THANK = "Danke"  -- [max 14]
+L.AV_THANKED = "Dank gesagt"  -- [max 18]
+L.AV_THANK_TIP = "Dieser Fang hat auch dich gerächt. Deinen Dank sieht nur der Rächer."
+L.AV_THANK_FAIL = "Das ging gerade nicht. Versuch es gleich noch einmal."
+L.AV_GOT = "{name} dankt dir"
+L.AV_GOT_MORE = "{name} und {count} {count|weiterer danken|weitere danken} dir"
+L.STAMP_CATCH = "BESTÄTIGT"  -- [max 20]
+L.AV_BANNER_LINE = "Dein Fang ist bestätigt. Er steht auf der Tafel."
+L.EMPTY_AVENGERS_HEAD = "Noch kein bestätigter Fang in dieser Woche."
+L.EMPTY_AVENGERS_SUB = "Die Gesuchten stehen gleich nebenan."
+L.EMPTY_AVENGERSALL_HEAD = "Noch kein bestätigter Fang."
+L.MANUAL_REACH_5_HEAD = "DIE TAFEL"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} zeigt, wer Gesuchte erlegt hat. Es zählt nur, was ein Zeuge oder ein ausgezahltes Kopfgeld bestätigt: ein Punkt, bei Most Wanted zwei. Hat ein Fang auch dich gerächt, genügt ein Klick auf {reach_thank}."
+-- <<< 2.0.0 reach avengers
 end)

@@ -580,4 +580,18 @@ LIMITS.MANUAL_REACH_1_HEAD = { max = 14, field = FIELD.head }
 LIMITS.MANUAL_REACH_2_HEAD = { max = 14, field = FIELD.head }
 LIMITS.MANUAL_REACH_3_HEAD = { max = 14, field = FIELD.head }
 LIMITS.MANUAL_REACH_4_HEAD = { max = 14, field = FIELD.head }
+-- 2.0.0 reach avengers: the board of the avengers (RealmHonorUI.lua)
+LIMITS.AV_BOARD = { max = 20, field = "head of the board, 270 px, Morpheus 22 (19, 16), a word of the covers" }
+LIMITS.AV_WEEK = { max = 14, field = "view word under the head, Friz 11 (10, 9)" }
+LIMITS.AV_ALL = { max = 14, field = "view word under the head, Friz 11 (10, 9)" }
+LIMITS.AV_L_CATCHES = { max = 20, field = "label, 296 px, letter-spaced, Friz 10" }
+LIMITS.AV_B_FIRST = { max = 24, field = "badge, 130 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.AV_B_MOST = { max = 24, field = "badge, 130 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.AV_B_PAID = { max = 24, field = "badge, 130 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.AV_B_THREE = { max = 24, field = "badge, 130 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.AV_B_COUNT = { max = 24, field = "badge, 130 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.AV_THANK = { max = 14, field = "ink button at a catch, 76 px, Friz 10 (9 when longer)" }
+LIMITS.AV_THANKED = { max = 18, field = "word in the place of the button, 100 px, Friz 10 (9 when longer)" }
+LIMITS.STAMP_CATCH = { max = 20, field = "stamp on the notice, text area 96 px, two lines" }
+LIMITS.MANUAL_REACH_5_HEAD = { max = 14, field = FIELD.head }
 return LIMITS

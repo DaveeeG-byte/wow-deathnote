@@ -1737,4 +1737,40 @@ L.MANUAL_REACH_3 = "Se envían tus muertes a manos de jugadores y la venganza so
 L.MANUAL_REACH_4_HEAD = "EL CARTEL"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic en una fila abre su cartel, una calavera marca a los peores. El filtro y los niveles están bajo la lista. {hide} quita un nombre de tu lista, el filtro lo devuelve."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Los vengadores"  -- [max 20]
+L.AV_WEEK = "Semana"  -- [max 14]
+L.AV_ALL = "Total"  -- [max 14]
+L.AV_CATCHES = "{count} {count|captura|capturas}"
+L.AV_YOU = "Tú"
+L.AV_YOU_NONE = "ninguna captura aún"
+L.AV_OPEN_N = "{count} sin testigo"
+L.AV_OPEN = "Aún sin testigo: {count}. Cuenta en cuanto lo confirme alguien de tu grupo que también participe, o se pague la recompensa."
+L.AV_HOW = "Abate a alguien que esté en {wanted}. Si hay un compañero de grupo que también participa, es tu testigo y entras en el tablón."
+L.AV_L_CATCHES = "CAPTURAS"  -- [max 20]
+L.AV_GONE = "ya no se busca"
+L.AV_WITNESS = "{count} {count|testigo|testigos}"
+L.AV_PAID = "recompensa pagada"
+L.AV_NOWITNESS = "aún sin testigo"
+L.AV_OLDER = "Y {count} más {count|antigua|antiguas}."
+L.AV_B_FIRST = "Primera de la semana"  -- [max 24]
+L.AV_B_FIRST_TIP = "La primera captura confirmada a tu alcance desde el lunes."
+L.AV_B_MOST = "Cayó un Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Recompensa cobrada"  -- [max 24]
+L.AV_B_THREE = "Tres distintos"  -- [max 24]
+L.AV_B_COUNT = "{count} capturas logradas"  -- [max 24]
+L.AV_THANK = "Gracias"  -- [max 14]
+L.AV_THANKED = "Agradecido"  -- [max 18]
+L.AV_THANK_TIP = "Esta captura también te vengó. Solo el vengador ve tu gracias."
+L.AV_THANK_FAIL = "Ahora no ha funcionado. Prueba otra vez en un momento."
+L.AV_GOT = "{name} te da las gracias"
+L.AV_GOT_MORE = "{name} y {count} más te dan las gracias"
+L.STAMP_CATCH = "CONFIRMADO"  -- [max 20]
+L.AV_BANNER_LINE = "Tu captura está confirmada. Ya está en el tablón."
+L.EMPTY_AVENGERS_HEAD = "Ninguna captura confirmada esta semana."
+L.EMPTY_AVENGERS_SUB = "Los buscados están justo al lado."
+L.EMPTY_AVENGERSALL_HEAD = "Ninguna captura confirmada aún."
+L.MANUAL_REACH_5_HEAD = "EL TABLÓN"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} muestra quién abatió a buscados. Solo cuenta lo que confirma un testigo o una recompensa pagada: un punto, dos por un Most Wanted. Si una captura te vengó, {reach_thank} es un clic."
+-- <<< 2.0.0 reach avengers
 end)

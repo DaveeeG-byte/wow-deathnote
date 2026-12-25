@@ -1736,4 +1736,40 @@ L.MANUAL_REACH_3 = "Sont envoyés tes morts par des joueurs et la vengeance sur 
 L.MANUAL_REACH_4_HEAD = "L'AFFICHE"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic sur une ligne ouvre son affiche, un crâne marque les pires. Filtre et niveaux sont sous la liste. {hide} retire un nom de ta liste, le filtre le ramène."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Les vengeurs"  -- [max 20]
+L.AV_WEEK = "Semaine"  -- [max 14]
+L.AV_ALL = "Total"  -- [max 14]
+L.AV_CATCHES = "{count} {count|prise|prises}"
+L.AV_YOU = "Toi"
+L.AV_YOU_NONE = "aucune prise"
+L.AV_OPEN_N = "{count} sans témoin"
+L.AV_OPEN = "Encore sans témoin : {count}. Cela compte dès qu'un membre de ton groupe qui participe aussi le confirme, ou que la prime est versée."
+L.AV_HOW = "Abats quelqu'un qui figure sous {wanted}. Si un membre du groupe qui participe aussi est là, il est ton témoin et tu es au tableau."
+L.AV_L_CATCHES = "PRISES"  -- [max 20]
+L.AV_GONE = "plus recherché"
+L.AV_WITNESS = "{count} {count|témoin|témoins}"
+L.AV_PAID = "prime versée"
+L.AV_NOWITNESS = "pas encore de témoin"
+L.AV_OLDER = "Et {count} plus {count|ancienne|anciennes}."
+L.AV_B_FIRST = "Première de la semaine"  -- [max 24]
+L.AV_B_FIRST_TIP = "La première prise confirmée à ta portée depuis lundi."
+L.AV_B_MOST = "Most Wanted abattu"  -- [max 24]
+L.AV_B_PAID = "Prime encaissée"  -- [max 24]
+L.AV_B_THREE = "Trois différents"  -- [max 24]
+L.AV_B_COUNT = "{count} prises atteintes"  -- [max 24]
+L.AV_THANK = "Merci"  -- [max 14]
+L.AV_THANKED = "Remercié"  -- [max 18]
+L.AV_THANK_TIP = "Cette prise t'a vengé aussi. Seul le vengeur voit ton merci."
+L.AV_THANK_FAIL = "Cela n'a pas marché. Réessaie dans un instant."
+L.AV_GOT = "{name} te remercie"
+L.AV_GOT_MORE = "{name} et {count} {count|autre|autres} te remercient"
+L.STAMP_CATCH = "CONFIRMÉ"  -- [max 20]
+L.AV_BANNER_LINE = "Ta prise est confirmée. Elle est au tableau."
+L.EMPTY_AVENGERS_HEAD = "Aucune prise confirmée cette semaine."
+L.EMPTY_AVENGERS_SUB = "Les recherchés sont juste à côté."
+L.EMPTY_AVENGERSALL_HEAD = "Aucune prise confirmée."
+L.MANUAL_REACH_5_HEAD = "LE TABLEAU"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} montre qui a abattu des recherchés. Seul compte ce qu'un témoin ou une prime versée confirme : un point, deux pour un Most Wanted. Si une prise t'a vengé, {reach_thank} tient en un clic."
+-- <<< 2.0.0 reach avengers
 end)

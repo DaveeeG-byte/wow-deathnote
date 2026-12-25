@@ -1742,4 +1742,40 @@ L.MANUAL_REACH_3 = "Det som sendes, er dødsfallene dine mot spillere og hevn p�
 L.MANUAL_REACH_4_HEAD = "PLAKATEN"  -- [max 14]
 L.MANUAL_REACH_4 = "Et klikk på en rad åpner plakaten, en hodeskalle merker de verste. Filter og nivåer står under listen. {hide} tar et navn bort fra listen din, filteret henter det tilbake."
 -- <<< 2.0.0 reach
+-- >>> 2.0.0 reach avengers
+L.AV_BOARD = "Hevnerne"  -- [max 20]
+L.AV_WEEK = "Uke"  -- [max 14]
+L.AV_ALL = "Totalt"  -- [max 14]
+L.AV_CATCHES = "{count} {count|fangst|fangster}"
+L.AV_YOU = "Du"
+L.AV_YOU_NONE = "ingen fangst ennå"
+L.AV_OPEN_N = "{count} uten vitne"
+L.AV_OPEN = "Ennå uten vitne: {count}. Det teller så snart noen i gruppen din som også er med bekrefter det, eller dusøren er utbetalt."
+L.AV_HOW = "Fell noen som står under {wanted}. Er et gruppemedlem som også er med til stede, er han vitnet ditt, og du står på tavlen."
+L.AV_L_CATCHES = "FANGSTER"  -- [max 20]
+L.AV_GONE = "ikke lenger ettersøkt"
+L.AV_WITNESS = "{count} {count|vitne|vitner}"
+L.AV_PAID = "dusør utbetalt"
+L.AV_NOWITNESS = "ikke noe vitne ennå"
+L.AV_OLDER = "Og {count} eldre."
+L.AV_B_FIRST = "Ukens første"  -- [max 24]
+L.AV_B_FIRST_TIP = "Den første bekreftede fangsten i nærheten siden mandag."
+L.AV_B_MOST = "Felte en Most Wanted"  -- [max 24]
+L.AV_B_PAID = "Dusør innkassert"  -- [max 24]
+L.AV_B_THREE = "Tre forskjellige"  -- [max 24]
+L.AV_B_COUNT = "{count} fangster nådd"  -- [max 24]
+L.AV_THANK = "Takk"  -- [max 14]
+L.AV_THANKED = "Takket"  -- [max 18]
+L.AV_THANK_TIP = "Denne fangsten hevnet deg også. Bare hevneren ser takken din."
+L.AV_THANK_FAIL = "Det gikk ikke akkurat nå. Prøv igjen om litt."
+L.AV_GOT = "{name} takker deg"
+L.AV_GOT_MORE = "{name} og {count} til takker deg"
+L.STAMP_CATCH = "BEKREFTET"  -- [max 20]
+L.AV_BANNER_LINE = "Fangsten din er bekreftet. Den står på tavlen."
+L.EMPTY_AVENGERS_HEAD = "Ingen bekreftet fangst denne uken ennå."
+L.EMPTY_AVENGERS_SUB = "De ettersøkte er rett ved siden av."
+L.EMPTY_AVENGERSALL_HEAD = "Ingen bekreftet fangst ennå."
+L.MANUAL_REACH_5_HEAD = "TAVLEN"  -- [max 14]
+L.MANUAL_REACH_5 = "{reach_avengers} viser hvem som har felt ettersøkte. Bare det et vitne eller en utbetalt dusør bekrefter, teller: ett poeng, to for en Most Wanted. Hevnet en fangst deg, holder det med et klikk på {reach_thank}."
+-- <<< 2.0.0 reach avengers
 end)

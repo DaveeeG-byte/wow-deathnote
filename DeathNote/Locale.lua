@@ -553,6 +553,7 @@ Locale.THEME_KEYS = {
   TAB_WANTED = true, TAB_DEATHLOG = true, TAB_GUILD = true, TAB_GUILD_FRIENDS = true, TAB_RECORD = true,
   TAB_BOUNTY = true,   -- 1.9.0 bounty: the Privateer's Ledger calls Wanted "bounties" already; its own word here
   TAB_REACH = true,    -- 2.0.0 reach
+  AV_BOARD = true,     -- 2.0.0 reach: the head of the board of the avengers
   HEAD_RULES = true, HEAD_HELP = true,
   STAMP_NR1 = true, STAMP_GUILD_NR1 = true, STAMP_REVENGE = true, STAMP_PARDONED = true, STAMP_HUNT = true,
   STAMP_QUITT = true, STAMP_OVERPAID = true,
