@@ -35,6 +35,7 @@ function J.world(code, opt)
   local files = {}
   for _, f in ipairs(AM.Files()) do files[#files + 1] = f end
   files[#files + 1] = "Share.lua"
+  for _, f in ipairs(opt.more or {}) do files[#files + 1] = f end   -- opt.more (2.0.0): further logic files, in order
   -- an older folder (opt.dir) lacks the logic files of later versions (1.7.0: Claim.lua): only what it has
   if opt.dir then
     local have = {}

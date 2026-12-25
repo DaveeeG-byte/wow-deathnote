@@ -123,6 +123,8 @@ FatesUI.lua
 FeudUI.lua
 # 1.9.0 bounty: the tab Bounties (posted, claims, cashed), the sheet "Post a bounty", the notice "Bounty cashed"
 BountyUI.lua
+# 2.0.0 reach: the tab "in reach" (only while the realm part is there): first question, the wanted players, rules
+RealmUI.lua
 # 1.10.0 debts: bounty debts (data and rules), then what the player sees of them
 Debt.lua
 DebtUI.lua

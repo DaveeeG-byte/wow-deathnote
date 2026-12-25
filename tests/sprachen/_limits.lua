@@ -552,4 +552,32 @@ LIMITS.MANUAL_SIGNS_2_HEAD = { max = 14, field = FIELD.head }
 LIMITS.STAND_OPEN_N = { max = 22, field = "mark at the right of a row before the score, Friz 10, the sub line gives way" }
 LIMITS.STAND_AHEAD_N = { max = 22, field = "mark at the right of a row before the score, Friz 10, the sub line gives way" }
 LIMITS.EMPTY_STEP_ADD = { max = 24, field = "ink button on an empty page, 160 to 300 px, Friz 10" }
+-- 2.0.0 reach: the tab "in reach" (RealmUI.lua)
+LIMITS.TAB_REACH = { max = 16, field = "cover tab, Friz 11 (down to 9 in the band of six), no count" }
+LIMITS.REACH_V_WANTED = { max = 14, field = "view word at the top right of the tab, Friz 11 (10, 9), shares about 260 px with two more" }
+LIMITS.REACH_V_BOUNTY = { max = 14, field = "view word at the top right of the tab, Friz 11 (10, 9), shares about 260 px with two more" }
+LIMITS.REACH_V_AVENGERS = { max = 14, field = "view word at the top right of the tab, Friz 11 (10, 9), shares about 260 px with two more" }
+LIMITS.REACH_RULES = { max = 14, field = "ink button at the top left, 64 to 110 px, Friz 10" }
+LIMITS.REACH_ASK = { max = 24, field = "head of a sheet, 304 px, Morpheus 26" }
+LIMITS.REACH_JOIN = { max = 20, field = "ink button, 148 px, Friz 10" }
+LIMITS.REACH_STAY = { max = 28, field = "ink button, 148 px, Friz 10 (9 when longer)" }
+LIMITS.REACH_L_SENT = { max = 30, field = "label, 296 px, letter-spaced, Friz 10" }
+LIMITS.REACH_L_NEVER = { max = 30, field = "label, 296 px, letter-spaced, Friz 10" }
+LIMITS.REACH_LEAVE = { max = 24, field = "ink button in the foot line, 84 to 140 px, Friz 10 (9 when longer)" }
+LIMITS.REACH_SEES = { max = 40, field = "label in the foot line, about 160 px, Friz 10 (9 when longer), tooltip" }
+LIMITS.REACH_F_ZONE = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
+LIMITS.REACH_F_ME = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
+LIMITS.REACH_F_BOUNTY = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
+LIMITS.REACH_F_HIDDEN = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
+LIMITS.REACH_LEVELS = { max = 20, field = "word and menu entry of the levels, 116 px, Friz 11" }
+LIMITS.REACH_LEVELS_ALL = { max = 20, field = "word and menu entry of the levels, 116 px, Friz 11" }
+LIMITS.REACH_MOST = { max = 20, field = "head row, poster line, Friz 11" }
+LIMITS.STAMP_MOST = { max = 20, field = "stamp 140x70 px, two lines" }
+LIMITS.REACH_ZONES = { max = 14, field = "label on the poster, letter-spaced" }
+LIMITS.OPT_REACH = { max = 44, field = "check box label on the House Rules, 300 px, Friz 11" }
+LIMITS.MANUAL_REACH_TITLE = { max = 24, field = FIELD.title }
+LIMITS.MANUAL_REACH_1_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACH_2_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACH_3_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACH_4_HEAD = { max = 14, field = FIELD.head }
 return LIMITS

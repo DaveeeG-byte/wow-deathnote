@@ -38,6 +38,17 @@ function UX.BU(fn, ...)
   return nil
 end
 
+-- 2.0.0 reach: calls into RealmUI.lua (the tab "in reach"), the same way
+function UX.RU(fn, ...)
+  local X = ns.RealmUI
+  local f = X and X[fn]
+  if type(f) ~= "function" then return nil end
+  local ok, a, b = pcall(f, ...)
+  if ok then return a, b end
+  if ns.ReportError then ns.ReportError(a) end
+  return nil
+end
+
 local W, H = 800, 548
 local PAGE_W, PAGE_H = 380, 490
 local ROWS, ROW_H, ROW_TOP = 9, 44, -42
@@ -59,6 +70,9 @@ UX.FILTERS = {
   -- 1.9.0 bounty: always there (BountyUI.lua: posted, claims, cashed). Built last (F.tabs[6], the older tabs keep their
   -- places in F.tabs), shown fourth: pos is the place in the band (GF.LayoutTabs)
   { id = "bounty",  key = "TAB_BOUNTY", pos = 3.5 },
+  -- 2.0.0 reach: the wanted players in reach (RealmUI.lua). Its button is built only while the realm part is there
+  -- (Realm.Available, GF.InBand); without it the band and everything else is as before
+  { id = "reach",   key = "TAB_REACH", pos = 4.5 },
 }
 UX.FILTER_BY = {}
 for _, f in ipairs(UX.FILTERS) do UX.FILTER_BY[f.id] = f end
@@ -123,10 +137,14 @@ UX.MANUAL = {
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
 UI.MANUAL_CHECKED = "1.11.0"
-for i, c in ipairs(UX.MANUAL) do
+function UX.ManualKeys(c)
   local K = "MANUAL_" .. (c.key or c.id:upper())
-  c.index, c.title, c.paras = i, K .. "_TITLE", {}
+  c.title, c.paras = K .. "_TITLE", {}
   for p = 1, c.n do c.paras[p] = { K .. "_" .. p .. "_HEAD", K .. "_" .. p } end
+end
+for i, c in ipairs(UX.MANUAL) do
+  c.index = i
+  UX.ManualKeys(c)
 end
 -- Words of the surface in the texts: placeholder -> language key, never typed out, so the words of the language and
 -- of the cover follow by themselves. {guild} is the word the fourth tab really shows (with friends: Guild & Friends).
@@ -169,6 +187,7 @@ UX.MANUAL_WORDS = {
   chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
+  tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
@@ -176,6 +195,18 @@ UX.MANUAL_CHAPTER_WORDS = { ch_bounty = "MANUAL_BOUNTY_TITLE", ch_hunt = "MANUAL
 -- the chapter shown for a view (nil: the page last read in this session, at first the contents)
 UX.MANUAL_BY_ID = {}
 for i, c in ipairs(UX.MANUAL) do UX.MANUAL_BY_ID[c.id] = i end
+-- 2.0.0 reach: the chapter of the tab "in reach", after the bounties, only while the tab is there. The page of the manual
+-- is built once: afterwards the list of chapters stays as it is until the next /reload
+UX.MANUAL_REACH = { id = "reach", n = 4 }
+UX.ManualKeys(UX.MANUAL_REACH)
+function UX.ReachChapter()
+  if UX.helpBuilt then return end
+  local want, at = UX.RU("On") == true, UX.MANUAL_BY_ID.reach
+  if want == (at ~= nil) then return end
+  if want then table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 1, UX.MANUAL_REACH) else table.remove(UX.MANUAL, at) end
+  UX.MANUAL_BY_ID.reach = nil
+  for i, c in ipairs(UX.MANUAL) do c.index = i; UX.MANUAL_BY_ID[c.id] = i end
+end
 UI.MANUAL_DATA = { chapters = UX.MANUAL, words = UX.MANUAL_WORDS, chapterWords = UX.MANUAL_CHAPTER_WORDS }   -- tests
 
 local F            -- main window
@@ -1039,6 +1070,7 @@ end
 
 function UX.RowMenu(row, anchor)
   local item = row.item
+  if state.filter == "reach" then UX.RU("Menu", item, anchor or row); return end
   if not item or item.ovHead or item.fdItem or item.buItem or state.filter == "journal" or state.filter == "record" or IsCase(item) then return end
   if item.wrap then
     item = GuildItem(item)
@@ -1280,7 +1312,7 @@ local function SetRowMode(r, mode)
   r.subInset = nil
   r.subY = mode == "head" and GF.ROW_SUB_Y_HEAD or GF.ROW_SUB_Y
   r.mark:ClearAllPoints()
-  r.mark:SetPoint("BOTTOMRIGHT", -6, r.subY)
+  r.mark:SetPoint("BOTTOMRIGHT", -6 - (r.edge or 0), r.subY)   -- edge (2.0.0 reach): room kept free at the right (a photo)
   r.take:ClearAllPoints()
   r.take:SetPoint("BOTTOMRIGHT", -2, r.subY - 2)
   if head then r.icon:Hide(); r.strike:Hide(); r.skull:Hide(); Look.FitText(r.rank, "", GF.FIT_RANK); r.coin:Hide() end
@@ -1344,6 +1376,7 @@ local function SetRow(r, name, sub, mark, tone, meaning)
   else
     r.sign:SetSize(GF.SIGN, GF.SIGN)
   end
+  inset = inset + (r.edge or 0)
   if r.signAt ~= (price ~= nil) then
     r.signAt = price ~= nil
     r.sign:ClearAllPoints()
@@ -4643,12 +4676,15 @@ ShowRight = function()
   if P.record then P.record:Hide() end
   if P.feud then P.feud:Hide() end   -- design fix 1.6.0: the sheet of FeudUI.lua (guild, claim, filed)
   if P.bounty then P.bounty:Hide() end   -- 1.9.0 bounty: the sheet of BountyUI.lua
+  if P.reach then UX.RU("HideRight") end   -- 2.0.0 reach: the sheets of RealmUI.lua and its words on the poster
   P:Show()
   if state.filter == "record" then
     -- 1.3.0: the own file, the latest kills or one victim; never the empty page (the file is always there)
     if RS.Show() then picked = true end
   elseif state.filter == "bounty" and UX.BU("ShowRight") then
     -- 1.9.0 bounty: the posted bounties and the cashed ones show their own sheet (claims: FeudUI below)
+  elseif state.filter == "reach" then
+    UX.RU("ShowRight")
   elseif n == 0 then
     ShowEmpty(EmptyKind())
   elseif UX.FD("ShowRight") then
@@ -4885,6 +4921,11 @@ GF.RECORD_OPTIONS = {
 GF.RANK_SHARE = {
   { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
 }
+-- 2.0.0 reach: join in or not, the same switch as in the tab (Realm.SetJoin, no setting of its own: get and set)
+GF.REACH_SHARE = {
+  { "reach.join", "OPT_REACH", false, tip = "REACH_SENT_1",
+    get = function() return UX.RU("Joined") == true end, set = function(on) UX.RU("SetJoin", on) end },
+}
 function GF.RankShareOn() return type(ns.Ranking) == "table" end
 -- fixer D4: with the row gone sheet 4 has the spacing of 1.8.0 again (rows of OPT_H 24, sections 14 below)
 GF.RECORD_STEP, GF.RECORD_GAP = 24, 14
@@ -5114,7 +5155,7 @@ BuildSettings = function()
     local on = self:GetChecked() and true or false
     self.cross:SetShown(on)
     if self.opt.invert then on = not on end
-    Set(self.opt.path, on)
+    if self.opt.set then self.opt.set(on) else Set(self.opt.path, on) end
     Look.Sound("click")
   end
   S.checks = {}
@@ -5148,7 +5189,7 @@ BuildSettings = function()
         end)
       end
       if prefix then cb.opt = { path = prefix .. o[1], guild = o[1] }
-      else cb.opt = { path = o[1], def = o[3], invert = o.invert } end
+      else cb.opt = { path = o[1], def = o[3], invert = o.invert, get = o.get, set = o.set } end
       cb:SetScript("OnClick", onCheck)
       S.checks[#S.checks + 1] = cb
     end
@@ -5359,6 +5400,7 @@ BuildSettings = function()
     y = section(B1, ROW_Y0 + 6, L.SET_SEC_SHARING)
     y = checks(B1, GF.FRIEND_SHARE, "guild.", y)
     if GF.RankShareOn() then y = checks(B1, GF.RANK_SHARE, nil, y + 4) end   -- fixer D4: the next row of the same group
+    if UX.RU("On") then y = checks(B1, GF.REACH_SHARE, nil, y + 4) end
     y = section(B1, y - 6, L.SET_SEC_WARN)
     y = checks(B1, GF.FRIEND_WARN, "guild.", y)
     -- 1.5.0 share: the section SHOW (the button on the payback notice; off by default)
@@ -5383,6 +5425,7 @@ BuildSettings = function()
   else
     y = checks(B, GUILD_OPTIONS, "guild.")
     if GF.RankShareOn() then y = checks(B, GF.RANK_SHARE, nil, y + 4) end   -- fixer D4: the next row of the same group
+    if UX.RU("On") then y = checks(B, GF.REACH_SHARE, nil, y + 4) end
     y = minKillsRow(B, y, L.SET_G_MINKILLS)
     y = expireRow(B, y)
     y = section(B, y - 6, L.SET_SEC_SHOW)   -- 1.5.0 share
@@ -5601,6 +5644,7 @@ end
 -- the way in carry the colour code of GF.ManualMark; titles and keywords are plain. plain == true: every text
 -- without colour codes (for tests that count or search words).
 function UI.Manual(plain)
+  UX.ReachChapter()
   local a = GF.ManualArgs()
   local m = plain == true and a or GF.ManualArgs(true)
   local out = { intro = { L.MANUAL_INTRO_HEAD, Fmt(L.MANUAL_INTRO, m) }, chapters = {} }
@@ -5614,6 +5658,7 @@ end
 
 -- the chapter that belongs to the view now open (nil: none, the page last read)
 function GF.ManualContext()
+  UX.ReachChapter()
   local id = UX.MANUAL_BY_ID
   local p = state.panel
   if p == "settings" then return id.rules end
@@ -5626,6 +5671,7 @@ function GF.ManualContext()
   -- their chapter is Bounty, as in 1.8.0
   if f == "open" then return (FD and FD.oview == "claims" and not ns.BountyUI) and id.bounty or id.unsolved end
   if f == "bounty" then return id.bounty end      -- 1.9.0 bounty: every view of the tab Bounties
+  if f == "reach" then return id.reach end
   if f == "journal" then return id.log end
   if f == "record" then return id.record end
   if f == "guild" then return GF.HuntView() and id.hunt or id.guild end
@@ -5710,6 +5756,8 @@ local function SetPair(pair, head, body)
 end
 
 BuildHelp = function()
+  UX.ReachChapter()
+  UX.helpBuilt = true
   local Hp = PageLayer(RP)
   RP.help = Hp
   Hp.head = SheetHead(Hp, L.HEAD_HELP)
@@ -6216,7 +6264,8 @@ function UI.FillSettings()
   end
   for _, cb in ipairs(S.checks) do
     local v
-    if cb.opt.guild then v = Look.GuildSetting(cb.opt.guild) == true
+    if cb.opt.get then v = cb.opt.get()
+    elseif cb.opt.guild then v = Look.GuildSetting(cb.opt.guild) == true
     else v = Look.Setting(cb.opt.path, cb.opt.def) and true or false end
     if cb.opt.invert then v = not v end
     cb:SetInk(v)
@@ -6462,6 +6511,7 @@ end -- house rules
 
 -- number on the tab: only when there is something; the open cases in red (1.9.0 package 3: on the Death Log)
 function UX.TabCount(id)
+  if id == "reach" then return 0 end      -- 2.0.0 reach: no number either (a band of six has no room for it)
   if id == "record" then return 0 end     -- 1.3.0: the rap sheet's tab carries no number (it stays calm and narrow)
   if id == "journal" then return #UX.Journal(true) end
   if id == "guild" then return UX.GuildCount() end
@@ -6588,9 +6638,11 @@ function UX.UpdateTabs()
   UX.FD("Layout")                -- 1.6.0 feud: the switches at the bottom left of Wanted and Unsolved
   -- 1.9.0 bounty: the view words at the top, the button "Post a bounty" in the place of the search field
   local buTab = state.filter == "bounty"
-  LP.search:SetShown(not buTab)
-  if buTab then LP.sort:Hide(); LP.filter:Hide() end
+  local reach = state.filter == "reach"       -- 2.0.0 reach: the whole left page is RealmUI.lua's
+  LP.search:SetShown(not buTab and not reach)
+  if buTab or reach then LP.sort:Hide(); LP.filter:Hide() end
   UX.BU("Layout", buTab)
+  UX.RU("Layout", reach)
   -- 1.2.2: the placeholder stays inside the field (smaller, then truncated)
   LP.search.ph:SetWidth(sw - 4)
   Look.FitText(LP.search.ph, (state.filter == "guild" and ((views or GF.HuntView()) and L.SEARCH_SHORT or L.SEARCH_KILLER))
@@ -6616,7 +6668,7 @@ function UX.UpdateStatus()
     LP.statusHit:SetShown(not quiet)
     LP.sync:SetShown(GF.SrcOn() and not quiet)
     UX.PlaceFootGear(true)
-  elseif U and U.NameplatesOn and U.NameplatesOn() == false then
+  elseif state.filter ~= "reach" and U and U.NameplatesOn and U.NameplatesOn() == false then
     LP.status:SetText(L.STATUS_NO_PLATES)
     LP.status:SetTextColor(C(Look.RED_INK))
     LP.status:SetWidth(PAGE_W - 46 - 14)
@@ -6875,6 +6927,7 @@ Refresh = function()
   if state.filter == "guild" and not HasGuild() then state.filter = "wanted" end
   if state.filter == "record" and not RS.On() then state.filter = "wanted" end
   if state.filter == "bounty" and not ns.BountyUI then state.filter = "wanted" end
+  if state.filter == "reach" and not UX.RU("On") then state.filter = "wanted" end
   if state.filter == "guild" then GF.Survey() end
   local list
   if state.filter == "journal" then
@@ -6884,6 +6937,8 @@ Refresh = function()
   elseif state.filter == "bounty" then
     -- 1.9.0 bounty: claims come from FeudUI.lua, posted and cashed from BountyUI.lua (each searches itself)
     list = UX.BU("Data") or {}
+  elseif state.filter == "reach" then
+    list = {}                         -- 2.0.0 reach: rows of its own (RealmUI.lua)
   elseif GF.HuntView() then
     list = GF.SrcOn() and GF.Hunts() or {}
   elseif state.filter == "guild" and not MemberView() then
@@ -6906,7 +6961,7 @@ Refresh = function()
   elseif state.filter == "wanted" and (UX.FD("On") or UX.FD("SeenOn")) then
     dataIdx = nil
     data = list                       -- 1.6.0 feud: the guild page searches itself (guild and member names); 1.9.0: "Seen" too
-  elseif state.filter == "bounty" then
+  elseif state.filter == "bounty" or state.filter == "reach" then
     dataIdx = nil
     data = list
   else
@@ -8091,6 +8146,7 @@ GF.TAB_X0_6, GF.TAB_GAP_6, GF.TAB_MAX_6 = 152, 3, 175
 function GF.InBand(t)
   local f = UX.FILTER_BY[t.id]
   if f and f.tab then return false end
+  if t.id == "reach" then return UX.RU("On") == true end
   return t.id ~= "bounty" or ns.BountyUI ~= nil
 end
 function GF.BandN()
@@ -8251,6 +8307,7 @@ GF.FIT_TAB = { sizes = { 11, 10 } }
 -- (GF.BAND_SIZES); the book title steps down earlier (GF.TAB_X0 156, was 184) and the gap is 3 (was 4)
 GF.FIT_TAB6 = { sizes = { 11, 10, 9 } }
 GF.tabList = {}
+GF.PLAIN_TAB = { record = true, reach = true }   -- tabs without a number
 -- the text of a tab: its word, and its number when there is something ("Unsolved" in red)
 -- 1.8.0 band: on the active tab the red number takes tabOnAccent (the tab can be a light picture of its own)
 -- 1.9.0 bounty: with six tabs one blank between word and number (GF.TabSep), with fewer two as before
@@ -8334,7 +8391,7 @@ function GF.BandSize()
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
       if GF.InBand(t) then
-        local w = GF.MeasureAt(t.text, t.id == "record" and t.label or (t.label .. (six and " " or "  ") .. "999"), s)
+        local w = GF.MeasureAt(t.text, GF.PLAIN_TAB[t.id] and t.label or (t.label .. (six and " " or "  ") .. "999"), s)
         if not knownWidth(w) then measured = false end
         local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
         if need > tmax then wide = true end      -- no tab grows beyond the most a tab may have: this one would be cut
@@ -8375,7 +8432,7 @@ function GF.LayoutTabs(withCount)
     t.text.fitText, t.text.cut = nil, nil
     t.text:SetText(t.label)
     local base = five and math.min(t.base, GF.TAB_BASE5) or t.base
-    local room = t.id == "record" and GF.TAB_PAD or GF.TAB_ROOM     -- UX.TabCount: the rap sheet has no number
+    local room = GF.PLAIN_TAB[t.id] and GF.TAB_PAD or GF.TAB_ROOM     -- UX.TabCount: the rap sheet has no number
     need[i] = math.min(tmax, math.ceil(tw + (bandSize and GF.BAND_PAD or GF.TAB_PAD)))
     ws[i] = math.min(tmax, math.max(base, need[i], math.floor(TextWidth(t.text, 60) + room + 0.5)))
     total, needs = total + ws[i], needs + need[i]
@@ -8491,6 +8548,51 @@ local function HeadButton(text, size, tip)
   return b
 end
 
+function UX.MakeTab(f)
+  local t = CreateFrame("Button", nil, F)
+  -- 1.2.0: with the friends' book the fourth tab is called "Guild & Friends" and is wider (up to the "?")
+  local wide = f.id == "guild" and GF.HasFriends()
+  t.base = wide and 132 or 104
+  t:SetSize(t.base, 24)
+  t.id, t.label = f.id, wide and L.TAB_GUILD_FRIENDS or L[f.key]
+  t.pos = f.pos or #F.tabs + 1
+  local tb = t:CreateTexture(nil, "BACKGROUND")
+  tb:SetAllPoints()
+  tb:SetColorTexture(C(Look.COLOR.tabFill))
+  t.glaze = tb
+  GF.BuildTabSkin(t)
+  local hl = t:CreateTexture(nil, "HIGHLIGHT")
+  hl:SetAllPoints()
+  hl:SetColorTexture(C(Look.COLOR.tabHi))
+  t.mark = t:CreateTexture(nil, "ARTWORK")
+  t.mark:SetColorTexture(C(Look.RED, 1))
+  t.mark:SetHeight(2)
+  t.mark:SetPoint("BOTTOMLEFT", 6, 0); t.mark:SetPoint("BOTTOMRIGHT", -6, 0)
+  t.text = Look.Text(t, "tab", 11, Look.BONE)
+  t.text:SetPoint("CENTER", 0, 1)
+  t.text:SetWordWrap(false)
+  t:SetScript("OnClick", function(self) Look.Sound("click"); SetFilter(self.id) end)
+  Look.TipIfCut(t, t.text)
+  if f.id == "record" then t:Hide() end      -- 1.3.0: shown by UX.UpdateTabs from the first own kill on
+  if f.tab then t:Hide() end                 -- 1.9.0 package 3: Unsolved is a view of the Death Log, never a tab
+  if f.id == "journal" then t:HookScript("OnEnter", GF.JournalTabTip) end
+  F.tabs[#F.tabs + 1] = t
+end
+-- 2.0.0 reach: the realm part was switched on while the book stood already: its tab comes, the row is laid out anew
+function UX.ReachTab()
+  if not F then return end
+  local have
+  for _, t in ipairs(F.tabs) do if t.id == "reach" then have = t end end
+  local on = UX.RU("On") == true
+  if not have and not on then return end
+  if have and on == (F.reachOn == true) then return end
+  if not have then UX.MakeTab(UX.FILTER_BY.reach) end
+  F.reachOn, F.bandSize, F.tabSig = on, nil, nil
+  UX.FIT_BOOK_TITLE.width = GF.Row() - 22 - 8
+  F.bookTitle.fitText = nil
+  Look.FitText(F.bookTitle, L.BOOK_TITLE, UX.FIT_BOOK_TITLE)
+end
+
 local function Build()
   F = CreateFrame("Frame", "DeathNoteFrame", UIParent, "BackdropTemplate")
   F:SetSize(W, H)
@@ -8600,35 +8702,9 @@ local function Build()
   -- tabs: leather flaps on the cover, the active one with a blood-red bottom edge
   F.tabs = {}
   for _, f in ipairs(UX.FILTERS) do
-    local t = CreateFrame("Button", nil, F)
-    -- 1.2.0: with the friends' book the fourth tab is called "Guild & Friends" and is wider (up to the "?")
-    local wide = f.id == "guild" and GF.HasFriends()
-    t.base = wide and 132 or 104
-    t:SetSize(t.base, 24)
-    t.id, t.label = f.id, wide and L.TAB_GUILD_FRIENDS or L[f.key]
-    t.pos = f.pos or #F.tabs + 1
-    local tb = t:CreateTexture(nil, "BACKGROUND")
-    tb:SetAllPoints()
-    tb:SetColorTexture(C(Look.COLOR.tabFill))
-    t.glaze = tb
-    GF.BuildTabSkin(t)
-    local hl = t:CreateTexture(nil, "HIGHLIGHT")
-    hl:SetAllPoints()
-    hl:SetColorTexture(C(Look.COLOR.tabHi))
-    t.mark = t:CreateTexture(nil, "ARTWORK")
-    t.mark:SetColorTexture(C(Look.RED, 1))
-    t.mark:SetHeight(2)
-    t.mark:SetPoint("BOTTOMLEFT", 6, 0); t.mark:SetPoint("BOTTOMRIGHT", -6, 0)
-    t.text = Look.Text(t, "tab", 11, Look.BONE)
-    t.text:SetPoint("CENTER", 0, 1)
-    t.text:SetWordWrap(false)
-    t:SetScript("OnClick", function(self) Look.Sound("click"); SetFilter(self.id) end)
-    Look.TipIfCut(t, t.text)
-    if f.id == "record" then t:Hide() end      -- 1.3.0: shown by UX.UpdateTabs from the first own kill on
-    if f.tab then t:Hide() end                 -- 1.9.0 package 3: Unsolved is a view of the Death Log, never a tab
-    if f.id == "journal" then t:HookScript("OnEnter", GF.JournalTabTip) end
-    F.tabs[#F.tabs + 1] = t
+    if f.id ~= "reach" or GF.InBand(f) then UX.MakeTab(f) end
   end
+  F.reachOn = UX.RU("On") == true
   GF.LayoutTabs()
 
   UX.BuildLeftPage()
@@ -9027,6 +9103,10 @@ do
   K.ShowRight = function() ShowRight() end
   K.ClassName = function(e) return ClassName(e) end
   K.BindRows = function() BindRows() end
+  -- 2.0.0 reach (RealmUI.lua): the poster's own pieces, the menu, the triangle of a word that opens one
+  K.Poster = { Photo = SetPhoto, Info = SetInfo, Bounty = SetBounty, Place = PlaceBounty, Lines = FillLines,
+    Buttons = ConfigButtons, Enemy = FillEnemy, Mode = PosterMode, Gold = GoldText }
+  K.OpenMenu, K.Tri, K.Truncated, K.PAGE_W, K.PAGE_H = OpenMenu, Tri, Truncated, PAGE_W, PAGE_H
 end
 
 ns:On("READY", function()
