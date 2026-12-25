@@ -2872,6 +2872,9 @@ function Look.ClassName(x) return type(x) == "table" and (x.class or x.classLoc)
 
 local optInfo = {}
 GF.FIT_TALLY = { sizes = { 16 }, lines = 2, wrapFirst = true }
+-- 2.0.0 face: the standing with its statement: rather 13 pt on one line than two lines (a second one costs the poster a
+-- line of its details, the bounty or "avenged by")
+GF.FIT_STAND = { sizes = { 16, 13 }, lines = 2 }
 local function FillEnemy(e)
   local E = P.enemy
   E.current = e
@@ -2886,7 +2889,7 @@ local function FillEnemy(e)
     local a = Look.Assists(e)
     Look.FitText(E.tally, Look.Join(e.status == "pardoned" and L.ROW_PARDONED or nil, score,
       e.status ~= "pardoned" and Look.StandWord(m, h) or nil,   -- 2.0.0 face: "1 : 3 · 2 still open"
-      a > 0 and Fmt(L.TALLY_ASSISTED, { times = Look.Times(a) }) or nil, Look.AttackedWord(e)), GF.FIT_TALLY)
+      a > 0 and Fmt(L.TALLY_ASSISTED, { times = Look.Times(a) }) or nil, Look.AttackedWord(e)), GF.FIT_STAND)
     E.tallyHit.standTip = Fmt(L.STAND_TIP, { mine = m, his = h })
   else
     m = nil

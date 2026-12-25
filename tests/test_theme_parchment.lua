@@ -43,7 +43,8 @@ test("parchment: registered as the fourth cover, its name key, no words of its o
 end)
 
 -- the picture of the black book each texture of the cover stands in for (same role, same edges)
-local MODEL = { paper = "paper.tga", page = "page.tga", slip = "slip.tga", pin = "pin.tga" }
+local MODEL = { paper = "paper.tga", page = "page.tga", slip = "slip.tga", pin = "pin.tga",
+  silhouette = "notebook_face.tga" }   -- 2.0.0 face
 test("parchment: every own texture exists, has the edges of its model and packs no bigger", function()
   local ns = M.Load()
   local T = ns.Theme
@@ -63,7 +64,7 @@ test("parchment: every own texture exists, has the edges of its model and packs 
       ok(a and b and a <= b, ("%s packs to %s, %s to %s"):format(file, tostring(a), model, tostring(b)))
     end
   end
-  eq(n, 4, "paper, page, slip, pin")
+  eq(n, 5, "paper, page, slip, pin, silhouette")
   -- stamp frames: the edges and the packed size of the black book's frames without text
   for _, k in ipairs(T.STAMPS) do
     local file = d.stamp.blank[k]

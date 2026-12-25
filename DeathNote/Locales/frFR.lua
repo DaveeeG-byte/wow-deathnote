@@ -1613,7 +1613,7 @@ L.NEWS1100_DEBTS = "Dettes de primes : un avis dit à qui tu dois quoi, courrier
 -- >>> 2.0.0 face
 L.MEAN_FRESH = "en vue"
 L.MEAN_REST = "au repos"
-L.STAND_OPEN_N = "encore {count} à régler"  -- [max 22]
+L.STAND_OPEN_N = "{count} à régler"  -- [max 22]
 L.STAND_AHEAD_N = "{count} d'avance"  -- [max 22]
 L.FACE_LIVE = "Son vrai visage : il est en vue en ce moment."
 L.FACE_RACE = "Portrait-robot : seuls la race, le sexe et la classe sont connus."

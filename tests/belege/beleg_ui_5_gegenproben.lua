@@ -213,7 +213,7 @@ for _, code in ipairs(K.CODES) do
     Hp.toc._scripts.OnClick(Hp.toc, "LeftButton"); W.tick()
   end
   K.check(("4 %s: %d Kapitel, laengstes %d px Inhalt, Fenster %d px, %s"):format(code, #Hp.rows, worst, Hp.page.viewH or 0, Hp.foot and "Fusszeile" or "ohne Fusszeile"),
-    #Hp.rows == 14 and footOk and ((code == "deDE" or code == "enUS") == (Hp.foot ~= nil)), worst)
+    #Hp.rows == 15 and footOk and ((code == "deDE" or code == "enUS") == (Hp.foot ~= nil)), worst)
   local n, e = W.errs(); K.check("4 " .. code .. ": keine Fehler", n == 0, e)
 end
 
