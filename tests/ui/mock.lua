@@ -806,7 +806,9 @@ local ALLOWED_NEW = { DeathNote_OnCompartmentClick = true, DeathNote_OnCompartme
                       BINDING_NAME_DEATHNOTE_ALARM = true,
                       -- 1.6.0 call: the key for the help call
                       BINDING_NAME_DEATHNOTE_HELP = true,
-                      BINDING_NAME_DEATHNOTE_BOUNTY = true }   -- 1.10.0 input: the key "Bounty on my target"
+                      BINDING_NAME_DEATHNOTE_BOUNTY = true,   -- 1.10.0 input: the key "Bounty on my target"
+                      -- 1.11.0 api: the interface for other addons (API.lua), global on purpose
+                      RevengeBookAPI = true }
 
 -- 1.2.2: what the real embedded LibDBIcon-1.0 (DeathNote/Libs) needs beyond the above, checked against
 -- LibDBIcon-1.0.lua (tests/ui/minimap_real_libs.lua loads the real libraries into this mock)
