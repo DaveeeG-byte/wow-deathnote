@@ -28,4 +28,20 @@ for _, lang in ipairs({ "deDE", "ruRU" }) do
   check(lang .. " without the channel: the core's own state", say("x") == L.REACH_ST_WAIT)
   check(lang .. " who sees it", A.sees:IsVisible() and A.sees.text._text == L.REACH_SEES)
 end
+-- with the real channel (RealmNet.lua): every state it names has a sentence, nothing before the yes, off after leaving
+do
+  local W = Q.world("notebook", "deDE", { net = true })
+  local L, N = W.L, W.ns.RealmNet
+  W.open()
+  check("real channel: asking before the answer", N.State() == "asking" and W.ru.ask:IsVisible(), N.State())
+  W.click(W.ru.ask.yes); W.tick(1); W.settle()
+  local st = N.State()
+  check("real channel: after the yes its state has a sentence", st ~= "asking" and st ~= "off" and W.ru.area.say:IsVisible() and (W.ru.SAY[st] or st == "live")
+    and W.ru.area.say._text ~= "", st .. ": " .. tostring(W.ru.area.say._text))
+  W.tick(30); W.settle()
+  st = N.State()
+  check("real channel: and later on", W.ru.area.say._text == (L[W.ru.SAY[st] or "REACH_ST_ALONE"]), st .. ": " .. tostring(W.ru.area.say._text))
+  W.click(W.ru.area.leave); W.settle()
+  check("real channel: off after leaving", N.State() == "off" and W.ru.ask:IsVisible(), N.State())
+end
 Q.done("reach200 zustand")

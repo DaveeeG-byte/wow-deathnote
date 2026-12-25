@@ -18,7 +18,9 @@ end
 
 function Q.world(theme, code, o)
   o = o or {}
-  local W = H.world(theme or "notebook", code or "deDE", { more = { "Realm.lua", "RealmBounty.lua", "RealmHonor.lua" },
+  local more = { "Realm.lua", "RealmBounty.lua", "RealmHonor.lua" }
+  if o.net then table.insert(more, 2, "RealmNet.lua") end      -- the real channel (without it the tests set ns.RealmNet)
+  local W = H.world(theme or "notebook", code or "deDE", { more = more,
     db = { version = 5, settings = { welcomed = true, firstRun = "done", ui = { theme = theme or "notebook" } }, enemies = {},
       deaths = {}, realm = not o.off and { v = 1, beta = true, join = o.join } or nil } })
   local ns = W.ns
