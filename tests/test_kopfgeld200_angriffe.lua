@@ -127,6 +127,7 @@ test("a flood of posters: per target and in all capped, shown ones never pushed 
   T.falsch(B, "B", { KEY, 50, t })
   for i = 1, 40 do T.falsch("F" .. T.word(i) .. " Flut", "B", { KEY, 99999, t }) end
   eq(#c.B.Rows(KEY), c.B.C.PER_TARGET); eq(c.B.Rows(KEY)[c.B.C.PER_TARGET].by, B)
+  for i = 1, 9 do eq(c.B.Rows(KEY)[i].by, "F" .. T.word(i) .. " Flut", "who came first stays") end
   for i = 1, 500 do T.falsch("G" .. T.word(i) .. " Flut", "B", { "Ziel-Z" .. T.word(i), 5, t }) end
   local n = 0
   for _, l in pairs(c.env.DeathNoteDB.realm.bounty.heard) do for _ in pairs(l) do n = n + 1 end end

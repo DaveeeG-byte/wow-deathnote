@@ -109,17 +109,26 @@ test("up from 1.10.0, back to it and up again: realm.bounty stays, the old book 
 end)
 GitBase.Clean()
 
-test("letters: one letter books guild and realm debts, the oldest first; a realm payment sends no P", function()
+test("letters: one letter books guild and realm debts, the oldest first", function()
   local b, a = T.drei(50)
   T.toetet(a); T.lauf()
   table.insert(b.ns.Feud.Claims(), { key = "Rabe-Schwarz", by = "Anton Wurst", t = time() - 5000, g = 30, state = "open", char = "Berta Senf" })
-  local n = #T.W.sent
   T.brief(b, a, 60)
   eq(b.ns.Feud.Claims()[1].state, "paid"); eq(b.B.Claims()[1].state, "open", "30g left are too little")
-  local sent = 0
   T.brief(b, a, 50); eq(b.B.Claims()[1].state, "paid")
-  for i = n + 1, #T.W.sent do if T.W.sent[i].text:find("^1\tP\tTaeter") then sent = sent + 1 end end
-  eq(sent, 0)
+end)
+
+test("in one guild: a realm payment sends no P to the guild, neither at once nor in the answer to a hello", function()
+  local G = T.D.G
+  local b, a, _, _, W = T.drei(50, { b = { guild = G }, a = { guild = G } })
+  W.run(90); T.toetet(a); T.lauf()
+  local g = { key = "Rabe-Schwarz", by = "Anton Wurst", t = time() - 5000, g = 30, state = "open", char = "Berta Senf" }
+  table.insert(b.ns.Feud.Claims(), g)
+  ok(b.D.Pay(b.B.Claims()[1], "hand")); ok(b.D.Pay(g, "hand")); W.run(30)
+  local p = T.D.msgs(W, "P", b); eq(#p, 1, "the guild debt alone"); ok(p[1].text:find("Rabe", 1, true))
+  local out = {}
+  b.ns.Guild.DebtExt.answer({}, function(text) out[#out + 1] = text; return true end)
+  eq(#out, 1); ok(out[1]:find("Rabe", 1, true))
 end)
 
 test("secret values: from the channel, in the events, as arguments: nothing breaks, nothing is stored", function()
