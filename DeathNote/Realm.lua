@@ -44,8 +44,10 @@ local C = {
   MAX_KILLERS = 500, MAX_VICTIMS = 20, MAX_ROWS = 50, CLOCK_SLACK = 600, LIST_GAP = 5,
   MAX_DEEDS = 5,            -- deeds kept per killer and victim (the newest; each further one weighs half anyway)
   EVICT = 20,               -- killers that go at once when the store is full
+  START_STEP = 8,           -- killers looked through per frame at the start
   MAX_SENDERS = 12000,      -- senders remembered (level, killers per day), this session
-  MAX_TIERS = 300, TIER_LOG = 10, MAX_HIDDEN = 200, MAPS = 3,
+  MAX_TIERS = 600, TIER_LOG = 10,   -- histories (more than MAX_KILLERS: whoever is wanted keeps his), changes in each
+  MAX_HIDDEN = 200, MAPS = 3,
   DAY_SHIFT = 14400,        -- a day of the list begins at 04:00 UTC, the same for every client
   LEVEL_MAX = 100, LEVEL_FREE = 3, LEVEL_PER_HOUR = 6,   -- a sender's level: rises at most this fast
   STRIKES = 5,              -- broken messages of one sender before he is muted for the session
@@ -141,6 +143,8 @@ end
 -- State
 ---------------------------------------------------------------------------
 local rd                -- DeathNoteDB.realm while the realm part runs
+local job               -- the start is still looking through the table (Realm.Init)
+local lateDeaths = {}   -- own deaths meanwhile
 local started = false   -- handlers registered (once per session)
 local nKillers, nTiers = 0, 0
 local agg = {}          -- killer -> { tier, victims, guilds, days, score, low, till }: valid while now < till
@@ -314,10 +318,11 @@ local function noteTier(r, key, tier, t)
   local old = lastTier(r, key)
   if old == tier then return nil end
   local l = r.tiers[key]
-  if not l then l = {}; r.tiers[key] = l; nTiers = nTiers + 1; capTiers(r) end
+  if not l then l = {}; r.tiers[key] = l; nTiers = nTiers + 1 end
   local before = l[#l]
   l[#l + 1] = { t = before and max(before.t, t) or t, tier = tier }
   while #l > C.TIER_LOG do table.remove(l, 1) end
+  capTiers(r)
   return old
 end
 
@@ -442,6 +447,14 @@ local function expire(k, at)
   return next(k.victims) == nil
 end
 
+local function compute(k, at, a)
+  a = a or {}
+  a.victims, a.guilds, a.days = heads(k, at)
+  a.score, a.low, a.served, a.till = score(k, at)
+  a.tier = tierOf(a.victims, a.guilds, a.days)
+  return a
+end
+
 -- the figures of a killer, fresh; nil when he is gone
 local function figures(key, at)
   local k = rd.killers[key]
@@ -458,10 +471,7 @@ local function figures(key, at)
       return nil
     end
   end
-  a = a or {}
-  a.victims, a.guilds, a.days = heads(k, at)
-  a.score, a.low, a.served, a.till = score(k, at)
-  a.tier = tierOf(a.victims, a.guilds, a.days)
+  a = compute(k, at, a)
   agg[key] = a
   noteTier(rd, key, a.tier, at)
   if a.tier ~= was then pendingTier[#pendingTier + 1] = { key, was, a.tier } end
@@ -473,29 +483,32 @@ end
 -- real entry. Among those with one victim, the ones of a victim who fills the store with many go before others, then
 -- the oldest.
 local function evict(at)
-  local all, singles = {}, {}
+  local all, only, singles, rank, sorted = {}, {}, {}, {}, {}
   for key in pairs(rd.killers) do all[#all + 1] = key end
-  local rows = {}
   for i = 1, #all do
     local a = figures(all[i], at)
-    if a then
-      local k = rd.killers[all[i]]
-      local only = a.victims == 1 and next(k.victims) or nil
-      if only then singles[only] = (singles[only] or 0) + 1 end
-      rows[#rows + 1] = { key = all[i], a = a, last = k.last, only = only }
-    end
+    local one = a and a.victims == 1 and next(rd.killers[all[i]].victims)
+    if one then only[all[i]] = one; singles[one] = (singles[one] or 0) + 1 end
   end
   if nKillers < C.MAX_KILLERS then return end
-  table.sort(rows, function(x, y)
-    local a, b = x.a, y.a
-    if a.guilds ~= b.guilds then return a.guilds < b.guilds end
-    if a.victims ~= b.victims then return a.victims < b.victims end
-    local p, q = x.only and singles[x.only] or 0, y.only and singles[y.only] or 0
-    if p ~= q then return p > q end
-    if x.last ~= y.last then return x.last < y.last end
-    return x.key < y.key
-  end)
-  for i = 1, min(#rows, nKillers - C.MAX_KILLERS + C.EVICT) do dropKiller(rows[i].key, at) end
+  -- one number per killer (sorting numbers is several times cheaper than a comparison in Lua): guilds, victims, 999 less
+  -- the singles of his only victim, time of the last deed
+  for i = 1, #all do
+    local k, a = rd.killers[all[i]], agg[all[i]]
+    if k then
+      local crowded = only[all[i]] and min(singles[only[all[i]]], 999) or 0
+      local x = (((a.guilds * (C.MAX_VICTIMS + 1)) + a.victims) * 1000 + 999 - crowded) * 1e10 + k.last
+      rank[all[i]] = x
+      sorted[#sorted + 1] = x
+    end
+  end
+  table.sort(sorted)
+  local n = min(#sorted, nKillers - C.MAX_KILLERS + C.EVICT)
+  local limit = sorted[n]
+  for i = 1, #all do
+    local x = rank[all[i]]
+    if n > 0 and x and x <= limit then dropKiller(all[i], at); n = n - 1 end
+  end
 end
 
 -- 21st victim: the biggest guild among the victims loses its oldest one, so that one guild can never push the others
@@ -674,7 +687,7 @@ local function hear(sender, deed, meta)
 end
 
 -- One statement "I was killed by X", from the channel or an own one (meta.own). sender = the name the server gives.
--- Returns true, or false and the reason (counted): off, sender, muted, echo, level, broken, name, key, self, future, old,
+-- Returns true, or false and the reason (counted): off (also while the start runs), sender, muted, echo, level, broken, name, key, self, future, old,
 -- known (this very deed is here already), day, full, killers, victims.
 function Realm.Hear(sender, deed, meta)
   if not rd or not Realm.Enabled() then return false, "off" end
@@ -777,7 +790,9 @@ function Realm.MarkSent(key, t, at)
 end
 
 local function onDeath(journal, key)
-  if not rd or not Realm.Enabled() then return end
+  if not Realm.Enabled() then return end
+  if job then lateDeaths[#lateDeaths + 1] = { journal, key }; return end
+  if not rd then return end
   local d, why = Realm.OwnDeed(journal, key)
   if not d then count("own-" .. why); return end
   local me = myKey()
@@ -953,7 +968,7 @@ function Realm.Count()
 end
 
 function Realm.Stats()
-  return { senders = nSenders, last = lastHeard, state = state() }
+  return { senders = nSenders, last = lastHeard, state = state(), starting = job ~= nil }
 end
 
 -- the sentence under a name: language key, victims, guilds, days
@@ -1033,25 +1048,14 @@ local function cleanTiers(l, at)
   return l[#l].tier > 0 or prev > at - WINDOW
 end
 
--- repairs the table in place: broken, too old and too many entries go. Deeds that ran out while the player was away take
--- the tier down at the time they ran out (Realm.Tier(key, t)).
-function Realm.Sanitize(r, at)
+local function cleanHead(r, at)
   r.v = 1
   if r.beta ~= true then r.beta = nil end
   if type(r.join) ~= "boolean" then r.join = nil end
   if r.joinT ~= nil and not finite(r.joinT) then r.joinT = nil end
-  local killers, tiers, own, hidden = sub(r, "killers"), sub(r, "tiers"), sub(r, "own"), sub(r, "hidden")
+  local tiers, own, hidden = sub(r, "tiers"), sub(r, "own"), sub(r, "hidden")
+  sub(r, "killers")
   for key, l in pairs(tiers) do if type(key) ~= "string" or not cleanTiers(l, at) then tiers[key] = nil end end
-  for key, k in pairs(killers) do
-    if not cleanKiller(key, k, at) then killers[key] = nil
-    else
-      replay(r, key, k, at)
-      if expire(k, at) then killers[key] = nil end
-    end
-  end
-  for key, l in pairs(tiers) do
-    if l[#l].tier > 0 and not killers[key] then noteTier(r, key, 0, at) end
-  end
   for key, l in pairs(own) do
     if type(key) ~= "string" or type(l) ~= "table" then own[key] = nil
     else
@@ -1070,33 +1074,81 @@ function Realm.Sanitize(r, at)
     n = n + 1
     if type(key) ~= "string" or v ~= true or n > C.MAX_HIDDEN then hidden[key] = nil end
   end
+end
+-- one killer; deeds that ran out while the player was away take the tier down at the time they ran out
+local function cleanOne(r, key, at)
+  local k = r.killers[key]
+  if not cleanKiller(key, k, at) then r.killers[key] = nil; return nil end
+  replay(r, key, k, at)
+  if expire(k, at) then r.killers[key] = nil; return nil end
+  return k
+end
+local function cleanTail(r, at)
+  for key, l in pairs(r.tiers) do
+    if l[#l].tier > 0 and not r.killers[key] then noteTier(r, key, 0, at) end
+  end
+end
+
+-- repairs the table in place: broken, too old and too many entries go
+function Realm.Sanitize(r, at)
+  cleanHead(r, at)
+  for key in pairs(r.killers) do cleanOne(r, key, at) end
+  cleanTail(r, at)
   return r
 end
 
-function Realm.Init(d)
+-- The start. A full table takes far more than a frame to look through, so it goes in pieces of C.START_STEP killers, one
+-- per frame; until the last one the realm part knows nobody, and an own death waits. atOnce = true: all in one go.
+function Realm.Init(d, atOnce)
   resetRuntime()
-  rd = nil
+  rd, job = nil, nil
   local r = type(d) == "table" and d.realm
   if type(r) ~= "table" or not Realm.Enabled() then return end
   local at = now()
-  Realm.Sanitize(r, at)
-  rd = r
+  cleanHead(r, at)
   setAnchor(at)
-  for _ in pairs(r.tiers) do nTiers = nTiers + 1 end
-  capTiers(r)
-  for _, k in pairs(r.killers) do
-    nKillers = nKillers + 1
-    for vk, v in pairs(k.victims) do
-      addSender(vk)
-      for i = 1, #v, 3 do countKiller(vk, dayOf(v[i]), 1) end
+  local keys, ready = {}, {}
+  for key in pairs(r.killers) do keys[#keys + 1] = key end
+  local me, i = {}, 0
+  job = me
+  local After = _G.C_Timer and _G.C_Timer.After
+  local function step()
+    if job ~= me then return end   -- another start or the switch came in between
+    for _ = 1, atOnce and #keys or C.START_STEP do
+      i = i + 1
+      local key = keys[i]
+      if key == nil then break end
+      local k = cleanOne(r, key, at)
+      if k then
+        nKillers = nKillers + 1
+        for vk, v in pairs(k.victims) do
+          addSender(vk)
+          for j = 1, #v, 3 do countKiller(vk, dayOf(v[j]), 1) end
+        end
+        ready[key] = compute(k, at)
+      end
     end
+    if i < #keys then
+      if After then return After(0, step) end
+      return step()
+    end
+    job = nil
+    cleanTail(r, at)
+    rd, agg = r, ready
+    for _ in pairs(r.tiers) do nTiers = nTiers + 1 end
+    for key, a in pairs(ready) do noteTier(r, key, a.tier, at) end
+    if nKillers > C.MAX_KILLERS then evict(at) end
+    pendingTier = {}   -- no change of tier is reported at the start
+    local late = lateDeaths
+    lateDeaths = {}
+    for n = 1, #late do onDeath(late[n][1], late[n][2]) end
+    if next(r.killers) then announce() end
   end
-  if nKillers > C.MAX_KILLERS then evict(at) end
-  pendingTier = {}   -- nothing fires at the start
+  step()
 end
 
 start = function()
-  if not Realm.Enabled() then rd = nil; return end
+  if not Realm.Enabled() then rd, job = nil, nil; return end
   if not started then
     started = true
     ns:On("DEATH_RECORDED", onDeath)
@@ -1104,7 +1156,7 @@ start = function()
       if afterFight then afterFight = false; announce() end
     end)
   end
-  if not rd then Realm.Init(ns.Store.DB()) end
+  if not rd and not job then Realm.Init(ns.Store.DB()) end
 end
 
-ns:On("READY", function() rd = nil; start() end)
+ns:On("READY", function() rd, job = nil, nil; start() end)

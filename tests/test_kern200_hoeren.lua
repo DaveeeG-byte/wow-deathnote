@@ -63,7 +63,7 @@ test("the counter of killers survives midnight and a reload", function()
   for i = 1, 6 do ok((K.hear("Aa Bb", { name = "K" .. K.word(i) .. " Zorn", t = t }))) end
   M.Advance(3 * 86400)
   refused("killers", "Aa Bb", { name = "Siebter Zorn", t = t })
-  R.Init(_G.DeathNoteDB)
+  R.Init(_G.DeathNoteDB, true)
   refused("killers", "Aa Bb", { name = "Siebter Zorn", t = t })
   ok((K.hear("Aa Bb", { name = "Siebter Zorn", t = t + 86400 })))
 end)
@@ -77,7 +77,7 @@ test("level of the sender: named, never sinks, never rises too fast; else muted 
   ok((K.hear("Ab Bb", { vl = 20 }, { level = 20 })))
   refused("level", "Ab Bb", { vl = 20 }, { level = 24 }); eq(R.Muted("Ab Bb"), "level")
   refused("level", "Ac Bb", { vl = 41 }, { level = 40 }); refused("muted", "Ac Bb")
-  R.Init(_G.DeathNoteDB); ok((K.hear("Ac Bb")), "only this session")
+  R.Init(_G.DeathNoteDB, true); ok((K.hear("Ac Bb")), "only this session")
 end)
 
 test("mute from outside (the channel)", function()

@@ -16,7 +16,7 @@ test("a sure death: the statement, the own list, my own voice counts", function(
   ok(_G.DeathNoteDB.realm.killers["Grimm-Zorn"].victims["Varorak-Narenmar"])
   R.MarkSent(d.key, d.t); eq(R.OwnDeeds()[1].sent, time())
   -- what I send, another client takes
-  M.units.player.name = "Anderer"; R.Init({ realm = { beta = true, join = true } })
+  M.units.player.name = "Anderer"; R.Init({ realm = { beta = true, join = true } }, true)
   ok((R.Hear("Varorak Narenmar-Forever", d, { level = 40 })))
 end)
 

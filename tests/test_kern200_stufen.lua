@@ -71,7 +71,7 @@ test("the same over a logout of days", function()
   local _, R = K.load(); K.toNoon()
   local t0 = time()
   K.gank("Grimm Zorn", 5, 3, 2, 0)
-  M.Advance(15 * 86400); R.Init(_G.DeathNoteDB)
+  M.Advance(15 * 86400); R.Init(_G.DeathNoteDB, true)
   eq(R.Tier(G), 0); eq(R.Tier(G, t0 + 86400), 1); eq(R.Tier(G, t0 + 13.5 * 86400), 0)
 end)
 
