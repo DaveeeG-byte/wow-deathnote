@@ -1560,6 +1560,7 @@ local owns = P.Owns
 -- API. The own char is taken out once (a guildmate with the same first name stays in). (1.2.1: a row is a small
 -- array, [1] surname, [2] count, [3] GUID: three named fields cost twice the memory on every read of the roster)
 local roster, rosterAt, rosterN
+local rosterWhole = false   -- 2.0.0: the last read gave a name for every member (else a missing one says nothing)
 -- name and GUID of a roster row (GetGuildRosterInfo: guid is the 17th value, as OpenMap/Map/Friends.lua and
 -- ElvUI/Game/Shared/Modules/DataTexts/Guild.lua read it; 1.2.1)
 local function nameAndGuid(...) return (...), (select(17, ...)) end
@@ -1568,11 +1569,12 @@ local function readRoster()
   if not (_G.GetNumGuildMembers and _G.GetGuildRosterInfo) or not inGuild() then roster = nil; return end
   local n = Util.Num(call1(_G.GetNumGuildMembers)) or 0
   rosterN = n
-  local r = {}
+  local r, named = {}, 0
   for i = 1, math.min(n, 1000) do
     local name, guid = nameAndGuid(Call(_G.GetGuildRosterInfo, i))
     name = Str(name)
     if name and #name <= 80 and not name:find("[%c|]") then
+      named = named + 1
       local f, s = splitName(name)
       local k = f:lower()
       local x = r[k]
@@ -1598,6 +1600,7 @@ local function readRoster()
     end
   end
   roster = n > 0 and r or nil
+  rosterWhole = n > 0 and named == n
 end
 local function rosterNow()
   if not rosterAt or GetTime() - rosterAt >= C.ROSTER_TTL then readRoster() end
@@ -3368,6 +3371,18 @@ function Guild.IsGuildmate(short)
     if type(m.lastHeard) == "number" and t - m.lastHeard <= C.MATE_RECENT and fullEq(short, m.name) then return true end
   end
   return false
+end
+
+-- 2.0.0: true only when the roster proves that nobody of this full name is in the guild. No roster, one with gaps, or one
+-- with first names only where the first name fits: false (not known), as is every other doubt.
+function Guild.SurelyNoMate(full)
+  if IsSecret(full) or type(full) ~= "string" then return false end
+  if not inGuild() then return true end
+  local f, s = splitName(full)
+  local r = s and rosterNow()
+  if not r or not rosterWhole then return false end
+  local x = r[f:lower()]
+  return not x or not (x[""] or x[s:lower()])
 end
 
 -- 1.7.0 claim: heard on GUILD since t (members table: the last message of a member with this name)

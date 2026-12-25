@@ -627,8 +627,10 @@ end
 
 local function myKey() return keyOfFull(Util.PlayerFullName()) end
 
--- The guild a sender claims, in lower case. It is his own word; checked where the client can: whoever claims MY guild
--- without standing in its roster counts as without a guild, a guildmate counts as one whatever he claims.
+-- The guild a sender claims, in lower case. It is his own word; checked where the client can: a guildmate counts as one
+-- whatever he claims, and whoever claims MY guild though its roster proves that he is not in it counts as without a
+-- guild. In doubt (no roster yet, first names only) his word stands: a lie gains nothing there, he could as well name
+-- any other guild, but an honest guildmate would lose his.
 local function guildOf(full, vg)
   vg = vg:lower()
   local G = ns.Guild
@@ -636,7 +638,7 @@ local function guildOf(full, vg)
   if not mine then return vg end
   mine = mine:lower()
   if Util.True(Call(G.IsGuildmate, full)) then return mine end
-  if vg == mine then return "" end
+  if vg == mine and Util.True(Call(G.SurelyNoMate, full)) then return "" end
   return vg
 end
 

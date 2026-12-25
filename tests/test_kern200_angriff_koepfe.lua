@@ -25,6 +25,7 @@ end)
 test("my own guild is checked: a stranger who claims it has none, a guildmate is one whatever he claims", function()
   local ns, R = K.load({ before = function() M.units.player.guild = "Meine Gilde" end }); K.toNoon()
   ns.Guild.IsGuildmate = function(full) return full:find("^Mate") ~= nil end
+  ns.Guild.SurelyNoMate = function(full) return full:find("^Mate") == nil end
   for i = 1, 5 do K.hear("Mate" .. K.word(i) .. " Bb", { vg = "Gilde " .. K.word(i), t = time() - 60 - (i % 2) * 86400 }) end
   eq(R.Tier(G), 0)
   local vs = _G.DeathNoteDB.realm.killers[G].victims
