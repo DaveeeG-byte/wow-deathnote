@@ -60,6 +60,47 @@ local C = {
   FRESH_DELAY = { 5, 60 }, REPEAT_EVERY = 900, REPEAT_JITTER = 180, JOIN_DELAY = 10,
   -- the bounty (RealmBounty.lua)
   BOUNTY_OPEN_MAX = 3, BOUNTY_DAYS = 7, DEBT_BLOCK_DAYS = 7, UNPAID_SHOOTERS = 3,
+  BOUNTY = {
+    UNPAID_DAYS = 7,          -- days after the kill before "not paid" may be said
+    CLAIM_DAYS = 14,          -- a kill older than this is not claimed any more
+    KEEP_DAYS = 30,           -- claims, records, what was heard about payments
+    HEARD_DAYS = 21,          -- a bounty heard is remembered this long after its posting (to check N and R)
+    SKEW = 60,                -- a kill this much before the posting or after the end still counts (the server's clock)
+    SAME = 60,                -- one kill told twice
+    PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 300, SHOOTERS_MAX = 20, WAS_MAX = 3,
+    CLAIMS_PER_BOUNTY = 10, CLAIMS_MAX = 60, CLAIMS_PER_SHOOTER = 3, EARNED_MAX = 50, ENDED_MAX = 50,
+    CLAIM_GAP = 600, CLAIM_GAP_LONG = 4 * 3600, CLAIM_DAY_MAX = 6,   -- a claim sent again (as Claim.lua)
+    RECEIPT_GAP = 60,         -- a repeated claim is answered at most this often
+    END_GAP = 7200,           -- the taking back is repeated this often until the bounty would have run out
+    WORD_GAP = 86400, WORD_DAYS = 7,   -- R (for WORD_DAYS days) and N are repeated once a day
+    ROUND_MAX = 6,            -- messages per round of repeats
+    LEVEL_GAP = 20,           -- "not paid" by somebody this far below the target does not count
+    LETTER_SAME = 10,         -- two clicks on one letter
+    REMIND = { 1, 3 },        -- days
+  },
+  -- the board of the avengers (RealmHonor.lua)
+  HONOR = {
+    POINTS = { 1, 2 },          -- a wanted, a most wanted player
+    HALF = 0.5, HALF_DAYS = 7,  -- the same person again within these days: half as much, a quarter ...
+    WEEK_DAYS = 7,              -- "week" = the last 7 days, as the guild's week (GuildLog.lua)
+    HEAR_DAYS = 7,              -- A and W older than this are not taken
+    SETTLE_DAYS = 14,           -- after this the points of a kill stand for good (a payment may still confirm it until then)
+    KEEP_DAYS = 21,             -- a settled kill is kept this long (it still halves later ones)
+    ALL_DAYS = 180,             -- an avenger without a kill for this long goes
+    SAME = 120,                 -- the avenger's and the witness's time of one kill differ at most by this
+    CLAIMS_PER_DAY = 6,         -- kills of one avenger per day
+    SAME_TARGET = 3,            -- of these on the same target (one counts: the first one that is confirmed)
+    WITNESS_PER_DAY = 20,       -- W of one person per day
+    WITNESSES = 4,              -- persons kept per kill
+    MAX_CLAIMS = 48,            -- per avenger: CLAIMS_PER_DAY on the 8 days that HEAR_DAYS can touch, so none that may
+                                -- still come again is ever dropped
+    START_STEP = 10,            -- avengers looked through per frame at the start
+    MAX_AVENGERS = 150, MAX_LOOSE = 300, EVICT = 10, MAX_ROWS = 50,
+    MAX_OWN = 60, LETTER = 6, LETTER_GAP = 21600,   -- own statements kept; said again per login, not within 6 hours
+    THANKS_PER_DAY = 10, THANKS_PER_CATCH = 20, MAX_THANKS = 100, THANKS_DAYS = 14,
+    FRESH = 900,                -- a kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
+    PER_MIN = 8, PER_HOUR = 30, THANKS_PER_MIN = 3, THANKS_PER_HOUR = 10,   -- received per sender (RealmNet)
+  },
 }
 Realm.C = C
 

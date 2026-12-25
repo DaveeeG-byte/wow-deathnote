@@ -35,28 +35,7 @@ local Call, IsSecret, Str, Num = Util.Call, Util.IsSecret, Util.Str, Util.Num
 local Honor = {}
 ns.RealmHonor = Honor
 
-local C = {
-  POINTS = { 1, 2 },          -- a wanted, a most wanted player
-  HALF = 0.5, HALF_DAYS = 7,  -- the same person again within these days: half as much, a quarter ...
-  WEEK_DAYS = 7,              -- "week" = the last 7 days, as the guild's week (GuildLog.lua)
-  HEAR_DAYS = 7,              -- A and W older than this are not taken
-  SETTLE_DAYS = 14,           -- after this the points of a kill stand for good (a payment may still confirm it until then)
-  KEEP_DAYS = 21,             -- a settled kill is kept this long (it still halves later ones)
-  ALL_DAYS = 180,             -- an avenger without a kill for this long goes
-  SAME = 120,                 -- the avenger's and the witness's time of one kill differ at most by this
-  CLAIMS_PER_DAY = 6,         -- kills of one avenger per day
-  SAME_TARGET = 3,            -- of these on the same target (one counts: the first one that is confirmed)
-  WITNESS_PER_DAY = 20,       -- W of one person per day
-  WITNESSES = 4,              -- persons kept per kill
-  MAX_CLAIMS = 48,            -- per avenger: CLAIMS_PER_DAY on the 8 days that HEAR_DAYS can touch, so none that may
-                              -- still come again is ever dropped
-  START_STEP = 10,            -- avengers looked through per frame at the start
-  MAX_AVENGERS = 150, MAX_LOOSE = 300, EVICT = 10, MAX_ROWS = 50,
-  MAX_OWN = 60, LETTER = 6, LETTER_GAP = 21600,   -- own statements kept; said again per login, not within 6 hours
-  THANKS_PER_DAY = 10, THANKS_PER_CATCH = 20, MAX_THANKS = 100, THANKS_DAYS = 14,
-  FRESH = 900,                -- a kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
-  PER_MIN = 8, PER_HOUR = 30, THANKS_PER_MIN = 3, THANKS_PER_HOUR = 10,   -- received per sender (RealmNet)
-}
+local C = Realm.C.HONOR
 Honor.C = C
 
 local DAY = 86400

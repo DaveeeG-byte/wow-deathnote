@@ -44,24 +44,7 @@ local RB = {}
 ns.RealmBounty = RB
 
 local DAY = 86400
-local C = {
-  UNPAID_DAYS = 7,          -- days after the kill before "not paid" may be said
-  CLAIM_DAYS = 14,          -- a kill older than this is not claimed any more
-  KEEP_DAYS = 30,           -- claims, records, what was heard about payments
-  HEARD_DAYS = 21,          -- a bounty heard is remembered this long after its posting (to check N and R)
-  SKEW = 60,                -- a kill this much before the posting or after the end still counts (the server's clock)
-  SAME = 60,                -- one kill told twice
-  PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 300, SHOOTERS_MAX = 20, WAS_MAX = 3,
-  CLAIMS_PER_BOUNTY = 10, CLAIMS_MAX = 60, CLAIMS_PER_SHOOTER = 3, EARNED_MAX = 50, ENDED_MAX = 50,
-  CLAIM_GAP = 600, CLAIM_GAP_LONG = 4 * 3600, CLAIM_DAY_MAX = 6,   -- a claim sent again (as Claim.lua)
-  RECEIPT_GAP = 60,         -- a repeated claim is answered at most this often
-  END_GAP = 7200,           -- the taking back is repeated this often until the bounty would have run out
-  WORD_GAP = DAY, WORD_DAYS = 7,   -- R (for WORD_DAYS days) and N are repeated once a day
-  ROUND_MAX = 6,            -- messages per round of repeats
-  LEVEL_GAP = 20,           -- "not paid" by somebody this far below the target does not count
-  LETTER_SAME = 10,         -- two clicks on one letter
-  REMIND = { 1, 3 },        -- days
-}
+local C = Realm.C.BOUNTY
 RB.C = C
 
 local floor, max, min, huge = math.floor, math.max, math.min, math.huge
