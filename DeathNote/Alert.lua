@@ -291,10 +291,12 @@ local function proves(real, bogus)
   return nil
 end
 local proof
+local atlasKnown = {}   -- [atlas name] = true | false
 -- { sheet = "file" | "id" | "set" | nil, real =, bogus = (the answers), atlas = true when the client can be asked for
 -- atlases }; asked once per session (fresh: again, for /dn probe faces)
 function Look.FaceProof(fresh)
   if proof and not fresh then return proof end
+  wipe(atlasKnown)
   local p = {}
   if not Look.proofTex then
     Look.proofTex = UIParent:CreateTexture(nil, "BACKGROUND")    -- never shown, only asked
@@ -311,7 +313,8 @@ function Look.FaceProof(fresh)
   proof = p
   return p
 end
--- the name of the client's atlas picture of a race and sex, or nil (GetAtlasInfo knows it: that is the proof)
+-- the name of the client's atlas picture of a race and sex, or nil (GetAtlasInfo knows it: that is the proof).
+-- The client's answer per atlas name is kept for the session (Look.FaceProof(true) asks again)
 function Look.RaceAtlas(race, sex)
   local word = Look.SEX_WORD[sex]
   local T = rawget(_G, "C_Texture")
@@ -319,8 +322,11 @@ function Look.RaceAtlas(race, sex)
   local r = race == "Scourge" and "undead" or race:lower()
   for _, form in ipairs(Look.RACE_ATLAS) do
     local name = form:format(r, word)
-    local ok, info = pcall(T.GetAtlasInfo, name)
-    if ok and not Look.Secret(info) and type(info) == "table" then return name end
+    if atlasKnown[name] == nil then
+      local ok, info = pcall(T.GetAtlasInfo, name)
+      atlasKnown[name] = ok and not Look.Secret(info) and type(info) == "table"
+    end
+    if atlasKnown[name] then return name end
   end
   return nil
 end
