@@ -672,7 +672,7 @@ local function hear(text, way, sender, chan)
   local ok, tbl
   if fields then ok, tbl = pcall(spec.decode, fields) end
   if not ok or type(tbl) ~= "table" then strike(key, sender); return "broken" end
-  if way == "CHANNEL" then lastHeard = t end
+  if way == "CHANNEL" then lastHeard = t; Realm.NoteHeard() end
   count("heard." .. m.kind)
   safe(spec.handle, sender, tbl, { level = m.level, side = m.side, whisper = way == "WHISPER" or m.to ~= nil, way = way })
   notify()
@@ -910,6 +910,9 @@ local function startUp(r)
     if job ~= joinJob then return end
     -- General and Trade first, so that they keep their numbers
     if not generalThere() and waits < C.GENERAL_TRIES then waits = waits + 1; return After(C.GENERAL_WAIT, begin) end
+    -- still in the channel: this was a /reload, who was heard before it still counts (a new login begins with nobody)
+    local at = not lastHeard and channelId(C.NAMES[idx]) and Realm.LastHeard()
+    if at then lastHeard = gt() - max(0, now() - at) end
     tryJoin()
   end
   After(Realm.C.JOIN_DELAY, begin)

@@ -14,7 +14,7 @@
 -- REALM_TIER(key, old, new), REALM_OWN_DEED(deed) (a new own statement, for the channel to send).
 --
 -- Data (DeathNoteDB.realm, account-wide, language-neutral; an older version leaves the table alone):
---   v, beta, join, joinT
+--   v, beta, join, joinT, heard = when somebody else was heard last (so that a /reload does not forget it)
 --   own[killer]     = { { t, name, class, level, guild, guid, map, vl, vg, vk, fe, cr, me = <victim key>, sent }, ... }
 --   killers[killer] = { name, class, level, lt, guild, guid, last, p = <values named by one victim only>,
 --                       days = { [day] = newest time }, seen = { [day] = time }, served = { times },
@@ -201,7 +201,6 @@ local sDays = {}        -- sender -> killers per day, one octal digit per day (d
 local nSenders, anchor = 0, nil
 local muted, strikes = {}, {}
 local counters = {}
-local lastHeard
 local list, listed, listTill = nil, {}, 0   -- the built list (Realm.List), its rows by key
 local dirty = true
 local waiting, afterFight = false, false     -- REALM_LIST_CHANGED on its way / held back by a fight
@@ -210,7 +209,7 @@ local lastFire
 local markedDay, newDay, isNew   -- (Realm.Listening, newcomer)
 local function resetRuntime()
   nKillers, nTiers, agg, sLevel, sDays, nSenders, anchor = 0, 0, {}, {}, {}, 0, nil
-  muted, strikes, counters, lastHeard = {}, {}, {}, nil
+  muted, strikes, counters = {}, {}, {}
   markedDay, newDay, isNew = nil, nil, nil
   list, listed, listTill, dirty, waiting, afterFight, lastFire = nil, {}, 0, true, false, false, nil
 end
@@ -715,6 +714,16 @@ local function check(deed)
   return d
 end
 
+-- somebody else was heard (RealmNet: a message of any kind); one number in the data
+function Realm.NoteHeard(at)
+  local r = rd or Realm.Enabled() and saved()
+  if r then r.heard = finite(at) and floor(at) or now() end
+end
+function Realm.LastHeard()
+  local r = rd or saved()
+  return r and r.heard or nil
+end
+
 local STRIKE = { broken = true, name = true, key = true, self = true }
 
 local function hear(sender, deed, meta)
@@ -724,7 +733,7 @@ local function hear(sender, deed, meta)
   local own = Util.True(meta.own)
   if (vk == myKey()) ~= own then return false, own and "sender" or "echo" end
   local at = finite(meta.now) and floor(meta.now) or now()
-  lastHeard = own and lastHeard or at
+  if not own then Realm.NoteHeard(at) end
   setAnchor(at)
   if not own then
     if not levelOK(vk, meta.level, at) then return false, "level" end
@@ -1085,7 +1094,7 @@ function Realm.Count()
 end
 
 function Realm.Stats()
-  return { senders = nSenders, last = lastHeard, state = state(), starting = job ~= nil }
+  return { senders = nSenders, last = Realm.LastHeard(), state = state(), starting = job ~= nil }
 end
 
 -- the sentence under a name: language key, victims, guilds, days
@@ -1178,6 +1187,7 @@ local function cleanHead(r, at)
   if r.beta ~= true then r.beta = nil end
   if type(r.join) ~= "boolean" then r.join = nil end
   if r.joinT ~= nil and not finite(r.joinT) then r.joinT = nil end
+  r.heard = int(r.heard, at - WINDOW + 1, at + C.CLOCK_SLACK)
   local tiers, own, hidden = sub(r, "tiers"), sub(r, "own"), sub(r, "hidden")
   sub(r, "killers")
   for d, v in pairs(sub(r, "listened")) do
