@@ -34,6 +34,13 @@ local function anders(a, b, path)
   for k in pairs(b) do if a[k] == nil then return path .. "." .. tostring(k) .. " new" end end
 end
 
+-- the measured milliseconds of the probes (initMs, initMaxMs, ...) differ from run to run
+local function ohneZeiten(t)
+  for k, v in pairs(t) do
+    if type(v) == "table" then ohneZeiten(v) elseif type(k) == "string" and k:find("Ms$") then t[k] = nil end
+  end
+end
+
 local function word(i) return string.char(97 + math.floor(i / 26) % 26, 97 + i % 26) end
 local function wanted(c)      -- "Taeter Lamm" becomes most wanted for c
   for i = 1, 10 do
@@ -44,6 +51,7 @@ local function wanted(c)      -- "Taeter Lamm" becomes most wanted for c
 end
 -- one evening of Anton; Berta (1.10.0, same guild) and Dora (his version, no guild) are there, too
 local function abend(neu, on)
+  math.randomseed(200)
   local W = D.welt()
   local X = M.NewChannels(W)
   local function client(name, surname, guild)
@@ -144,7 +152,7 @@ H.lauf("(2) 1.10.0 verwirft das Neue still", function()
   soll("kein Fehler", #M.errors == 0, M.errors[1])
   soll("keine Antwort, keine Chatzeile", #s0 == #s1 and c0 == c1, #s1 .. " " .. c1)
   ohne.guild.book, mit.guild.book = nil, nil            -- a random id per installation
-  for _, d in ipairs({ ohne, mit }) do if d.probe and d.probe.feud then d.probe.feud.initMs = nil end end   -- measured time
+  ohneZeiten(ohne); ohneZeiten(mit)
   soll("keine Spur in den Daten", anders(ohne, mit) == nil, anders(ohne, mit))
 end)
 
