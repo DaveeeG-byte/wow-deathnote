@@ -40,12 +40,6 @@ HU.TARGET_X, HU.THANK_W = 42, 76
 local function C(t, a) return t[1], t[2], t[3], a or t[4] or 1 end
 local function kit() return ns.UI.Kit end
 local function H() return ns.RealmHonor end
--- the server's clock, as the kills carry it (RealmHonor.lua)
-local function now()
-  local f = rawget(_G, "GetServerTime")
-  local ok, t = pcall(f or time)
-  return ok and type(t) == "number" and not Look.Secret(t) and t > 1e9 and t or time()
-end
 
 ---------------------------------------------------------------------------
 -- Words
@@ -123,7 +117,7 @@ end
 -- the catches on his sheet: those of the span; the second value: how many confirmed ones are too old to be listed
 function HU.List(row)
   local out, counted = {}, 0
-  local from = HU.span == "week" and now() - H().C.WEEK_DAYS * 86400 or 0
+  local from = HU.span == "week" and ns.Realm.Now() - ns.Realm.C.HONOR.WEEK_DAYS * 86400 or 0
   for _, c in ipairs(H().Catches(row.key)) do
     if c.t > from then
       out[#out + 1] = c
