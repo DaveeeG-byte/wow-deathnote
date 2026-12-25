@@ -780,6 +780,7 @@ function ns.HandleSlash(msg)
   elseif cmd == "start" then
     -- 1.3.0: the first-start dialog again (language and cover), any time out of combat (Start.lua)
     if ns.Start and ns.Start.Show then ns.Start.Show("slash") end
+  elseif cmd == "realm" and ns.Realm and ns.Realm.Slash(rest) then   -- hidden: /dn realm beta on|off (Realm.lua)
   elseif cmd == "hilfe" or cmd == "help" or cmd == "?" then
     if #HELP == 0 then buildHelp() end
     for i = 1, #HELP do Util.Print(HELP[i]) end
