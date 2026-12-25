@@ -76,10 +76,11 @@ function RBU.Left(sec)
   if sec < DAY then return L.REACHB_LEFT_TODAY end
   return Fmt(L.REACHB_LEFT, { days = math.floor(sec / DAY + 0.5) })
 end
-local function Who(r) return r.own and L.BU_YOU or First(r.by) end
 function RBU.From(rows)
-  local s = Who(rows[1])
-  if #rows > 1 then s = Fmt(L.NAMES_PLUS, { name = s, count = #rows - 1 }) end
+  local more = #rows - 1
+  if rows[1].own then return more > 0 and Fmt(L.NAMES_PLUS, { name = L.BU_FROM_YOU, count = more }) or L.BU_FROM_YOU end
+  local s = First(rows[1].by)
+  if more > 0 then s = Fmt(L.NAMES_PLUS, { name = s, count = more }) end
   return Fmt(L.BU_FROM, { names = s })
 end
 -- every poster with gold, time left and how he pays (tooltip of a row and of the value on the poster)
@@ -108,9 +109,15 @@ local function EarnedKey(x) return "e\0" .. x.key .. "\0" .. x.owner .. "\0" .. 
 RBU.ClaimKey, RBU.EarnedKey = ClaimKey, EarnedKey
 local function Person(key)       -- what is known of a target, for the photo
   local row, e = ns.Realm.Get(key), ns.Store.Get(key)
-  return { class = row and row.class or e and e.class, level = row and row.level, race = e and e.race, sex = e and e.sex }
+  local who = { class = row and row.class or e and e.class, level = row and row.level, race = e and e.race, sex = e and e.sex }
+  if row then who.race, who.sex = RU.RaceSex(row, e) end
+  return who
 end
+-- the list is read when something changed (the events at the end of this part) or the view is entered, never for a click
+RBU.dirty, RBU.LOAD_AGE = true, 60      -- seconds: bounties run out without an event
 function RBU.Load()
+  if not RBU.dirty and GetTime() - (RBU.loadedAt or 0) < RBU.LOAD_AGE then return RBU.items end
+  RBU.dirty, RBU.loadedAt = false, GetTime()
   local out, X = {}, B()
   local owe, sum, earn, esum, done = {}, 0, {}, 0, {}
   for _, c in ipairs(X.Claims()) do
@@ -148,9 +155,9 @@ function RBU.Load()
   for _, row in ipairs(ns.Realm.List({ bounty = true })) do
     local rows = X.Rows(row.key)
     if #rows > 0 then
-      local e = ns.Store.Get(row.key)
+      local race, sex = RU.RaceSex(row, ns.Store.Get(row.key))
       all[#all + 1] = { kind = "target", key = "t\0" .. row.key, target = row.key, row = row, rows = rows, sum = (X.Total(row.key)),
-        who = { class = row.class, level = row.level, race = e and e.race, sex = e and e.sex } }
+        who = { class = row.class, level = row.level, race = race, sex = sex } }
     end
   end
   table.sort(all, function(a, b)
@@ -162,13 +169,23 @@ function RBU.Load()
   RBU.items = out
   return out
 end
--- open claims on my bounties: the number beside the word
+-- open claims on my bounties
 function RBU.Count()
   local n = 0
   if not RBU.On() then return 0 end
   for _, c in ipairs(B().Claims()) do if c.state == "open" then n = n + 1 end end
   return n
 end
+
+-- what waits for me: claims on my bounties and gold that is mine (granted or reported as paid): the number beside the
+-- word of the view and on the tab
+function RBU.Waiting()
+  local n = RBU.Count()
+  if not RBU.On() then return 0 end
+  for _, x in ipairs(B().Earned()) do if x.state == "open" or x.state == "reported" then n = n + 1 end end
+  return n
+end
+RU.Waiting = RBU.Waiting
 
 -- state -> word, meaning. "reported as paid" until the shooter has said so too
 function RBU.ClaimWord(c)
@@ -436,6 +453,22 @@ local function Build(left, right)
     S.acts[i] = k.InkButton(F, "", 148, 24)
     S.acts[i]:SetPoint("BOTTOMLEFT", 24 + (i - 1) * 156, 12)
   end
+  -- the three ways: each as wide as its word needs, the rest shared (the same places on every claim)
+  do
+    local words, w, sum = { L.REACHB_TELL, L.REACHB_INVITE, L.DEBT_PREPARE }, {}, 0
+    for i, b in ipairs(S.ways) do
+      w[i] = math.max(64, math.ceil(k.GF.MeasureAt(b.text, words[i], 10) or 88) + 12)
+      sum = sum + w[i]
+    end
+    local x = 24
+    for i, b in ipairs(S.ways) do
+      local width = sum <= 288 and w[i] + math.floor((288 - sum) / 3) or math.floor(w[i] * 288 / sum)
+      b:ClearAllPoints()
+      b:SetPoint("BOTTOMLEFT", x, 44)
+      b:SetWidth(width)
+      x = x + width + 8
+    end
+  end
   S.stamp = F:CreateTexture(nil, "OVERLAY", nil, 3)
   S.stamp:SetSize(k.GF.STAMP_W, k.GF.STAMP_H)
   S.stamp:SetPoint("BOTTOMRIGHT", -20, 14)
@@ -679,7 +712,8 @@ local function Show(left, right)
 end
 
 if B() then
-  RU.RegisterView("bounty", { build = Build, show = Show, count = RBU.Count, empty = "reachbounty" })
+  RU.RegisterView("bounty", { build = Build, show = Show, count = RBU.Waiting, empty = "reachbounty", sees = false,
+    hide = function() RBU.dirty = true end })
 end
 -- the way in from a notice or another page: the view with this claim or record open
 function RBU.Open(sel)
@@ -739,6 +773,14 @@ function RU.PosterMore(x, E)
   b:Show()
   E.specSig = nil       -- the next poster sets its own buttons again
 end
+-- the right to post is gone while its sheet lies open: the sheet goes too
+function RU.HidePost()
+  local R = RBU.post
+  if not (R and R:IsShown()) then return end
+  R:Hide()
+  local k = kit()
+  if k.state.panel == "reachpost" then k.SetPanel(nil) end
+end
 function RU.HideMore(E)
   if E.reachBounty then E.reachBounty:Hide(); E.reachBounty.hit:Hide() end
 end
@@ -770,7 +812,7 @@ function RBU.Why(why, key)
   elseif why == "tier" then return L.REACHB_ONLY_MOST
   elseif why == "lower" then return Fmt(L.REACHB_ERR_LOWER, { gold = Gold(RBU.OwnGold(key) or 0) })
   elseif why == "cap" then return Fmt(L.REACHB_ERR_CAP, { count = X.BOUNTY_OPEN_MAX })
-  elseif why == "money" then return L.REACHB_ERR_MONEY
+  elseif why == "money" then return RBU.Others(key) and L.REACHB_ERR_MONEY or L.REACHB_ERR_NOGOLD
   elseif why == "debt" then return Fmt(L.REACHB_ERR_DEBT, { days = X.DEBT_BLOCK_DAYS }) end
   return Fmt(L.REACHB_ERR_GOLD, { max = kit().UX.Thousands(math.max(1, RBU.Free(key))) })
 end
@@ -783,11 +825,25 @@ RBU.STEP = {
   end },
 }
 RBU.STEP.money = RBU.STEP.cap
+-- another own bounty that binds gold?
+function RBU.Others(key)
+  for _, o in ipairs(B().OwnList()) do if o.mine and o.key ~= key then return true end end
+  return false
+end
 RBU.FIT_PROMISE = { sizes = { 16, 13 }, lines = 4, wrapFirst = true }
 RBU.FIT_SMALL = { sizes = { 11, 10 }, lines = 4, wrapFirst = true }
 RBU.FIT_UNIT = { sizes = { 13, 11, 10 }, lines = 2 }
 
 local function Typed(R) return tonumber(R.gold:GetText()) end
+-- the amount offered while nothing is typed: 50, with a bounty of mine the next quick pick above it; at most what is free
+function RBU.Offer(own, max)
+  local g = 50
+  if own then
+    g = own + 1
+    for i = #RBU.QUICK, 1, -1 do if RBU.QUICK[i] > own then g = RBU.QUICK[i] end end
+  end
+  return math.max(1, math.min(g, max))
+end
 -- digits only, no leading zero, never above the free gold: what cannot be right cannot be typed
 function RBU.Clean(text, max)
   if Look.Secret(text) then return "" end
@@ -904,7 +960,7 @@ function RBU.FillPost()
   R.go:SetShown(R.why == nil)
   R.block:SetShown(R.why ~= nil)
   local step = R.why and RBU.STEP[R.why]
-  if step and step == RBU.STEP.cap and #B().OwnList() == 0 then step = nil end
+  if step and step == RBU.STEP.cap and not RBU.Others(key) then step = nil end
   R.stepFn = step and step[2] or nil
   R.step:SetShown(step ~= nil)
   if step then R.step:SetLabel(L[step[1]]) end
@@ -923,15 +979,16 @@ function RBU.FillPost()
   local k = kit()
   Look.FitText(R.unit, Fmt(L.REACHB_FREE, { max = k.UX.Thousands(R.max) }), RBU.FIT_UNIT)
   R.hint:SetShown((R.gold:GetText() or "") == "")
-  R.hint:SetText(tostring(math.max(1, math.min(50, R.max))))
+  R.hint:SetText(tostring(RBU.Offer(own, R.max)))
   for _, b in ipairs(R.quick) do
     b.off = b.gold > R.max or (own ~= nil and b.gold <= own)
     b:SetAlpha(b.off and 0.35 or 1)
   end
-  local right = g ~= nil and g >= 1
+  g = g or RBU.Offer(own, R.max)      -- nothing typed: the amount the page shows is meant
+  local right = g >= 1
   if right then ok, why = B().CanPost(key, g) else ok, why = false, "gold" end
   R.ok = ok
-  Look.FitText(R.promise, Fmt(L.REACHB_PROMISE, { gold = right and Gold(g) or Gold(tonumber(R.hint:GetText())) }), RBU.FIT_PROMISE)
+  Look.FitText(R.promise, Fmt(L.REACHB_PROMISE, { gold = Gold(g) }), RBU.FIT_PROMISE)
   R.promise:SetAlpha(right and 1 or 0.5)
   Look.FitText(R.sees, Fmt(L.REACHB_SEEN, { days = ns.Realm.C.BOUNTY_DAYS }), RBU.FIT_SMALL)
   Look.FitText(R.msg, right and not ok and RBU.Why(why, key) or R.over and L.REACHB_MAX or "", RBU.FIT_SMALL)
@@ -965,8 +1022,8 @@ function RBU.DoPost()
   if not R or not R:IsShown() then return false end
   RBU.FillPost()
   if R.why then return false end
-  local g = Typed(R)
-  if not g or g < 1 then R.msg:SetText(RBU.Why("gold", R.key)); return false end
+  local g = Typed(R) or RBU.Offer(RBU.OwnGold(R.key), R.max)
+  if g < 1 then R.msg:SetText(RBU.Why("gold", R.key)); return false end
   local ok, why = B().Post(R.key, g)
   if not ok then R.msg:SetText(RBU.Why(why, R.key)); return false end
   if R.gold:HasFocus() then R.gold:ClearFocus() end
@@ -977,9 +1034,18 @@ function RBU.DoPost()
   return true
 end
 
+for _, ev in ipairs({ "REALM_BOUNTY_CHANGED", "REALM_LIST_CHANGED", "REALM_EARNED_CHANGED", "REALM_CLAIM_NEW", "REALM_STATE" }) do
+  ns:On(ev, function() RBU.dirty = true end)
+end
+
 ---------------------------------------------------------------------------
 -- Outside the tab
 ---------------------------------------------------------------------------
+-- the number on the tab follows a claim or a record also while another tab is open
+local function Number()
+  local k = kit()
+  if k and k.state.filter ~= "reach" and k.Frames() then k.UX.RequestSeenRefresh() end
+end
 -- one bundled notice after the login: the bounties of others that this book has not told of yet. What is heard later
 -- only stands in the list (a target in sight has the alarm)
 function RBU.NewsSpec()
@@ -1042,10 +1108,12 @@ ns:On("REALM_CLAIM_NEW", Safe(function(c)
     Print(Fmt(L.CLAIM_LINE, { name = First(c.by), target = c.name, gold = c.g }))
   end
   RU.Changed()
+  Number()
 end))
 -- my kill on a bounty: a slip with the way to the record
 ns:On("REALM_EARNED_CHANGED", Safe(function(x, old)
   RU.Changed()
+  Number()
   local X = ns.Extras
   if old == nil and X and X.Slip then
     X.Slip(L.BANNER_EARNED, x.name, nil, Fmt(L.EARNED_SLIP_LINE, { gold = Gold(x.g), name = First(x.owner) }), x.key,

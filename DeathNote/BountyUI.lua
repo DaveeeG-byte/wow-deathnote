@@ -219,8 +219,10 @@ end
 local function PostersShort(rows)
   if #rows == 0 then return nil end
   local top = rows[1]
-  local who = top.mine and L.BU_YOU or First(top.char)
-  if #rows > 1 then who = Fmt(L.NAMES_PLUS, { name = who, count = #rows - 1 }) end
+  local more = #rows - 1
+  if top.mine then return more > 0 and Fmt(L.NAMES_PLUS, { name = L.BU_FROM_YOU, count = more }) or L.BU_FROM_YOU end
+  local who = First(top.char)
+  if more > 0 then who = Fmt(L.NAMES_PLUS, { name = who, count = more }) end
   return Fmt(L.BU_FROM, { names = who })
 end
 
@@ -564,16 +566,9 @@ function BU.PostedPage(item)
       k.Refresh()
     end }
   end
-  local u = BU.undo
-  if src == "own" and u and u.key == item.key and GetTime() - u.at < BU.UNDO_SECONDS then
-    c = { L.ACT_UNDO, function()
-      if GetTime() - u.at < 0.5 then return end      -- the second click of a double click
-      BU.undo = nil
-      local S = ns.Store
-      local x = S and S.Get(u.key)
-      if x and (tonumber(x.kills) or 0) == 0 and #(x.deaths or NONE) == 0 then S.Remove(u.key) end
-      kit().Refresh()
-    end }
+  local undo = src == "own" and BU.UndoAct(item.key)
+  if undo then
+    c = undo
   elseif src == "own" then
     c = { L.ACT_OPEN_OWN, function()   -- fixer D7: one word for one thing (Wanted, guild)
       if ns.UI and ns.UI.ShowEnemy then ns.UI.ShowEnemy(item.key) end end }
@@ -653,6 +648,19 @@ end
 -- Into the own book (K3): taking over from the guild or friends' book (the existing way, Guild.Adopt), else a name
 -- known only by a bounty is written in by hand (Store.AddManual, the rules of /dn add). Then the alarm knows him.
 ---------------------------------------------------------------------------
+-- { word, function } while "Undo" is offered for this entry, else nil (2.0.0: the poster of the tab in reach too)
+function BU.UndoAct(key)
+  local u = BU.undo
+  if not (u and u.key == key and GetTime() - u.at < BU.UNDO_SECONDS) then return nil end
+  return { L.ACT_UNDO, function()
+    if GetTime() - u.at < 0.5 then return end      -- the second click of a double click
+    BU.undo = nil
+    local S = ns.Store
+    local x = S and S.Get(u.key)
+    if x and (tonumber(x.kills) or 0) == 0 and #(x.deaths or NONE) == 0 then S.Remove(u.key) end
+    kit().Refresh()
+  end }
+end
 function BU.ToOwnBook(key)
   local S = ns.Store
   if not (S and S.Get) or type(key) ~= "string" then return nil end

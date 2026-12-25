@@ -27,10 +27,9 @@ for _, theme in ipairs(B.THEMES) do
   -- the field
   W.press(L.REACHB_POST)
   local R = ui.post
-  check(T .. "sheet: head, field with focus, pale hint, quiet button", R:IsVisible() and R.head._text == F(L.BU_POST_HEAD_ON, { name = "Taeter Lamm" })
-    and R.gold:HasFocus() and R.hint:IsVisible() and R.go._alpha == 0.5)
-  W.click(R.go)
-  check(T .. "empty: the sentence what to enter", R.msg._text == F(L.REACHB_ERR_GOLD, { max = "120" }) and #W.B.OwnList() == 0, R.msg._text)
+  check(T .. "sheet: head, field with focus, pale 50, a button that takes it", R:IsVisible() and R.head._text == F(L.BU_POST_HEAD_ON, { name = "Taeter Lamm" })
+    and R.gold:HasFocus() and R.hint:IsVisible() and R.hint._text == "50" and R.go._alpha == 1)
+  check(T .. "empty: the button names the amount the page offers", R.go.text._text == F(L.BU_POST_GO_GOLD, { gold = "50g" }) and R.msg._text == "" and #W.B.OwnList() == 0, R.go.text._text)
   check(T .. "letters, signs, a leading zero are not taken", W.type("a-0x,7 g") == "7")
   check(T .. "0 alone is nothing", (function() R.gold:SetText(""); return W.type("000") end)() == "")
   check(T .. "never above the own gold, and it says so", W.type("999") == "120" and R.msg._text == L.REACHB_MAX, R.msg._text)
@@ -89,7 +88,7 @@ for _, theme in ipairs(B.THEMES) do
   W.press(L.REACHB_POST)
   local real = W.B.CanPost
   local want = { off = L.REACHB_ERR_OFF, key = L.REACHB_ERR_NAME, me = L.REACHB_ERR_ME, ours = L.BU_ERR_OURS, tier = L.REACHB_ONLY_MOST,
-    cap = F(L.REACHB_ERR_CAP, { count = 3 }), money = L.REACHB_ERR_MONEY, debt = F(L.REACHB_ERR_DEBT, { days = 7 }) }
+    cap = F(L.REACHB_ERR_CAP, { count = 3 }), money = L.REACHB_ERR_NOGOLD, debt = F(L.REACHB_ERR_DEBT, { days = 7 }) }
   for why, text in pairs(want) do
     W.B.CanPost = function() return false, why end
     ui.FillPost()
@@ -98,7 +97,7 @@ for _, theme in ipairs(B.THEMES) do
   check(T .. "reason debt: the way to the debts", (function() W.B.CanPost = function() return false, "debt" end; ui.FillPost(); return W.button(L.DEBT_SHOW) end)() ~= nil)
   W.B.CanPost = function(_, g) return g < 5, g >= 5 and "money" or nil end
   ui.FillPost(); R.gold:SetText(""); W.type("50")
-  check(T .. "a reason that depends on the amount: under the field", R.msg._text == L.REACHB_ERR_MONEY and R.gold:IsVisible())
+  check(T .. "a reason that depends on the amount: under the field", R.msg._text == L.REACHB_ERR_NOGOLD and R.gold:IsVisible())
   W.B.CanPost = real
   ns.UI.ClosePanel(); W.settle()
 
