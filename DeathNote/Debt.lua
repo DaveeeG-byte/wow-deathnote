@@ -127,8 +127,15 @@ end
 -- The own debts (claims of Feud.lua on own bounties) and what is owed to me (Claim.Earned)
 ---------------------------------------------------------------------------
 local function claims()
-  local Fe = ns.Feud
-  return Fe and Fe.Claims and Fe.Claims() or EMPTY
+  local Fe, RB = ns.Feud, ns.RealmBounty
+  local list = Fe and Fe.Claims and Fe.Claims() or EMPTY
+  -- the debts of the realm bounties (via = "realm"; none while that part is off) stand in the same book
+  local more = RB and RB.Claims() or EMPTY
+  if #more == 0 then return list end
+  local out = {}
+  for _, c in ipairs(list) do out[#out + 1] = c end
+  for _, c in ipairs(more) do out[#out + 1] = c end
+  return out
 end
 
 -- the open debts, oldest first; sum of gold; number of people owed
@@ -194,6 +201,7 @@ end
 -- the one way (Claim.Pay); true when booked
 function Debt.Pay(c, how)
   local Cl = ns.Claim
+  if type(c) == "table" and c.via == "realm" then return ns.RealmBounty ~= nil and ns.RealmBounty.Pay(c, how) end
   if not (Cl and Cl.Pay) or type(c) ~= "table" then return false end
   return Cl.Pay(c, how)
 end
@@ -266,7 +274,7 @@ end
 Debt.SendReceipt = sendP
 
 ns:On("DEBT_PAID", function(c, how)
-  if type(c) ~= "table" then return end
+  if type(c) ~= "table" or c.via == "realm" then return end   -- (RealmBounty.lua has its own receipt)
   local ok, err = pcall(sendP, c)
   if not ok and ns.ReportError then ns.ReportError(err) end
 end)
@@ -279,7 +287,7 @@ function Ext.answer(ctx, send)
   local n = 0
   for _, c in ipairs(claims()) do
     if n >= Debt.ANSWER_MAX then break end
-    if type(c) == "table" and c.state == "paid" and c.char == me and finite(c.pa) and c.pa >= t0 and finite(c.g)
+    if type(c) == "table" and c.via ~= "realm" and c.state == "paid" and c.char == me and finite(c.pa) and c.pa >= t0 and finite(c.g)
       and c.g >= 1 then
       local text = P.EncodePaid(c.key, me, c.t, c.by, math.min(C.BOUNTY_GOLD_MAX, math.floor(c.g)), c.how or "hand")
       if text then
@@ -429,7 +437,7 @@ function Debt.Remind(t)
   local out = {}
   local day = dayOf(t)
   for _, c in ipairs((Debt.Owed())) do
-    if t - c.t >= Debt.REMIND_AGE and c.rd ~= day then out[#out + 1] = c end
+    if c.via ~= "realm" and t - c.t >= Debt.REMIND_AGE and c.rd ~= day then out[#out + 1] = c end
   end
   for _, c in ipairs(out) do c.rd = day end
   if #out > 0 then Debt.Count("remind", #out) end

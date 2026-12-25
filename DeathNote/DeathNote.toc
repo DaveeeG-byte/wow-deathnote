@@ -94,6 +94,8 @@ NetProbe.lua
 Fates.lua
 # Most Wanted: the wanted players in reach, worked out by every client itself (data and rules only; off, see Realm.GATE)
 Realm.lua
+# Most Wanted: the bounty everybody in reach can see (data, rules and messages only)
+RealmBounty.lua
 Alert.lua
 UI.lua
 # 1.3.0: the first-start window (language and cover), only on a new installation; /dn start

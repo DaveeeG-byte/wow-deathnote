@@ -26,7 +26,7 @@ local A = { LOG_MAX = 100,       -- remembered per event
 ns.PublicAPI = A                 -- for tests
 
 local EVENTS = { AVENGED = true, REVENGE_TAKEN = true, BOUNTY_PAID = true }
-local SOURCES = { guild = "guild", friends = "friend", self = "self" }
+local SOURCES = { guild = "guild", friends = "friend", self = "self", realm = "realm" }
 local CONFIDENCE = { certain = true, reported = true }
 
 local function finite(v)
@@ -201,8 +201,8 @@ local function paid(x, by, payer, way, src, conf)
   if not (key and kill and by and payer) then return end
   local e = entry(key)
   publish({ ev = "BOUNTY_PAID", key = key, by = by, t = time(), killTime = kill,
-    target = nameOf(key, e or { name = x.name }), gold = finite(x.g), payer = payer, way = Str(way), src = src,
-    conf = conf }, A.KILL_SAME)
+    target = nameOf(key, e or { name = x.name }), gold = finite(x.g), payer = payer, way = Str(way),
+    src = x.via == "realm" and "realm" or src, conf = conf }, A.KILL_SAME)
 end
 
 ns:On("DEBT_PAID", function(x, how)

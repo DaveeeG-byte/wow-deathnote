@@ -1,0 +1,1197 @@
+-- DeathNote - RealmBounty.lua (Most Wanted, bounty)
+-- A bounty on a most wanted player that everybody in reach who takes part can see. Data, rules and messages only: no
+-- visible text, no window (RealmUI.lua reads the functions below and listens to the events). Runs only while
+-- Realm.Enabled(). The bounties for guild and friends (Bounty.lua, Claim.lua) know nothing of it.
+--
+-- Everybody speaks for himself: the sender the server names IS the poster (B, b, Q) or the shooter (C, R, N); no
+-- message says anything in the name of a third person. Every rule is checked again by the receiver.
+--   B  poster   I promise g gold to the first who kills key (t = first posting; the same t with more gold: raised)
+--   b  poster   taken back
+--   C  shooter  to the poster: I killed key at t
+--   Q  poster   to the shooter: 0 open, 1 paid, 2 declined, 3 no bounty (did not stand, or somebody was first). 1 goes
+--               to all as well: the bounty is over and "reported as paid"
+--   R  shooter  the gold of the poster came in (only this makes a payment a confirmed one)
+--   N  shooter  no gold after C.UNPAID_DAYS days; shown only from Realm.C.UNPAID_SHOOTERS different shooters on
+-- The first kill wins: of the kills made while the bounty stood the earliest is "open" (owed), the others stand by as
+-- "later" and move up when the poster declines it. In a dispute the poster decides (Decide), Evidence shows him what
+-- supports a kill. The debts are entries of the one book of debts (Debt.lua reads Claims, via = "realm"): letters and
+-- trades are booked there, nothing here moves gold.
+--
+-- Events: REALM_BOUNTY_CHANGED(key), REALM_CLAIM_NEW(claim), REALM_CLAIM_SETTLED(info) with info = { key, shooter,
+-- payer, t, g } on every client that heard both sides (paid by the poster, received by the shooter), once,
+-- REALM_EARNED_CHANGED(record, old) (old = nil: new), REALM_REMIND(claims, day) with day = 1 or 3 (for the poster),
+-- and DEBT_PAID / DEBT_RECEIVED as for every other bounty.
+--
+-- Data: DeathNoteDB.realm.bounty (additive, an older version leaves it alone)
+--   own[char][key]   = { g, t, at = last sent }
+--   ended            = { { key, char, t, g, e = end, paid, at }, ... } own bounties that are over
+--   claims           = { { key, name, by, t, g, char, b = first posting, state, s = heard at, at, via = "realm", map, lv,
+--                        how, pa = paid at, conf = confirmed at, un = "not paid" heard at, rm = last reminder, q }, ... }
+--                      state = open | later | paid | declined | gone; q = the receipt could not go out yet
+--   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, how, pa, un, rs },
+--                        ... } state = sent | open | reported | paid | declined | gone
+--   heard[key][poster key] = { by, g, t, at = heard, e = over since, lv = level of the target, was = { { t, e }, ... } }
+--   morale[poster key] = { by, at, paid = { [shooter key] = { t, k } }, rep = {...}, open = {...} }
+
+local ADDON, ns = ...
+local Util = ns.Util
+local Realm = ns.Realm
+if type(Realm) ~= "table" then return end
+local Call, IsSecret, Str, Num = Util.Call, Util.IsSecret, Util.Str, Util.Num
+
+local RB = {}
+ns.RealmBounty = RB
+
+local DAY = 86400
+local C = {
+  UNPAID_DAYS = 7,          -- days after the kill before "not paid" may be said
+  CLAIM_DAYS = 14,          -- a kill older than this is not claimed any more
+  KEEP_DAYS = 30,           -- claims, records, what was heard about payments
+  HEARD_DAYS = 21,          -- a bounty heard is remembered this long after its posting (to check N and R)
+  SKEW = 60,                -- a kill this much before the posting or after the end still counts (the server's clock)
+  SAME = 60,                -- one kill told twice
+  PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 300, SHOOTERS_MAX = 20, WAS_MAX = 3,
+  CLAIMS_PER_BOUNTY = 10, CLAIMS_MAX = 60, CLAIMS_PER_SHOOTER = 3, EARNED_MAX = 50, ENDED_MAX = 50,
+  CLAIM_GAP = 600, CLAIM_GAP_LONG = 4 * 3600, CLAIM_DAY_MAX = 6,   -- a claim sent again (as Claim.lua)
+  RECEIPT_GAP = 60,         -- a repeated claim is answered at most this often
+  END_GAP = 7200,           -- the taking back is repeated this often until the bounty would have run out
+  WORD_GAP = DAY, WORD_DAYS = 7,   -- R (for WORD_DAYS days) and N are repeated once a day
+  ROUND_MAX = 6,            -- messages per round of repeats
+  LEVEL_GAP = 20,           -- "not paid" by somebody this far below the target does not count
+  LETTER_SAME = 10,         -- two clicks on one letter
+  REMIND = { 1, 3 },        -- days
+}
+RB.C = C
+
+local floor, max, min, huge = math.floor, math.max, math.min, math.huge
+local EMPTY = {}
+local CODE = { open = 0, paid = 1, declined = 2, gone = 3, later = 3 }
+local STATE = { [0] = "open", [1] = "reported", [2] = "declined", [3] = "gone" }
+local HOW = { mail = "m", trade = "t", hand = "h" }
+local WAY = { m = "mail", t = "trade", h = "hand" }
+local CLAIM_STATES = { open = true, later = true, paid = true, declined = true, gone = true }
+local EARNED_STATES = { sent = true, open = true, reported = true, paid = true, declined = true, gone = true }
+local WAITING = { sent = true, open = true, reported = true }   -- (records the gold may still come for)
+
+local function finite(v) return type(v) == "number" and not IsSecret(v) and v == v and v > -huge and v < huge end
+local function int(v, lo, hi)
+  if not finite(v) or v < lo or v > hi or v ~= floor(v) then return nil end
+  return v
+end
+-- the same clock as Realm.lua
+local function now()
+  local s = Num(Call(rawget(_G, "GetServerTime")))
+  if s and s > 1e9 then return floor(s) end
+  return time()
+end
+local function gt() return Num(Call(_G.GetTime)) or 0 end
+local function goldMax() local G = ns.Guild; return G and G.C and G.C.BOUNTY_GOLD_MAX or 99999 end
+local function life() return Realm.C.BOUNTY_DAYS * DAY end
+local function dayOf(t) return floor(t / DAY) end
+
+-- full name -> key, clean full name (nil without a surname); a key of a full name -> itself
+local function who(name) return Realm.SenderKey(name) end
+local function keyOK(key)
+  key = Str(key)
+  if not key or #key > 120 then return nil end
+  local n, s = key:match("^([^%-]+)%-([^%-]+)$")
+  if n and Realm.SenderKey(n .. " " .. s) == key then return key end
+  return nil
+end
+local function nameOK(name) local k, full = who(name); return k ~= nil and full == name end
+local function me() return who(Util.PlayerFullName()) end   -- key, full name
+local function ownChar(full)
+  local G = ns.Guild
+  return G ~= nil and G.IsOwnChar ~= nil and G.IsOwnChar(full) == true
+end
+
+---------------------------------------------------------------------------
+-- State
+---------------------------------------------------------------------------
+local d                 -- DeathNoteDB.realm.bounty while the realm part runs
+local started = false
+local counters = {}
+local answered = setmetatable({}, { __mode = "k" })   -- claim -> GetTime of its last receipt
+local told = {}         -- settled kills already fired in this session
+local armed = false
+local function count(what) counters[what] = (counters[what] or 0) + 1 end
+function RB.Counters()
+  local out = {}
+  for k, n in pairs(counters) do out[k] = n end
+  return out
+end
+local function on() return d ~= nil and Realm.Enabled() end
+local function changed(key) ns:Fire("REALM_BOUNTY_CHANGED", key) end
+
+---------------------------------------------------------------------------
+-- Repair and expiry
+---------------------------------------------------------------------------
+local function sub(t, k) if type(t[k]) ~= "table" then t[k] = {} end return t[k] end
+local function clean(l, cap, ok, newer)
+  local out = {}
+  for _, x in pairs(l) do if type(x) == "table" and ok(x) then out[#out + 1] = x end end
+  table.sort(out, newer)
+  for k in pairs(l) do l[k] = nil end
+  for i = 1, min(#out, cap) do l[i] = out[i] end
+end
+local function byT(a, b) if a.t ~= b.t then return a.t > b.t end return a.key < b.key end
+local function num(x, f) if x[f] ~= nil and not finite(x[f]) then x[f] = nil end end
+
+function RB.Sanitize(x, at)
+  if type(x) ~= "table" then return {} end
+  local late = at + Realm.C.CLOCK_SLACK
+  local gmax = goldMax()
+  local function base(y, days)
+    return keyOK(y.key) ~= nil and int(y.g, 1, gmax) ~= nil and int(y.t, at - days * DAY, late) ~= nil
+  end
+  local own = sub(x, "own")
+  for char, l in pairs(own) do
+    if not nameOK(char) or type(l) ~= "table" then own[char] = nil
+    else
+      local n = 0
+      for key, r in pairs(l) do
+        if keyOK(key) and type(r) == "table" and int(r.g, 1, gmax) and int(r.t, at - C.HEARD_DAYS * DAY, late)
+          and n < Realm.C.BOUNTY_OPEN_MAX then n = n + 1; num(r, "at") else l[key] = nil end
+      end
+      if next(l) == nil then own[char] = nil end
+    end
+  end
+  clean(sub(x, "ended"), C.ENDED_MAX, function(y)
+    num(y, "at")
+    return base(y, C.HEARD_DAYS) and nameOK(y.char) and int(y.e, y.t, late + life()) ~= nil
+  end, byT)
+  local function side(y, other, states)
+    if not (base(y, C.KEEP_DAYS) and nameOK(y[other]) and nameOK(y.char) and int(y.b, 0, late) and states[y.state]) then
+      return false
+    end
+    y.via = "realm"
+    y.name = (y.key:gsub("%-", " ", 1))
+    y.map = int(y.map, 0, Realm.C.MAP_MAX) or 0
+    if not HOW[y.how] then y.how = nil end
+    for _, f in ipairs({ "at", "s", "pa", "conf", "un", "rm", "lv", "rd", "c", "cn", "cd", "rs" }) do num(y, f) end
+    return true
+  end
+  -- (over the cap the oldest go; what is paid or declined before what is open)
+  local function urgent(a, b)
+    local p, q = (WAITING[a.state] or a.state == "later") and 1 or 0, (WAITING[b.state] or b.state == "later") and 1 or 0
+    if p ~= q then return p > q end
+    return byT(a, b)
+  end
+  clean(sub(x, "claims"), C.CLAIMS_MAX, function(y) return side(y, "by", CLAIM_STATES) end, urgent)
+  clean(sub(x, "earned"), C.EARNED_MAX, function(y) return side(y, "owner", EARNED_STATES) end, urgent)
+  local heard, total = sub(x, "heard"), 0
+  for key, l in pairs(heard) do
+    local n = 0
+    if keyOK(key) and type(l) == "table" then
+      for ok, r in pairs(l) do
+        if type(r) == "table" and type(ok) == "string" and nameOK(r.by) and who(r.by) == ok and int(r.g, 1, gmax)
+          and int(r.t, at - C.HEARD_DAYS * DAY, late) and n < C.PER_TARGET and total < C.HEARD_MAX then
+          n, total = n + 1, total + 1
+          for _, f in ipairs({ "at", "e", "lv" }) do num(r, f) end
+          if r.was ~= nil then
+            local was = {}
+            for _, w in ipairs(type(r.was) == "table" and r.was or EMPTY) do
+              if type(w) == "table" and finite(w.t) and finite(w.e) and #was < C.WAS_MAX then was[#was + 1] = w end
+            end
+            r.was = was
+          end
+        else l[ok] = nil end
+      end
+    end
+    if n == 0 then heard[key] = nil end
+  end
+  local morale, n = sub(x, "morale"), 0
+  for ok, m in pairs(morale) do
+    local keep = type(ok) == "string" and type(m) == "table" and nameOK(m.by) and who(m.by) == ok and finite(m.at)
+      and n < C.POSTERS_MAX
+    if keep then
+      local any = false
+      for _, f in ipairs({ "paid", "rep", "open" }) do
+        local c = 0
+        for s, w in pairs(sub(m, f)) do
+          if keyOK(s) and type(w) == "table" and keyOK(w.k) and int(w.t, at - C.KEEP_DAYS * DAY, late) and c < C.SHOOTERS_MAX then
+            c = c + 1; any = true
+          else m[f][s] = nil end
+        end
+      end
+      keep = any
+    end
+    if keep then n = n + 1 else morale[ok] = nil end
+  end
+  for f in pairs(x) do
+    if f ~= "own" and f ~= "ended" and f ~= "claims" and f ~= "earned" and f ~= "heard" and f ~= "morale" then x[f] = nil end
+  end
+  return x
+end
+
+-- an own bounty is over: it moves among the ended ones (a kill made before counts, its claim may come later)
+local function finish(char, key, e, paid)
+  local l = d.own[char]
+  local r = l and l[key]
+  if not r then return end
+  l[key] = nil
+  if next(l) == nil then d.own[char] = nil end
+  table.insert(d.ended, 1, { key = key, char = char, t = r.t, g = r.g, e = e, paid = paid and true or nil })
+  while #d.ended > C.ENDED_MAX do table.remove(d.ended) end
+end
+local function expireOwn(at)
+  for char, l in pairs(d.own) do
+    local out
+    for key, r in pairs(l) do if at >= r.t + life() then out = out or {}; out[#out + 1] = key end end
+    for i = 1, #(out or EMPTY) do finish(char, out[i], l[out[i]].t + life()); changed(out[i]) end
+  end
+end
+local function live(r, at) return r.e == nil and at < r.t + life() end
+
+---------------------------------------------------------------------------
+-- Sending
+---------------------------------------------------------------------------
+local arm   -- (below)
+local function send(kind, tbl, opt)
+  local N = ns.RealmNet
+  if not (N and N.Send) then return false end
+  local ok = N.Send(kind, tbl, opt)
+  count((ok and "sent." or "unsent.") .. kind)
+  return ok == true
+end
+-- a personal message: whisper, and over the channel when the whisper is refused (`to` stands in the message)
+local function sendTo(kind, tbl, prio)
+  return send(kind, tbl, { prio = prio or "new", to = tbl.to }) or send(kind, tbl, { prio = prio or "new" })
+end
+
+local function sendB(key, r, prio)
+  if send("B", { key = key, g = r.g, t = r.t }, { prio = prio or "new" }) then r.at = now() end
+end
+
+local function sendC(x)
+  local t = now()
+  if x.cd ~= dayOf(t) then x.cd, x.cn = dayOf(t), 0 end
+  x.c, x.cn = t, (x.cn or 0) + 1
+  local msg = { to = x.owner, key = x.key, t = x.t, b = x.b, map = x.map }
+  -- every second try goes over the channel: a whisper to somebody out of reach is not refused
+  if x.cn % 2 == 0 then return send("C", msg, { prio = "repeat" }) end
+  return sendTo("C", msg, x.cn == 1 and "new" or "repeat")
+end
+local function mayResend(x, t)
+  if x.state ~= "sent" and x.state ~= "open" then return false end
+  if t - x.t > C.CLAIM_DAYS * DAY then return false end
+  if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX then return false end
+  return x.c == nil or t < x.c or t - x.c >= (t - x.t > DAY and C.CLAIM_GAP_LONG or C.CLAIM_GAP)
+end
+
+-- the receipt; only the char that posted may send it, another own char leaves it for his next login
+local function receipt(c)
+  local _, mine = me()
+  if c.char ~= mine then c.q = true; return end
+  local msg = { to = c.by, key = c.key, t = c.t, b = c.b, s = CODE[c.state], g = c.g }
+  c.q = nil
+  answered[c] = gt()
+  if c.state == "paid" then
+    -- everybody hears it: the bounty is over; the shooter gets it as a whisper too
+    send("Q", msg, { prio = "new", to = msg.to })
+    send("Q", msg, { prio = "new" })
+  else
+    sendTo("Q", msg)
+  end
+end
+
+local function sendWord(x)
+  x.rs = now()
+  if x.state == "paid" then
+    return send("R", { to = x.owner, key = x.key, t = x.t, b = x.b, g = x.g, h = HOW[x.how] or "h" }, { prio = "new" })
+  end
+  return send("N", { to = x.owner, key = x.key, t = x.t, b = x.b }, { prio = "new" })
+end
+
+---------------------------------------------------------------------------
+-- What was heard: bounties and paying habits
+---------------------------------------------------------------------------
+-- did the bounty (poster, first posting b) stand at the time t, as this client heard it?
+local function stood(r, b, t)
+  if not r then return false end
+  local from, to
+  if r.t == b then from, to = r.t, r.e or r.t + life()
+  else
+    for _, w in ipairs(r.was or EMPTY) do if w.t == b then from, to = w.t, w.e end end
+  end
+  return from ~= nil and t >= from - C.SKEW and t <= to + C.SKEW
+end
+local function posting(key, ownerKey) return d.heard[key] and d.heard[key][ownerKey] end
+
+-- places in the store: what is over goes first, then what this client does not show anyway (the target is not most
+-- wanted here), the oldest first; a bounty that is shown never gives way
+local function makeRoom(at)
+  local all, total = {}, 0
+  for _, l in pairs(d.heard) do for _ in pairs(l) do total = total + 1 end end
+  if total < C.HEARD_MAX then return true end
+  for key, l in pairs(d.heard) do
+    local shown = Realm.Tier(key) == 2
+    for ok, r in pairs(l) do
+      local over = not live(r, at)
+      if over or not shown then all[#all + 1] = { key, ok, over and 0 or 1, r.t } end
+    end
+  end
+  if #all == 0 then return false end
+  table.sort(all, function(a, b)
+    if a[3] ~= b[3] then return a[3] < b[3] end
+    if a[4] ~= b[4] then return a[4] < b[4] end
+    return a[1] .. a[2] < b[1] .. b[2]
+  end)
+  for i = 1, min(#all, 10) do
+    local l = d.heard[all[i][1]]
+    l[all[i][2]] = nil
+    if next(l) == nil then d.heard[all[i][1]] = nil end
+  end
+  return true
+end
+
+local function moraleOf(owner, make)
+  local ok, full = who(owner)
+  if not ok then return nil end
+  local m = d.morale[ok]
+  if not m and make then
+    local n, old = 0, nil
+    for k, x in pairs(d.morale) do n = n + 1; if not old or x.at < d.morale[old].at then old = k end end
+    if n >= C.POSTERS_MAX then d.morale[old] = nil end
+    m = { by = full, at = now(), paid = {}, rep = {}, open = {} }
+    d.morale[ok] = m
+  end
+  return m
+end
+-- notes a word about a poster: field = paid (received by the shooter) | rep (said by the poster) | open (not received)
+local function note(owner, field, shooterKey, key, t)
+  local m = moraleOf(owner, true)
+  if not m then return end
+  local n = 0
+  if not m[field][shooterKey] then
+    local old
+    for s, w in pairs(m[field]) do n = n + 1; if not old or w.t < m[field][old].t then old = s end end
+    if n >= C.SHOOTERS_MAX then m[field][old] = nil end
+  end
+  m.at = now()
+  m[field][shooterKey] = { t = t, k = key }
+  if field == "paid" then m.open[shooterKey] = nil end
+end
+
+local function settled(key, shooter, payer, t, g)
+  local id = key .. "\t" .. shooter .. "\t" .. payer .. "\t" .. floor(t / C.SAME)
+  if told[id] then return end
+  told[id] = true
+  count("settled")
+  ns:Fire("REALM_CLAIM_SETTLED", { key = key, shooter = shooter, payer = payer, t = t, g = g })
+end
+
+---------------------------------------------------------------------------
+-- The poster's claims
+---------------------------------------------------------------------------
+local function sameBounty(a, b) return a.key == b.key and a.char == b.char and a.b == b.b end
+
+-- the first kill wins: the earliest of the claims that wait is "open", the others are "later" (or "gone" once one is
+-- paid). Everybody whose answer changes hears of it.
+local function rank(c0)
+  local first, paid
+  for _, c in ipairs(d.claims) do
+    if sameBounty(c, c0) then
+      if c.state == "paid" then paid = c
+      elseif (c.state == "open" or c.state == "later") and (not first or c.t < first.t or (c.t == first.t and c.by < first.by)) then
+        first = c
+      end
+    end
+  end
+  for _, c in ipairs(d.claims) do
+    if sameBounty(c, c0) and (c.state == "open" or c.state == "later" or (c.state == "gone" and not paid)) then
+      local new = paid and "gone" or (c == first and "open") or "later"
+      if new ~= c.state then
+        local tell = CODE[new] ~= CODE[c.state]
+        c.state, c.at = new, now()
+        if tell and c ~= c0 then receipt(c) end
+      end
+    end
+  end
+end
+
+-- all claims of this account, newest kill first (the entries themselves: Debt.lua books them); {} while the part is off
+function RB.Claims()
+  if not on() then return EMPTY end
+  return d.claims
+end
+local function mineClaim(c)
+  for _, y in ipairs(on() and d.claims or EMPTY) do if y == c then return true end end
+  return false
+end
+
+-- what supports a kill, for the poster's decision: witnesses (names), map, level of the shooter, first = the earliest
+-- waiting one, rivals = number of other claims on the bounty, again = he has been paid for this target before
+function RB.Evidence(c)
+  if not mineClaim(c) then return nil end
+  local H = ns.RealmHonor
+  local w = H and H.Witnesses and Call(H.Witnesses, c.key, c.by, c.t)
+  local names = {}
+  for _, n in ipairs(type(w) == "table" and not IsSecret(w) and w or EMPTY) do names[#names + 1] = Str(n) end
+  local rivals, again, shooter = 0, false, who(c.by)
+  for _, y in ipairs(d.claims) do
+    if y ~= c and sameBounty(y, c) then rivals = rivals + 1 end
+    if y ~= c and y.key == c.key and y.by == c.by and y.state == "paid" then again = true end
+  end
+  for _, m in pairs(d.morale) do
+    local p = m.paid[shooter]
+    if p and p.k == c.key and math.abs(p.t - c.t) >= C.SAME then again = true end
+  end
+  return { witnesses = names, map = c.map, level = c.lv, t = c.t, first = c.state == "open", rivals = rivals, again = again }
+end
+
+-- the poster decides: how = "paid" | "declined" | "open" (back), way = "mail" | "trade" | "hand". Debt.Pay comes here too.
+function RB.Decide(c, how, way)
+  if not mineClaim(c) or (how ~= "paid" and how ~= "declined" and how ~= "open") or c.state == how
+    or (how == "open" and c.state == "later") then return false end
+  if how ~= "declined" then
+    for _, y in ipairs(d.claims) do if y ~= c and sameBounty(y, c) and y.state == "paid" then return false end end
+  end
+  -- confirmed by the shooter: the gold is there, nothing to take back
+  if c.state == "paid" and c.conf then return false end
+  local old = c.state
+  c.state, c.at = how, now()
+  if how == "paid" then
+    c.how, c.pa = HOW[way] and way or "hand", now()
+    local r = d.own[c.char] and d.own[c.char][c.key]
+    if r and r.t == c.b then finish(c.char, c.key, now(), true) end
+  else
+    c.how, c.pa = nil, nil
+  end
+  for _, e in ipairs(d.ended) do
+    if e.key == c.key and e.char == c.char and e.t == c.b then e.paid = how == "paid" or nil end
+  end
+  if old == "paid" then   -- the word is taken back
+    local m = moraleOf(c.char)
+    if m then m.rep[who(c.by) or ""] = nil end
+  end
+  rank(c)
+  receipt(c)
+  count("decide." .. how)
+  if how == "paid" then ns:Fire("DEBT_PAID", c, c.how) end
+  changed(c.key)
+  arm()
+  return true
+end
+function RB.Pay(c, way) return RB.Decide(c, "paid", way) end
+
+---------------------------------------------------------------------------
+-- The shooter's records
+---------------------------------------------------------------------------
+function RB.Earned()
+  if not on() then return EMPTY end
+  return d.earned
+end
+local function mineEarned(x)
+  for _, y in ipairs(on() and d.earned or EMPTY) do if y == x then return true end end
+  return false
+end
+local function setEarned(x, state)
+  if x.state == state then return end
+  local old = x.state
+  x.state, x.at = state, now()
+  ns:Fire("REALM_EARNED_CHANGED", x, old)
+  changed(x.key)
+end
+
+-- the shooter has the gold (his click, or his client saw it: how = "mail" | "trade")
+function RB.ConfirmReceived(x, how)
+  if not mineEarned(x) or x.state == "paid" then return false end
+  local shooterKey = who(x.char)
+  x.how, x.pa, x.un = HOW[how] and how or "hand", now(), nil
+  note(x.owner, "paid", shooterKey, x.key, x.t)
+  setEarned(x, "paid")
+  count("received." .. x.how)
+  local _, mine = me()
+  if x.char == mine then sendWord(x) else x.rs = nil end
+  ns:Fire("DEBT_RECEIVED", x, x.how)
+  settled(x.key, x.char, x.owner, x.t, x.g)
+  arm()
+  return true
+end
+
+-- "I got nothing": true, or false and the reason (off | state | early | said)
+function RB.ReportUnpaid(x)
+  if not mineEarned(x) then return false, "off" end
+  local _, mine = me()
+  -- "gone": the poster says somebody was first; that is no debt
+  if x.state == "paid" or x.state == "gone" or x.char ~= mine then return false, "state" end
+  if now() - x.t < C.UNPAID_DAYS * DAY then return false, "early" end
+  if x.un then return false, "said" end
+  x.un = now()
+  note(x.owner, "open", (who(x.char)), x.key, x.t)
+  sendWord(x)
+  changed(x.key)
+  arm()
+  return true
+end
+
+-- gold of `from` came in: the waiting records of exactly that name, the oldest first, as far as the gold reaches
+function RB.Incoming(from, gold, how)
+  if not on() or not finite(gold) then return 0 end
+  local ok, full = who(from)
+  local _, mine = me()
+  if not ok then return 0 end
+  local list, n = {}, 0
+  for _, x in ipairs(d.earned) do
+    if WAITING[x.state] and x.owner == full and x.char == mine then list[#list + 1] = x end
+  end
+  table.sort(list, function(a, b) if a.t ~= b.t then return a.t < b.t end return a.key < b.key end)
+  for _, x in ipairs(list) do
+    if x.g <= gold and RB.ConfirmReceived(x, how) then gold = gold - x.g; n = n + 1 end
+  end
+  return n
+end
+
+-- the own killing blow on key (sure, open world): one record per bounty of others that stands on him
+local function onKill(key, t)
+  local _, mine = me()
+  local l = d.heard[key]
+  if not l or not mine then return end
+  for _, r in pairs(l) do
+    if live(r, t) and t >= r.t - C.SKEW and r.by ~= mine and not ownChar(r.by) then
+      local have = false
+      for _, x in ipairs(d.earned) do
+        if x.key == key and x.owner == r.by and x.b == r.t and (x.state ~= "declined" or math.abs(x.t - t) < C.SAME) then
+          have = true
+        end
+      end
+      if not have then
+        local x = { key = key, name = (key:gsub("%-", " ", 1)), owner = r.by, char = mine, t = t, g = r.g, b = r.t,
+          state = "sent", at = t, via = "realm", map = Num(select(3, Util.Zone())) or 0 }
+        table.insert(d.earned, 1, x)
+        while #d.earned > C.EARNED_MAX do table.remove(d.earned) end
+        count("earned")
+        sendC(x)
+        ns:Fire("REALM_EARNED_CHANGED", x, nil)
+      end
+    end
+  end
+  arm()
+end
+
+---------------------------------------------------------------------------
+-- Receiving. Every handler gets the sender as the server names him.
+---------------------------------------------------------------------------
+local function drop(kind, why) count("drop." .. kind .. "." .. why) end
+
+-- the poster is in reach: claims he has not answered go out again
+local function ownerSeen(full)
+  local _, mine = me()
+  local t = now()
+  for _, x in ipairs(d.earned) do
+    if x.owner == full and x.char == mine and mayResend(x, t) then sendC(x) end
+  end
+end
+
+local ON = {}
+function ON.B(m, sk, full, level, at)
+  if m.key == sk then return "self" end
+  if m.t > at + Realm.C.CLOCK_SLACK then return "future" end
+  if at >= m.t + life() then return "old" end
+  if m.g < 1 or m.g > goldMax() then return "gold" end
+  local l = d.heard[m.key]
+  local r = l and l[sk]
+  if r then
+    if m.t < r.t then return "old" end
+    if m.t == r.t then
+      if r.e then return "ended" end
+      if m.g < r.g then return "lower" end
+      if m.g > r.g then r.g = m.g; changed(m.key) end
+      return
+    end
+  end
+  local open, here = 0, 0
+  for key, x in pairs(d.heard) do
+    local o = x[sk]
+    if o and key ~= m.key and live(o, at) then open = open + 1 end
+  end
+  if open >= Realm.C.BOUNTY_OPEN_MAX then return "cap" end
+  if not r then
+    local gone
+    for ok, o in pairs(l or EMPTY) do here = here + 1; if not live(o, at) then gone = ok end end
+    if here >= C.PER_TARGET then
+      if not gone then return "full" end
+      l[gone] = nil
+    end
+    if not makeRoom(at) then return "full" end
+  end
+  local row = Realm.Get(m.key)
+  local was
+  if r then
+    was = r.was or {}
+    table.insert(was, 1, { t = r.t, e = min(r.e or at, r.t + life()) })
+    while #was > C.WAS_MAX do table.remove(was) end
+  end
+  l = d.heard[m.key]   -- (making room may have emptied it)
+  if not l then l = {}; d.heard[m.key] = l end
+  l[sk] = { by = full, g = m.g, t = m.t, at = at, lv = row and row.level or nil, was = was }
+  changed(m.key)
+end
+
+function ON.b(m, sk, full, level, at)
+  local r = posting(m.key, sk)
+  if not r or r.t ~= m.t then return "unknown" end
+  if r.e then return end
+  r.e = at   -- the time this client heard it: nobody can end a bounty in the past
+  changed(m.key)
+end
+
+function ON.C(m, sk, full, level, at)
+  local _, mine = me()
+  if m.to ~= mine then return "other" end
+  if ownChar(full) or m.key == sk then return "self" end
+  if m.t > at + Realm.C.CLOCK_SLACK then return "future" end
+  if m.t < at - C.CLAIM_DAYS * DAY then return "old" end
+  -- the own bounty he names, running or over
+  local r, e = d.own[mine] and d.own[mine][m.key], nil
+  if r and r.t == m.b then e = r.t + life()
+  else
+    r = nil
+    for _, x in ipairs(d.ended) do if x.key == m.key and x.char == mine and x.t == m.b then r, e = x, x.e end end
+  end
+  local paid, his, all, waiting = false, 0, 0, 0
+  for _, c in ipairs(d.claims) do
+    if c.key == m.key and c.char == mine and c.b == m.b then
+      if c.by == full and (math.abs(c.t - m.t) < C.SAME or c.state ~= "declined") then
+        -- a repeat (one bounty, one claim of a shooter until it is declined)
+        if c.q or not answered[c] or gt() - answered[c] >= C.RECEIPT_GAP then receipt(c) end
+        return "repeat"
+      end
+      if c.by == full then his = his + 1 end
+      all = all + 1
+      paid = paid or c.state == "paid"
+    end
+    if c.state == "open" or c.state == "later" then waiting = waiting + 1 end
+  end
+  local stands = r and m.t >= r.t - C.SKEW and m.t <= e + C.SKEW
+  if not stands or paid or r.paid then
+    sendTo("Q", { to = full, key = m.key, t = m.t, b = m.b, s = 3, g = r and r.g or 0 })
+    return stands and "taken" or "none"
+  end
+  if his >= C.CLAIMS_PER_SHOOTER or all >= C.CLAIMS_PER_BOUNTY or waiting >= C.CLAIMS_MAX then return "full" end
+  -- room for a waiting claim: the oldest settled one leaves
+  while #d.claims >= C.CLAIMS_MAX do
+    local i = #d.claims
+    while i > 0 and (d.claims[i].state == "open" or d.claims[i].state == "later") do i = i - 1 end
+    if i == 0 then return "full" end
+    table.remove(d.claims, i)
+  end
+  local c = { key = m.key, name = (m.key:gsub("%-", " ", 1)), by = full, t = m.t, g = r.g, char = mine, b = m.b,
+    state = "later", s = at, at = at, via = "realm", map = m.map, lv = level }
+  table.insert(d.claims, 1, c)
+  rank(c)
+  receipt(c)
+  count("claim")
+  ns:Fire("REALM_CLAIM_NEW", c)
+  changed(c.key)
+  arm()
+end
+
+function ON.Q(m, sk, full, level, at)
+  local myK, mine = me()
+  local shooterKey = who(m.to)
+  if m.s == 1 and shooterKey ~= sk then
+    -- everybody: the poster says he paid, his bounty is over
+    local r = posting(m.key, sk)
+    if stood(r, m.b, m.t) then
+      if r.t == m.b and not r.e then r.e = at; changed(m.key) end
+      if shooterKey ~= myK then
+        note(full, "rep", shooterKey, m.key, m.t)
+        local p = d.morale[sk].paid[shooterKey]
+        if p and p.k == m.key and math.abs(p.t - m.t) < C.SAME then settled(m.key, m.to, full, m.t, m.g) end
+      end
+    end
+  end
+  if m.to ~= mine then return "other" end
+  for _, x in ipairs(d.earned) do
+    if x.key == m.key and x.owner == full and x.char == mine and x.b == m.b and math.abs(x.t - m.t) < C.SAME then
+      if m.g > x.g then x.g = m.g end
+      if x.state == "paid" then
+        return   -- the own word counts more
+      end
+      setEarned(x, STATE[m.s])
+      return
+    end
+  end
+  return "unknown"
+end
+
+-- R and N count only for a bounty this client heard itself and that stood at the kill
+function ON.R(m, sk, full, level, at)
+  local ownerKey = who(m.to)
+  if ownerKey == sk then return "self" end
+  local _, mine = me()
+  if m.to == mine then
+    for _, c in ipairs(d.claims) do
+      if c.key == m.key and c.by == full and c.char == mine and c.b == m.b and math.abs(c.t - m.t) < C.SAME then
+        if c.conf then return "repeat" end
+        -- the poster forgot to say so: the shooter has his gold, the debt is settled
+        if c.state ~= "paid" and not RB.Decide(c, "paid", WAY[m.h]) then return "state" end
+        c.conf, c.un = at, nil
+        settled(c.key, full, mine, c.t, c.g)
+        changed(c.key)
+        return
+      end
+    end
+    return "unknown"
+  end
+  if not stood(posting(m.key, ownerKey), m.b, m.t) then return "unknown" end
+  local mo = d.morale[ownerKey]
+  local p = mo and mo.paid[sk]
+  if p and p.k == m.key and math.abs(p.t - m.t) < C.SAME then return "repeat" end
+  note(m.to, "paid", sk, m.key, m.t)
+  local rep = d.morale[ownerKey].rep[sk]
+  if rep and rep.k == m.key and math.abs(rep.t - m.t) < C.SAME then settled(m.key, full, m.to, m.t, m.g) end
+  changed(m.key)
+end
+
+function ON.N(m, sk, full, level, at)
+  local ownerKey = who(m.to)
+  if ownerKey == sk then return "self" end
+  if m.t > at - C.UNPAID_DAYS * DAY + Realm.C.CLOCK_SLACK then return "early" end
+  if m.t < at - C.KEEP_DAYS * DAY then return "old" end
+  local _, mine = me()
+  if m.to == mine then
+    for _, c in ipairs(d.claims) do
+      if c.key == m.key and c.by == full and c.char == mine and c.b == m.b and math.abs(c.t - m.t) < C.SAME then
+        if not c.un and not c.conf then c.un = at; changed(c.key) end
+        return
+      end
+    end
+    return "unknown"
+  end
+  local r = posting(m.key, ownerKey)
+  if not stood(r, m.b, m.t) then return "unknown" end
+  if r.lv and r.lv > 0 and (not level or level < r.lv - C.LEVEL_GAP) then return "level" end
+  local mo = d.morale[ownerKey]
+  local p = mo and mo.paid[sk]
+  if p and p.k == m.key and math.abs(p.t - m.t) < C.SAME then return "paid" end
+  if mo and mo.open[sk] then return "repeat" end
+  note(m.to, "open", sk, m.key, m.t)
+  changed(m.key)
+end
+
+---------------------------------------------------------------------------
+-- The messages (fields are texts; anything not exactly as written here is nothing)
+---------------------------------------------------------------------------
+local TIME = 2 ^ 40
+local function whole(hi) return function(v) if not v:find("^%d+$") or #v > 13 then return nil end return int(tonumber(v), 0, hi) end end
+local function isKey(v) return keyOK(v) end
+local function isName(v) return nameOK(v) and v or nil end
+local FIELDS = {
+  B = { { "key", isKey }, { "g", whole(1e6) }, { "t", whole(TIME) } },
+  b = { { "key", isKey }, { "t", whole(TIME) } },
+  C = { { "to", isName }, { "key", isKey }, { "t", whole(TIME) }, { "b", whole(TIME) }, { "map", whole(99999) } },
+  Q = { { "to", isName }, { "key", isKey }, { "t", whole(TIME) }, { "b", whole(TIME) }, { "s", whole(3) }, { "g", whole(99999) } },
+  R = { { "to", isName }, { "key", isKey }, { "t", whole(TIME) }, { "b", whole(TIME) }, { "g", whole(99999) },
+    { "h", function(v) return WAY[v] and v end } },
+  N = { { "to", isName }, { "key", isKey }, { "t", whole(TIME) }, { "b", whole(TIME) } },
+}
+RB.FIELDS = FIELDS
+
+function RB.Decode(kind, f)
+  local spec = FIELDS[kind]
+  if not spec or IsSecret(f) or type(f) ~= "table" or #f ~= #spec then return nil end
+  local out = {}
+  for i = 1, #spec do
+    local v = Str(f[i])
+    v = v and spec[i][2](v)
+    if v == nil or v == false then return nil end
+    out[spec[i][1]] = v
+  end
+  return out
+end
+function RB.Encode(kind, m)
+  local out = {}
+  for i, s in ipairs(FIELDS[kind]) do
+    local v = m[s[1]]
+    if type(v) == "number" then v = ("%.0f"):format(v) end
+    if type(v) ~= "string" then return nil end
+    out[i] = v
+  end
+  return out
+end
+
+function RB.Receive(kind, sender, m, meta)
+  if not on() then return false, "off" end
+  local sk, full = who(sender)
+  local why
+  if not sk then why = "sender"
+  elseif sk == me() then why = "echo"
+  elseif Realm.Muted(sender) then why = "muted"
+  elseif type(m) ~= "table" then why = "broken"
+  else
+    count("recv." .. kind)
+    local level = type(meta) == "table" and not IsSecret(meta) and int(meta.level, 1, Realm.C.LEVEL_MAX) or nil
+    why = ON[kind](m, sk, full, level, now())
+    if on() then ownerSeen(full) end
+  end
+  if why then drop(kind, why); return false, why end
+  return true
+end
+
+---------------------------------------------------------------------------
+-- Posting
+---------------------------------------------------------------------------
+-- true, or false and the reason: off | key | gold | me | ours | tier (not most wanted here) | lower (only more gold;
+-- else take it back first) | cap | money | debt (an own debt is open for too long)
+function RB.CanPost(key, gold)
+  if not on() then return false, "off" end
+  key = keyOK(key)
+  if not key then return false, "key" end
+  if not int(gold, 1, goldMax()) then return false, "gold" end
+  local _, mine = me()
+  if not mine then return false, "me" end
+  local n, s = key:match("^([^%-]+)%-([^%-]+)$")
+  local G = ns.Guild
+  if G and G.WhoIs and G.WhoIs(n, s) then return false, "ours" end
+  if Realm.Tier(key) ~= 2 then return false, "tier" end
+  local at = now()
+  expireOwn(at)
+  local cnt, sum, have = 0, gold, nil
+  for k, r in pairs(d.own[mine] or EMPTY) do
+    if k == key then have = r else cnt = cnt + 1; sum = sum + r.g end
+  end
+  if have and gold < have.g then return false, "lower" end
+  if not have and cnt >= Realm.C.BOUNTY_OPEN_MAX then return false, "cap" end
+  -- the gold for all own running realm bounties must be there now (a client without the figure: not checked)
+  local copper = Num(Call(rawget(_G, "GetMoney")))
+  if copper and sum * 10000 > copper then return false, "money" end
+  local D = ns.Debt
+  for _, c in ipairs(D and D.Owed and (D.Owed()) or EMPTY) do
+    -- (a realm claim counts from the day it was heard)
+    if at - (finite(c.s) and c.s or c.t) > Realm.C.DEBT_BLOCK_DAYS * DAY then return false, "debt" end
+  end
+  return true
+end
+
+function RB.Post(key, gold)
+  local ok, why = RB.CanPost(key, gold)
+  if not ok then return false, why end
+  local _, mine = me()
+  local l = d.own[mine] or {}
+  local r = l[key]
+  if r and r.g == gold then return true end
+  if r then r.g = gold
+  else
+    local t = now()
+    for _, e in ipairs(d.ended) do if e.key == key and e.char == mine and e.t >= t then t = e.t + 1 end end
+    r = { g = gold, t = t }
+    l[key] = r
+    d.own[mine] = l
+  end
+  sendB(key, r)
+  count("post")
+  changed(key)
+  arm()
+  return true
+end
+
+function RB.Withdraw(key)
+  if not on() then return false, "off" end
+  local _, mine = me()
+  local r = mine and d.own[mine] and d.own[mine][key]
+  if not r then return false, "none" end
+  finish(mine, key, now())
+  d.ended[1].at = now()
+  send("b", { key = key, t = r.t }, { prio = "new" })
+  changed(key)
+  arm()
+  return true
+end
+
+---------------------------------------------------------------------------
+-- Reading
+---------------------------------------------------------------------------
+-- The paying habit of a poster, and a number: none (nothing confirmed yet) | paid, confirmed payments by different
+-- shooters | reported (he says so, no shooter did) | open, own debts or records between him and me | unpaid, shooters who
+-- got nothing (from C.UNPAID_SHOOTERS on; below it nobody hears that somebody complained).
+function RB.Morale(name)
+  if not on() then return "none", 0 end
+  local ok, full = who(name)
+  if not ok then return "none", 0 end
+  local m = d.morale[ok]
+  local from = now() - C.KEEP_DAYS * DAY
+  local function n(field)
+    local c = 0
+    for _, w in pairs(m and m[field] or EMPTY) do if w.t > from then c = c + 1 end end
+    return c
+  end
+  local bad = n("open")
+  if bad >= Realm.C.UNPAID_SHOOTERS then return "unpaid", bad end
+  local open = 0
+  local isMe = ownChar(full)
+  for _, c in ipairs(isMe and d.claims or EMPTY) do if c.char == full and c.state == "open" then open = open + 1 end end
+  for _, x in ipairs(isMe and EMPTY or d.earned) do
+    if x.owner == full and (x.state == "open" or x.state == "sent") then open = open + 1 end
+  end
+  if open > 0 then return "open", open end
+  local good, rep = n("paid"), n("rep")
+  if isMe then
+    good, rep = 0, 0
+    for _, c in ipairs(d.claims) do
+      if c.char == full and c.state == "paid" then if c.conf then good = good + 1 else rep = rep + 1 end end
+    end
+  end
+  if good > 0 then return "paid", good end
+  if rep > 0 then return "reported", rep end
+  for _, x in ipairs(d.earned) do if x.owner == full and x.state == "reported" then rep = rep + 1 end end
+  if rep > 0 then return "reported", rep end
+  return "none", 0
+end
+
+local function shows(key) return on() and type(key) == "string" and not IsSecret(key) and Realm.Tier(key) == 2 end
+
+-- a bounty to show on key? Only while he is most wanted for this client
+function RB.Has(key)
+  if not on() or type(key) ~= "string" or IsSecret(key) then return false end
+  local at = now()
+  local any = false
+  for _, r in pairs(d.heard[key] or EMPTY) do
+    if live(r, at) and not Realm.Muted(r.by) and not ownChar(r.by) then any = true; break end
+  end
+  if not any then
+    for _, l in pairs(d.own) do if l[key] and live(l[key], at) then any = true; break end end
+  end
+  return any and shows(key)
+end
+
+-- { { by, g, t, left = seconds, own, mine = of this char, morale, count }, ... }, most gold first
+function RB.Rows(key)
+  local out = {}
+  if not RB.Has(key) then return out end
+  local at = now()
+  local _, mine = me()
+  local function add(by, r, own)
+    local m, n = RB.Morale(by)
+    out[#out + 1] = { by = by, g = r.g, t = r.t, left = r.t + life() - at, own = own, mine = by == mine, morale = m, count = n }
+  end
+  for _, r in pairs(d.heard[key] or EMPTY) do
+    if live(r, at) and not Realm.Muted(r.by) and not ownChar(r.by) then add(r.by, r, false) end
+  end
+  for char, l in pairs(d.own) do if l[key] and live(l[key], at) then add(char, l[key], true) end end
+  table.sort(out, function(a, b) if a.g ~= b.g then return a.g > b.g end return a.by < b.by end)
+  return out
+end
+
+-- gold on key, number of posters; posters marked "unpaid" stand in Rows but not in the sum
+function RB.Total(key)
+  local sum, n = 0, 0
+  for _, r in ipairs(RB.Rows(key)) do if r.morale ~= "unpaid" then sum = sum + r.g; n = n + 1 end end
+  return sum, n
+end
+
+-- the running bounties of this account: { { key, name, g, t, left, char, mine, shown = he is most wanted here }, ... }
+function RB.OwnList()
+  local out = {}
+  if not on() then return out end
+  local at = now()
+  local _, mine = me()
+  for char, l in pairs(d.own) do
+    for key, r in pairs(l) do
+      if live(r, at) then
+        out[#out + 1] = { key = key, name = (key:gsub("%-", " ", 1)), g = r.g, t = r.t, left = r.t + life() - at, char = char,
+          mine = char == mine, shown = Realm.Tier(key) == 2 }
+      end
+    end
+  end
+  table.sort(out, byT)
+  return out
+end
+
+-- a confirmed payment for the kill of key by shooter at t (both sides spoke, or the own client saw the gold): the payer,
+-- else nil. RealmHonor.lua takes it as proof of the kill.
+function RB.Confirmed(key, shooter, t)
+  if not on() or not finite(t) then return nil end
+  local sk, full = who(shooter)
+  if not sk then return nil end
+  local function hit(x) return x and x.k == key and math.abs(x.t - t) < C.SAME end
+  for _, m in pairs(d.morale) do if hit(m.paid[sk]) and hit(m.rep[sk]) then return m.by end end
+  for _, c in ipairs(d.claims) do
+    if c.key == key and c.by == full and c.conf and math.abs(c.t - t) < C.SAME then return c.char end
+  end
+  for _, x in ipairs(d.earned) do
+    if x.key == key and x.char == full and x.state == "paid" and math.abs(x.t - t) < C.SAME then return x.owner end
+  end
+  return nil
+end
+
+---------------------------------------------------------------------------
+-- The round: repeats, reminders, expiry. One timer that only runs while there is something of my own to tell.
+---------------------------------------------------------------------------
+local function remind(at)
+  for i = #C.REMIND, 1, -1 do
+    local days, out = C.REMIND[i], nil
+    for _, c in ipairs(d.claims) do
+      if c.state == "open" and (c.rm or 0) < days and at - (c.s or c.t) >= days * DAY then
+        c.rm = days
+        out = out or {}
+        out[#out + 1] = c
+      end
+    end
+    if out then ns:Fire("REALM_REMIND", out, days) end
+  end
+end
+
+-- sends what is due (at most C.ROUND_MAX messages); returns whether another round is needed
+function RB.Round()
+  if not on() then return false end
+  local _, mine = me()
+  local at = now()
+  expireOwn(at)
+  remind(at)
+  local n, again = 0, false
+  local function may() again = true; if n >= C.ROUND_MAX then return false end n = n + 1; return true end
+  for _, c in ipairs(d.claims) do
+    if c.state == "open" then again = true end
+    if c.q and c.char == mine and may() then receipt(c) end
+  end
+  for key, r in pairs(d.own[mine] or EMPTY) do if may() then sendB(key, r, "repeat") end end
+  for _, e in ipairs(d.ended) do
+    if e.char == mine and at < e.t + life() then
+      again = true
+      if at - (e.at or 0) >= C.END_GAP and may() then e.at = at; send("b", { key = e.key, t = e.t }, { prio = "repeat" }) end
+    end
+  end
+  for _, x in ipairs(d.earned) do
+    if x.char == mine then
+      local word = (x.un and at - x.t < C.KEEP_DAYS * DAY and x.state ~= "gone") or (x.state == "paid" and at - (x.pa or 0) < C.WORD_DAYS * DAY)
+      if word then
+        again = true
+        if at - (x.rs or 0) >= C.WORD_GAP and may() then sendWord(x) end
+      end
+    end
+  end
+  return again
+end
+
+arm = function(delay)
+  local After = _G.C_Timer and _G.C_Timer.After
+  if armed or not After then return end
+  armed = true
+  local j = Realm.C.REPEAT_JITTER
+  After(delay or Realm.C.REPEAT_EVERY + math.random(-j, j), function()
+    armed = false
+    local ok, again = pcall(RB.Round)
+    if not ok then if ns.ReportError then ns.ReportError(again) end return end
+    if again then arm() end
+  end)
+end
+
+---------------------------------------------------------------------------
+-- The client: the own killing blow, gold that comes in
+---------------------------------------------------------------------------
+local function onPartyKill(_, attacker, target)
+  if not on() then return end
+  attacker, target = Str(attacker), Str(target)
+  if not attacker or not target or not target:find("^Player%-") then return end
+  if attacker ~= Str(Call(_G.UnitGUID, "player")) and attacker ~= Str(Call(_G.UnitGUID, "pet")) then return end
+  if not Util.IsOpenWorld() then return end
+  local A, G = ns.Attribution, ns.Guild
+  if A and A.DuelFoe and A.DuelFoe(target) then return end
+  local key = G and G.KeyOfGUID and G.KeyOfGUID(target, function(k) return d.heard[k] ~= nil end)
+  if key then onKill(key, now()) end
+end
+
+-- a trade: the partner's gold once both accepted, booked when the client says it is complete (as Debt.lua does with mine)
+local trade
+local function tradeMoney()
+  if not trade then return end
+  local copper = Num(Call(rawget(_G, "GetTargetTradeMoney")))
+  if not copper or (trade.final and copper == 0) then return end   -- (the window may be emptied before it closes)
+  trade.copper, trade.final = copper, nil
+end
+local function onTradeShow()
+  trade = nil
+  if not on() then return end
+  local n, s = Call(_G.UnitName, "NPC")
+  n, s = Str(n), Str(s)
+  if n then trade = { from = s and (n .. " " .. s) or n, copper = 0 } end
+end
+local function yes(v) v = Num(v) or Util.True(v); return v == 1 or v == true end
+local function onTradeAccept(_, mine, theirs)
+  if not trade then return end
+  if not trade.final then tradeMoney() end
+  trade.saw = true
+  if yes(mine) and yes(theirs) then trade.final = trade.copper end
+end
+local function onInfo(_, a, b)
+  local msg, done = Str(b) or Str(a), Str(rawget(_G, "ERR_TRADE_COMPLETE"))
+  if not trade or not msg or msg ~= done then return end
+  local t = trade
+  trade = nil
+  local copper = t.final or (not t.saw and t.copper) or 0
+  if copper >= 10000 then RB.Incoming(t.from, floor(copper / 10000), "trade") end
+end
+
+-- a letter: when the player takes its gold
+local lastLetter
+local function onLetter(index)
+  if not on() then return end
+  index = Num(index)
+  local info = rawget(_G, "GetInboxHeaderInfo")
+  if not index or type(info) ~= "function" then return end
+  local _, _, sender, _, copper = Call(info, index)
+  sender, copper = Str(sender), Num(copper)
+  if not sender or not copper or copper < 10000 then return end
+  local id = index .. "\t" .. sender .. "\t" .. copper
+  if lastLetter and lastLetter[1] == id and gt() - lastLetter[2] < C.LETTER_SAME then return end
+  lastLetter = { id, gt() }
+  RB.Incoming(sender, floor(copper / 10000), "mail")
+end
+
+---------------------------------------------------------------------------
+-- Start
+---------------------------------------------------------------------------
+local function safe(fn)
+  return function(...)
+    local ok, err = pcall(fn, ...)
+    if not ok and ns.ReportError then ns.ReportError(err) end
+  end
+end
+local LIMIT = { B = { 6, 40 }, b = { 6, 40 }, C = { 4, 20 }, Q = { 6, 40 }, R = { 4, 20 }, N = { 4, 20 } }
+local registered = false
+local function register()
+  local N = ns.RealmNet
+  if registered or not (N and N.Register) then return end
+  registered = true
+  for kind, l in pairs(LIMIT) do
+    N.Register(kind, {
+      decode = function(f) return RB.Decode(kind, f) end,
+      encode = function(m) return RB.Encode(kind, m) end,
+      handle = function(sender, m, meta) RB.Receive(kind, sender, m, meta) end,
+      perMinute = l[1], perHour = l[2], whisper = kind == "C" or kind == "Q",
+    })
+  end
+end
+
+local function start()
+  if not Realm.Enabled() then d = nil; return end
+  local db = ns.Store and ns.Store.DB and ns.Store.DB()
+  local r = type(db) == "table" and db.realm
+  if type(r) ~= "table" then return end
+  register()
+  if d and d == r.bounty then return end
+  if type(r.bounty) ~= "table" then r.bounty = {} end
+  d = RB.Sanitize(r.bounty, now())
+  told, trade = {}, nil
+  if not started then
+    started = true
+    ns:RegisterEvent("PARTY_KILL", safe(onPartyKill))
+    ns:RegisterEvent("TRADE_SHOW", safe(onTradeShow))
+    ns:RegisterEvent("TRADE_MONEY_CHANGED", safe(tradeMoney))
+    ns:RegisterEvent("TRADE_ACCEPT_UPDATE", safe(onTradeAccept))
+    ns:RegisterEvent("UI_INFO_MESSAGE", safe(onInfo))
+    local hook = rawget(_G, "hooksecurefunc")
+    for _, f in ipairs({ "TakeInboxMoney", "AutoLootMailItem" }) do
+      if type(hook) == "function" and type(rawget(_G, f)) == "function" then pcall(hook, f, safe(onLetter)) end
+    end
+    ns:On("REALM_TIER", function(key, old, new)
+      if on() and (old == 2 or new == 2) and (d.heard[key] ~= nil) then changed(key) end
+    end)
+  end
+  arm(Realm.C.JOIN_DELAY + 50)   -- the first round a minute after the start: the channel is up by then
+end
+ns:On("READY", function() d = nil; start() end)
+ns:On("REALM_STATE", start)
