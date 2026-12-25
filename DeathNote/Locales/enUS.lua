@@ -1769,7 +1769,7 @@ L.AV_YOU = "You"  -- start of my own line at the foot of the board: "You · Plac
 L.AV_YOU_NONE = "no catch yet"  -- the same line without a catch
 L.AV_OPEN_N = "{count} without a witness"  -- on that line: kills of mine nobody has confirmed yet
 L.AV_OPEN = "Still without a witness: {count}. It counts as soon as somebody from your group who takes part confirms it, or the bounty is paid out."  -- my sheet: what is missing; {count} = such kills. A witness is a group member who saw it and takes part, too
-L.AV_HOW = "Take down somebody who stands under {wanted}. If a group member who takes part is there, he is your witness, and you are on the board."  -- my sheet without a catch: how to get on the board; {wanted} = the view word Wanted
+L.AV_HOW = "Take down somebody who stands under {wanted}. If somebody from your group who takes part is there, he is your witness, and you are on the board."  -- my sheet without a catch: how to get on the board; {wanted} = the view word Wanted
 L.AV_L_CATCHES = "CATCHES"  -- [max 20] label, 296 px, letter-spaced, Friz 10
 L.AV_GONE = "no longer wanted"  -- in the place of the target's name once he is off the list
 L.AV_WITNESS = "{count} {count|witness|witnesses}"  -- at a catch: how many witnesses
@@ -1793,7 +1793,7 @@ L.AV_BANNER_LINE = "Your catch is confirmed. It is on the board."  -- line of th
 L.EMPTY_AVENGERS_HEAD = "No confirmed catch this week yet."  -- empty page, this week
 L.EMPTY_AVENGERS_SUB = "The wanted ones are right next door."  -- under it; the button below leads to Wanted
 L.EMPTY_AVENGERSALL_HEAD = "No confirmed catch yet."  -- empty page, all time
-L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14]
+L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two. If a catch avenged you, {reach_thank} is one click."  -- manual paragraph: what counts, the points (1 and 2), saying thanks
 -- <<< 2.0.0 reach avengers
 end)

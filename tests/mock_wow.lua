@@ -329,7 +329,11 @@ function M.Load(opts)
   local ns = {}
   -- opts.dir / opts.files (1.3.0): another addon folder in this Lua state (the differential run against 1.2.2)
   for _, f in ipairs(opts.files or M.Files()) do
-    local chunk = assert(loadfile((opts.dir or ADDON_DIR) .. f))
+    local path = (opts.dir or ADDON_DIR) .. f
+    -- 2.0.0 reach: the folder of an older version has no words for the parchment cover (every other file must be there)
+    local h = opts.dir and f == "Locales/Themes/parchment.lua" and io.open(path) or nil
+    if h then h:close() end
+    local chunk = assert((opts.dir and f == "Locales/Themes/parchment.lua" and not h) and function() end or loadfile(path))
     chunk("DeathNote", ns)
   end
   M.ns = ns
