@@ -78,13 +78,18 @@ for _, lang in ipairs(Q.LANGS) do
   ns.UI.ClosePanel(); ns.UI.SetFilter("reach"); W.settle()
   W.click(W.ru.area.rules); W.settle(); W.click(F.help); W.settle()
   check(T .. "? from the rules opens Who is wanted", Hp:IsVisible() and Hp.head.full == L.MANUAL_REACHR_TITLE, Hp.head.full)
+  -- each of the three pages lies clean: nothing over anything, nothing cut
+  for i, c in ipairs(M.chapters) do
+    if c.id:find("^reach") then ns.UI.Kit.GF.ShowManual(i); W.settle(); Q.clean(W, T .. "manual " .. c.id, F) end
+  end
 
   -- words: never the realm, never what sounds like a report to the game
   local bad = {}
   for k, v in pairs(L) do
-    if type(v) == "string" and (tostring(k):find("REACH", 1, true) or tostring(k):find("^REALM_")) then
+    if type(v) == "string" and (tostring(k):find("REACH", 1, true) or tostring(k):find("^REALM_") or tostring(k):find("^AV_") or k == "CHAT_NEWS_200") then
       local s = v:lower()
-      for _, w in ipairs({ "realm", "toxi", "toxisch", "server", "report him", "quorum", "channel", "kanal ", "prefix", "präfix", "manipulation" }) do
+      for _, w in ipairs({ "realm", "toxi", "toxisch", "server", "report him", "quorum", "channel", "kanal ", "prefix", "präfix", "manipulation", "schwelle", "threshold",
+        "reports of", "segnalazion", "bildirdik", "the avengers", "신고", "举报", "檢舉", "сервер", "канал", "реалм", "서버", "服务器", "伺服器" }) do
         if s:find(w, 1, true) then bad[#bad + 1] = k .. ": " .. w end
       end
     end
