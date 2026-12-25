@@ -815,6 +815,7 @@ catches, and "Thank" (one click) where a catch hit somebody who had killed me. N
 colour come from the cover. A fresh own catch, once confirmed, brings the notice on the screen with the photo, a stroke
 (`strike`) and a stamp: after the fight, not in an instance, off with "Report hit list news". Tests:
 `tests/ui/reacha200_*.lua`; the pictures are drawn by `tests/ui/make_faces.py`.
+
 `RealmBountyUI.lua` is the view Bounties: what I owe, what is owed to me, my own bounties, all bounties in reach. The poster of a
 Most Wanted carries "Bounty for all"; the sheet takes digits only and never more than the own free gold, and every reason of
 `RealmBounty.CanPost` has its sentence. A claim shows level, zone and witnesses and three ways to the shooter (chat line,

@@ -250,6 +250,11 @@ for t in "$adir"/RealmHonorUI.lua tests/ui/_reacha200.lua tests/ui/reacha200_*.l
 done
 if [ "$src" = "$adir" ] && [ -f "$adir/RealmHonorUI.lua" ]; then
   for t in tests/ui/reacha200_*.lua; do
+    out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^luajit\|error"; }
+    printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+  done
+fi
+
 # 2.0.0 reach bounty: the view Bounties (RealmBountyUI.lua): the whole way, posting, claims and earnings, outside the tab, places
 for t in "$adir"/RealmBountyUI.lua tests/ui/_reachb200.lua tests/ui/reachb200_*.lua; do
   luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; }
