@@ -88,6 +88,9 @@ function S.run(o)
   local meta = { level = 60 }
   local truth, pair, perDay = {}, {}, {}   -- the same rules without any cap, worked out in the plainest way
   local sum, top, n, over, listTop, lists = 0, 0, 0, 0, 0, 0
+  -- luajit keeps all strings in one hash table and doubles it when it is full (1 MB, then 2 MB in one go, 14 to 130 ms).
+  -- The simulation's own names and notes fill it, the next string of the core pays. So it gets its full size beforehand.
+  if N > 1000 then S.ballast = S.ballast or {}; for i = #S.ballast + 1, 1100000 do S.ballast[i] = "ballast" .. i end end
   -- the collector runs between the measurements only: most of what it walks through is the simulation's own data
   collectgarbage(); collectgarbage("stop")
   local slow = {}
