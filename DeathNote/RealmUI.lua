@@ -465,7 +465,8 @@ local function Host(id)
   h = { left = CreateFrame("Frame", nil, A), right = CreateFrame("Frame", nil, RU.RightFrame()) }
   h.left:SetSize(RU.AREA.w, RU.AREA.h)
   h.left:SetPoint("TOPLEFT", RU.AREA.x, RU.AREA.y)
-  h.right:SetAllPoints()
+  h.right:SetSize(352, 452)
+  h.right:SetPoint("TOPLEFT", 0, 0)
   h.left:Hide(); h.right:Hide()
   RU.hosts[id] = h
   safe(spec.build, h.left, h.right)
@@ -687,7 +688,7 @@ function RU.RightFrame()
     P.reach = CreateFrame("Frame", nil, P)
     P.reach:SetAllPoints()
   end
-  return P.reach, P
+  return P.reach
 end
 -- UI.lua, before every page of the right side: nothing of this tab stays on it
 function RU.HideRight()
@@ -714,7 +715,7 @@ end
 local function AskSheet()
   if RU.ask then return RU.ask end
   local k = kit()
-  local S = CreateFrame("Frame", nil, (RU.RightFrame()))
+  local S = CreateFrame("Frame", nil, RU.RightFrame())
   S:SetAllPoints()
   RU.ask = S
   S.head = SheetHead(S, L.REACH_ASK)
@@ -775,7 +776,7 @@ end
 local function RulesSheet()
   if RU.rules then return RU.rules end
   local k = kit()
-  local S = CreateFrame("Frame", nil, (RU.RightFrame()))
+  local S = CreateFrame("Frame", nil, RU.RightFrame())
   S:SetAllPoints()
   RU.rules = S
   S.head = SheetHead(S, L.REACH_RULES)

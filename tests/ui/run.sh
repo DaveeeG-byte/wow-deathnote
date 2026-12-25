@@ -233,5 +233,16 @@ if [ "$src" = "$adir" ] && [ -f "$adir/NetProbeUI.lua" ]; then
   for t in tests/ui/sonde200_*.lua; do luajit "$t" . || status=1; done
 fi
 
+# 2.0.0 reach: the tab "in reach" (RealmUI.lua): switch, first question, states, list, rules, views, places, band
+for t in "$adir"/RealmUI.lua tests/ui/_reach200.lua tests/ui/reach200_*.lua; do
+  luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; }
+done
+if [ "$src" = "$adir" ] && [ -f "$adir/RealmUI.lua" ]; then
+  for t in tests/ui/reach200_*.lua; do
+    out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^luajit\|error"; }
+    printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+  done
+fi
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status
