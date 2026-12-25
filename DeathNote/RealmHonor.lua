@@ -275,7 +275,7 @@ local function indexOf(av, c) for i = 1, #av.c do if av.c[i] == c then return i 
 -- told
 local function confirmed(ak, av, c, at)
   local v = values(av)
-  if not v[indexOf(av, c)] or c.sv then return end
+  if not v[indexOf(av, c)] then return end
   for _, o in ipairs(av.c) do if o.sv and o.k == c.k and dayOf(o.t) == dayOf(c.t) then return end end
   c.sv = true
   Realm.Serve(c.k, c.t)
@@ -543,7 +543,7 @@ local function say(x, again)
   if ok then x.sent = now(); count(x.kind .. "-sent") end
 end
 
--- books an own statement by the receivers' rules, keeps it and sends it
+-- books an own statement by the receivers' rules (wanted here at that time, the day's share ...), keeps it and sends it
 local function state(x)
   local me = myKey()
   if not me then return false end
@@ -595,9 +595,7 @@ local function onOwnKill(key, row)
   if IsSecret(f) or type(f) ~= "string" or f:find("[om]") then return count("own-unsure") end
   key = Str(key)
   if not key or not name or not t or keyOf(name) ~= key then return count("own-name") end
-  t = serverTime(t)
-  if Realm.Tier(key, t) < 1 then return count("own-tier") end
-  local ok, why = state({ kind = "A", k = key, t = t, m = int(row.mapID, 0, Realm.C.MAP_MAX) or 0 })
+  local ok, why = state({ kind = "A", k = key, t = serverTime(t), m = int(row.mapID, 0, Realm.C.MAP_MAX) or 0 })
   if not ok then count("own-" .. tostring(why)) end
 end
 
@@ -631,10 +629,8 @@ local function onGroupKill(info, guid, unit, t)
   local mate = mateName(guid, unit)
   local sk = mate and keyOf(mate)
   if not key or not sk then return count("saw-name") end
-  t = serverTime(t)
-  if Realm.Tier(key, t) < 1 then return count("saw-tier") end
   local _, _, map = Util.Zone()
-  local ok, why = state({ kind = "W", k = key, s = sk, t = t, m = int(map, 0, Realm.C.MAP_MAX) or 0 })
+  local ok, why = state({ kind = "W", k = key, s = sk, t = serverTime(t), m = int(map, 0, Realm.C.MAP_MAX) or 0 })
   if not ok then count("saw-" .. tostring(why)) end
 end
 
@@ -726,8 +722,8 @@ function Honor.Mine(span)
   return row
 end
 
-local function listOf(l, me, key, t)
-  for _, x in ipairs(l) do if x.me == me and x.k == key and x.t == t then return true end end
+local function said(me, person, key, t)
+  for _, x in ipairs(hd.said) do if x.me == me and x.p == person and x.k == key and x.t == t then return true end end
   return false
 end
 
@@ -747,7 +743,7 @@ function Honor.Catches(who)
       for _, how in pairs(c.w) do if how == 2 then paid = true else n = n + 1 end end
       out[#out + 1] = { key = c.k, name = Realm.Tier(c.k) > 0 and nameOf(c.k) or nil, t = c.t, map = c.m, tier = c.g,
         points = v[i] or 0, witnesses = n, paid = paid, open = next(c.w) == nil,
-        thanked = me ~= nil and listOf(hd.said, me, c.k, c.t) }
+        thanked = me ~= nil and said(me, ak, c.k, c.t) }
     end
   end
   return out
@@ -791,7 +787,7 @@ function Honor.CanThank(who, key, t)
   local c = nearest(av or nil, key, t)
   if not c or not values(av)[indexOf(av, c)] then return false, "claim" end
   if c.t <= at - C.THANKS_DAYS * DAY then return false, "old" end
-  if listOf(hd.said, me, key, c.t) then return false, "known" end
+  if said(me, ak, key, c.t) then return false, "known" end
   local n = 0
   for _, x in ipairs(hd.said) do if x.me == me and dayOf(x.at) == dayOf(at) then n = n + 1 end end
   if n >= C.THANKS_PER_DAY then return false, "flood" end

@@ -102,7 +102,7 @@ test("secret values in the events: no error, nothing said, nothing kept", functi
   c.ns:Fire("GROUP_KILL", { name = s, surname = s }, "g1", "party1", time());
   c.ns:Fire("REALM_CLAIM_SETTLED", st); c.ns:Fire("REALM_CLAIM_SETTLED", { key = s, shooter = s, owner = s, t = sn, confirmed = true })
   c.ns:Fire("REALM_CLAIM_SETTLED", { key = G, shooter = A, owner = B, t = time(), confirmed = M.Secret("bool") })
-  c.H.Catches(s); c.H.Witnesses(s, s, sn); c.H.Thank(s, s, sn); eq(c.H.Decode.A({ s, s, s, s, s, s }).name, nil)
+  c.H.Catches(s); c.H.Witnesses(s, s, sn); c.H.Thank(s, s, sn); eq(c.H.Decode.A({ s, s, s, s, s, s }).name, nil); eq(c.net.kinds.A.decode(st), nil)
   -- the map alone may be secret: the kill goes out without a place
   eq(#W.said, said + 1); eq(W.said[#W.said].text:match("^[^\t]+\t%d+\t(%d+)"), "0"); no(M.ContainsSecret(c.env.DeathNoteDB)); eq(M.errors[1], nil)
 end)

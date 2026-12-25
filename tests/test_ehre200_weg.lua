@@ -173,4 +173,28 @@ test("in combat: heard, but told and drawn after the fight", function()
   c.combat = false; eq(#c.H.List("week"), 2)
 end)
 
+test("the letter: only what this char said, tried once a session", function()
+  local g = three(); a.net.refuse = "full"; W.kill(a, g, b); W.clients = { b, c }
+  local said = #W.said
+  W.join("Emil", "Ente", { db = a.env.DeathNoteDB }); eq(#W.said, said, "another char of the account")
+  local x = W.join("Anton", "Wurst", { db = a.env.DeathNoteDB, nolive = true }); local n, send = 0, x.net.Send
+  x.net.Send = function() n = n + 1; return false, "full" end; x.net.state = "live"
+  for _ = 1, 5 do x.ns:Fire("REALM_STATE", "live") end; eq(n, 1); x.net.Send = send
+end)
+
+test("ten thanks a day", function()
+  three(); M.Advance(120); local t = time() - 60; local n, why = 0
+  for i = 1, 12 do
+    local who = "R" .. N.word(i) .. " Echt"; ok((N.A(c, who, { t = t }))); ok((N.W(c, b.full, who, { t = t })))
+    local h, w = c.H.Thank(who, G, t); if h then n = n + 1 else why = w end
+  end
+  eq(n, 10); eq(why, "flood"); M.Advance(86400); ok(c.H.Thank("R" .. N.word(12) .. " Echt", G, t))
+end)
+
+test("somebody in my book who never killed me is not my killer", function()
+  local g = three()
+  c.ns.Store.ApplyKill({ name = "Grimm", surname = "Zorn", guid = g }, { t = time() - 999, me = c.full, source = "suspect" }, false)
+  ok(c.ns.Store.Get(G)); W.kill(a, g, b); W.pass(); eq(#c.H.List(), 1); eq(#N.events(c, "AVENGED_HEARD"), 0)
+end)
+
 M.done("test_ehre200_weg")

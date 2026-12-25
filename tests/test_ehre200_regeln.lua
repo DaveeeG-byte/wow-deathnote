@@ -138,4 +138,28 @@ test("the wire: there and back, longest names, broken fields are nothing", funct
   eq(why(c.H.Hear("A", A, D.A({}), { level = 60 })), "name")
 end)
 
+test("eight days later the same witness counts in full again", function()
+  one(); caught(A, "Berta Senf"); M.Advance(8 * 86400); caught(A, "Berta Senf"); eq(c.H.List("all")[1].points, 2); eq(c.H.List("week")[1].points, 1)
+end)
+
+test("four persons per kill, also when they come after the avenger's word", function()
+  one(); ok((N.A(c, A))); for i = 1, 4 do ok((N.W(c, "Z" .. N.word(i) .. " Zeuge", A))) end
+  eq(why(N.W(c, "Emil Ente", A)), "full"); eq(c.H.Catches(A)[1].witnesses, 4)
+end)
+
+test("a very busy avenger: 48 kills are kept, the oldest gives way with its points, nobody can send it again", function()
+  one(); local first
+  for d = 1, 9 do
+    for i = 1, 6 do
+      local n = "Ziel" .. N.word(d * 6 + i) .. " Boese"
+      W.wanted(n, 5, 3, 1, nil, 1000 + (d * 6 + i) * 10); M.Advance(1)
+      c.R.Hear("Vx" .. N.word(d * 6 + i) .. " Opfer", { name = n, level = 60, guild = "", t = time() - 86400, map = 1, vl = 40, vg = "", vk = 9, fe = 0, cr = 0 }, { level = 60 })
+      M.Advance(1); first = first or time(); caught(A, "Z" .. N.word(d * 6 + i) .. " Zeuge", { name = n, t = time() })
+    end
+    M.Advance(86400 - 12)
+  end
+  local l = c.H.List("all")[1]; eq(l.catches, 54); eq(l.points, 54); eq(#c.env.DeathNoteDB.realm.honor.av["Anton-Wurst"].c, 48)
+  eq(why(N.A(c, A, { name = "Ziel" .. N.word(7) .. " Boese", t = first })), "old")
+end)
+
 M.done("test_ehre200_regeln")
