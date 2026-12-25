@@ -414,7 +414,7 @@ local function hear(kind, sender, d, meta)
   if Realm.Muted(sender) then return false, "muted" end
   local own = Util.True(meta.own)
   if (who == myKey()) ~= own then return false, own and "sender" or "echo" end
-  if not own and not int(meta.level, 1, Realm.C.LEVEL_MAX) then return false, "level" end
+  if not own and not Realm.LevelOK(sender, meta.level, meta.now) then return false, "level" end
   local ok, why
   if IsSecret(d) or type(d) ~= "table" then ok, why = false, "broken"
   else ok, why = hearing[kind](who, d, finite(meta.now) and floor(meta.now) or now(), own) end

@@ -752,7 +752,7 @@ function ON.N(m, sk, full, level, at)
   end
   local r = posting(m.key, ownerKey)
   if not stood(r, m.b, m.t) then return "unknown" end
-  if r.lv and r.lv > 0 and (not level or level < r.lv - C.LEVEL_GAP) then return "level" end
+  if r.lv and r.lv > 0 and level < r.lv - C.LEVEL_GAP then return "level" end
   local mo = d.morale[ownerKey]
   local p = mo and mo.paid[sk]
   if p and p.k == m.key and math.abs(p.t - m.t) < C.SAME then return "paid" end
@@ -812,9 +812,12 @@ function RB.Receive(kind, sender, m, meta)
   elseif type(m) ~= "table" then why = "broken"
   else
     count("recv." .. kind)
-    local level = type(meta) == "table" and not IsSecret(meta) and int(meta.level, 1, Realm.C.LEVEL_MAX) or nil
-    why = ON[kind](m, sk, full, level, now())
-    if on() then ownerSeen(full) end
+    local level = type(meta) == "table" and not IsSecret(meta) and meta.level or nil
+    if not Realm.LevelOK(sender, level) then why = "level"   -- (the channel always names it)
+    else
+      why = ON[kind](m, sk, full, level, now())
+      if on() then ownerSeen(full) end
+    end
   end
   if why then drop(kind, why); return false, why end
   return true

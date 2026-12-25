@@ -12,9 +12,9 @@ test("the wanted player lets his own second char kill him: paid once, the second
   local c = b.B.Claims()[1]
   eq(c.state, "open"); no(b.B.Evidence(c).again); eq(b.B.Evidence(c).level, 5); eq(#b.B.Evidence(c).witnesses, 0)
   ok(b.D.Pay(c, "hand"))
-  T.falsch("Zweit Char", "C", { B, KEY, time() + 100, t0, 0 }); eq(#b.B.Claims(), 1, "the bounty is over")
+  T.falsch("Zweit Char", "C", { B, KEY, time() + 100, t0, 0 }, 5); eq(#b.B.Claims(), 1, "the bounty is over")
   M.Advance(300); ok(b.B.Post(KEY, 50)); M.Advance(100)
-  T.falsch("Zweit Char", "C", { B, KEY, time(), b.B.OwnList()[1].t, 0 })
+  T.falsch("Zweit Char", "C", { B, KEY, time(), b.B.OwnList()[1].t, 0 }, 5)
   eq(#b.B.Claims(), 2); ok(b.B.Evidence(b.B.Claims()[1]).again)
 end)
 
@@ -66,10 +66,11 @@ test("three shooters in league blacken a poster: works, but not with throwaway c
   T.tage(7.2)
   for i, n in ipairs({ "Emil Rot", "Frida Blau", "Gerd Gelb" }) do
     T.falsch(n, "N", { B, KEY, t0 + i, t0 }, 10)
-    T.falsch(n, "N", { "Hans Grau", KEY, t0 + i, t0 })
+    T.falsch(n, "N", { "Hans Grau", KEY, t0 + i, t0 }, 10)
   end
   eq(T.gruende(c, "N.level"), 3); eq(c.B.Morale(B), "none"); eq(c.B.Morale("Hans Grau"), "none")
-  for i, n in ipairs({ "Emil Rot", "Frida Blau", "Gerd Gelb" }) do T.falsch(n, "N", { B, KEY, t0 + i, t0 }) end
+  T.falsch("Emil Rot", "N", { B, KEY, t0 + 1, t0 }); eq(T.gruende(c, "N.level"), 4); eq(c.R.Muted("Emil Rot"), "level", "50 levels in a moment")
+  for i, n in ipairs({ "Hilde Grau", "Ida Braun", "Jan Weiss" }) do T.falsch(n, "N", { B, KEY, t0 + i, t0 }) end
   eq(c.B.Morale(B), "unpaid")
   T.tage(31); eq(c.B.Morale(B), "none", "runs out")
 end)
