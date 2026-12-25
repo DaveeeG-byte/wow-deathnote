@@ -49,12 +49,7 @@ local function int(v, lo, hi)
   if not finite(v) or v < lo or v > hi or v ~= floor(v) then return nil end
   return v
 end
--- the server's clock where the client has it (as Realm.lua)
-local function now()
-  local s = Num(Call(rawget(_G, "GetServerTime")))
-  if s and s > 1e9 then return floor(s) end
-  return time()
-end
+local now = Realm.Now   -- one clock for the whole realm part
 local dayOf = Realm.DayOf
 local function weekOf(t) return floor((dayOf(t) + 3) / 7) end   -- the calendar week, from Monday 04:00 UTC
 Honor.WeekOf = weekOf

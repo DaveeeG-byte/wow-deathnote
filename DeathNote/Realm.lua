@@ -125,6 +125,7 @@ local function now()
   if s and s > 1e9 then return floor(s) end
   return time()
 end
+Realm.Now = now
 local function inCombat() return Util.True(Call(_G.InCombatLockdown)) end
 
 ---------------------------------------------------------------------------

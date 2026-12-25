@@ -15,4 +15,21 @@ test("the figures of the bounty and of the board stand in Realm.C", function()
   for _, f in ipairs({ "RealmBounty.lua", "RealmHonor.lua" }) do no(source(f):find("\nlocal C = {", 1, true), f .. " has a table of its own") end
 end)
 
+test("one clock: Realm.Now is the server's time, and nobody else asks for it", function()
+  local ns, R = K.load({ files = FILES })
+  eq(R.Now(), time(), "a client without the server's time")
+  rawset(_G, "GetServerTime", function() return 1800000000.7 end)
+  local good, err = pcall(function()
+    eq(R.Now(), 1800000000); R.SetJoin(true); eq(_G.DeathNoteDB.realm.joinT, 1800000000)
+    rawset(_G, "GetServerTime", function() return M.Secret("t", "number") end); eq(R.Now(), time(), "secret")
+    rawset(_G, "GetServerTime", function() return 0 end); eq(R.Now(), time(), "not there yet")
+  end)
+  rawset(_G, "GetServerTime", nil)
+  ok(good, err)
+  for _, f in ipairs({ "RealmNet.lua", "RealmBounty.lua", "RealmHonor.lua" }) do
+    no(source(f):find("GetServerTime", 1, true), f .. " has a clock of its own")
+    ok(source(f):find("local now = Realm.Now", 1, true), f)
+  end
+end)
+
 M.done("test_nachzug200_ort")

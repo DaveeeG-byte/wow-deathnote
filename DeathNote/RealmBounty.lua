@@ -62,12 +62,7 @@ local function int(v, lo, hi)
   if not finite(v) or v < lo or v > hi or v ~= floor(v) then return nil end
   return v
 end
--- the same clock as Realm.lua
-local function now()
-  local s = Num(Call(rawget(_G, "GetServerTime")))
-  if s and s > 1e9 then return floor(s) end
-  return time()
-end
+local now = Realm.Now   -- one clock for the whole realm part
 local function gt() return Num(Call(_G.GetTime)) or 0 end
 local function goldMax() local G = ns.Guild; return G and G.C and G.C.BOUNTY_GOLD_MAX or 99999 end
 local function life() return Realm.C.BOUNTY_DAYS * DAY end

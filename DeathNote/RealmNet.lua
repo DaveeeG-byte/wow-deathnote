@@ -70,11 +70,7 @@ local counters = {}
 local pump, tryJoin      -- (below)
 
 local function gt() return Num(Call(_G.GetTime)) or 0 end
-local function now()
-  local s = Num(Call(rawget(_G, "GetServerTime")))
-  if s and s > 1e9 then return floor(s) end
-  return time()
-end
+local now = Realm.Now   -- one clock for the whole realm part
 local function api(name)
   local f = rawget(_G, name)
   return type(f) == "function" and f or nil
