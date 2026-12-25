@@ -33,6 +33,15 @@ for _, theme in ipairs(Q.THEMES) do
     W.pass()
     for _, r in ipairs(W.rows()) do if r.item.key == "Bartholomaeus-Donnerschlag" then W.click(r) end end
     W.settle(); Q.clean(W, T .. "poster from the book", F)
+    local under
+    for _, r in ipairs(W.rows()) do
+      local px = W.rect(r.photo)
+      for _, k in ipairs({ "name", "sub", "price", "right" }) do
+        local _, _, x = W.rect(r[k])
+        if r[k]:IsVisible() and x and x > px + 0.5 then under = k .. " " .. r.name._text end
+      end
+    end
+    check(T .. "nothing of a row under its photo", under == nil, under)
     W.click(W.rows()[4]); W.settle(); Q.clean(W, T .. "poster of a wanted player", F)
     W.click(A.what); check(T .. "filter menu", #W.menu() == 4); W.pick(L.REACH_F_ME); W.click(A.band); W.pick("30-49")
     Q.clean(W, T .. "filtered", F)

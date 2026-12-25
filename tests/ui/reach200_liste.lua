@@ -127,6 +127,7 @@ local A = ru.area
 check("50: all there", ru.n == 50 and #ru.items == 50, ru.n)
 check("50: seven rows and a bar", #W.rows() == 7 and A.scroll:IsVisible())
 W.most(30); W.pass()
+check("80: the tab carries no number", W.tab("reach").text._text == W.L.TAB_REACH, W.tab("reach").text._text)
 check("80: at most C.MAX_ROWS", ru.n == W.R.C.MAX_ROWS, ru.n)
 check("80: the 30 Most Wanted first, under their head", ru.items[1].head == "most" and ru.items[32].head == "wanted")
 for _ = 1, 60 do A.list._scripts.OnMouseWheel(A.list, -1) end

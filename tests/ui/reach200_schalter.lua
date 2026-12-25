@@ -31,11 +31,14 @@ for _, theme in ipairs(Q.THEMES) do
   check(theme .. ": no tab, no area, nothing opens it", B.tab("reach") == nil and B.ru.area == nil and B.ru.Open() == false)
   B.ns.UI.SetFilter("reach"); B.tick()
   check(theme .. ": the filter is refused", B.ns.UI.Kit.state.filter == "wanted" and B.ru.area == nil)
+  local row = false
+  for _, c in ipairs(B.RP().settings.checks) do if c.opt.path == "reach.join" then row = true end end
+  check(theme .. ": no row in the House Rules", not row)
   check(theme .. ": no data written", _G.DeathNoteDB.realm == nil)
 end
 
 -- on while the book stands, then off again
-local W = Q.world("harbor", "deDE", { off = true })
+local W = Q.world("harbor", "itIT", { off = true })      -- a band where six tabs need a smaller size than five
 W.ns:Fire("TOGGLE_UI"); W.tick(); W.settle()
 local F = W.frame("DeathNoteFrame")
 local before = {}
@@ -45,6 +48,10 @@ check("beta on: the tab comes at once", W.tab("reach") ~= nil and W.tab("reach")
 W.click(W.tab("reach")); W.settle()
 check("beta on: its page is the question, nothing joined", W.ru.ask and W.ru.ask:IsVisible() and W.R.Joined() == nil)
 Q.clean(W, "beta on: nothing over anything", F)
+local cut
+for _, t in ipairs(F.tabs) do if t:IsVisible() and (W.BM.Unbounded(t.text) or 0) > t.text._w + 0.5 then cut = t.text._text end end
+check("beta on: no word of the band cut", cut == nil, cut)
+check("beta on: the band's size is measured anew", F.bandSize == W.ns.UI.Kit.GF.BandSize() and W.tab("reach").text._fontSize < 13, W.tab("reach").text._fontSize)
 W.slash("realm beta off"); W.settle()
 check("beta off: the tab goes, the book is on Wanted", not W.tab("reach"):IsVisible() and W.ns.UI.Kit.state.filter == "wanted" and not W.ru.area:IsVisible())
 local same = true

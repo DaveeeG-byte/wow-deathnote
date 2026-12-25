@@ -799,6 +799,16 @@ poster, a different line on the empty book. Members of the guild "Die Fachkräft
 taken-down targets, plus one line at the foot of "How it works". The other 19 languages get none of this. Only numbers
 and times are stored (`DeathNoteDB.humor`).
 
+## In reach (2.0.0, switched off as shipped)
+`RealmUI.lua` is the tab "In Reach" between Guild & Friends and the Rap Sheet. It exists only while
+`Realm.Available()` (`Realm.GATE`, or the hidden `/dn realm beta on`): off, there is no tab, no frame, no row in the
+House Rules, no chapter in the manual and no client event of it. First the question on the page (nothing pops up, no
+channel before the yes), then three views: Wanted (the list of `Realm.List`, filter and level bands, the poster),
+Bounties and Avengers. Those two hang themselves in with `ns.RealmUI.RegisterView(id, spec)` (comment in the file).
+"Rules" shows the numbers of `Realm.C`. "Hide for me" works locally; the filter "Hidden" brings a name back. The switch
+to take part or not stands in the tab and in House Rules > Guild. The manual gets the chapter `MANUAL_REACH_*` after
+Bounty while the tab is there. Tests: `tests/ui/reach200_*.lua`.
+
 ## How it works (1.7.1)
 The button "?" left of the gear opens the manual, a reference in 15 chapters in all 21 languages: First steps,
 Wanted and the poster, Signs and photos, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,

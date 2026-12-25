@@ -53,5 +53,6 @@ ru.RegisterView("avengers", { build = function() error("kaputt") end, show = fun
 W.click(word("avengers")); W.settle()
 check("an error costs only this view", errs > 0 and A:IsVisible() and A.sees:IsVisible())
 W.click(word("wanted")); W.settle()
-check("the rest goes on", #W.rows() == 2 and W.P().enemy:IsVisible())
+W.gank("Neu Dazu", 5, 3, 2); W.pass()
+check("the rest goes on", #W.rows() == 3 and W.P().enemy:IsVisible())
 Q.done("reach200 ansichten")

@@ -152,3 +152,12 @@ meanings, used by the manual as `{m_fresh}` and `{m_rest}`), `STAND_OPEN_N` and 
 statement, `[max 22]`, the numbers follow by themselves), `FACE_*` (one sentence each: what the photo on a poster is;
 `FACE_RACE` must say that it is a sketch, never him), `EMPTY_STEP_ADD` (button on the empty page of Wanted) and the
 manual chapter `MANUAL_SIGNS_*`.
+
+## New keys in 2.0.0 (in reach)
+
+The block `-- >>> 2.0.0 reach`: the tab with the wanted players around you. Say "in your reach", never "realm" or
+"server": nobody knows how far it really goes. No technical words (channel, prefix), nothing insulting, nothing that
+sounds like a report to the game. `REACH_SENT_*`, `REACH_NEVER` and `REACH_HONEST` say what is sent: complete and
+exact, not nicer than it is. `REALM_WHY*` and `REACH_WHY_SHORT`: the number of victims stands first in the sentence.
+`REACH_RULE_1..7` get their numbers from the code. `TAB_REACH` is also a word of the covers (`Locales/Themes`): short,
+it is the sixth word in the band.
