@@ -117,13 +117,16 @@ end
 ---------------------------------------------------------------------------
 -- Fields and head (pure)
 ---------------------------------------------------------------------------
--- list of texts and numbers -> body, or nil
+-- list of texts and numbers -> body, or nil. What the receiver would not take (control characters, "|", too long) is
+-- refused here, else he would count it against an honest sender
 local function pack(fields)
   if IsSecret(fields) or type(fields) ~= "table" or #fields > C.FIELDS_MAX then return nil end
   local out = {}
   for i = 1, #fields do
     local v = fields[i]
     if IsSecret(v) or (type(v) ~= "string" and type(v) ~= "number") then return nil end
+    v = tostring(v)
+    if #v > C.FIELD_MAX or v:find("[%c|]") then return nil end
     out[i] = ns.Guild.Proto.Escape(v)
   end
   return table.concat(out, "\t")
@@ -736,7 +739,7 @@ local function onSystem(text)
   end
   local fmt = Str(rawget(_G, "ERR_CHAT_PLAYER_NOT_FOUND_S"))
   if not fmt then return end
-  for i = 1, #flights do
+  for i = #flights, 1, -1 do   -- the newest one to this name
     local e = flights[i].e
     if flights[i].way == "WHISPER" then
       local ok, line = pcall(string.format, fmt, e.to)
