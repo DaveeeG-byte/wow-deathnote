@@ -1624,4 +1624,20 @@ L.BU_POST_CHANGE_GOLD = "改為{gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}（左上角或通緝令上）：名字、1到99999金幣、Enter。不在任何本子裡的名字會記入你的記仇本。"
 L.NEWS1100_INPUT = "設定賞金更簡單了：每張通緝令上數值旁的一個詞會打開詳情，在記仇本裡打字也不會再被打斷。"
 L.NEWS1100_DEBTS = "賞金欠款：提示告訴你欠誰多少，郵寄和交易會被識別，公會能看到誰付了錢。"
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "在視野內"
+L.MEAN_REST = "已了結"
+L.STAND_OPEN_N = "還欠 {count}"  -- [max 22]
+L.STAND_AHEAD_N = "領先 {count}"  -- [max 22]
+L.FACE_LIVE = "真實面容：他此刻就在視野內。"
+L.FACE_RACE = "模擬畫像：只知道種族、性別和職業。"
+L.FACE_CLASS = "沒有畫像：只知道職業。"
+L.FACE_NONE = "沒有畫像：只知道名字。"
+L.EMPTY_STEP_ADD = "寫下名字"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "標記與照片"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "標記"  -- [max 14]
+L.MANUAL_SIGNS_1 = "每種顏色都有標記：圓圈 {state_open}（他領先，或還欠著金幣），打勾 {state_even} 或已付，硬幣 懸賞，眼睛 {m_fresh}，橫線 {m_rest}。每行右側的色條是職業顏色。"
+L.MANUAL_SIGNS_2_HEAD = "照片"  -- [max 14]
+L.MANUAL_SIGNS_2 = "在視野內時，通緝令顯示他的真實面容。否則在遊戲有圖片時，按種族、性別和職業給出模擬畫像，沒有就顯示職業或剪影。滑鼠移到照片上會說明是哪一種。"
+-- <<< 2.0.0 face
 end)

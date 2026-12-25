@@ -1610,4 +1610,20 @@ L.BU_POST_CHANGE_GOLD = "Passer à {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (en haut à gauche ou sur une affiche) : nom, 1 à 99999 or, Entrée. Un nom absent de tout carnet entre dans le tien."
 L.NEWS1100_INPUT = "Mettre une prime est plus simple : sur chaque affiche, un mot à côté de la valeur ouvre la fiche, et la saisie dans le carnet n'est plus interrompue."
 L.NEWS1100_DEBTS = "Dettes de primes : un avis dit à qui tu dois quoi, courrier et échange sont reconnus, et la guilde voit qui paie."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "en vue"
+L.MEAN_REST = "au repos"
+L.STAND_OPEN_N = "encore {count} à régler"  -- [max 22]
+L.STAND_AHEAD_N = "{count} d'avance"  -- [max 22]
+L.FACE_LIVE = "Son vrai visage : il est en vue en ce moment."
+L.FACE_RACE = "Portrait-robot : seuls la race, le sexe et la classe sont connus."
+L.FACE_CLASS = "Pas d'image : seule la classe est connue."
+L.FACE_NONE = "Pas d'image : seul le nom est connu."
+L.EMPTY_STEP_ADD = "Inscrire un nom"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Signes et photos"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "SIGNES"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Chaque couleur a son signe : cercle {state_open} (il mène, ou de l'or est dû), coche {state_even} ou payé, pièce une prime, œil {m_fresh}, trait {m_rest}. La barre au bord droit d'une ligne est la couleur de classe."
+L.MANUAL_SIGNS_2_HEAD = "PHOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "En vue, l'affiche montre son vrai visage. Sinon un portrait-robot selon la race, le sexe et la classe si le jeu a les images, sinon la classe ou une silhouette. La souris sur la photo dit ce que c'est."
+-- <<< 2.0.0 face
 end)

@@ -99,7 +99,7 @@ end)
 The manual behind the button "?" is the block `-- 1.7.1 manual` at the end of every language file. It replaced the
 nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
 
-- **Chapters.** `UI.lua` `UX.MANUAL` lists the 14 chapters in order, each with its id and the number of paragraphs.
+- **Chapters.** `UI.lua` `UX.MANUAL` lists the 15 chapters in order, each with its id and the number of paragraphs.
   The keys of a chapter are `MANUAL_<KEY>_TITLE` (page head and row of the contents, `[max 24]`), then for each
   paragraph `MANUAL_<KEY>_<n>_HEAD` (keyword, capitals, `[max 14]`) and `MANUAL_<KEY>_<n>` (the text). `<KEY>` is the
   id in capitals (the chapter `alert` keeps its keys `MANUAL_ALARM_*`). Around them: `MANUAL_INTRO_HEAD` and

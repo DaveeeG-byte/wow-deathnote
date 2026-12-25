@@ -1617,4 +1617,20 @@ L.BU_POST_CHANGE_GOLD = "Muuta: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (vasemmalla ylhäällä tai julisteessa): nimi, 1–99999 kultaa, Enter. Nimi, jota ei ole missään kirjassa, menee sinun kirjaasi."
 L.NEWS1100_INPUT = "Palkkion asettaminen on helpompaa: jokaisessa julisteessa arvon vieressä oleva sana avaa lehden, eikä kirjoittaminen kirjaan enää katkea."
 L.NEWS1100_DEBTS = "Palkkiovelat: ilmoitus kertoo, kenelle olet velkaa, posti ja kauppa tunnistetaan, ja kilta näkee, kuka maksaa."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "näkyvissä"
+L.MEAN_REST = "levossa"
+L.STAND_OPEN_N = "{count} vielä auki"  -- [max 22]
+L.STAND_AHEAD_N = "{count} edellä"  -- [max 22]
+L.FACE_LIVE = "Oikeat kasvot: hän on juuri nyt näkyvissä."
+L.FACE_RACE = "Tuntomerkkikuva: vain rotu, sukupuoli ja luokka tiedetään."
+L.FACE_CLASS = "Ei kuvaa: vain luokka tiedetään."
+L.FACE_NONE = "Ei kuvaa: vain nimi tiedetään."
+L.EMPTY_STEP_ADD = "Kirjoita nimi"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Merkit ja kuvat"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "MERKIT"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Joka värillä on merkkinsä: ympyrä {state_open} (hän johtaa tai kultaa on velkaa), väkänen {state_even} tai maksettu, kolikko palkkio, silmä {m_fresh}, viiva {m_rest}. Rivin oikean reunan palkki on luokan väri."
+L.MANUAL_SIGNS_2_HEAD = "KUVA"  -- [max 14]
+L.MANUAL_SIGNS_2 = "Näkyvissä juliste näyttää oikeat kasvot. Muuten tuntomerkkikuva rodusta, sukupuolesta ja luokasta, jos pelissä on kuvat, muuten luokka tai siluetti. Hiiri kuvan päällä kertoo, mikä se on."
+-- <<< 2.0.0 face
 end)

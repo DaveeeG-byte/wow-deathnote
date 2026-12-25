@@ -218,6 +218,219 @@ function Look.ClassRGB(class)
   return c[1], c[2], c[3]
 end
 
+------------------------------------------------------------------------
+-- 2.0.0 face: the five meanings (Theme.MEANINGS): open, done, gold, fresh, rest. The one place that turns a meaning into
+-- colour, sign and word; a colour never stands alone.
+------------------------------------------------------------------------
+-- meaning -> colour table, path of the sign, word (nil for anything that is no meaning)
+function Look.Meaning(kind)
+  local Th = ns.Theme
+  local m = type(kind) == "string" and Th and Th.MEANINGS and Th.MEANINGS[kind]
+  if not m then return nil end
+  return Look.COLOR[m.color] or Look.INK, MEDIA .. m.sign, L[m.word]
+end
+-- the sign of a meaning on a texture, in its colour. false (and hidden) without a meaning or when the client does not
+-- have the picture: the word beside it says the same
+function Look.Sign(tex, kind)
+  local c, path = Look.Meaning(kind)
+  if not c or tex:SetTexture(path) == false then tex:Hide(); return false end
+  tex:SetTexCoord(0, 1, 0, 1)
+  tex:SetVertexColor(c[1], c[2], c[3], c[4] or 1)
+  tex:Show()
+  return true
+end
+-- the colour of a meaning on writing; anything else (nil, true) is ink, a little pale
+function Look.MeanInk(fs, kind)
+  local c = Look.Meaning(kind)
+  if c then fs:SetTextColor(c[1], c[2], c[3], c[4] or 1)
+  else fs:SetTextColor(Look.INK[1], Look.INK[2], Look.INK[3], Look.TONE.sub) end
+end
+
+------------------------------------------------------------------------
+-- 2.0.0 face: the photo of a player (poster, alarm, later other pages). Four stages, the first that holds:
+--   "live"   his portrait, while a unit of him is there (SetPortraitTexture)
+--   "race"   the client's picture of his race and sex, tinted like an old photo, his class as a small badge
+--   "class"  the class picture (as before 2.0.0)
+--   "none"   the silhouette of the cover: only the name is known
+-- The sex is never guessed (unknown: stage "class"), no creature stands in for a person. The client's race pictures
+-- are used only when this client proves that it has them (Look.FaceProof); without the proof the photo is that of 1.10.0.
+------------------------------------------------------------------------
+Look.RACE_SHEET = "Interface\\Glues\\CHARACTERCREATE\\UI-CHARACTERCREATE-RACES"
+Look.RACE_BOGUS = "Interface\\Glues\\CHARACTERCREATE\\DEATHNOTE-NO-SUCH-FILE"
+-- column and row of a race on the client's sheet (8 x 4 tiles; the women two rows below the men)
+Look.RACE_TILE = { Human = { 0, 0 }, Dwarf = { 1, 0 }, Gnome = { 2, 0 }, NightElf = { 3, 0 }, Draenei = { 4, 0 },
+  Tauren = { 0, 1 }, Scourge = { 1, 1 }, Troll = { 2, 1 }, Orc = { 3, 1 }, BloodElf = { 4, 1 } }
+Look.RACE_CUT = 0.08         -- cut off each side of a tile (its own frame)
+Look.SEX_WORD = { [2] = "male", [3] = "female" }     -- UnitSex; 1 = unknown
+-- names of the race picture among the client's atlases, tried in this order (%s: race, sex)
+Look.RACE_ATLAS = { "raceicon128-%s-%s", "raceicon-%s-%s", "raceicon128-%s-%s-c60" }
+
+local function plainNum(v) if Look.Secret(v) then return nil end return tonumber(v) end
+-- what this client answers for a texture path: SetTexture, the texture's file id, the path's file id (secret or absent: nil)
+function Look.TextureAnswer(tex, path)
+  local a = {}
+  local ok, v = pcall(tex.SetTexture, tex, path)
+  if ok and not Look.Secret(v) then a.set = v == true or v == 1 or (v == false and false or nil) end
+  local o, id = pcall(tex.GetTexture, tex)      -- a number is the file's id; a path only repeats the question
+  if o and not Look.Secret(id) and type(id) == "number" then a.id = id end
+  local fn = rawget(_G, "GetFileIDFromPath")
+  if type(fn) == "function" then
+    o, id = pcall(fn, path)
+    a.file = o and plainNum(id) or nil
+  end
+  return a
+end
+-- one answer proves the sheet only when a path that certainly does not exist gets another one
+local function proves(real, bogus)
+  local function id(k) return (real[k] or 0) > 0 and (bogus[k] or 0) <= 0 end
+  if id("file") then return "file" end
+  if id("id") then return "id" end
+  if real.set == true and bogus.set == false then return "set" end
+  return nil
+end
+local proof
+-- { sheet = "file" | "id" | "set" | nil, real =, bogus = (the answers), atlas = true when the client can be asked for
+-- atlases }; asked once per session (fresh: again, for /dn probe faces)
+function Look.FaceProof(fresh)
+  if proof and not fresh then return proof end
+  local p = {}
+  local ok, tex = pcall(function()
+    local f = CreateFrame("Frame")
+    f:Hide()
+    return f:CreateTexture()
+  end)
+  if ok and tex then
+    p.real, p.bogus = Look.TextureAnswer(tex, Look.RACE_SHEET), Look.TextureAnswer(tex, Look.RACE_BOGUS)
+    p.sheet = proves(p.real, p.bogus)
+  end
+  local T = rawget(_G, "C_Texture")
+  p.atlas = type(T) == "table" and type(T.GetAtlasInfo) == "function" or false
+  proof = p
+  return p
+end
+-- the name of the client's atlas picture of a race and sex, or nil (GetAtlasInfo knows it: that is the proof)
+function Look.RaceAtlas(race, sex)
+  local word = Look.SEX_WORD[sex]
+  local T = rawget(_G, "C_Texture")
+  if not word or type(T) ~= "table" or type(T.GetAtlasInfo) ~= "function" then return nil end
+  local r = race == "Scourge" and "undead" or race:lower()
+  for _, form in ipairs(Look.RACE_ATLAS) do
+    local name = form:format(r, word)
+    local ok, info = pcall(T.GetAtlasInfo, name)
+    if ok and not Look.Secret(info) and type(info) == "table" then return name end
+  end
+  return nil
+end
+-- race token and sex of an entry, both plain and known; else nil
+function Look.RaceOf(e)
+  if type(e) ~= "table" or Look.Secret(e.race) or Look.Secret(e.sex) then return nil end
+  if type(e.race) ~= "string" or not e.race:find("^%a+$") or not Look.SEX_WORD[e.sex] then return nil end
+  return e.race, e.sex
+end
+-- sets the client's race picture on a texture (sheet first, then the atlas); false: nothing was set that may stay
+function Look.RacePicture(tex, e)
+  local race, sex = Look.RaceOf(e)
+  if not race then return false end
+  local t = Look.RACE_TILE[race]
+  if t and Look.FaceProof().sheet and tex:SetTexture(Look.RACE_SHEET) ~= false then
+    local c, x, y = Look.RACE_CUT, t[1], t[2] + (sex == 3 and 2 or 0)
+    tex:SetTexCoord((x + c) / 8, (x + 1 - c) / 8, (y + c) / 4, (y + 1 - c) / 4)
+    return true
+  end
+  local name = type(tex.SetAtlas) == "function" and Look.RaceAtlas(race, sex) or nil
+  if name and pcall(tex.SetAtlas, tex, name) then return true end
+  return false
+end
+-- does this client have race pictures at all? (without them no badge and no eye: the photo of 1.10.0)
+function Look.FacesReady()
+  if Look.FaceProof().sheet then return true end
+  return Look.RaceAtlas("Human", 2) ~= nil
+end
+
+-- A photo. parent: the frame of the photo; o (all optional): icon, portrait = textures that exist already;
+-- size (of the picture, 70), badge (of the class badge, 22), x, y = offset of the picture from the middle, live = false: no
+-- portrait (the alarm shows its model). Returns the photo for Look.Face.
+function Look.NewFace(parent, o)
+  o = o or {}
+  local size, badge = o.size or 70, o.badge or 22
+  local face = { parent = parent, icon = o.icon, portrait = o.portrait }
+  if not face.icon then
+    face.icon = parent:CreateTexture(nil, "ARTWORK")
+    face.icon:SetPoint("CENTER", o.x or 0, o.y or 0)
+    face.icon:SetSize(size, size)
+  end
+  if not face.portrait and o.live ~= false then
+    face.portrait = parent:CreateTexture(nil, "ARTWORK", nil, 1)
+    face.portrait:SetPoint("CENTER", o.x or 0, o.y or 0)
+    face.portrait:SetSize(size, size)
+    face.portrait:Hide()
+  end
+  -- the badge at the bottom right corner: an edge in the colour of the class around the class picture
+  face.rim = parent:CreateTexture(nil, "ARTWORK", nil, 2)
+  face.rim:SetSize(badge, badge)
+  face.rim:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -1, 1)
+  face.badge = parent:CreateTexture(nil, "ARTWORK", nil, 3)
+  face.badge:SetSize(badge - 4, badge - 4)
+  face.badge:SetPoint("CENTER", face.rim, "CENTER", 0, 0)
+  -- the eye at the bottom left corner: in sight right now
+  face.eyeBg = parent:CreateTexture(nil, "ARTWORK", nil, 2)
+  face.eyeBg:SetSize(badge - 4, badge - 8)
+  face.eyeBg:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", 1, 1)
+  face.eyeBg:SetColorTexture(Look.BONE[1], Look.BONE[2], Look.BONE[3], 1)
+  face.eye = parent:CreateTexture(nil, "ARTWORK", nil, 3)
+  face.eye:SetSize(badge - 8, badge - 8)
+  face.eye:SetPoint("CENTER", face.eyeBg, "CENTER", 0, 0)
+  for _, k in ipairs({ "rim", "badge", "eyeBg", "eye" }) do face[k]:Hide() end
+  return face
+end
+local function knownClass(class)
+  if Look.Secret(class) or type(class) ~= "string" then return nil end
+  return CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[class] and class or nil
+end
+-- Shows e ({ class, race, sex }, everything may be missing or secret) in the photo. unit: a unit token that is him right
+-- now, or nil. Returns the stage: "live", "race", "class", "none".
+function Look.Face(face, e, unit)
+  e = type(e) == "table" and e or {}
+  local icon, class = face.icon, knownClass(e.class)
+  local stage
+  if unit and face.portrait and SetPortraitTexture then
+    face.portrait:SetTexCoord(0, 1, 0, 1)
+    if pcall(SetPortraitTexture, face.portrait, unit) then stage = "live" end
+  end
+  if face.portrait then face.portrait:SetShown(stage == "live") end
+  icon:SetShown(stage ~= "live")
+  if not stage then
+    icon:SetDesaturated(true)
+    if Look.RacePicture(icon, e) then
+      stage = "race"
+    elseif class then
+      stage = "class"
+      Look.ClassIcon(icon, class)
+    else
+      stage = "none"
+      icon:SetTexCoord(0, 1, 0, 1)
+      if not Look.TEX.silhouette or icon:SetTexture(Look.TEX.silhouette) == false then Look.ClassIcon(icon, nil) end
+    end
+    local t = (stage == "none" and icon.dnFlat == nil) and Look.COLOR.skullTint or Look.COLOR.mugTint
+    icon:SetVertexColor(t[1], t[2], t[3], t[4] or 1)
+  end
+  local extra = (stage == "race" or stage == "live") and Look.FacesReady()
+  local badge = extra and class ~= nil
+  face.rim:SetShown(badge); face.badge:SetShown(badge)
+  if badge then
+    face.rim:SetColorTexture(Look.ClassRGB(class))
+    Look.ClassIcon(face.badge, class)
+  end
+  local eye = extra and stage == "live" and Look.Sign(face.eye, "fresh")
+  if not eye then face.eye:Hide() end
+  face.eyeBg:SetShown(eye and true or false)
+  face.stage = stage
+  return stage
+end
+-- what the photo is, in one sentence (its tooltip)
+Look.FACE_WORD = { live = "FACE_LIVE", race = "FACE_RACE", class = "FACE_CLASS", none = "FACE_NONE" }
+function Look.FaceTip(stage) return L[Look.FACE_WORD[stage] or "FACE_NONE"] end
+
 function Look.Name(e)
   if not e then return "?" end
   if ns.Util and ns.Util.Display then return ns.Util.Display(e) end
@@ -1412,6 +1625,7 @@ local function Build()
   popup.icon:SetDesaturated(true)
   local mt = Look.COLOR.mugTint
   popup.icon:SetVertexColor(mt[1], mt[2], mt[3], mt[4] or 1)
+  popup.face = Look.NewFace(photo, { icon = popup.icon, live = false, badge = 20 })   -- 2.0.0 face
   popup.model = CreateFrame("PlayerModel", nil, photo)
   popup.model:SetAllPoints(mug)
   popup.model:Hide()
@@ -2042,9 +2256,10 @@ local function Fill(e, unit, how, guild)
   end
   if shown then
     popup.model:Show(); popup.icon:Hide()
+    popup.face.rim:Hide(); popup.face.badge:Hide()
   else
-    popup.model:Hide(); popup.icon:Show()
-    Look.ClassIcon(popup.icon, e.class)
+    popup.model:Hide()
+    Look.Face(popup.face, e)   -- 2.0.0 face: the same photo as on the poster (race, class, silhouette)
   end
   return nr1
 end

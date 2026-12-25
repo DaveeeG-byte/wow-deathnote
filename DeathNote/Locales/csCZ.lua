@@ -1623,4 +1623,20 @@ L.BU_POST_CHANGE_GOLD = "Změnit na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}“ (vlevo nahoře nebo na plakátu): jméno, 1 až 99999 zlata, Enter. Jméno, které není v žádné knize, se dostane do tvé."
 L.NEWS1100_INPUT = "Vypsat odměnu je snazší: na každém plakátu otevře list slovo vedle hodnoty a psaní v knize se už nepřerušuje."
 L.NEWS1100_DEBTS = "Dluhy za odměny: oznámení řekne, komu co dlužíš, pošta a obchod se poznají a guilda vidí, kdo platí."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "na dohled"
+L.MEAN_REST = "v klidu"
+L.STAND_OPEN_N = "zbývá {count}"  -- [max 22]
+L.STAND_AHEAD_N = "náskok {count}"  -- [max 22]
+L.FACE_LIVE = "Jeho pravá tvář: právě je na dohled."
+L.FACE_RACE = "Identikit: známe jen rasu, pohlaví a povolání."
+L.FACE_CLASS = "Bez obrázku: známe jen povolání."
+L.FACE_NONE = "Bez obrázku: známe jen jméno."
+L.EMPTY_STEP_ADD = "Zapsat jméno"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Značky a fotky"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "ZNAČKY"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Každá barva má svou značku: kruh {state_open} (vede on, nebo se dluží zlato), fajfka {state_even} nebo zaplaceno, mince odměna, oko {m_fresh}, čárka {m_rest}. Pruh u pravého okraje řádku je barva povolání."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "Na dohled ukáže plakát jeho pravou tvář. Jinak identikit podle rasy, pohlaví a povolání, má-li hra ty obrázky, jinak povolání nebo siluetu. Myš nad fotkou řekne, co to je."
+-- <<< 2.0.0 face
 end)

@@ -1624,4 +1624,20 @@ L.BU_POST_CHANGE_GOLD = "{gold}로 변경"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new}(왼쪽 위 또는 수배서): 이름, 1~99999 골드, Enter. 어느 수첩에도 없는 이름은 네 수첩에 들어간다."
 L.NEWS1100_INPUT = "현상금 걸기가 쉬워졌다: 모든 수배서에서 값 옆의 단어가 시트를 열고, 수첩에 입력하던 글이 더 이상 끊기지 않는다."
 L.NEWS1100_DEBTS = "현상금 빚: 누구에게 얼마를 빚졌는지 알림이 뜨고, 우편과 거래를 알아보며, 길드는 누가 지급하는지 본다."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "시야 안"
+L.MEAN_REST = "종결"
+L.STAND_OPEN_N = "{count} 남음"  -- [max 22]
+L.STAND_AHEAD_N = "{count} 앞섬"  -- [max 22]
+L.FACE_LIVE = "진짜 얼굴: 지금 시야 안에 있다."
+L.FACE_RACE = "몽타주: 종족, 성별, 직업만 알려져 있다."
+L.FACE_CLASS = "사진 없음: 직업만 알려져 있다."
+L.FACE_NONE = "사진 없음: 이름만 알려져 있다."
+L.EMPTY_STEP_ADD = "이름 적기"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "표시와 사진"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "표시"  -- [max 14]
+L.MANUAL_SIGNS_1 = "색마다 표시가 있다: 원 {state_open}(그가 앞서거나 골드가 남음), 체크 {state_even} 또는 지급됨, 동전 현상금, 눈 {m_fresh}, 줄 {m_rest}. 줄 오른쪽 끝의 막대는 직업 색이다."
+L.MANUAL_SIGNS_2_HEAD = "사진"  -- [max 14]
+L.MANUAL_SIGNS_2 = "시야 안에 있으면 수배서에 진짜 얼굴이 나온다. 아니면 게임에 그림이 있을 때 종족, 성별, 직업으로 만든 몽타주, 없으면 직업이나 실루엣이 나온다. 사진에 마우스를 올리면 무엇인지 나온다."
+-- <<< 2.0.0 face
 end)

@@ -161,16 +161,16 @@ function FU.BindRow(r, d, index)
     sign(r, d, true)
   elseif d.art then
     k.SetRank(r, nil)
-    local tone, mark, ink = "normal", Fa.ArtWord(d.art), true
-    if d.counted == false then tone, mark = "pale", L.MARK_NOT_COUNTED end
-    k.SetRow(r, Fa.Name(d), where(d), mark, tone, ink)
+    local tone, mark, mean = "normal", Fa.ArtWord(d.art), nil
+    if d.counted == false then tone, mark, mean = "pale", L.MARK_NOT_COUNTED, "rest" end
+    k.SetRow(r, Fa.Name(d), where(d), mark, tone, mean)
     sign(r, d, false)
   elseif type(d.cause) == "table" and d.kind ~= "pvp" then
     -- an unclear death of the journal (no player named): as before, with the sign of what dealt the blow
     k.SetRank(r, nil)
     local mark = Fa.ArtWord(d.cause.art)
     if d.counted == false then mark = L.MARK_NOT_COUNTED end
-    k.SetRow(r, L.ROW_UNCLEAR, where(d), mark, "pale", true)
+    k.SetRow(r, L.ROW_UNCLEAR, where(d), mark, "pale", d.counted == false and "rest" or nil)
     sign(r, d.cause, false)
   else
     return false

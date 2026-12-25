@@ -800,8 +800,8 @@ taken-down targets, plus one line at the foot of "How it works". The other 19 la
 and times are stored (`DeathNoteDB.humor`).
 
 ## How it works (1.7.1)
-The button "?" left of the gear opens the manual, a reference in 14 chapters in all 21 languages: First steps,
-Wanted and the poster, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,
+The button "?" left of the gear opens the manual, a reference in 15 chapters in all 21 languages: First steps,
+Wanted and the poster, Signs and photos, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,
 Hit list, Bounty, Rap Sheet, Post and back up, House Rules, Limits and commands. The first page is a short way in and
 the contents, one row per chapter; a chapter has "Contents" and "Next" in its foot. When a view with a chapter of its
 own is open (Death Log > Unsolved and Filed away, the Death Log, Bounties (1.9.0, every view), Guild & Friends, Rap Sheet, the House Rules, Back up

@@ -1634,4 +1634,20 @@ L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you
 L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
 L.NEWS1100_INPUT = "Posting a bounty is easier: on every poster a word next to the value opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 L.NEWS1100_DEBTS = "Bounty debts: a notice says whom you owe, mail and trade are recognised, and the guild sees who pays."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "in sight"  -- meaning of the eye sign (manual, {m_fresh}): he is in sight right now
+L.MEAN_REST = "at rest"  -- meaning of the stroke sign (manual, {m_rest}): nothing to do any more (pardoned, declined, does not count)
+L.STAND_OPEN_N = "{count} still open"  -- [max 22] mark at the right of a row and line on the poster: he leads by {count} kills, that many are still open; the score '1 : 3' follows
+L.STAND_AHEAD_N = "{count} ahead"  -- [max 22] the same when you lead by {count} kills; the score '4 : 3' follows
+L.FACE_LIVE = "His real face: he is in sight right now."  -- tooltip of the photo on a poster: it is his real portrait, because he is in sight right now
+L.FACE_RACE = "A sketch: only race, sex and class are known."  -- the same: a picture of his race and sex, not of him (a sketch as the police draws it)
+L.FACE_CLASS = "No picture: only the class is known."  -- the same: only the class is known, the photo shows the class picture
+L.FACE_NONE = "No picture: only the name is known."  -- the same: neither race nor class is known, the photo shows a silhouette
+L.EMPTY_STEP_ADD = "Enter a name"  -- [max 24] button on the empty page of Wanted: puts the cursor into the search field to enter a name by hand; after a search without a match it enters the typed name
+L.MANUAL_SIGNS_TITLE = "Signs and photos"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
+L.MANUAL_SIGNS_1_HEAD = "SIGNS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_SIGNS_1 = "Every colour has its sign: circle {state_open} (he leads, or gold is owed), tick {state_even} or paid, coin a bounty, eye {m_fresh}, stroke {m_rest}. The bar at a row's right edge is the class colour."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what the five signs and the bar mean
+L.MANUAL_SIGNS_2_HEAD = "PHOTO"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_SIGNS_2 = "In sight, the poster shows his real face. Otherwise a sketch from race, sex and class if the game has the pictures, else the class or a silhouette. The mouse over the photo says which."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what the photo shows
+-- <<< 2.0.0 face
 end)

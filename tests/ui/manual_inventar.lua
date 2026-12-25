@@ -31,6 +31,13 @@ return {
   { "declare a feud: members in sight ring quietly", "1.6.0", "wanted", "MANUAL_WANTED_5" },
   { "revenge counted by itself (own kill in the open world), notice PAYBACK", "1.0", "wanted", "MANUAL_WANTED_6" },
   { "Take back one revenge noted by hand (menu)", "1.2.1", "wanted", "MANUAL_WANTED_6" },
+  -- signs and photos (2.0.0 face)
+  { "five signs with their colours (open, done, gold, in sight, at rest) in the rows of every tab", "2.0.0", "signs", "MANUAL_SIGNS_1" },
+  { "a row's score as a statement: still open, settled, ahead, with its sign", "2.0.0", "signs", "MANUAL_SIGNS_1" },
+  { "a bounty's sum as a price with a coin, in the tab Bounties and on the poster", "2.0.0", "signs", "MANUAL_SIGNS_1" },
+  { "class colour: a bar at the right edge of a row, the edge of the photo's badge, the name in the tooltip", "2.0.0", "signs", "MANUAL_SIGNS_1" },
+  { "photo on poster and alarm: real portrait, sketch of race and sex, class, silhouette; tooltip says which", "2.0.0", "signs", "MANUAL_SIGNS_2" },
+  { "empty pages carry a button for the next step", "2.0.0", "wanted", "MANUAL_WANTED_3" },
   -- unsolved
   { "unclear deaths and suspicions wait under Unsolved; click on a candidate settles", "1.0", "unsolved", "MANUAL_UNSOLVED_1" },
   { "Confirm and Dismiss of a suspicion", "1.1.0", "unsolved", "MANUAL_UNSOLVED_2" },

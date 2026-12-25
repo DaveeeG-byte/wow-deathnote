@@ -1616,4 +1616,20 @@ L.BU_POST_CHANGE_GOLD = "Ändra till {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (uppe till vänster eller på en affisch): namn, 1 till 99999 guld, Enter. Ett namn som inte finns i någon bok hamnar i din."
 L.NEWS1100_INPUT = "Det är lättare att utlysa en belöning: på varje affisch öppnar ett ord vid värdet bladet, och skrivandet i boken avbryts inte längre."
 L.NEWS1100_DEBTS = "Belöningsskulder: ett meddelande säger vem du är skyldig vad, post och handel känns igen, och guilden ser vem som betalar."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "i sikte"
+L.MEAN_REST = "vilar"
+L.STAND_OPEN_N = "{count} kvar"  -- [max 22]
+L.STAND_AHEAD_N = "{count} före"  -- [max 22]
+L.FACE_LIVE = "Hans riktiga ansikte: han är i sikte just nu."
+L.FACE_RACE = "Fantombild: bara ras, kön och klass är kända."
+L.FACE_CLASS = "Ingen bild: bara klassen är känd."
+L.FACE_NONE = "Ingen bild: bara namnet är känt."
+L.EMPTY_STEP_ADD = "Skriv in ett namn"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Tecken och foton"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "TECKEN"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Varje färg har sitt tecken: cirkel {state_open} (han leder, eller guld återstår), bock {state_even} eller betalt, mynt en prissumma, öga {m_fresh}, streck {m_rest}. Stapeln vid radens högra kant är klassfärgen."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "I sikte visar affischen hans riktiga ansikte. Annars en fantombild av ras, kön och klass om spelet har bilderna, annars klassen eller en siluett. Musen över fotot säger vilket."
+-- <<< 2.0.0 face
 end)

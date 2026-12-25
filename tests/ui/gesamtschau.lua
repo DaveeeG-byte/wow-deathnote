@@ -93,10 +93,10 @@ check("a Reiter ohne Zahl, wenn leer", F.tabs[1].text._text == "Gesucht" and F.t
 check("G4 Knopf ? links neben dem Zahnrad", F.help and F.help.text._text == "?" and F.help._points[1][3] == "LEFT")
 W.step("G4 ? oeffnet die Gebrauchsanweisung", function() W.click(F.help) end)
 local UI = ns.UI
--- 1.7.1: the manual is a reference in 14 chapters; the first page is the way in and the contents
+-- 1.7.1: the manual is a reference in 15 chapters; the first page is the way in and the contents
 local MAN = UI.Manual()
-check("G4 Gebrauchsanweisung: Einstieg und Inhalt mit 14 Kapiteln", W.text("Gebrauchsanweisung", true) ~= nil
-  and #MAN.chapters == 14 and W.text(MAN.intro[2], true) ~= nil, #MAN.chapters)
+check("G4 Gebrauchsanweisung: Einstieg und Inhalt mit 15 Kapiteln", W.text("Gebrauchsanweisung", true) ~= nil
+  and #MAN.chapters == 15 and W.text(MAN.intro[2], true) ~= nil, #MAN.chapters)
 local function nwords(s) local n = 0; for _ in s:gmatch("%S+") do n = n + 1 end return n end
 -- 1.7.1: the guard of 200 words for all paragraphs became a guard per chapter and at most 60 words for the way in.
 -- 1.7.1 fixer (after the hunt): a chapter has at most 7 paragraphs and 150 words of paragraphs (keywords not

@@ -1623,4 +1623,20 @@ L.BU_POST_CHANGE_GOLD = "Promijeni na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (gore lijevo ili na tjeralici): ime, 1 do 99999 zlata, Enter. Ime koje nije ni u jednoj knjizi ide u tvoju."
 L.NEWS1100_INPUT = "Raspisati ucjenu je lakše: na svakoj tjeralici riječ pokraj vrijednosti otvara list, a pisanje u knjizi više se ne prekida."
 L.NEWS1100_DEBTS = "Dugovi za ucjene: obavijest kaže kome što duguješ, pošta i trgovina se prepoznaju, a ceh vidi tko plaća."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "na vidiku"
+L.MEAN_REST = "miruje"
+L.STAND_OPEN_N = "još {count} otvoreno"  -- [max 22]
+L.STAND_AHEAD_N = "{count} prednosti"  -- [max 22]
+L.FACE_LIVE = "Njegovo pravo lice: upravo je na vidiku."
+L.FACE_RACE = "Fotorobot: poznati su samo rasa, spol i klasa."
+L.FACE_CLASS = "Nema slike: poznata je samo klasa."
+L.FACE_NONE = "Nema slike: poznato je samo ime."
+L.EMPTY_STEP_ADD = "Upiši ime"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Znakovi i fotografije"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "ZNAKOVI"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Svaka boja ima svoj znak: krug {state_open} (on vodi ili se duguje zlato), kvačica {state_even} ili plaćeno, novčić ucjena, oko {m_fresh}, crta {m_rest}. Traka uz desni rub retka je boja klase."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "Na vidiku plakat pokazuje njegovo pravo lice. Inače fotorobot prema rasi, spolu i klasi ako igra ima slike, a ako nema, klasu ili siluetu. Miš iznad fotografije kaže što je."
+-- <<< 2.0.0 face
 end)

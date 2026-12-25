@@ -344,6 +344,8 @@ local STATE_WORD = { open = "CLAIM_OPEN", paid = "CLAIM_PAID", declined = "CLAIM
 local EARNED_WORD = { sent = "EARNED_SENT", open = "CLAIM_OPEN", paid = "CLAIM_PAID", declined = "CLAIM_DECLINED",
   gone = "EARNED_GONE" }
 FD.EARNED_WORD = EARNED_WORD
+-- 2.0.0 face: what a state means (Look.Meaning): gold still owed is open, a claim without gold rests
+FD.STATE_MEAN = { sent = "open", open = "open", paid = "done", declined = "rest", gone = "rest" }
 FD.NO_SHEET = "none\0"
 local function BindItem(r, w)
   local k = kit()
@@ -356,7 +358,7 @@ local function BindItem(r, w)
     local st = FD.EState(x)
     local sub = Look.Join(Fmt(L.CLAIM_BY, { name = FD.EOwner(x) }), k.GF.Gold(FD.EGold(x)), Look.Ago(Num(x.t)))
     local live = st == "sent" or st == "open"
-    k.SetRow(r, w.name, sub, L[EARNED_WORD[st]], live and "normal" or "pale", not live)
+    k.SetRow(r, w.name, sub, L[EARNED_WORD[st]], live and "normal" or "pale", FD.STATE_MEAN[st])
     r.icon:Hide()
     r.coin:Show()
   elseif w.fdItem == "claim" then
@@ -367,20 +369,19 @@ local function BindItem(r, w)
       -- 1.10.0 debts: "Anna" / "50g · for Grimm Bart · 2 h ago": whom, how much, for whom, since when
       local sub = Look.Join(k.GF.Gold(c.g), Fmt(L.CLAIM_FOR, { target = w.name }), Look.Ago(c.t))
       local mark = DU.SettledMark and DU.SettledMark(c) or L[STATE_WORD[c.state] or "CLAIM_OPEN"]
-      k.SetRow(r, Look.First(c.by), sub, mark, open and "normal" or "pale", not open)
+      k.SetRow(r, Look.First(c.by), sub, mark, open and "normal" or "pale", FD.STATE_MEAN[c.state] or "open")
     else
       local sub = Look.Join(Fmt(L.CLAIM_BY, { name = Look.First(c.by) }), k.GF.Gold(c.g), Look.Ago(c.t))
-      k.SetRow(r, w.name, sub, L[STATE_WORD[c.state] or "CLAIM_OPEN"], open and "normal" or "pale", not open)
+      k.SetRow(r, w.name, sub, L[STATE_WORD[c.state] or "CLAIM_OPEN"], open and "normal" or "pale", FD.STATE_MEAN[c.state] or "open")
     end
     r.icon:Hide()
     r.coin:Show()
   else
     local e = w.e
     local sub = Look.Join(Look.Tally(e), Fmt(L.FILED_SINCE, { time = Look.Ago(e.expiredAt) }))
-    k.SetRow(r, w.name and Look.Name(e) or "?", sub, L.ACT_RESTORE, "pale", false)
+    k.SetRow(r, w.name and Look.Name(e) or "?", sub, L.ACT_RESTORE, "pale")
     Word(r, L.ACT_RESTORE)
-    Look.ClassIcon(r.icon, e.class)
-    r.icon:Show()
+    k.RowClass(r, e.class)
     r.coin:Hide()
   end
   r.under:SetShown(k.state.osel == w.key)
@@ -431,16 +432,15 @@ local function BindSeen(r, w)
   local who = Look.Join(lvl and Fmt(L.POSTER_LEVEL, { level = lvl }) or nil, Look.ClassName(x))
   local sub = Look.Join(who ~= "" and who or nil, x.zone, Look.Ago(x.t))
   local kind, e = FD.SeenMark(w.key)
-  local mark
+  local mark, mean
   if kind == "book" then
-    local _, _, score = Look.Stand and Look.Stand(e)
-    mark = score or L.MARK_IN_BOOK
+    if k.StandMark then mark, mean = k.StandMark(e) end   -- 2.0.0 face
+    mark = mark or L.MARK_IN_BOOK
   elseif kind then
     mark = L[SEEN_MARK[kind]]
   end
-  k.SetRow(r, w.name, { sub, Look.Join(x.zone, Look.Ago(x.t)) }, mark, "normal", kind == "book")
-  Look.ClassIcon(r.icon, x.class)
-  r.icon:Show()
+  k.SetRow(r, w.name, { sub, Look.Join(x.zone, Look.Ago(x.t)) }, mark, "normal", mean)
+  k.RowClass(r, x.class)
   r.under:SetShown(k.state.selected == w.key)
   r.under:SetWidth(k.InkWidth(r.name))
 end

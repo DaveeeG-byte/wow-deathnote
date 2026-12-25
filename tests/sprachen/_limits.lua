@@ -545,4 +545,11 @@ LIMITS.AN_KICKER_BOUNTY = { max = 24, field = "kicker of the notice, letter-spac
 LIMITS.AN_KICKER_HUNT = { max = 24, field = "kicker of the notice, letter-spaced, 300 px, Friz 10 (9 when longer)" }
 LIMITS.AN_ACT_BID = { max = 14, field = "small ink button on the notice, 110 px, Friz 10 (9 when longer)" }
 LIMITS.AN_OPT_BOARD = { max = 44, field = "check box label on the House Rules, 300 px, Friz 11" }
+LIMITS.MANUAL_SIGNS_TITLE = { max = 24, field = FIELD.title }
+LIMITS.MANUAL_SIGNS_1_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_SIGNS_2_HEAD = { max = 14, field = FIELD.head }
+-- 2.0.0 face: the standing as a statement, the step on an empty page
+LIMITS.STAND_OPEN_N = { max = 22, field = "mark at the right of a row before the score, Friz 10, the sub line gives way" }
+LIMITS.STAND_AHEAD_N = { max = 22, field = "mark at the right of a row before the score, Friz 10, the sub line gives way" }
+LIMITS.EMPTY_STEP_ADD = { max = 24, field = "ink button on an empty page, 160 to 300 px, Friz 10" }
 return LIMITS

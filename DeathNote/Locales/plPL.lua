@@ -1623,4 +1623,20 @@ L.BU_POST_CHANGE_GOLD = "Zmień na {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "„{post_new}” (w lewym górnym rogu lub na liście gończym): imię, od 1 do 99999 złota, Enter. Imię spoza wszystkich ksiąg trafia do twojej."
 L.NEWS1100_INPUT = "Wyznaczanie nagrody jest prostsze: na każdym liście gończym słowo obok wartości otwiera kartę, a pisanie w księdze już się nie przerywa."
 L.NEWS1100_DEBTS = "Długi za nagrody: powiadomienie mówi, komu ile jesteś winien, poczta i handel są rozpoznawane, a gildia widzi, kto płaci."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "w zasięgu wzroku"
+L.MEAN_REST = "spoczywa"
+L.STAND_OPEN_N = "do wyrównania: {count}"  -- [max 22]
+L.STAND_AHEAD_N = "przewaga: {count}"  -- [max 22]
+L.FACE_LIVE = "Jego prawdziwa twarz: jest teraz w zasięgu wzroku."
+L.FACE_RACE = "Portret pamięciowy: znane są tylko rasa, płeć i klasa."
+L.FACE_CLASS = "Brak zdjęcia: znana jest tylko klasa."
+L.FACE_NONE = "Brak zdjęcia: znane jest tylko imię."
+L.EMPTY_STEP_ADD = "Wpisz imię"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Znaki i zdjęcia"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "ZNAKI"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Każdy kolor ma swój znak: koło {state_open} (on prowadzi albo złoto czeka), ptaszek {state_even} albo zapłacone, moneta nagroda, oko {m_fresh}, kreska {m_rest}. Pasek przy prawej krawędzi wiersza to kolor klasy."
+L.MANUAL_SIGNS_2_HEAD = "ZDJĘCIE"  -- [max 14]
+L.MANUAL_SIGNS_2 = "W zasięgu wzroku plakat pokazuje jego prawdziwą twarz. W innym razie portret pamięciowy z rasy, płci i klasy, jeśli gra ma te obrazki, a jeśli nie, klasę albo sylwetkę. Mysz nad zdjęciem mówi, co to jest."
+-- <<< 2.0.0 face
 end)

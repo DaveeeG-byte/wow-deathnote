@@ -1616,4 +1616,20 @@ L.BU_POST_CHANGE_GOLD = "Endre til {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (øverst til venstre eller på en plakat): navn, 1 til 99999 gull, Enter. Et navn som ikke står i noen bok, havner i din."
 L.NEWS1100_INPUT = "Det er lettere å lyse ut en dusør: på hver plakat åpner et ord ved verdien arket, og skriving i boken blir ikke lenger avbrutt."
 L.NEWS1100_DEBTS = "Dusørgjeld: en melding sier hvem du skylder hva, post og handel blir gjenkjent, og guilden ser hvem som betaler."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "i sikte"
+L.MEAN_REST = "hviler"
+L.STAND_OPEN_N = "{count} igjen"  -- [max 22]
+L.STAND_AHEAD_N = "{count} foran"  -- [max 22]
+L.FACE_LIVE = "Det ekte ansiktet: han er i sikte akkurat nå."
+L.FACE_RACE = "Fantomtegning: bare rase, kjønn og klasse er kjent."
+L.FACE_CLASS = "Ikke noe bilde: bare klassen er kjent."
+L.FACE_NONE = "Ikke noe bilde: bare navnet er kjent."
+L.EMPTY_STEP_ADD = "Skriv inn et navn"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Tegn og bilder"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "TEGN"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Hver farge har sitt tegn: sirkel {state_open} (han leder, eller gull gjenstår), hake {state_even} eller betalt, mynt en dusør, øye {m_fresh}, strek {m_rest}. Stolpen ved radens høyre kant er klassefargen."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "I sikte viser plakaten det ekte ansiktet. Ellers en fantomtegning av rase, kjønn og klasse hvis spillet har bildene, ellers klassen eller en silhuett. Musen over bildet sier hva det er."
+-- <<< 2.0.0 face
 end)

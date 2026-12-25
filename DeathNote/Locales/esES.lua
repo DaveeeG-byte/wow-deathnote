@@ -1611,4 +1611,20 @@ L.BU_POST_CHANGE_GOLD = "Cambiar a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (arriba a la izquierda o en un cartel): nombre, de 1 a 99999 de oro, Intro. Un nombre que no está en ningún libro entra en el tuyo."
 L.NEWS1100_INPUT = "Poner una recompensa es más fácil: en cada cartel una palabra junto al valor abre la ficha, y escribir en el libro ya no se corta."
 L.NEWS1100_DEBTS = "Deudas de recompensas: un aviso dice a quién debes qué, se reconocen correo y comercio, y la hermandad ve quién paga."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "a la vista"
+L.MEAN_REST = "en reposo"
+L.STAND_OPEN_N = "faltan {count}"  -- [max 22]
+L.STAND_AHEAD_N = "{count} por delante"  -- [max 22]
+L.FACE_LIVE = "Su cara de verdad: ahora mismo está a la vista."
+L.FACE_RACE = "Retrato robot: solo se conocen raza, sexo y clase."
+L.FACE_CLASS = "Sin imagen: solo se conoce la clase."
+L.FACE_NONE = "Sin imagen: solo se conoce el nombre."
+L.EMPTY_STEP_ADD = "Apuntar un nombre"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Signos y fotos"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "SIGNOS"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Cada color tiene su signo: círculo {state_open} (él va ganando o se debe oro), marca {state_even} o pagado, moneda una recompensa, ojo {m_fresh}, raya {m_rest}. La barra del borde derecho de una fila es el color de clase."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "A la vista, el cartel muestra su cara de verdad. Si no, un retrato robot según raza, sexo y clase si el juego tiene las imágenes; si no, la clase o una silueta. El ratón sobre la foto dice qué es."
+-- <<< 2.0.0 face
 end)

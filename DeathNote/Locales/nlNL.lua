@@ -1616,4 +1616,20 @@ L.BU_POST_CHANGE_GOLD = "Naar {gold} wijzigen"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (linksboven of op een affiche): naam, 1 tot 99999 goud, Enter. Een naam uit geen enkel boek komt in het jouwe."
 L.NEWS1100_INPUT = "Een premie uitloven gaat makkelijker: op elke affiche opent een woord naast de waarde het blad, en typen in het boek wordt niet meer afgebroken."
 L.NEWS1100_DEBTS = "Premieschulden: een melding zegt aan wie je wat schuldig bent, post en handel worden herkend, en de guild ziet wie betaalt."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "in zicht"
+L.MEAN_REST = "rust"
+L.STAND_OPEN_N = "nog {count} open"  -- [max 22]
+L.STAND_AHEAD_N = "{count} voor"  -- [max 22]
+L.FACE_LIVE = "Zijn echte gezicht: hij is nu in zicht."
+L.FACE_RACE = "Compositietekening: alleen ras, geslacht en klasse zijn bekend."
+L.FACE_CLASS = "Geen foto: alleen de klasse is bekend."
+L.FACE_NONE = "Geen foto: alleen de naam is bekend."
+L.EMPTY_STEP_ADD = "Naam opschrijven"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Tekens en foto's"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "TEKENS"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Elke kleur heeft een teken: cirkel {state_open} (hij staat voor, of er is nog goud schuldig), vinkje {state_even} of betaald, munt een premie, oog {m_fresh}, streep {m_rest}. De balk aan de rechterrand van een rij is de klassekleur."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "In zicht toont het affiche zijn echte gezicht. Anders een compositietekening van ras, geslacht en klasse als het spel de plaatjes heeft, anders de klasse of een silhouet. De muis op de foto zegt wat het is."
+-- <<< 2.0.0 face
 end)

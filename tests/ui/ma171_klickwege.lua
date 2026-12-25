@@ -1,4 +1,4 @@
--- 1.7.1 manual: every way through the manual. The contents shows the way in and all 14 chapters; a row opens its
+-- 1.7.1 manual: every way through the manual. The contents shows the way in and all 15 chapters; a row opens its
 -- chapter (head = title, its paragraphs, "Contents" and "Next"); "Next" goes on, the last chapter only has
 -- "Contents"; every change of page starts at the top; "?" opens the chapter of the open view (tabs, view Claims, the
 -- House Rules, back up, the hit list sheet), on Wanted the page last read in this session (at first the contents);
@@ -41,7 +41,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. " Inhalt: Einstieg sichtbar", Hp.intro[2]:IsShown() and Hp.intro[2]:GetText() == M.intro[2])
   local rows = 0
   for i, r in ipairs(Hp.rows) do if r:IsShown() and r.title:GetText() == M.chapters[i].title then rows = rows + 1 end end
-  check(code .. " Inhalt: 14 Kapitel als Zeilen", #M.chapters == 14 and rows == 14, rows)
+  check(code .. " Inhalt: 15 Kapitel als Zeilen", #M.chapters == 15 and rows == 15, rows)
   check(code .. " Inhalt: Zurueck da, Inhalt/Weiter nicht", Hp.back:IsShown() and not Hp.toc:IsShown() and not Hp.next:IsShown())
   check(code .. " Inhalt: keine Absaetze", visParas(Hp) == 0)
   -- the foot: imprint (de/en humor) and its height only in the contents
@@ -54,7 +54,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     local same = Hp.at == i and Hp.head:GetText() == ch.title and visParas(Hp) == #ch.paras
     for p, x in ipairs(ch.paras) do same = same and Hp.paras[p][2]:GetText() == x[2] end
     check(code .. " Kapitel " .. i .. " aus dem Inhalt: Titel und Absaetze", same, Hp.head:GetText())
-    check(code .. " Kapitel " .. i .. ": Inhalt da, Weiter " .. (i < 14 and "da" or "weg"), Hp.toc:IsShown()
+    check(code .. " Kapitel " .. i .. ": Inhalt da, Weiter " .. (i < 15 and "da" or "weg"), Hp.toc:IsShown()
       and Hp.next:IsShown() == (i < 14) and not Hp.back:IsShown() and not Hp.intro[2]:IsShown())
     check(code .. " Kapitel " .. i .. ": oben", atTop(Hp))
     check(code .. " Kapitel " .. i .. ": kein Impressum, Fuss 44", not (Hp.foot and Hp.foot:IsShown()) and Hp.page.footH == 44,

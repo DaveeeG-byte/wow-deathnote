@@ -1610,4 +1610,20 @@ L.BU_POST_CHANGE_GOLD = "Porta a {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (in alto a sinistra o su un manifesto): nome, da 1 a 99999 oro, Invio. Un nome che non è in nessun libro entra nel tuo."
 L.NEWS1100_INPUT = "Mettere una taglia è più facile: su ogni manifesto una parola accanto al valore apre il foglio, e scrivere nel libro non si interrompe più."
 L.NEWS1100_DEBTS = "Debiti di taglie: un avviso dice a chi devi cosa, posta e scambio vengono riconosciuti, e la gilda vede chi paga."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "in vista"
+L.MEAN_REST = "a riposo"
+L.STAND_OPEN_N = "ancora {count} aperti"  -- [max 22]
+L.STAND_AHEAD_N = "{count} in vantaggio"  -- [max 22]
+L.FACE_LIVE = "Il suo vero volto: è in vista proprio ora."
+L.FACE_RACE = "Identikit: si conoscono solo razza, sesso e classe."
+L.FACE_CLASS = "Nessuna immagine: si conosce solo la classe."
+L.FACE_NONE = "Nessuna immagine: si conosce solo il nome."
+L.EMPTY_STEP_ADD = "Scrivi un nome"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Segni e foto"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "SEGNI"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Ogni colore ha il suo segno: cerchio {state_open} (è in vantaggio lui, o c'è oro da pagare), spunta {state_even} o pagato, moneta una taglia, occhio {m_fresh}, tratto {m_rest}. La barra sul bordo destro di una riga è il colore della classe."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "In vista, il manifesto mostra il suo vero volto. Altrimenti un identikit da razza, sesso e classe se il gioco ha le immagini, se no la classe o una sagoma. Il mouse sulla foto dice che cos'è."
+-- <<< 2.0.0 face
 end)

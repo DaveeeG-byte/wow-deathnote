@@ -1626,4 +1626,20 @@ L.BU_POST_CHANGE_GOLD = "{gold} olarak değiştir"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (sol üstte ya da afişte): isim, 1 ile 99999 altın, Enter. Hiçbir defterde olmayan isim seninkine girer."
 L.NEWS1100_INPUT = "Kelle parası koymak artık kolay: her afişte değerin yanındaki kelime sayfayı açar ve defterde yazarken artık kesilmez."
 L.NEWS1100_DEBTS = "Kelle parası borçları: bir mesaj kime ne borçlu olduğunu söyler, posta ve takas tanınır, lonca da kimin ödediğini görür."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "görüş alanında"
+L.MEAN_REST = "dinleniyor"
+L.STAND_OPEN_N = "{count} açık kaldı"  -- [max 22]
+L.STAND_AHEAD_N = "{count} önde"  -- [max 22]
+L.FACE_LIVE = "Gerçek yüzü: şu anda görüş alanında."
+L.FACE_RACE = "Robot resim: yalnızca ırk, cinsiyet ve sınıf biliniyor."
+L.FACE_CLASS = "Resim yok: yalnızca sınıf biliniyor."
+L.FACE_NONE = "Resim yok: yalnızca adı biliniyor."
+L.EMPTY_STEP_ADD = "Bir ad yaz"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "İşaretler ve fotoğraf"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "İŞARETLER"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Her rengin bir işareti var: daire {state_open} (o önde ya da altın borcu var), tik {state_even} ya da ödendi, para bir ödül, göz {m_fresh}, çizgi {m_rest}. Satırın sağ kenarındaki çubuk sınıf rengidir."
+L.MANUAL_SIGNS_2_HEAD = "FOTOĞRAF"  -- [max 14]
+L.MANUAL_SIGNS_2 = "Görüş alanındaysa afiş gerçek yüzünü gösterir. Değilse, oyunda resimler varsa ırk, cinsiyet ve sınıftan bir robot resim, yoksa sınıf ya da bir siluet. Fotoğrafın üstündeki fare hangisi olduğunu söyler."
+-- <<< 2.0.0 face
 end)

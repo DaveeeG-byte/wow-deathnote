@@ -113,7 +113,7 @@ UI.OV = OV                  -- for tests
 -- Keys per chapter: MANUAL_<KEY>_TITLE, MANUAL_<KEY>_<i>_HEAD and MANUAL_<KEY>_<i> for i = 1 .. n (KEY: the field key,
 -- else the id in capitals). Ids are English like the sheet ids ("alert"); the chapter Alert keeps its keys MANUAL_ALARM_*.
 UX.MANUAL = {
-  { id = "start", n = 5 }, { id = "wanted", n = 6 }, { id = "unsolved", n = 4 }, { id = "alert", key = "ALARM", n = 6 },
+  { id = "start", n = 5 }, { id = "wanted", n = 6 }, { id = "signs", n = 2 }, { id = "unsolved", n = 4 }, { id = "alert", key = "ALARM", n = 6 },
   { id = "grudge", n = 5 }, { id = "log", n = 4 }, { id = "map", n = 5 }, { id = "guild", n = 4 },
   { id = "hunt", n = 4 }, { id = "bounty", n = 7 }, { id = "record", n = 5 }, { id = "post", n = 5 },
   { id = "rules", n = 5 }, { id = "limits", n = 5 },
@@ -149,6 +149,7 @@ UX.MANUAL_WORDS = {
   size = "SET_BOOK_SIZE", language = "SET_LANGUAGE", cover = "SET_THEME", settled = "SET_SETTLED",
   grudge_sec = "SET_SEC_GRUDGE", opt_scene = "OPT_SCENE", theme_1 = "THEME_NOTEBOOK", theme_2 = "THEME_HARBOR", theme_3 = "THEME_TRADE", theme_4 = "THEME_PARCHMENT",
   k_toggle = "BIND_TOGGLE", k_add = "BIND_ADD", k_hunt = "BIND_HUNT", k_alarm = "BIND_ALARM", k_help = "BIND_HELP", k_bounty = "BIND_BOUNTY",
+  m_fresh = "MEAN_FRESH", m_rest = "MEAN_REST",   -- 2.0.0 face: two of the five meanings (the others have their words)
   state_open = "STATE_OPEN", state_even = "STATE_EVEN", state_ahead = "STATE_AHEAD",
   path_r = "PATH_R", path_e = "PATH_E", path_j = "PATH_J", path_s = "PATH_S", awards = "RECORD_AWARDS",
   settled_sec = "SECTION_SETTLED", pardoned_sec = "SECTION_PARDONED",
@@ -250,6 +251,27 @@ function Look.ScoreState(m, h, status)
   if status == "pardoned" then return "pardoned" end
   if h > m or m == 0 then return "open" end
   return h == m and "even" or "ahead"
+end
+-- 2.0.0 face: the standing as a statement and its meaning (Look.Meaning): 1:3 "2 still open", open; 3:3 "settled", done;
+-- 4:3 "1 ahead", done; pardoned: rest. nil at 0:0 (nobody owes anything: entered by hand, involved, attacked)
+function Look.StandWord(m, h, status)
+  if type(m) ~= "number" or type(h) ~= "number" or (m == 0 and h == 0) then return nil end
+  if status == "pardoned" then return L.TIP_PARDONED, "rest" end
+  if h > m then return Fmt(L.STAND_OPEN_N, { count = h - m }), "open" end
+  if h == m then return L.STATE_EVEN, "done" end
+  return Fmt(L.STAND_AHEAD_N, { count = m - h }), "done"
+end
+-- the mark of a row for a book entry: "2 still open · 1 : 3" and its meaning; a pardoned one only the numbers (his sub
+-- line says it), and those only once I killed him. nil without a standing
+function Look.StandMark(e)
+  local m, h, score = Look.Stand(e)
+  local word, mean = Look.StandWord(m, h, e and e.status)
+  if not word then return nil end
+  if mean == "rest" then
+    if m == 0 then return nil end
+    return score, mean
+  end
+  return Look.Join(word, score), mean
 end
 -- "1 : 2" once I killed him, "2 : 2 · even" when settled; nil before my first kill (alarm line, notice)
 function Look.StandLine(e)
@@ -481,10 +503,13 @@ local function Truncated(fs)
   return v and true or false
 end
 
-local function Tip(owner, lines, anchor)
+-- class (2.0.0 face): the first line is a player's name, in the colour of his class (the tooltip is dark)
+local function Tip(owner, lines, anchor, class)
   if type(lines) ~= "table" or not lines[1] then return end
   GameTooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT")
-  GameTooltip:SetText(lines[1], Look.BONE[1], Look.BONE[2], Look.BONE[3], 1, true)   -- 1.2.2: a long first line wraps
+  local r, g, b = Look.BONE[1], Look.BONE[2], Look.BONE[3]
+  if type(class) == "string" and not Look.Secret(class) then r, g, b = Look.ClassRGB(class) end
+  GameTooltip:SetText(lines[1], r, g, b, 1, true)   -- 1.2.2: a long first line wraps
   for i = 2, #lines do GameTooltip:AddLine(lines[i], 0.82, 0.80, 0.75, true) end
   GameTooltip:Show()
 end
@@ -1080,12 +1105,12 @@ end
 local function RowEnter(row)
   if not row.item or (row.item.ovHead and not row.item.fdHead) then return end
   if row.tipFn then
-    Tip(row, row.tipFn(row.item))
+    Tip(row, row.tipFn(row.item), nil, row.classTok)
   elseif row.full then
-    Tip(row, type(row.full) == "table" and row.full or { row.full })
+    Tip(row, type(row.full) == "table" and row.full or { row.full }, nil, row.classTok)
   elseif Truncated(row.name) or row.subFull then
     -- 1.2.2: truncated name or subtext: both in full
-    Tip(row, { row.name:GetText() or "", row.subFull })
+    Tip(row, { row.name:GetText() or "", row.subFull }, nil, row.classTok)
   end
 end
 
@@ -1094,6 +1119,9 @@ end
 GF.ROW_SUB_Y = 8
 -- a head row's name is 22 pt and starts 2 lower: its sub line stands 2 lower, so the two do not touch
 GF.ROW_SUB_Y_HEAD = 4
+GF.SIGN = 10          -- 2.0.0 face: the sign beside a mark of 10 pt
+GF.PRICE_SIGN = 13    -- the coin beside a price
+GF.FIT_PRICE = { sizes = { 16, 13, 11 }, width = 130 }
 function UX.MakeRow(parent, i)
   local r = CreateFrame("Button", nil, parent)
   r:SetSize(PAGE_W - 24, ROW_H - 2)
@@ -1130,13 +1158,31 @@ function UX.MakeRow(parent, i)
   Look.TipShows(r, r.name)   -- RowEnter shows a cut name and sub line whole
   Look.TipShows(r, r.sub)
 
-  r.mark = Look.Text(r, "body", 10, Look.RED_INK)
+  r.mark = Look.Text(r, "body", 10, Look.INK)
   r.mark:SetPoint("BOTTOMRIGHT", -6, GF.ROW_SUB_Y)
+  -- 2.0.0 face: the sign of the mark's meaning, left of its word (SetRow)
+  r.sign = r:CreateTexture(nil, "ARTWORK")
+  r.sign:SetSize(GF.SIGN, GF.SIGN)
+  r.sign:SetPoint("RIGHT", r.mark, "LEFT", -3, 0)
+  r.sign:Hide()
 
   r.icon = r:CreateTexture(nil, "ARTWORK")
   r.icon:SetSize(16, 16)
   r.icon:SetPoint("TOPRIGHT", -8, -3)
   MugIcon(r.icon)
+  -- 2.0.0 face: his class as a bar at the right edge, as under the name on the poster (UX.RowClass); a hairline of ink
+  -- holds the pale colours on the paper
+  r.classBar = r:CreateTexture(nil, "ARTWORK")
+  r.classBar:SetPoint("TOPRIGHT", 0, -3)
+  r.classBar:SetPoint("BOTTOMRIGHT", 0, 5)
+  r.classBar:SetWidth(3)
+  r.classBar:Hide()
+  r.classEdge = r:CreateTexture(nil, "ARTWORK")
+  r.classEdge:SetPoint("TOPRIGHT", r.classBar, "TOPLEFT", 0, 0)
+  r.classEdge:SetPoint("BOTTOMRIGHT", r.classBar, "BOTTOMLEFT", 0, 0)
+  r.classEdge:SetWidth(1)
+  r.classEdge:SetColorTexture(C(Look.INK, 0.55))
+  r.classEdge:Hide()
   -- 1.2.1: small coin left of the class icon when a bounty is posted on the killer (quiet, desaturated)
   r.coin = r:CreateTexture(nil, "ARTWORK")
   r.coin:SetSize(11, 11)
@@ -1179,6 +1225,12 @@ function UX.MakeRow(parent, i)
   r.right:SetJustifyH("RIGHT")
   r.right:SetTextColor(C(Look.INK, TONE.sub))
   r.right:Hide()
+  -- 2.0.0 face: the price of a bounty, large in the place of the mark (SetRow, mark = { price = "50g" })
+  r.price = Look.Text(r, "type", 16, Look.INK)
+  r.price:SetPoint("BOTTOMRIGHT", -6, 2)
+  r.price:SetJustifyH("RIGHT")
+  r.price:SetWordWrap(false)
+  r.price:Hide()
   r.mode = "normal"
   -- 1.4.0 overview: "take over" in the place of the mark IN BOOK (guild and friends' rows not yet in the own book)
   local tk = CreateFrame("Button", nil, r)
@@ -1208,6 +1260,8 @@ end
 -- switch the row kind (only on change: set anchors and font anew)
 local function SetRowMode(r, mode)
   if r.fateSign then r.fateSign:Hide() end   -- 1.6.0 deaths: the small sign of a cause (FatesUI.lua)
+  r.classTok = nil
+  r.classBar:Hide(); r.classEdge:Hide()
   if r.mode == mode then return end
   r.mode = mode
   r.nameInset = nil
@@ -1230,6 +1284,17 @@ local function SetRowMode(r, mode)
   if head then r.icon:Hide(); r.strike:Hide(); r.skull:Hide(); Look.FitText(r.rank, "", GF.FIT_RANK); r.coin:Hide() end
 end
 
+-- 2.0.0 face: the class of the player a row is about: the small picture, the bar at the edge in his class colour, his
+-- name in the tooltip in that colour (never on the paper: no class colour is readable there). After SetRowMode
+function UX.RowClass(r, class)
+  Look.ClassIcon(r.icon, class)
+  r.icon:Show()
+  if type(class) ~= "string" or Look.Secret(class) then return end
+  r.classTok = class
+  r.classBar:SetColorTexture(Look.ClassRGB(class))
+  r.classBar:Show(); r.classEdge:Show()
+end
+
 -- tones of a row: normal, red (rank 1, killer unknown), pale (pardoned, manual only, does not count)
 local ROW_TONE = {
   normal = { Look.INK, TONE.ink },
@@ -1237,12 +1302,14 @@ local ROW_TONE = {
   pale   = { Look.INK, TONE.hand },
 }
 
--- Fill one row: name, subtext, mark at the bottom right (red or ink), tone.
+-- Fill one row: name, subtext, mark at the bottom right, tone.
+-- 2.0.0 face: meaning = "open" | "done" | "gold" | "fresh" | "rest" (Look.Meaning): the mark takes its colour and its sign;
+-- anything else is a plain remark in ink ("in book", "yours", a count)
 -- The subtext reaches up to the mark, without a mark almost to the edge.
 -- 1.4.0 overview: a long name gets smaller before it is cut (head rows: 22 pt)
 GF.FIT_ROWNAME, GF.FIT_HEADNAME = { sizes = { 19, 16 } }, { sizes = { 22, 19 } }
 GF.FIT_SECT = { sizes = { 11, 10 } }
-local function SetRow(r, name, sub, mark, tone, markInk)
+local function SetRow(r, name, sub, mark, tone, meaning)
   local t = ROW_TONE[tone] or ROW_TONE.normal
   r.take:Hide()
   -- the width from the anchors of the row kind (SetRowMode, head rows: nameInset), not from the field: a field
@@ -1258,10 +1325,28 @@ local function SetRow(r, name, sub, mark, tone, markInk)
   local full = type(sub) == "table" and sub[1] or sub
   r.sub:SetText(full or "")
   r.sub:SetTextColor(C(Look.INK, TONE.sub))
+  local price = type(mark) == "table" and mark.price or nil
+  if price then mark = nil end
   r.mark:SetText(mark or "")
-  if markInk then r.mark:SetTextColor(C(Look.INK, TONE.sub)) else r.mark:SetTextColor(C(Look.RED_INK)) end
-  local inset = 12
-  if mark and mark ~= "" then inset = math.floor(math.max(70, TextWidth(r.mark, 58) + 14)) end
+  Look.MeanInk(r.mark, meaning)
+  local inset, signed = 12, false
+  if mark and mark ~= "" then signed = Look.Sign(r.sign, meaning) else r.sign:Hide() end
+  if mark and mark ~= "" then inset = math.floor(math.max(70, TextWidth(r.mark, 58) + 14 + (signed and GF.SIGN + 3 or 0))) end
+  r.price:SetShown(price ~= nil)
+  if price then
+    Look.FitText(r.price, price, GF.FIT_PRICE)
+    Look.MeanInk(r.price, "gold")
+    r.sign:SetSize(GF.PRICE_SIGN, GF.PRICE_SIGN)
+    signed = Look.Sign(r.sign, "gold")
+    inset = math.floor(TextWidth(r.price, 60) + 16 + (signed and GF.PRICE_SIGN + 4 or 0))
+  else
+    r.sign:SetSize(GF.SIGN, GF.SIGN)
+  end
+  if r.signAt ~= (price ~= nil) then
+    r.signAt = price ~= nil
+    r.sign:ClearAllPoints()
+    r.sign:SetPoint("RIGHT", price and r.price or r.mark, "LEFT", price and -4 or -3, 0)
+  end
   if r.subInset ~= inset then
     r.subInset = inset
     r.sub:ClearAllPoints()
@@ -1302,9 +1387,9 @@ function UX.BindEnemyRow(r, e)
   local pardoned, suspect = e.status == "pardoned", e.status == "suspect"
   r.skull:Hide()
   SetRank(r, rank, suspect and "?" or nil)
-  -- 1.3.0: the standing "me : him" replaces "REVENGE n×" at the right (from my first kill on); a settled one
-  -- (even, ahead) says so first in its sub line, has no rank and is drawn pale
-  local m, h, score = Look.Stand(e)
+  -- 1.3.0: the standing "me : him" replaces "REVENGE n×" at the right; a settled one (even, ahead) has no rank and is
+  -- drawn pale. 2.0.0 face: it is a statement with its sign ("2 still open · 1 : 3"), also before my first kill
+  local m, h = Look.Stand(e)
   local settled = m and m > 0 and not pardoned and not suspect and Look.ScoreState(m, h) ~= "open" and Look.ScoreState(m, h)
   local sub
   if pardoned then sub = Look.Join(L.ROW_PARDONED, Look.Tally(e))
@@ -1312,17 +1397,16 @@ function UX.BindEnemyRow(r, e)
   else
     -- "seen … ago" goes first when the row does not fit
     local tally = OV.Tally(e)      -- 1.4.0 overview: "taken over from Anna"
-    local word = settled and L[Look.STATE_WORD[settled]] or nil
-    sub = { Look.Join(word, tally, UX.Seen(e)), Look.Join(word, tally) }
+    sub = { Look.Join(tally, UX.Seen(e)), tally }
   end
-  local mark
+  local mark, mean
   if m then
-    mark = m > 0 and score or nil
+    if not suspect then mark, mean = Look.StandMark(e) end
   else
     local rv = tonumber(e.revenge) or 0
-    mark = rv > 0 and Fmt(L.MARK_REVENGE, { times = Look.Times(rv) }) or nil
+    if rv > 0 then mark, mean = Fmt(L.MARK_REVENGE, { times = Look.Times(rv) }), "done" end
   end
-  SetRow(r, Look.Name(e), sub, mark, (rank == 1 and "red") or ((pardoned or settled) and "pale") or "normal", settled and true or false)
+  SetRow(r, Look.Name(e), sub, mark, (rank == 1 and "red") or ((pardoned or settled) and "pale") or "normal", mean)
   if mark and m then
     -- the row's tooltip says what the numbers mean ("you 1, them 2"), with name and sub line whole (one table per row)
     local t = r.standTip or {}
@@ -1330,8 +1414,7 @@ function UX.BindEnemyRow(r, e)
     t[1], t[2], t[3] = Look.Name(e), type(sub) == "table" and sub[1] or sub, Fmt(L.STAND_TIP, { mine = m, his = h })
     r.full = t
   end
-  Look.ClassIcon(r.icon, e.class)
-  r.icon:Show()
+  UX.RowClass(r, e.class)
   GF.Coin(r, e.key)
   r.under:SetShown((state.filter == "open" and state.osel or state.selected) == e.key)
   r.under:SetWidth(InkWidth(r.name))
@@ -1348,7 +1431,7 @@ function UX.BindCaseRow(r, d)
   r.icon:Hide(); r.coin:Hide()
   r.strike:Hide()
   local n = type(d.candidates) == "table" and #d.candidates or 0
-  SetRow(r, L.ROW_KILLER_UNCLEAR, DeedWhere(d), n > 0 and Look.Count(n, L.MARK_CANDIDATES) or nil, "red")
+  SetRow(r, L.ROW_KILLER_UNCLEAR, DeedWhere(d), n > 0 and Look.Count(n, L.MARK_CANDIDATES) or nil, "red", "open")
   r.under:SetShown(state.osel == d)
   r.under:SetWidth(InkWidth(r.name))
 end
@@ -1361,19 +1444,19 @@ function UX.BindDeathRow(r, d, index)
   r.skull:Show()
   r.icon:Hide(); r.coin:Hide()
   r.strike:Hide()
-  local name, mark, tone, markInk = nil, nil, "normal", false
+  local name, mark, tone, mean = nil, nil, "normal", nil
   if d.kind == "pvp" and d.killerKey then
     name = (NameOfKey(d.killerKey, d.killerName))
     if d.sure == false then mark = L.MARK_SUSPECT end
   elseif d.kind == "pvp" then
     local n = type(d.candidates) == "table" and #d.candidates or 0
     name, tone = L.ROW_KILLER_UNCLEAR, "red"
-    if n > 0 then mark = Look.Count(n, L.MARK_CANDIDATES) end
+    if n > 0 then mark, mean = Look.Count(n, L.MARK_CANDIDATES), "open" end
   else
     name, tone = (d.kind == "pve" and L.ROW_NO_PLAYER or L.ROW_UNCLEAR), "pale"
   end
-  if d.counted == false then tone, mark, markInk = "pale", L.MARK_NOT_COUNTED, true end
-  SetRow(r, name, DeedWhere(d), mark, tone, markInk)
+  if d.counted == false then tone, mark, mean = "pale", L.MARK_NOT_COUNTED, "rest" end
+  SetRow(r, name, DeedWhere(d), mark, tone, mean)
   r.under:SetShown(state.death == index)
   r.under:SetWidth(InkWidth(r.name))
 end
@@ -1387,8 +1470,7 @@ function UX.BindGuildRow(r, g, pos)
   r.skull:Hide()
   r.strike:Hide()
   SetRank(r, rank)
-  Look.ClassIcon(r.icon, g.class)
-  r.icon:Show()
+  UX.RowClass(r, g.class)
   local sub
   if only then
     local names = Look.ListedNames(g, listedNames)
@@ -1442,7 +1524,7 @@ function UX.BindMemberHead(r, w)
   else local last = m.lastDeath and Look.Ago(m.lastDeath); sub = last and Fmt(L.MEMBER_LAST_DIED, { time = last }) or "" end
   -- 1.2.0: show whether it is a friend (only in "All")
   local srcMark = not m.me and GF.SrcMark(m.src) or nil
-  SetRow(r, Look.First(m.name), sub, m.me and L.MARK_YOU or srcMark, "normal", srcMark ~= nil)
+  SetRow(r, Look.First(m.name), sub, m.me and L.MARK_YOU or srcMark, "normal")
   if Look.First(m.name) ~= tostring(m.name) then r.full = tostring(m.name) end
   r.tri:SetShown(not empty)
   -- closed: tip to the right, open: downwards
@@ -1456,8 +1538,7 @@ function UX.BindMemberChild(r, w)
   local e = row.entry
   SetRank(r, nil)
   r.skull:Hide(); r.strike:Hide()
-  Look.ClassIcon(r.icon, e and e.class)
-  r.icon:Show()
+  UX.RowClass(r, e and e.class)
   local kills = tonumber(row.kills) or 0
   local sub, tone
   if kills > 0 then
@@ -1514,8 +1595,7 @@ function GF.BindHuntRow(r, h)
   SetRank(r, nil)
   r.skull:Hide()
   r.strike:Hide()
-  Look.ClassIcon(r.icon, h.class)
-  r.icon:Show()
+  UX.RowClass(r, h.class)
   -- 1.2.0: second line with three facts: who posted the call (hidden: that), the reason truncated,
   -- last seen or since when; on the right the taken-down counter. Level and everything else: poster and tooltip.
   local names = type(h.names) == "table" and h.names or {}
@@ -1536,7 +1616,7 @@ function GF.BindHuntRow(r, h)
   local sub = Look.Join(who, why, seen and Fmt(L.ROW_SEEN, { time = seen }) or sinceT)
   local bag = tonumber(h.bagged) or 0
   local mark = bag > 0 and Fmt(L.MARK_TAKEN_DOWN, { times = Look.Times(bag) }) or nil
-  SetRow(r, Look.Name(h), sub, mark, h.hidden and "pale" or "normal", false)
+  SetRow(r, Look.Name(h), sub, mark, h.hidden and "pale" or "normal", "done")
   GF.Coin(r, h.key)
   r.tipFn = GF.HuntTip          -- build the tooltip only when shown (rebuilds stay cheap)
   r.under:SetShown(state.hselected == h.key)
@@ -1822,6 +1902,7 @@ function GF.EditBounty(key)
   local g = GCall("OwnBounty", key)
   ed:SetText(g and tostring(g) or "")
   E.bounty:Hide()
+  E.bountyCoin:Hide()
   E.bountyHit:Hide()     -- 1.2.1 fix: otherwise the click area lies over the field
   ed:Show()
   ed:SetFocus()
@@ -1848,6 +1929,7 @@ function GF.EndBounty(ed, save)
   if GameTooltip.IsOwned and GameTooltip:IsOwned(ed) then GameTooltip:Hide() end
   local E = P.enemy
   E.bounty:Show()
+  E.bountyCoin:SetShown(E.coinOn or false)
   if save then
     local had = GCall("OwnBounty", key)
     if gold > 0 or had then
@@ -1904,6 +1986,7 @@ function GF.BountySlot(E, key)
   local ed = E.bountyEdit
   if ed:IsShown() and ed.key ~= key then ed.key = nil; ed:ClearFocus(); ed:Hide() end
   E.bounty:SetShown(not ed:IsShown())
+  E.bountyCoin:SetShown(E.coinOn and not ed:IsShown() or false)   -- 2.0.0 face
   if ed:IsShown() then E.bountyHit:Hide() end
 end
 
@@ -1975,6 +2058,14 @@ function UX.BuildPoster()
   E.portrait:Hide()
   Tape(photo, "TOPLEFT", 0.7)
   Tape(photo, "TOPRIGHT", -0.7, -10)     -- slightly indented: the name next to it stays clear
+  -- 2.0.0 face: the photo's stages (Look.Face), what it is in the tooltip; clicks go on to the poster
+  E.face = Look.NewFace(photo, { icon = E.icon, portrait = E.portrait })
+  E.photoHit = CreateFrame("Frame", nil, E)
+  E.photoHit:SetAllPoints(photo)
+  E.photoHit:EnableMouse(true)
+  if E.photoHit.SetMouseClickEnabled then E.photoHit:SetMouseClickEnabled(false) end
+  E.photoHit:SetScript("OnEnter", function(self) Tip(self, { E.name:GetText() or "", Look.FaceTip(E.face.stage) }, nil, self.class) end)
+  E.photoHit:SetScript("OnLeave", GameTooltip_Hide)
 
   -- name (at most 2 lines), class bar, the key number in handwriting, below it the poster details
   E.name = Look.Text(E, "hand", 19, Look.INK)
@@ -2033,6 +2124,9 @@ function UX.BuildPoster()
   E.bountyLabel = Look.Text(E, "body", 10, Look.RED_INK)
   E.bounty = Look.Text(E, "hand", 22, Look.INK)
   E.bountySize = 22
+  E.bountyCoin = E:CreateTexture(nil, "ARTWORK")   -- 2.0.0 face: the coin left of a posted sum (PlaceBounty)
+  E.bountyCoin:SetSize(14, 14)
+  E.bountyCoin:Hide()
   -- 1.2.1: click on the bounty (own poster): post your own bounty; tooltip with all posters
   E.bountyHit = CreateFrame("Button", nil, E)
   E.bountyHit:SetSize(150, 40)
@@ -2354,20 +2448,68 @@ function UX.BuildPoster()
   X.tiny:SetTextColor(C(Look.INK, TONE.sub))
   X.tiny:SetPoint("TOP", X.small, "BOTTOM", 0, -14)
   X.tiny:SetWidth(PAGE_W - 80)
-  local xs = X:CreateTexture(nil, "ARTWORK")
-  xs:SetSize(64, 64)
-  xs:SetPoint("BOTTOM", X.big, "TOP", 0, 20)
-  Look.Skin(xs, "skull")
-  xs:SetVertexColor(C(Look.COLOR.skullFaint))
+  -- 2.0.0 face: an empty photo with the silhouette of the cover (before: a skull; it comes back when the client does not
+  -- have the picture)
+  X.pic = X:CreateTexture(nil, "ARTWORK")
+  X.pic:SetSize(64, 64)
+  X.pic:SetPoint("BOTTOM", X.big, "TOP", 0, 20)
+  if Look.TEX.silhouette and X.pic:SetTexture(Look.TEX.silhouette) ~= false then
+    X.frame = X:CreateTexture(nil, "BACKGROUND", nil, 1)
+    X.frame:SetPoint("TOPLEFT", X.pic, "TOPLEFT", -5, 5); X.frame:SetPoint("BOTTOMRIGHT", X.pic, "BOTTOMRIGHT", 5, -5)
+    X.frame:SetColorTexture(C(Look.INK, 0.7))
+    X.sheet = X:CreateTexture(nil, "BACKGROUND", nil, 2)
+    X.sheet:SetPoint("TOPLEFT", X.pic, "TOPLEFT", -3, 3); X.sheet:SetPoint("BOTTOMRIGHT", X.pic, "BOTTOMRIGHT", 3, -3)
+    Look.Skin(X.sheet, "mugshot")
+  else
+    Look.Skin(X.pic, "skull")
+  end
+  X.pic:SetVertexColor(C(Look.COLOR.skullFaint))
   -- 1.9.0 overview (U9): nobody in the guild has the book yet: the button of the chronicle's page "Who has the book"
   -- (GuildLog.Recommend, at most every 30 minutes) right here
   X.rec = InkButton(X, "", 200, 22, function() UX.RecommendEmpty() end)
   X.rec:SetPoint("TOP", X.tiny, "BOTTOM", 0, -18)
   X.rec:Hide()
+  -- 2.0.0 face: the next step for this page (GF.EMPTY_STEP), in the same place
+  X.step = InkButton(X, "", 200, 22, function() UX.EmptyStep() end)
+  X.step:SetPoint("TOP", X.tiny, "BOTTOM", 0, -18)
+  X.step:Hide()
   X.recStatus = Look.Text(X, "type", 11, Look.INK)
   X.recStatus:SetPoint("TOP", X.rec, "BOTTOM", 0, -8)
   X.recStatus:SetWidth(PAGE_W - 80)
   X.recStatus:Hide()
+end
+
+-- 2.0.0 face: empty page -> { words of the button (language key), what it does }. Only pages with something to do; every
+-- step is a way that exists elsewhere in the book, here under the eye
+GF.EMPTY_STEP = {
+  wanted = { "EMPTY_STEP_ADD", function() UX.FocusSearch() end },
+  search = { "EMPTY_STEP_ADD", function() UX.SubmitSearch() end },
+  hidden = { "SORT_ALL_ROWS", function() OV.ShowHidden() end },
+  filtered = { "SORT_ALL_ROWS", function() OV.ClearAll() end },
+  alltaken = { "SORT_ALL_ROWS", function() OV.ClearAll() end },
+  buposted = { "ACT_POST_BOUNTY", function() UX.BU("OpenPost") end },
+  bucashed = { "ACT_POST_BOUNTY", function() UX.BU("OpenPost") end },
+  hunt = { "TAB_WANTED", function() UI.SetFilter("wanted") end },
+  guildoff = { "HEAD_RULES", function() UX.OpenGuildRules() end },
+  friendsoff = { "HEAD_RULES", function() UX.OpenGuildRules() end },
+}
+function UX.FillStep(kind)
+  local X = RP.empty
+  local s = GF.EMPTY_STEP[kind]
+  X.stepKind = s and kind or nil
+  X.step:SetShown(s ~= nil)
+  if not s then return end
+  local label = L[s[1]]
+  X.step:SetWidth(math.max(160, math.min(PAGE_W - 80, math.ceil((GF.MeasureAt(X.step.text, label, 10) or 140) + 24))))
+  X.step:SetLabel(label)
+end
+function UX.EmptyStep()
+  local s = GF.EMPTY_STEP[RP.empty.stepKind or ""]
+  if s then s[2]() end
+end
+function UX.FocusSearch()
+  if state.panel then UI.ClosePanel(true) end
+  if LP and LP.search and LP.search:IsVisible() then LP.search:SetFocus() end
 end
 
 -- 1.9.0 overview (U9): the recommend button on the empty guild page (in a guild, nobody there with the book)
@@ -2424,6 +2566,8 @@ local function ShowEmpty(kind)
     if RP.empty.recKind ~= kind then RP.empty.recSent = nil end
     RP.empty.recKind = kind
     local ok, err = pcall(UX.FillRecommend, kind)
+    if not ok and ns.ReportError then ns.ReportError(err) end
+    ok, err = pcall(UX.FillStep, kind)   -- 2.0.0 face
     if not ok and ns.ReportError then ns.ReportError(err) end
   end
   P:Hide()
@@ -2633,14 +2777,8 @@ local function SetPhoto(E, e)
   E.nameHit.tip = Truncated(E.name) and { Look.Name(e) } or nil
   E.bar:SetColorTexture(Look.ClassRGB(e.class))
   local unit = UX.PortraitUnitFor(e.key)
-  local pok = false
-  if unit and SetPortraitTexture then
-    E.portrait:SetTexCoord(0, 1, 0, 1)
-    pok = pcall(SetPortraitTexture, E.portrait, unit)
-  end
-  E.portrait:SetShown(pok)
-  E.icon:SetShown(not pok)
-  if not pok then Look.ClassIcon(E.icon, e.class); MugIcon(E.icon) end
+  Look.Face(E.face, e, unit)   -- 2.0.0 face
+  E.photoHit.class = e.class
 end
 
 -- Poster details: at most as many lines as fit below the name. If a line drops out (long name
@@ -2685,7 +2823,9 @@ end
 -- Bounty: font size ladder 22, 19, 16 pt, from four digits ("2.875 GOLD") 19, 16, 13 pt (1.2.2), picked by the
 -- measured width; with a revenge stamp up to the stamp frame (124 px), otherwise the poster width (300 px)
 GF.FIT_BOUNTY, GF.FIT_BOUNTY_BIG = { sizes = { 22, 19, 16 } }, { sizes = { 19, 16, 13 } }
-local function SetBounty(E, text, big)
+-- posted (2.0.0 face): gold somebody really put up: the coin stands beside it
+local function SetBounty(E, text, big, posted)
+  E.bountyPosted = posted == true
   E.bountyText, E.bountyFit = text, big and GF.FIT_BOUNTY_BIG or GF.FIT_BOUNTY
 end
 
@@ -2700,6 +2840,16 @@ local function PlaceBounty(E, shifted)
   E.bounty:SetWidth(shifted and 124 or 300)
   Look.FitText(E.bounty, E.bountyText or "", E.bountyFit)
   E.bountySize = E.bounty.fontSize
+  -- 2.0.0 face: the coin only beside gold somebody really put up, and only where the poster has room for it
+  local half = math.min(TextWidth(E.bounty, 100), E.bounty:GetWidth()) / 2
+  local left = P:GetWidth() / 2 + x - half - 18
+  E.coinOn = E.bountyPosted and left >= 18 and Look.Sign(E.bountyCoin, "gold")
+  if E.coinOn then
+    E.bountyCoin:ClearAllPoints()
+    E.bountyCoin:SetPoint("RIGHT", E.bounty, "CENTER", -math.ceil(half) - 4, 0)
+  else
+    E.bountyCoin:Hide()
+  end
 end
 
 ClassName = function(e)
@@ -2730,7 +2880,8 @@ local function FillEnemy(e)
   local m, h, score = Look.Stand(e)
   if m and e.status ~= "suspect" and (m > 0 or h > 0) then
     local a = Look.Assists(e)
-    Look.FitText(E.tally, Look.Join(e.status == "pardoned" and L.ROW_PARDONED or nil, Fmt(L.STAND_LINE, { score = score }),
+    Look.FitText(E.tally, Look.Join(e.status == "pardoned" and L.ROW_PARDONED or nil, score,
+      e.status ~= "pardoned" and Look.StandWord(m, h) or nil,   -- 2.0.0 face: "1 : 3 · 2 still open"
       a > 0 and Fmt(L.TALLY_ASSISTED, { times = Look.Times(a) }) or nil, Look.AttackedWord(e)), GF.FIT_TALLY)
     E.tallyHit.standTip = Fmt(L.STAND_TIP, { mine = m, his = h })
   else
@@ -2794,8 +2945,8 @@ local function FillEnemy(e)
   -- claim), the book's own value under its own word (BOOK VALUE) with a tooltip saying so
   if bsum > 0 then
     E.bountyLabel:SetText(Spaced(L.POSTER_BOUNTY))
-    SetBounty(E, GoldText(bsum * 10000), bsum >= 1000)
-    E.bounty:SetTextColor(C(Look.RED_INK))
+    SetBounty(E, GoldText(bsum * 10000), bsum >= 1000, true)
+    Look.MeanInk(E.bounty, "gold")   -- 2.0.0 face
   else
     E.bountyLabel:SetText(Spaced(L.POSTER_BOOK_VALUE))
     local bounty = tonumber(S.Bounty and S.Bounty(e)) or 0
@@ -3398,7 +3549,7 @@ function RS.Duration(s)
   return Fmt(L.DUR_HOURS, { count = math.floor(s / 3600 + 0.5) })
 end
 
--- the left page: a row per victim; the score at the right (red while he still leads)
+-- the left page: a row per victim; the score at the right
 function RS.Sub(v)
   local ago = Look.Ago(v.last)
   local last = ago and Fmt(L.ROW_LAST, { text = ago }) or nil
@@ -3410,16 +3561,17 @@ function RS.BindRow(r, v)
   SetRowMode(r, "normal")
   SetRank(r, nil)
   r.skull:Hide(); r.strike:Hide(); r.coin:Hide()
-  Look.ClassIcon(r.icon, v.class)
-  r.icon:Show()
+  UX.RowClass(r, v.class)
   local m, h, score = Look.Stand(v.key)
   local full, short = RS.Sub(v)
   local e = RS.Book(v)
-  local lead = m and e ~= nil and Look.ScoreState(m, h, e.status) == "open"
+  -- 2.0.0 face: a victim who stands in my book carries the statement of the standing, the others only the numbers
+  local mark, mean
+  if m and e then mark, mean = Look.StandMark(e) end
   local sub = r.rsSub or {}
   r.rsSub = sub
   sub[1], sub[2] = full, short
-  SetRow(r, RS.Name(v), sub, score, "normal", not lead)
+  SetRow(r, RS.Name(v), sub, mark or score, "normal", mean)
   r.tipFn = RS.RowTip
   r.under:SetShown(state.rsel == v.key)
   r.under:SetWidth(InkWidth(r.name))
@@ -6849,6 +7001,8 @@ local function SubmitSearch(box)
   end
 end
 
+function UX.SubmitSearch() if LP and LP.search then SubmitSearch(LP.search) end end   -- 2.0.0 face (GF.EMPTY_STEP)
+
 function UX.BuildSearch(parent)
   local sb = CreateFrame("EditBox", "DeathNoteSearch", parent)
   sb:SetPoint("TOPLEFT", 46, -8)
@@ -8855,6 +9009,7 @@ function DeathNote_OnCompartmentLeave() GameTooltip:Hide() end
 -- 1.6.0 feud (FeudUI.lua): the book's own pieces for the guild page of Wanted and for claims and archive in Unsolved
 do
   local K = UI.Kit
+  K.StandMark, K.RowClass = Look.StandMark, UX.RowClass   -- 2.0.0 face
   K.state, K.SetRowMode, K.SetRow, K.SetRank, K.TextWidth, K.InkWidth = state, SetRowMode, SetRow, SetRank, TextWidth, InkWidth
   K.Spaced, K.ShowEmpty, K.EMPTY, K.GF, K.OV, K.UX = Spaced, ShowEmpty, EMPTY, GF, OV, UX
   K.HideMenu, K.Refresh = function() HideMenu() end, function() Refresh() end

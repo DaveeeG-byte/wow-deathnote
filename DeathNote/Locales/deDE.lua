@@ -1612,4 +1612,20 @@ L.BU_POST_CHANGE_GOLD = "Auf {gold} ändern"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (oben links, auf dem Plakat): Name, 1 bis 99999 Gold, Enter. Ein Name aus keinem Buch kommt in deins."
 L.NEWS1100_INPUT = "Kopfgeld ausloben geht leichter: auf jedem Plakat öffnet ein Wort neben dem Wert das Blatt, und Tippen im Buch bricht nicht mehr ab."
 L.NEWS1100_DEBTS = "Kopfgeld-Schulden: eine Meldung sagt, wem du was schuldest, Post und Handel werden erkannt, und die Gilde sieht, wer zahlt."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "in Sicht"
+L.MEAN_REST = "ruht"
+L.STAND_OPEN_N = "noch {count} offen"  -- [max 22]
+L.STAND_AHEAD_N = "{count} voraus"  -- [max 22]
+L.FACE_LIVE = "Sein echtes Gesicht: Er ist gerade in Sicht."
+L.FACE_RACE = "Phantombild: Nur Volk, Geschlecht und Klasse sind bekannt."
+L.FACE_CLASS = "Kein Bild: Nur die Klasse ist bekannt."
+L.FACE_NONE = "Kein Bild: Nur der Name ist bekannt."
+L.EMPTY_STEP_ADD = "Namen eintragen"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Zeichen und Fotos"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "ZEICHEN"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Jede Farbe hat ihr Zeichen: Kreis {state_open} (er führt, oder Gold steht aus), Haken {state_even} oder bezahlt, Münze Kopfgeld, Auge {m_fresh}, Strich {m_rest}. Der Balken am rechten Rand einer Zeile ist die Klassenfarbe."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "In Sicht zeigt das Plakat sein echtes Gesicht. Sonst ein Phantombild aus Volk, Geschlecht und Klasse, wenn das Spiel die Bilder hat, sonst die Klasse oder einen Schattenriss. Die Maus über dem Foto sagt, was es ist."
+-- <<< 2.0.0 face
 end)

@@ -1611,4 +1611,20 @@ L.BU_POST_CHANGE_GOLD = "Mudar para {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (no canto superior esquerdo ou num cartaz): nome, de 1 a 99999 de ouro, Enter. Um nome que não está em nenhum livro entra no seu."
 L.NEWS1100_INPUT = "Oferecer recompensa ficou mais fácil: em todo cartaz uma palavra ao lado do valor abre a ficha, e digitar no livro não é mais interrompido."
 L.NEWS1100_DEBTS = "Dívidas de recompensas: um aviso diz a quem você deve o quê, correio e troca são reconhecidos, e a guilda vê quem paga."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "à vista"
+L.MEAN_REST = "em repouso"
+L.STAND_OPEN_N = "ainda {count} em aberto"  -- [max 22]
+L.STAND_AHEAD_N = "{count} à frente"  -- [max 22]
+L.FACE_LIVE = "O rosto de verdade: ele está à vista agora."
+L.FACE_RACE = "Retrato falado: só raça, sexo e classe são conhecidos."
+L.FACE_CLASS = "Sem imagem: só a classe é conhecida."
+L.FACE_NONE = "Sem imagem: só o nome é conhecido."
+L.EMPTY_STEP_ADD = "Anotar um nome"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Sinais e fotos"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "SINAIS"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Cada cor tem seu sinal: círculo {state_open} (ele está na frente ou há ouro a pagar), visto {state_even} ou pago, moeda uma recompensa, olho {m_fresh}, traço {m_rest}. A barra na borda direita de uma linha é a cor da classe."
+L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
+L.MANUAL_SIGNS_2 = "À vista, o cartaz mostra o rosto de verdade. Senão, um retrato falado por raça, sexo e classe se o jogo tiver as imagens; se não, a classe ou uma silhueta. O mouse sobre a foto diz o que é."
+-- <<< 2.0.0 face
 end)

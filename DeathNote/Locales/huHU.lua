@@ -1625,4 +1625,20 @@ L.BU_POST_CHANGE_GOLD = "Módosítás: {gold}"  -- [max 22]
 L.MANUAL_BOUNTY_2 = "{post_new} (bal felül vagy a plakáton): név, 1–99999 arany, Enter. Egy név, amely egyik könyvben sincs, a tiédbe kerül."
 L.NEWS1100_INPUT = "Könnyebb vérdíjat kitűzni: minden plakáton az érték melletti szó megnyitja a lapot, és a könyvben a gépelés már nem szakad meg."
 L.NEWS1100_DEBTS = "Vérdíj-adósságok: értesítés mondja meg, kinek mivel tartozol, a posta és a kereskedés felismerhető, és a céh látja, ki fizet."
+-- >>> 2.0.0 face
+L.MEAN_FRESH = "látótávolságban"
+L.MEAN_REST = "pihen"
+L.STAND_OPEN_N = "még {count} nyitott"  -- [max 22]
+L.STAND_AHEAD_N = "{count} előny"  -- [max 22]
+L.FACE_LIVE = "Az igazi arca: épp látótávolságban van."
+L.FACE_RACE = "Fantomkép: csak a faj, a nem és a kaszt ismert."
+L.FACE_CLASS = "Nincs kép: csak a kaszt ismert."
+L.FACE_NONE = "Nincs kép: csak a név ismert."
+L.EMPTY_STEP_ADD = "Név beírása"  -- [max 24]
+L.MANUAL_SIGNS_TITLE = "Jelek és fotók"  -- [max 24]
+L.MANUAL_SIGNS_1_HEAD = "JELEK"  -- [max 14]
+L.MANUAL_SIGNS_1 = "Minden színnek megvan a jele: kör {state_open} (ő vezet, vagy arannyal tartoznak), pipa {state_even} vagy kifizetve, érme vérdíj, szem {m_fresh}, vonal {m_rest}. A sáv a sor jobb szélén a kaszt színe."
+L.MANUAL_SIGNS_2_HEAD = "FOTÓ"  -- [max 14]
+L.MANUAL_SIGNS_2 = "Látótávolságban a plakát az igazi arcát mutatja. Máskor fantomképet fajból, nemből és kasztból, ha a játékban megvannak a képek, különben a kasztot vagy egy árnyképet. Az egér a fotón megmondja, melyik az."
+-- <<< 2.0.0 face
 end)

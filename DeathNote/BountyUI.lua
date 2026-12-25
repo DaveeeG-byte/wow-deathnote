@@ -197,13 +197,15 @@ BU.STATE_WORD = STATE_WORD
 -- gold?", or "did I pay?"), in the words of the claims; with several posters the least settled one counts (not answered
 -- yet, open, paid, declined, no bounty). "earned" and "yours" stay the fallback.
 BU.STATE_ORDER = { "sent", "open", "paid", "declined", "gone" }
+-- 2.0.0 face: returns the word and its meaning (Look.Meaning): gold still owed is open, a claim without gold rests
+BU.STATE_MEAN = { sent = "open", open = "open", paid = "done", declined = "rest", gone = "rest" }
 function BU.StateMark(item)
   local have = {}
   for _, p in ipairs(type(item.parts) == "table" and item.parts or NONE) do
     if (p.side == "earned" or p.side == "owed") and type(p.state) == "string" then have[p.state] = true end
   end
   for _, st in ipairs(BU.STATE_ORDER) do
-    if have[st] and STATE_WORD[st] and L[STATE_WORD[st]] then return L[STATE_WORD[st]] end
+    if have[st] and STATE_WORD[st] and L[STATE_WORD[st]] then return L[STATE_WORD[st]], BU.STATE_MEAN[st] end
   end
   return nil
 end
@@ -224,8 +226,11 @@ function BU.BindRow(r, item)
   r.tipFn = nil
   if item.buItem == "posted" then
     local seen = item.seen and Fmt(L.ROW_SEEN, { time = Look.Ago(item.seen) }) or nil
-    local sub = { Look.Join(Gold(item.sum), PostersShort(item.rows), seen), Look.Join(Gold(item.sum), PostersShort(item.rows)) }
-    k.SetRow(r, item.name, sub, item.mine and L.BU_MARK_MINE or nil, "normal", false)
+    -- 2.0.0 face: the sum is the price at the right, with the coin; the sub line says who put it up ("yours" when one
+    -- of several is yours and the first named is not)
+    local who = PostersShort(item.rows)
+    if item.mine and item.rows[1] and not item.rows[1].mine then who = Look.Join(who, L.BU_MARK_MINE) end
+    k.SetRow(r, item.name, { Look.Join(who, seen), who or "" }, { price = Gold(item.sum) }, "normal")
     r.tipFn = function(it)
       local lines = { it.name }
       for _, x in ipairs(it.rows) do
@@ -234,15 +239,17 @@ function BU.BindRow(r, item)
       return lines
     end
   else
-    local mark
-    if item.mine then mark = BU.StateMark(item) or (item.mine == "earned" and L.BU_MARK_EARNED or L.BU_MARK_OWED)
-    elseif item.paid then mark = L.CLAIM_PAID    -- 1.10.0 debts: the poster's receipt came in
+    local mark, mean
+    if item.mine then
+      mark, mean = BU.StateMark(item)
+      mark = mark or (item.mine == "earned" and L.BU_MARK_EARNED or L.BU_MARK_OWED)
+    elseif item.paid then mark, mean = L.CLAIM_PAID, "done"    -- 1.10.0 debts: the poster's receipt came in
     elseif item.with then mark = L.BU_MARK_WITH end
     local by = item.mine == "earned" and L.BU_ROW_MINE or Fmt(L.BU_ROW_BY, { name = First(item.by) })
     local sub = { Look.Join(by, Gold(item.g), Look.Ago(item.t)), Look.Join(by, Gold(item.g)) }
-    k.SetRow(r, item.name, sub, mark, "normal", true)
+    k.SetRow(r, item.name, sub, mark, "normal", mean)
   end
-  if item.class then Look.ClassIcon(r.icon, item.class); r.icon:Show() else r.icon:Hide() end
+  if item.class then k.RowClass(r, item.class) else r.icon:Hide() end
   -- F3: in this tab every row has a bounty: the coin tells nothing here
   r.coin:Hide()
   local selected = (item.buItem == "posted" and BU.sel == item.key) or (item.buItem == "cashed" and BU.csel == item.id)
@@ -402,7 +409,7 @@ local function SheetOf()
   S.who:SetWidth(304)
   S.who:SetJustifyH("LEFT")
   S.who:SetWordWrap(false)
-  S.sum = Look.Text(S, "type", 46, Look.RED_INK)   -- the type font: the sum reads right in every script (not a 3 for з)
+  S.sum = Look.Text(S, "type", 46, (Look.Meaning("gold")))   -- the type font: the sum reads right in every script (not a 3 for з)
   -- F3: last seen ("Last seen: 8 min ago · Stranglethorn Vale") under level and class
   S.seen = Look.Text(S, "type", 11, Look.INK)
   S.seen:SetTextColor(C(Look.INK, Look.TONE.sub))
@@ -417,6 +424,9 @@ local function SheetOf()
   S.sum:SetWidth(304)
   S.sum:SetJustifyH("LEFT")
   S.sum:SetWordWrap(false)
+  S.coin = S:CreateTexture(nil, "ARTWORK")   -- 2.0.0 face: the coin right of the sum
+  S.coin:SetSize(26, 26)
+  S.coin:Hide()
   S.lines = {}
   for i = 1, BU.LINES do
     local l = Look.Text(S, "type", 13, Look.INK)
@@ -471,6 +481,13 @@ local function Page(o)
   S.who:SetText(o.who or "")
   Look.FitText(S.seen, o.seen or "", BU.FIT_WHEN)
   Look.FitText(S.sum, o.sum or "", o.sumFit or BU.FIT_SUM)
+  local sw = math.ceil(k.TextWidth(S.sum, 120))
+  if o.sum and o.sum ~= "" and sw + 36 <= S.sum:GetWidth() and Look.Sign(S.coin, "gold") then
+    S.coin:ClearAllPoints()
+    S.coin:SetPoint("LEFT", S.sum, "LEFT", sw + 8, 0)
+  else
+    S.coin:Hide()
+  end
   for i, l in ipairs(S.lines) do
     local s = o.lines and o.lines[i]
     Look.FitText(l, s or "", BU.FIT_LINE)
