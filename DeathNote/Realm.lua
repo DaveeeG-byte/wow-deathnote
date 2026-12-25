@@ -451,16 +451,19 @@ local function levelFits(s, level, at)
   return true
 end
 
+local function levelOK(key, level, at)
+  level = int(level, 1, C.LEVEL_MAX)
+  if not level or muted[key] then return false end
+  addSender(key)
+  if levelFits(key, level, at) then return true end
+  muted[key] = "level"
+  return false
+end
 -- The same check for the other kinds of messages (RealmBounty, RealmHonor): one memory for all of them. false when no
 -- level was named, or when the character cannot have it: then he is muted for the session. at: nil = now.
 function Realm.LevelOK(sender, level, at)
   local key = Realm.SenderKey(sender)
-  level = int(level, 1, C.LEVEL_MAX)
-  if not key or not level or muted[key] then return false end
-  addSender(key)
-  if levelFits(key, level, finite(at) and at or now()) then return true end
-  muted[key] = "level"
-  return false
+  return key ~= nil and levelOK(key, level, finite(at) and at or now())
 end
 
 function Realm.Mute(sender, why)
@@ -724,9 +727,7 @@ local function hear(sender, deed, meta)
   lastHeard = own and lastHeard or at
   setAnchor(at)
   if not own then
-    local level = int(meta.level, 1, C.LEVEL_MAX)
-    if not level then return false, "level" end
-    if not Realm.LevelOK(sender, level, at) then return false, "level" end
+    if not levelOK(vk, meta.level, at) then return false, "level" end
     Realm.Listening(at)
   end
   local d, why = check(deed)
