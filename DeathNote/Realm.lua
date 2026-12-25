@@ -1032,7 +1032,8 @@ local function rowOf(key, a, place)
   local e = ns.Store.Get(key)
   local maps = mapsOf(k, now() - WINDOW)
   for i = #maps, C.MAPS + 1, -1 do maps[i] = nil end
-  return { key = key, name = k.name, class = (e and Str(e.class)) or k.class, level = k.level, guild = k.guild or "",
+  -- guid: the own book's, else the one two victims named alike; nil when nobody knows it
+  return { key = key, name = k.name, guid = (e and guidOK(e.guid)) or k.guid, class = (e and Str(e.class)) or k.class, level = k.level, guild = k.guild or "",
     tier = a.tier, place = place, victims = a.victims, guilds = a.guilds, days = a.days, low = a.low, score = a.score,
     last = k.last, maps = maps, killedMe = e ~= nil and (tonumber(e.kills) or 0) > 0, hidden = rd.hidden[key] == true,
     served = a.served }

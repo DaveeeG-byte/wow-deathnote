@@ -109,6 +109,18 @@ function RU.Load()
   RU.items, RU.n = out, #rows
 end
 
+-- race and sex for his photo: what the own book knows, else what the client says about his GUID (nil: the class picture).
+-- The GUID is the victims' word: it only counts when the client names the same player
+function RU.RaceSex(x, known)
+  if known and known.race then return known.race, known.sex end
+  if type(x.guid) ~= "string" then return nil end
+  local U = ns.Util
+  local _, _, _, race, sex, name = U.Call(rawget(_G, "GetPlayerInfoByGUID"), x.guid)
+  name = U.Str(name)      -- (the first name only, Attribution.lua)
+  if not name or name:match("^%S+") ~= x.name:match("^%S+") then return nil end
+  return U.Str(race), U.Num(sex)
+end
+
 -- his price: the sum of the standing bounties in reach, nil without one
 function RU.Price(key)
   local B = ns.RealmBounty
@@ -265,7 +277,8 @@ function RU.BindRow(r, item)
   k.SetRow(r, x.name, { RU.Why(x), RU.Why(x, true) }, price and { price = k.GF.Gold(price) } or nil, "normal")
   k.RowClass(r, x.class)
   r.icon:Hide()                                -- the photo carries it
-  Look.Face(r.face, { class = x.class, race = item.race, sex = item.sex })
+  local race, sex = RU.RaceSex(x, item)
+  Look.Face(r.face, { class = x.class, race = race, sex = sex })
   r.coin:Hide(); r.strike:Hide()
   -- Most Wanted: a skull under the place and a band of ink, beside the head above them (never a colour alone)
   r.skull:SetShown(x.tier == 2)
@@ -829,6 +842,7 @@ function RU.FillPoster(x)
   else
     local first, rest = x.name:match("^(%S+)%s+(.+)$")
     local e = { key = x.key, name = first or x.name, surname = rest, display = x.name, class = x.class, level = x.level, guild = x.guild }
+    e.race, e.sex = RU.RaceSex(x)
     E.current = e
     E.chron.key = nil
     E.chron:Hide()
