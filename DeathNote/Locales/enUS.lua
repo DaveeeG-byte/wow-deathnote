@@ -1796,4 +1796,67 @@ L.EMPTY_AVENGERSALL_HEAD = "No confirmed catch yet."  -- empty page, all time
 L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two."  -- manual paragraph: what counts, the points (1 and 2)
 -- <<< 2.0.0 reach avengers
+-- >>> 2.0.0 reach bounty
+L.REACHB_POST = "Bounty for all"  -- [max 20] second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees
+L.REACHB_ONLY_MOST = "A bounty for all is only for the most wanted."  -- line on the poster of anybody else, 312 px, Friz 10 (9), and reason on the sheet: why there is no such button
+L.REACHB_PROMISE = "You promise {gold} to the first who kills him. The book does not pay for you."  -- sheet "Bounty on X", handwriting, four lines at most: the promise before posting; {gold} = "50g"
+L.REACHB_SEEN = "All in your reach see your name, the target and the gold. It stands {days} {days|day|days}; you can raise it, not lower it."  -- small print there and on the sheet of an own bounty: who sees it, how long it stands; {days} = days (7)
+L.REACHB_FREE = "gold, at most {max}"  -- right of the gold field, 170 px, two lines at most; {max} = the most he may promise now
+L.REACHB_MAX = "You have no more gold free right now."  -- red line: he typed more than he has free, the field took the most possible
+L.REACHB_ERR_OFF = "You have to take part for that. Press \"Join in\"."  -- why no bounty can be posted, and what to do: he does not take part
+L.REACHB_ERR_NAME = "His full name is not known yet. Take him into your target once."  -- the same: only half of the target's name is known
+L.REACHB_ERR_ME = "Your own name is not loaded yet. Try again in a moment."  -- the same: the game has not told the own name yet
+L.REACHB_ERR_GOLD = "Enter whole gold, from 1 to {max}."  -- red line under an empty field; {max} = the most possible now
+L.REACHB_ERR_LOWER = "{gold} already stand here. You can only raise it. To lower it, take it back first."  -- red line: his bounty stands already with more; {gold} = its amount
+L.REACHB_ERR_CAP = "You already have {count} bounties up. Take one back first."  -- the same: too many own bounties; {count} = how many he may have (3)
+L.REACHB_ERR_MONEY = "Your gold does not cover all your bounties together. Take one back or fetch gold."  -- the same: his gold does not cover all his bounties together
+L.REACHB_ERR_DEBT = "You have owed somebody gold for more than {days} {days|day|days}. Pay first, then you can post again."  -- the same: he owes somebody gold for too long; {days} = days (7)
+L.REACHB_MINE = "Your bounties"  -- [max 24] head row in the list over the own bounties, and button that leads there
+L.REACHB_TAG = "in your reach"  -- label, lower case, in a sub line: this debt or sum belongs to the tab "in reach"
+L.REACHB_LEFT = "{days} {days|day|days} left"  -- time left of a bounty; {days} = whole days
+L.REACHB_LEFT_TODAY = "ends within a day"  -- the same with less than a day left
+L.REACHB_M_PAID = "pays reliably"  -- how a poster pays, after his name: shooters confirmed payments
+L.REACHB_M_NONE = "no confirmed payment yet"  -- the same: nobody has confirmed a payment yet (neutral, no blame)
+L.REACHB_M_UNPAID = "several payments open"  -- the same: three or more shooters got no gold yet
+L.REACHB_M_OPEN = "still owes you gold"  -- the same: he still owes the reader
+L.REACHB_LATER = "came later"  -- [max 16] mark of a claim: somebody else was first
+L.REACHB_REPORTED = "reported as paid"  -- [max 26] mark: the poster says he paid, the shooter has not confirmed it
+L.REACHB_EV_WHO = "Shooter: {name}, level {level}"  -- sheet of a claim: who claims it; {name} = full name, {level} = his level
+L.REACHB_EV_WITNESS = "Witnessed by {names}"  -- sheet of a claim: who else saw the kill
+L.REACHB_EV_ALONE = "Nobody else has witnessed it. When in doubt, ask him."  -- sheet of a claim: nobody else saw the kill
+L.REACHB_EV_RIVALS = "More claims on this bounty: {count}. The first kill wins, in a dispute you decide."  -- sheet of a claim: more claims on the same bounty; {count} = how many
+L.REACHB_EV_AGAIN = "He has been paid for this target before."  -- sheet of a claim: he was paid for this target before
+L.REACHB_EV_GOT = "He says he has the gold."  -- sheet of a claim: the shooter says he has the gold
+L.REACHB_EV_NOT = "He says no gold came."  -- sheet of a claim: the shooter says no gold came
+L.REACHB_LATER_NOTE = "{name} was first. If you decline that claim, this one moves up."  -- sheet of a claim that stands behind an earlier one; {name} = who was first
+L.REACHB_PAID_NOTE = "Waiting for {name}: it only counts as paid once he confirms it."  -- sheet of a claim marked paid, not confirmed yet; {name} = the shooter
+L.REACHB_DONE_NOTE = "{name} has confirmed the gold."  -- sheet of a claim, confirmed; {name} = the shooter
+L.REACHB_HOW = "HOW TO PAY"  -- [max 30] label over the three buttons, capitals, letter-spaced, Friz 10
+L.REACHB_TELL = "Whisper"  -- [max 18] ink button, 96 px, Friz 10 (9): opens the chat line to him, sends nothing
+L.REACHB_INVITE = "Invite"  -- [max 18] ink button, 96 px, Friz 10 (9): invites him to the group
+L.REACHB_TO_MAIL = "Go to a mailbox: the book fills in the letter there. You send it yourself."  -- answer to the button "Prepare a letter" away from a mailbox
+L.REACHB_CANT = "That does not work here right now. Write to {name} yourself."  -- answer when the client does not allow whisper or invitation; {name} = his full name
+L.REACHB_INVITED = "{name} is invited to your group."  -- answer after the invitation; {name} = his full name
+L.REACHB_GOT = "Received"  -- [max 24] ink button, 148 px, Friz 10 (9): the shooter confirms the gold
+L.REACHB_NOT = "Not received"  -- [max 24] ink button, 148 px, Friz 10 (9): the shooter says no gold came
+L.REACHB_NOT_EARLY = "\"{button}\" works from {time} on, {days} {days|day|days} after the kill."  -- why that button rests; {button} = REACHB_NOT, {time} = date and time, {days} = days (7)
+L.REACHB_NOT_SAID = "Noted. Others only see it once {count} different shooters say the same. If the gold still comes, press \"{button}\"."  -- after that button; {count} = shooters it takes (3), {button} = REACHB_GOT
+L.REACHB_REPORTED_NOTE = "{name} says he paid. Look into your mailbox, then press \"{button}\"."  -- the poster says he paid; {name} = poster, {button} = REACHB_GOT
+L.REACHB_GOT_NOTE = "You have the gold. Your confirmation shows all in your reach that {name} pays."  -- after the confirmation; {name} = poster
+L.REACHB_OTHER_CHAR = "That only works while you play {char}."  -- this belongs to another own character; {char} = his full name
+L.REACHB_OWN_HEAD = "Your bounty"  -- [max 20] head of the sheet of an own bounty, 180 px, Morpheus 26 (16)
+L.REACHB_OWN_HIDDEN = "He is no Most Wanted right now. Your bounty goes on, but nobody sees it until he is one again."  -- there: the target is no Most Wanted at the moment
+L.REACHB_RAISE = "Raise"  -- [max 24] ink button there, 148 px, Friz 10 (9)
+L.STAMP_PAID = "PAID"  -- [max 16] stamp 140x70 px, two lines: the payment is confirmed
+L.STAMP_DECLINED = "DECLINED"  -- [max 16] stamp 140x70 px, two lines: the poster declined the claim
+L.REACHB_NEWS = "{count} {count|bounty|bounties} in your reach, {gold} in all"  -- notice after the login: {count} = bounties of others, {gold} = their sum
+L.EMPTY_REACHB_HEAD = "No bounty in your reach yet."  -- empty page of the view Bounties, large
+L.EMPTY_REACHB_SUB = "Post the first one on a Most Wanted."  -- under it, small; the button below leads to the wanted players
+L.REACHB_OPEN = "Check and pay"  -- [max 24] ink button, 150 px, Friz 10 (9), on a debt in Bounties > Claims: opens its sheet in the tab "in reach"
+L.MANUAL_REACHB_TITLE = "Bounty for all"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
+L.MANUAL_REACHB_1_HEAD = "BOUNTIES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHB_1 = "{reachb_post} stands on the poster of a Most Wanted. You promise the gold to the first who kills him, the book never pays for you."  -- manual paragraph, 232 px wide, wraps; at most three sentences: posting a bounty for all
+L.MANUAL_REACHB_2_HEAD = "PAYING"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHB_2 = "Debts and earnings stand under {reach_bounty}, and only the shooter can confirm a payment."  -- manual paragraph, 232 px wide, wraps; at most three sentences: debts, earnings, who confirms
+-- <<< 2.0.0 reach bounty
 end)

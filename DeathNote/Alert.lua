@@ -1931,7 +1931,34 @@ end
 -- 1.7.0 claim: the bounties of others (never of an own char) on key, from Bounty.lua (ns.Bounty.Others, built by
 -- the wire package). Returns the sum in whole gold and the rows { char, g, ... }; 0 without any, without the function
 -- (an older logic: the alarm as in 1.6.4) or on anything odd. Bounty.Has first: cheap, and no rows built for nothing.
+-- 2.0.0 reach bounty: is there one on him in reach? A table look, nothing is built; false while that part is off
+function Look.ReachBounty(key)
+  local X = ns.RealmBounty
+  if not (X and X.Has) then return false end
+  local ok, has = pcall(X.Has, key)
+  return ok and has == true
+end
+local GuildBounty
+-- with those in reach (without the posters who left several shooters unpaid): one row per poster
 function Look.OthersBounty(key)
+  local sum, rows = GuildBounty(key)
+  if type(key) ~= "string" or Look.Secret(key) or not Look.ReachBounty(key) then return sum, rows end
+  local out, by, total = {}, {}, 0
+  local function add(char, g)
+    if by[char] then by[char].g = by[char].g + g else by[char] = { char = char, g = g }; out[#out + 1] = by[char] end
+    total = total + g
+  end
+  for _, r in ipairs(rows or {}) do
+    if type(r) == "table" and type(r.char) == "string" and not Look.Secret(r.char) and not Look.Secret(r.g) then
+      add(r.char, math.floor(tonumber(r.g) or 0))
+    end
+  end
+  for _, r in ipairs(ns.RealmBounty.Rows(key)) do if not r.own and r.morale ~= "unpaid" then add(r.by, r.g) end end
+  if total <= 0 then return 0 end
+  table.sort(out, function(a, b) if a.g ~= b.g then return a.g > b.g end return a.char < b.char end)
+  return total, out
+end
+GuildBounty = function(key)
   local X = ns.Bounty
   if type(key) ~= "string" or Look.Secret(key) or type(X) ~= "table" or type(X.Others) ~= "function" then return 0 end
   if type(X.Has) == "function" then
@@ -2555,7 +2582,7 @@ function Alert.BountySpotted(key, unit, how)
   -- the cheap look first (one table look per bounty table, no rows built): most players in sight have none
   local X = ns.Bounty
   local okH, has = pcall(X.Has, key)
-  if not okH or has ~= true then return end
+  if not (okH and has == true) and not Look.ReachBounty(key) then return end
   if current == key or Queued(key) then return end
   if not Due(key) then return end
   -- fixer 2 1.7.0 (JN-6): a target whose bounties all count for nothing here (a muted friend's) is not looked at
@@ -2584,7 +2611,9 @@ local function AnyOthersBounty()
   if type(gb) == "table" and next(gb) ~= nil then return true end
   local F = ns.Friends
   local fb = type(F) == "table" and type(F.ctx) == "table" and F.ctx.bounty
-  return type(fb) == "table" and next(fb) ~= nil
+  if type(fb) == "table" and next(fb) ~= nil then return true end
+  local R = ns.RealmBounty and ns.Realm      -- 2.0.0 reach bounty
+  return R ~= nil and R.Enabled() and #R.List({ bounty = true }) > 0
 end
 
 -- the tracker's hook for such targets only while it can matter: the logic has Bounty.Others, the hit list alarm is on

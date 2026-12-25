@@ -698,6 +698,7 @@ function RU.HideRight()
   for _, h in pairs(RU.hosts) do h.right:Hide() end
   local E = P.enemy
   if E.reachHide then E.reachHide:Hide() end
+  if RU.HideMore then safe(RU.HideMore, E) end      -- (RealmBountyUI.lua)
 end
 
 local function SheetHead(S, text)
@@ -820,6 +821,7 @@ function RU.FillPoster(x)
   local T, GF = k.Poster, k.GF
   local _, _, _, P = k.Frames()
   local E = P.enemy
+  RU.RightFrame()      -- (UI.lua clears this tab's words off the poster only once that frame is there)
   local own = ns.Store.Get(x.key)
   T.Mode(false)
   if own then
@@ -909,6 +911,7 @@ function RU.FillPoster(x)
   b.text:SetWidth(w)
   Look.FitText(b.text, RU.HideAct(x.key)[1], GF.FIT_STRIKE)
   b:Show()
+  if RU.PosterMore then safe(RU.PosterMore, x, E) end      -- the bounty for all (RealmBountyUI.lua)
   GF.ShowEnemyPoster()
 end
 RU.FIT_TALLY = { sizes = { 16, 13 }, lines = 2 }

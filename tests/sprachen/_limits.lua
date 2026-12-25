@@ -594,4 +594,23 @@ LIMITS.AV_THANK = { max = 14, field = "ink button at a catch, 76 px, Friz 10 (9 
 LIMITS.AV_THANKED = { max = 18, field = "word in the place of the button, 100 px, Friz 10 (9 when longer)" }
 LIMITS.STAMP_CATCH = { max = 20, field = "stamp on the notice, text area 96 px, two lines" }
 LIMITS.MANUAL_REACH_5_HEAD = { max = 14, field = FIELD.head }
+-- >>> 2.0.0 reach bounty
+LIMITS.REACHB_POST = { max = 20, field = "second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees" }
+LIMITS.REACHB_MINE = { max = 24, field = "head row in the list over the own bounties, and button that leads there" }
+LIMITS.REACHB_LATER = { max = 16, field = "mark of a claim: somebody else was first" }
+LIMITS.REACHB_REPORTED = { max = 26, field = "mark: the poster says he paid, the shooter has not confirmed it" }
+LIMITS.REACHB_HOW = { max = 30, field = "label over the three buttons, capitals, letter-spaced, Friz 10" }
+LIMITS.REACHB_TELL = { max = 18, field = "ink button, 96 px, Friz 10 (9): opens the chat line to him, sends nothing" }
+LIMITS.REACHB_INVITE = { max = 18, field = "ink button, 96 px, Friz 10 (9): invites him to the group" }
+LIMITS.REACHB_GOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the shooter confirms the gold" }
+LIMITS.REACHB_NOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the shooter says no gold came" }
+LIMITS.REACHB_OWN_HEAD = { max = 20, field = "head of the sheet of an own bounty, 180 px, Morpheus 26 (16)" }
+LIMITS.REACHB_RAISE = { max = 24, field = "ink button there, 148 px, Friz 10 (9)" }
+LIMITS.STAMP_PAID = { max = 16, field = "stamp 140x70 px, two lines: the payment is confirmed" }
+LIMITS.STAMP_DECLINED = { max = 16, field = "stamp 140x70 px, two lines: the poster declined the claim" }
+LIMITS.REACHB_OPEN = { max = 24, field = "ink button, 150 px, Friz 10 (9), on a debt in Bounties > Claims: opens its sheet in the tab \"in reach\"" }
+LIMITS.MANUAL_REACHB_TITLE = { max = 24, field = FIELD.title }
+LIMITS.MANUAL_REACHB_1_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHB_2_HEAD = { max = 14, field = FIELD.head }
+-- <<< 2.0.0 reach bounty
 return LIMITS

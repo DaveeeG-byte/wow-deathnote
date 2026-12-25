@@ -114,9 +114,13 @@ function DU.DueSpec(list)
     small = table.concat(names, "  \194\183  ")
     if #open > 4 then small = Fmt(L.NAMES_PLUS, { name = small, count = #open - 4 }) end
   end
+  -- 2.0.0 reach bounty: only debts of bounties in reach: straight to the oldest one, where it is paid
+  local reach = ns.RealmBountyUI ~= nil
+  for _, x in ipairs(open) do if x.via ~= "realm" then reach = false end end
+  local show = function() if reach then ns.RealmBountyUI.OpenClaim(c) else ShowClaims() end end
   -- fix L5: a notice that waits (combat, instance) takes the next one in: claims and sum of both, one notice
   local spec = { kind = "due", kicker = L.DEBT_DUE_KICKER, sum = Gold(sum), line = line, small = small, key = Str(c.key),
-    open = function() ShowClaims() end, button = { L.DEBT_SHOW, function() ShowClaims() end }, sound = "rank",
+    open = show, button = { L.DEBT_SHOW, show }, sound = "rank",
     quip = Quip("debtDue"), count = #open, claims = open }
   spec.merge = function(old)
     local all = {}
@@ -177,6 +181,7 @@ function DU.PaidOutSpec(x)
     Fmt(L.DEBT_PAIDOUT_SHORT, { name = who, gold = Gold(sum) }) }
   local small = mail and L.DEBT_PAIDOUT_MAIL or nil
   local open = function()
+    if x.via == "realm" and ns.RealmBountyUI then ns.RealmBountyUI.OpenEarned(x); return end
     local BU = ns.BountyUI
     if BU and BU.ShowCashed then BU.ShowCashed({ key = x.key, by = x.char, t = x.t }) end
   end
@@ -203,7 +208,11 @@ ns:On("EARNED_CHANGED", Safe(function(x, old)
   if type(x) == "table" and x.state == "paid" and old ~= "paid" then DU.OnEarnedPaid(x) end
   if type(x) == "table" and x.state ~= "paid" then shown[x] = nil end
 end))
-ns:On("DEBT_RECEIVED", Safe(function(x) DU.OnEarnedPaid(x); Refresh() end))
+ns:On("DEBT_RECEIVED", Safe(function(x)
+  -- (2.0.0 reach bounty: "Received" clicked by the player himself: he knows, the sheet carries the stamp)
+  if not (x.via == "realm" and x.how == "hand") then DU.OnEarnedPaid(x) end
+  Refresh()
+end))
 
 ---------------------------------------------------------------------------
 -- D4.2: Settled (the payer)

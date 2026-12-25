@@ -189,6 +189,7 @@ UX.MANUAL_WORDS = {
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
   tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
   reach_avengers = "REACH_V_AVENGERS",
+  reach_bounty = "REACH_V_BOUNTY", reachb_post = "REACHB_POST",
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
@@ -5936,7 +5937,7 @@ end
 -- then the book. The client hides every shown frame named in UISpecialFrames at one Esc, so while such a sheet is open
 -- the book leaves that list and a small named frame takes its place; its hide (the Esc) closes the sheet, and the book
 -- goes back into the list one frame later (never while the client still walks the list).
-GF.ESC_SHEETS = { bounty = true, release = true, import = true, export = true }
+GF.ESC_SHEETS = { bounty = true, reachpost = true, release = true, import = true, export = true }
 GF.ESC_NAME = "DeathNoteSheetEsc"
 local function SpecialIndex(list, name)
   for i = 1, #list do if list[i] == name then return i end end
@@ -6351,6 +6352,7 @@ function UI.OpenPanel(which)
   if RP.release then RP.release:Hide() end
   if RP.take then RP.take:Hide() end
   if RP.bountyPost then RP.bountyPost:Hide() end   -- 1.9.0 bounty: the sheet "Post a bounty" (BountyUI.lua)
+  if RP.reachPost then RP.reachPost:Hide() end     -- 2.0.0 reach bounty (RealmBountyUI.lua)
   RP.settings:SetShown(which == "settings")
   RP.io:SetShown(which == "export" or which == "import")
   if RP.help then RP.help:SetShown(which == "help") end
@@ -6369,6 +6371,7 @@ function UI.ClosePanel(silent)
   if RP.release then RP.release:Hide() end
   if RP.take then RP.take:Hide() end
   if RP.bountyPost then RP.bountyPost:Hide() end
+  if RP.reachPost then RP.reachPost:Hide() end
   if RP.settings then RP.settings:Hide(); RP.io:Hide() end
   if RP.help then RP.help:Hide() end
   if not silent then ShowRight() end

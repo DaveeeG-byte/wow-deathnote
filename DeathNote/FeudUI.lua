@@ -301,6 +301,15 @@ function FD.OpenData()
     -- 1.7.0 claim: what I owe first (as before), then what is owed to me; the heads only once there is something
     -- owed to me (without it the view stays as in 1.6.4)
     local owe, earned = Feud().Claims(), FD.Earned()
+    -- 2.0.0 reach bounty: the sum in the head (Debt.Owed) counts the debts of the bounties in reach, so they stand in
+    -- the list too, each with its label; decided and paid in their own view (RealmBountyUI.lua)
+    local reach = ns.Debt and ns.RealmBounty and ns.RealmBountyUI and ns.RealmBounty.Claims() or NONE
+    if #reach > 0 then
+      local both = {}
+      for _, c in ipairs(owe) do both[#both + 1] = c end
+      for _, c in ipairs(reach) do if c.state == "open" or c.state == "paid" then both[#both + 1] = c end end
+      owe = both
+    end
     local ne = FD.EarnedCount()
     -- 1.10.0 debts: the view reads as a book of debts: the head "You owe" with the sum always, the open debts first
     -- and the oldest of them on top, what is settled pale below (newest first)
@@ -368,6 +377,9 @@ local function BindItem(r, w)
     if DU and ns.Debt then
       -- 1.10.0 debts: "Anna" / "50g · for Grimm Bart · 2 h ago": whom, how much, for whom, since when
       local sub = Look.Join(k.GF.Gold(c.g), Fmt(L.CLAIM_FOR, { target = w.name }), Look.Ago(c.t))
+      if c.via == "realm" then
+        sub = { Look.Join(k.GF.Gold(c.g), L.REACHB_TAG, Fmt(L.CLAIM_FOR, { target = w.name })), Look.Join(k.GF.Gold(c.g), L.REACHB_TAG), L.REACHB_TAG }
+      end
       local mark = DU.SettledMark and DU.SettledMark(c) or L[STATE_WORD[c.state] or "CLAIM_OPEN"]
       k.SetRow(r, Look.First(c.by), sub, mark, open and "normal" or "pale", FD.STATE_MEAN[c.state] or "open")
     else
@@ -749,6 +761,13 @@ function FD.ShowRight()
   end
   if w.fdItem == "claim" then
     local c = w.c
+    if c.via == "realm" then      -- 2.0.0 reach bounty: one way to decide and pay it, its sheet in the tab "in reach"
+      local word = ns.RealmBountyUI.ClaimWord(c)
+      Page(L.SHEET_CLAIM, Look.When(c.t), Fmt(L.CLAIM_HEAD, { gold = k.GF.Gold(c.g), name = Look.First(c.by) }),
+        Fmt(L.CLAIM_FOR, { target = w.name }) .. "\n" .. L.REACHB_TAG .. "\n" .. word, nil,
+        L.REACHB_OPEN, function() ns.RealmBountyUI.OpenClaim(c) end)
+      return true
+    end
     -- design fix 1.6.0: the head line is what to do (how much to whom), the target below it
     local big = Fmt(L.CLAIM_HEAD, { gold = k.GF.Gold(c.g), name = Look.First(c.by) })
     local small = Fmt(L.CLAIM_FOR, { target = w.name })

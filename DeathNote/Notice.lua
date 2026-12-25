@@ -475,6 +475,35 @@ flush = function()
 end
 Notice.Flush = function() return flush() end
 
+-- 2.0.0 reach bounty: one more notice that keeps the same manners (never in combat or an instance, never over another
+-- notice, the gap after the last one, the switch alert.board). build() gives the spec when it would show, or nil: then
+-- nothing comes. spec.shown() runs once it is on its way. A second call replaces one that still waits.
+local guest
+local function tryGuest()
+  if not guest then return end
+  local X = ns.Extras
+  if not (Notice.On() and X and X.Board) then guest = nil; return end
+  if inCombat() or inInstance() then return end      -- (resume asks again)
+  local wait = math.max(earliest(gt()) - gt(), (#order > 0 or (X.BoardBusy and X.BoardBusy())) and Notice.RETRY or 0)
+  if wait > 0 then
+    if guest.asks then return end
+    local mine, After = guest, C_Timer and C_Timer.After
+    mine.asks = true
+    if After then After(wait + 0.1, function() mine.asks = nil; if guest == mine then tryGuest() end end) end
+    return
+  end
+  local spec = guest.build()
+  guest = nil
+  if type(spec) ~= "table" then return end
+  lastAt = gt()
+  X.Board(spec)
+  if spec.shown then spec.shown() end
+end
+function Notice.Once(build)
+  guest = { build = build }
+  tryGuest()
+end
+
 -- test hooks (state of the gathering; tests only)
 function Notice.Pending() return #order end
 function Notice.Reset() pending, order, planned, retry, held, lastAt = {}, {}, false, false, nil, nil end
@@ -528,6 +557,7 @@ local function resume()
   if held == "combat" and inCombat() then return end
   if held == "instance" and inInstance() then return end
   if held and #order > 0 then held = nil; flush() end
+  tryGuest()
 end
 ns:RegisterEvent("PLAYER_REGEN_ENABLED", safe(resume))
 ns:RegisterEvent("PLAYER_ENTERING_WORLD", safe(resume))

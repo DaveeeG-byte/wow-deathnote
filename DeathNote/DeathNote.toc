@@ -131,6 +131,8 @@ RealmHonorUI.lua
 # 1.10.0 debts: bounty debts (data and rules), then what the player sees of them
 Debt.lua
 DebtUI.lua
+# 2.0.0 reach bounty: the view "Bounties" of the tab "in reach", the sheet "Bounty on X", claims and paying
+RealmBountyUI.lua
 # 1.6.4 move: the placing mode (/dn move): samples of the alarm and the notices to drag, their places kept
 Place.lua
 # 1.11.0 net: the window of /dn probe net
