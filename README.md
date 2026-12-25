@@ -809,6 +809,13 @@ Bounties and Avengers. Those two hang themselves in with `ns.RealmUI.RegisterVie
 to take part or not stands in the tab and in House Rules > Guild. The manual gets the chapter `MANUAL_REACH_*` after
 Bounty while the tab is there. Tests: `tests/ui/reach200_*.lua`.
 
+`RealmHonorUI.lua` is the view Avengers: the board of `RealmHonor.lua` (the last seven days or all time, the titles are
+the ranks of the rap sheet), the own line always at its foot, on the right the sheet of an avenger with badges and
+catches, and "Thank" (one click) where a catch hit somebody who had killed me. Name (`AV_BOARD`), picture (`board`) and
+colour come from the cover. A fresh own catch, once confirmed, brings the notice on the screen with the photo, a stroke
+(`strike`) and a stamp: after the fight, not in an instance, off with "Report hit list news". Tests:
+`tests/ui/reacha200_*.lua`; the pictures are drawn by `tests/ui/make_faces.py`.
+
 ## How it works (1.7.1)
 The button "?" left of the gear opens the manual, a reference in 15 chapters in all 21 languages: First steps,
 Wanted and the poster, Signs and photos, Unsolved, Alarm, Grudge and call for help, Death Log, Map and crime scenes, Guild and friends,

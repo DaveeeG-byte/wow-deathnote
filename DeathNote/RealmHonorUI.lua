@@ -226,7 +226,7 @@ function HU.BindList()
   A.scroll:SetShown(max > 0)
 end
 function HU.Scroll(o)
-  o = math.max(0, math.min(math.max(0, #HU.rows - HU.ROWS), math.floor((o or 0) + 0.5)))
+  o = math.floor((o or 0) + 0.5)
   if o == HU.offset then return end
   HU.offset = o
   kit().HideMenu()
@@ -492,7 +492,7 @@ local function FillCatch(r, c, row)
   local kind, word = HU.Proof(c)
   Sign(r.sign, kind)
   local may = not row.me and HU.KilledMe(c.key)
-  local ask = may and not c.thanked and H().CanThank(row.key, c.key, c.t) == true
+  local ask = may and H().CanThank(row.key, c.key, c.t) == true
   local said = may and c.thanked
   r.thank:SetShown(ask)
   if ask then r.thank:SetLabel(L.AV_THANK) end

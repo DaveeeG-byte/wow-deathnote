@@ -27,7 +27,7 @@ check("the zone is in the line or its tooltip", c[3].subFull:find("Zone 1434", 1
 local words = {}
 for _, b in ipairs(S.badges) do if b:IsVisible() then words[b.word] = b end end
 check("badges: first of the week, Most Wanted, paid, three different ones", words[L.AV_B_FIRST] and words[L.AV_B_MOST] and words[L.AV_B_PAID] and words[L.AV_B_THREE] ~= nil and words[L.AV_B_FIRST].tip == L.AV_B_FIRST_TIP and true or false)
-check("every badge has its sign", (function() for _, b in pairs(words) do if not b.sign:IsVisible() then return false end end return next(words) ~= nil end)())
+check("every badge has its sign", (function() for _, b in pairs(words) do if not b.sign:IsVisible() or not b.sign._tex then return false end end return next(words) ~= nil end)())
 
 -- thanks
 check("thank only at the one who killed me", row(T(2)).thank:IsVisible() and not row(T(1)).thank:IsVisible() and not row(MOST).thank:IsVisible() and row(T(2)).thank.text._text == L.AV_THANK)

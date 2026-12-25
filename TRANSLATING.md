@@ -161,3 +161,8 @@ sounds like a report to the game. `REACH_SENT_*`, `REACH_NEVER` and `REACH_HONES
 exact, not nicer than it is. `REALM_WHY*` and `REACH_WHY_SHORT`: the number of victims stands first in the sentence.
 `REACH_RULE_1..7` get their numbers from the code. `TAB_REACH` is also a word of the covers (`Locales/Themes`): short,
 it is the sixth word in the band.
+
+The block `-- >>> 2.0.0 reach avengers`: the board of those who took down wanted players. `AV_BOARD` is its head and a
+word of the covers, in `Locales/Themes/parchment.lua` too: a group, never the name of a rank of that cover (`Ranks.lua`).
+A "catch" counts only when a witness (a group member who takes part) or a paid bounty confirms it: say "confirmed", not
+"proven" or "safe". `AV_THANK` is the word on a small button.
