@@ -1715,7 +1715,7 @@ L.REACH_NEVER = "Notes, suspicions, entries by hand, your exact spot, duels, bat
 L.REACH_HONEST = "What was sent nobody can take back. It only runs out: after {days} days it no longer counts."  -- {days} = days (14)
 L.REACH_OUT = "You are not taking part. Nothing is sent, nothing comes in."  -- after the answer Guild and friends only; two lines at most, 304 px
 L.REACH_LEAVE = "Stop taking part"  -- [max 24] ink button in the foot line, 84 to 140 px, Friz 10 (9 when longer)
-L.REACH_FROM = "From reports of {count} {count|player|players} in your reach, last one {time}."  -- the situation above the list, two lines at most, 316 px; {count} = players heard, {time} = "5 min ago"
+L.REACH_FROM = "As told by {count} {count|player|players} in your reach, last word {time}."  -- the situation above the list, two lines at most, 316 px; {count} = players heard, {time} = "5 min ago"
 L.REACH_ST_WAIT = "Getting connected. This takes a few seconds."  -- situation: joining
 L.REACH_ST_START = "The list is being opened."  -- situation: the saved list is being read
 L.REACH_ST_ALONE = "Nobody to be heard yet. The list fills as soon as others join in."  -- situation: joined, nobody heard yet
@@ -1752,7 +1752,7 @@ L.REACH_RULE_7 = "\"{hide}\" works only for you. Nobody hears of it."  -- page R
 L.OPT_REACH = "Take part in your reach"  -- [max 44] check box label on the House Rules, 300 px, Friz 11
 L.MANUAL_REACH_TITLE = "In your reach"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_REACH_1_HEAD = "THE LIST"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACH_1 = "{tab_reach} shows who kills many different players around you. Each book tells only who killed its owner, your game works out the list. The exact numbers stand under {reach_rules}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what the list is
+L.MANUAL_REACH_1 = "{tab_reach} shows who kills many different players around you. Each book tells only who killed its owner, your game works out the list. Exact numbers: {reach_rules}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what the list is
 L.MANUAL_REACH_2_HEAD = "JOINING IN"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_2 = "Without your {reach_join} nothing is sent and nothing is heard. You can stop at any time, there or under {rules} > {sheet_guild}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: how to take part and to stop
 L.MANUAL_REACH_3_HEAD = "WHAT IS SENT"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
@@ -1761,7 +1761,7 @@ L.MANUAL_REACH_4_HEAD = "THE POSTER"  -- [max 14] keyword of a manual paragraph,
 L.MANUAL_REACH_4 = "A click on a row opens his poster, a skull marks the worst. Filter and levels stand below the list. {hide} takes a name off your list, the filter brings it back."  -- manual paragraph, 232 px wide, wraps; at most three sentences: row, poster, filter, hiding
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "The Avengers"  -- [max 20] head of the board, 270 px, Morpheus 22 (19, 16), a word of the covers
+L.AV_BOARD = "Roll of Avengers"  -- [max 20] head of the board, 270 px, Morpheus 22 (19, 16), a word of the covers
 L.AV_WEEK = "This week"  -- [max 14] view word under the head, Friz 11 (10, 9)
 L.AV_ALL = "All time"  -- [max 14] view word under the head, Friz 11 (10, 9)
 L.AV_CATCHES = "{count} {count|catch|catches}"  -- how many wanted players he took down (confirmed)
@@ -1794,11 +1794,11 @@ L.EMPTY_AVENGERS_HEAD = "No confirmed catch this week yet."  -- empty page, this
 L.EMPTY_AVENGERS_SUB = "The wanted ones are right next door."  -- under it; the button below leads to Wanted
 L.EMPTY_AVENGERSALL_HEAD = "No confirmed catch yet."  -- empty page, all time
 L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two."  -- manual paragraph: what counts, the points (1 and 2)
+L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts. If a catch avenged you, too, say thanks with {av_thank}."  -- manual paragraph, at most three sentences: what counts, thanks; {av_thank} = the button AV_THANK
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Bounty for all"  -- [max 20] second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees
-L.REACHB_ONLY_MOST = "A bounty for all is only for the most wanted."  -- line on the poster of anybody else, 312 px, Friz 10 (9), and reason on the sheet: why there is no such button
+L.REACHB_ONLY_MOST = "A bounty for all is only for a Most Wanted."  -- line on the poster of anybody else, 312 px, Friz 10 (9), and reason on the sheet: why there is no such button
 L.REACHB_PROMISE = "You promise {gold} to the first who kills him. The book does not pay for you."  -- sheet "Bounty on X", handwriting, four lines at most: the promise before posting; {gold} = "50g"
 L.REACHB_SEEN = "All in your reach see your name, the target and the gold. It stands {days} {days|day|days}; you can raise it, not lower it."  -- small print there and on the sheet of an own bounty: who sees it, how long it stands; {days} = days (7)
 L.REACHB_FREE = "gold, at most {max}"  -- right of the gold field, 170 px, two lines at most; {max} = the most he may promise now
@@ -1859,4 +1859,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} stands on the poster of a Most Wanted. You pr
 L.MANUAL_REACHB_2_HEAD = "PAYING"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACHB_2 = "Debts and earnings stand under {reach_bounty}, and only the shooter can confirm a payment."  -- manual paragraph, 232 px wide, wraps; at most three sentences: debts, earnings, who confirms
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "New in 2.0.0: every colour now has its sign, every row says how things stand between you, and a bounty stands there as a price with a coin. The mouse over the photo says what it is. More under \"?\" > {signs}."  -- the line in the chat after the update, once; {signs} = MANUAL_SIGNS_TITLE. Only what everybody sees: no word about "in reach"
+L.REACH_RULE_8 = "Victims below level {level} do not count."  -- page Rules and manual; {level} = level (10) at the deed
+L.REACH_RULE_9 = "A name only appears once you have heard of his deeds on at least {days} {days|day|days}. If you are new, you see at once what the others know."  -- page Rules and manual; {days} = days (2) on which this book heard of him
+L.REACH_RULE_10 = "A bounty for all only goes on a Most Wanted, at most {count} at a time, for {days} {days|day|days}. The first kill wins."  -- page Rules and manual; {count} = own bounties at a time (3), {days} = how long one stands (7)
+L.REACH_RULE_11 = "Points for the board: wanted {points}, Most Wanted {most}. The same target counts once a day, and if it is always the same person who confirms you, the catch counts less."  -- page Rules and manual; {points}, {most} = points of a catch (1 and 2)
+L.REACH_RULE_12 = "Whoever owes gold for more than {days} {days|day|days} cannot post a bounty for all. If your gold is missing {unpaid} {unpaid|day|days} after the kill, you can say so. Others only see it once {count} different shooters say the same."  -- page Rules and manual; {days} = days of owing (7), {unpaid} = days after the kill (7), {count} = shooters (3)
+L.MANUAL_REACHR_TITLE = "Who is wanted"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
+L.MANUAL_REACHR_1_HEAD = "WANTED"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHR_2_HEAD = "WHO COUNTS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHR_3_HEAD = "THE DAYS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHR_4_HEAD = "RUNNING OUT"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHR_5_HEAD = "POINTS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHB_3_HEAD = "RULES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+L.MANUAL_REACHB_4_HEAD = "NO GOLD"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
+-- <<< 2.0.0 text
 end)

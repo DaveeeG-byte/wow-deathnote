@@ -1752,7 +1752,7 @@ L.MANUAL_REACH_4_HEAD = "A PLAKÁT"  -- [max 14]
 L.MANUAL_REACH_4 = "Kattintás egy sorra megnyitja a plakátját, koponya jelöli a legrosszabbakat. A szűrő és a szintek a lista alatt vannak. {hide} leveszi a nevet a listádról, a szűrő visszahozza."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "A bosszúállók"  -- [max 20]
+L.AV_BOARD = "Bosszúállók táblája"  -- [max 20]
 L.AV_WEEK = "Hét"  -- [max 14]
 L.AV_ALL = "Összes"  -- [max 14]
 L.AV_CATCHES = "{count} elfogás"
@@ -1785,11 +1785,11 @@ L.EMPTY_AVENGERS_HEAD = "Ezen a héten még nincs megerősített elfogás."
 L.EMPTY_AVENGERS_SUB = "A körözöttek itt vannak a szomszédban."
 L.EMPTY_AVENGERSALL_HEAD = "Még nincs megerősített elfogás."
 L.MANUAL_REACH_5_HEAD = "A TÁBLA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}: itt látod, ki ejtett el körözötteket. Csak az számít, amit tanú vagy kifizetett vérdíj erősít meg: egy pont, Most Wanted után kettő."
+L.MANUAL_REACH_5 = "{reach_avengers}: itt látod, ki ejtett el körözötteket. Csak az számít, amit tanú vagy kifizetett vérdíj erősít meg. Ha egy elfogás téged is megbosszult, köszönd meg itt: „{av_thank}”."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Vérdíj mindenkinek"  -- [max 20]
-L.REACHB_ONLY_MOST = "Mindenkinek szóló vérdíj csak a legkeresettebbekre tűzhető ki."
+L.REACHB_ONLY_MOST = "Mindenkinek szóló vérdíj csak Most Wanted célpontra tűzhető ki."
 L.REACHB_PROMISE = "{gold} jutalmat ígérsz az elsőnek, aki megöli. A könyv nem fizet helyetted."
 L.REACHB_SEEN = "A közeledben mindenki látja a neved, a célpontot és az összeget. {days} {days|napig|napig} áll: emelni lehet, csökkenteni nem."
 L.REACHB_FREE = "arany, legfeljebb {max}"
@@ -1850,4 +1850,20 @@ L.MANUAL_REACHB_1 = "A „{reachb_post}” minden Most Wanted plakátján ott va
 L.MANUAL_REACHB_2_HEAD = "FIZETÉS"  -- [max 14]
 L.MANUAL_REACHB_2 = "A tartozások és a keresmény itt állnak: {reach_bounty}, és kifizetést csak a lövész erősíthet meg."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Új a 2.0.0-ban: minden színnek megvan már a jele, minden sor megmondja, hogyan álltok egymással, a vérdíj pedig érmés árként látszik. Az egér a fotón megmondja, mi az. Bővebben: „?” > {signs}."
+L.REACH_RULE_8 = "A(z) {level}. szint alatti áldozatok nem számítanak."
+L.REACH_RULE_9 = "Egy név csak akkor jelenik meg, ha legalább {days} {days|napon|napon} hallottál a tetteiről. Ha új vagy itt, rögtön látod, amit a többiek tudnak."
+L.REACH_RULE_10 = "Mindenkinek szóló vérdíj csak Most Wanted célpontra tűzhető ki, egyszerre legfeljebb {count}, {days} {days|napra|napra}. Az első ölés nyer."
+L.REACH_RULE_11 = "Pontok a táblára: körözött {points}, Most Wanted {most}. Ugyanaz a célpont naponta egyszer számít, és ha mindig ugyanaz a személy erősít meg, az elfogás kevesebbet ér."
+L.REACH_RULE_12 = "Aki több mint {days} {days|napja|napja} tartozik arannyal, nem tűzhet ki mindenkinek szóló vérdíjat. Ha az aranyad {unpaid} {unpaid|nappal|nappal} az ölés után sincs meg, szólhatsz róla. Mások csak akkor látják, ha {count} különböző lövész ugyanezt mondja."
+L.MANUAL_REACHR_TITLE = "Kit köröznek"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "KÖRÖZÖTT"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "KI SZÁMÍT"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "A NAPOK"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "LEJÁRAT"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PONTOK"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "SZABÁLYOK"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "NINCS ARANY"  -- [max 14]
+-- <<< 2.0.0 text
 end)

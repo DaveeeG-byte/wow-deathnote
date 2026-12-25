@@ -8,6 +8,11 @@ local check = J.check
 local list = dofile(J.WT .. "/tests/ui/manual_inventar.lua")
 local W = J.world("enUS", { db = { version = 5, settings = { welcomed = true, firstRun = "done", news171 = true }, enemies = {}, deaths = {} } })
 local chapters = W.ns.UI.MANUAL_DATA.chapters
+-- 2.0.0 reach: the rows of the tab "in reach" count once its chapters are there for everybody
+if W.ns.Realm and W.ns.Realm.GATE then
+  W.ns.UI.Manual(true)
+  for _, row in ipairs(list.gated or {}) do list[#list + 1] = row end
+end
 -- the raw text of a key in a language file (the fallback to English would hide a missing German text)
 local function raw(lang, key)
   local h = assert(io.open(J.WT .. "/DeathNote/Locales/" .. lang .. ".lua", "r"))

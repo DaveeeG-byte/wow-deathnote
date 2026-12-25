@@ -153,6 +153,24 @@ return {
   -- 1.10.0 announce
   { "notice board: a new bounty or hit list call of guildmates and friends pops up once; switch on the sheet Alert", "1.10.0", "start", "MANUAL_START_5" },
   { "wanted version of the alarm: head with the bounty, a line of its own naming who posted it", "1.10.0", "alert", "MANUAL_ALARM_3" },
+  -- 2.0.0 reach: only while the tab is there (Realm.GATE, or the switch for testers); ma171_inventar.lua reads these rows
+  -- once Realm.GATE is on, until then tests/ui/reach200_inventar.lua checks them against the chapters of the tab
+  gated = {
+    { "tab In Reach with the wanted players around you, the worst first", "2.0.0", "reach", "MANUAL_REACH_1" },
+    { "first question Join in or Guild and friends only; stopping there or in the House Rules", "2.0.0", "reach", "MANUAL_REACH_2" },
+    { "what is sent, what never", "2.0.0", "reach", "MANUAL_REACH_3" },
+    { "poster of a wanted player, skull of a Most Wanted, filter, levels, Hide for me, Hidden", "2.0.0", "reach", "MANUAL_REACH_4" },
+    { "view Avengers: board of the week and of all time, badges, Thank, notice of an own confirmed catch", "2.0.0", "reach", "MANUAL_REACH_5" },
+    { "page Rules with the numbers of the list", "2.0.0", "reachr", "REACH_RULE_1" },
+    { "victims below the least level and without a guild", "2.0.0", "reachr", "REACH_RULE_8" },
+    { "a name appears after hearing of him on two days, at once for a newcomer", "2.0.0", "reachr", "REACH_RULE_9" },
+    { "names run out, witnessed revenge moves them down", "2.0.0", "reachr", "REACH_RULE_5" },
+    { "points of a catch", "2.0.0", "reachr", "REACH_RULE_11" },
+    { "button Bounty for all on the poster of a Most Wanted, its sheet", "2.0.0", "reachb", "MANUAL_REACHB_1" },
+    { "view Bounties: debts, claims, earnings, own bounties, all in reach; Received", "2.0.0", "reachb", "MANUAL_REACHB_2" },
+    { "limits of a bounty for all: how many, how long, the first kill", "2.0.0", "reachb", "REACH_RULE_10" },
+    { "Not received, no bounty for all with an old debt", "2.0.0", "reachb", "REACH_RULE_12" },
+  },
   -- versions that change nothing a player sees (format: ma171_stand.lua)
   unchanged = {
     ["1.11.0"] = "nothing the player sees changes, because the new interface RevengeBookAPI only speaks to other addons",

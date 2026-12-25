@@ -613,4 +613,13 @@ LIMITS.MANUAL_REACHB_TITLE = { max = 24, field = FIELD.title }
 LIMITS.MANUAL_REACHB_1_HEAD = { max = 14, field = FIELD.head }
 LIMITS.MANUAL_REACHB_2_HEAD = { max = 14, field = FIELD.head }
 -- <<< 2.0.0 reach bounty
+-- 2.0.0 text: the chapter "Who is wanted", two more paragraphs of the bounties for all
+LIMITS.MANUAL_REACHR_TITLE = { max = 24, field = FIELD.title }
+LIMITS.MANUAL_REACHR_1_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHR_2_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHR_3_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHR_4_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHR_5_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHB_3_HEAD = { max = 14, field = FIELD.head }
+LIMITS.MANUAL_REACHB_4_HEAD = { max = 14, field = FIELD.head }
 return LIMITS

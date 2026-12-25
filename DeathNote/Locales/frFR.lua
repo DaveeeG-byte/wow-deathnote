@@ -1728,16 +1728,16 @@ L.REACH_RULE_7 = "« {hide} » ne vaut que pour toi. Personne ne l'apprend."
 L.OPT_REACH = "Participer à ma portée"  -- [max 44]
 L.MANUAL_REACH_TITLE = "À ta portée"  -- [max 24]
 L.MANUAL_REACH_1_HEAD = "LA LISTE"  -- [max 14]
-L.MANUAL_REACH_1 = "{tab_reach} montre qui tue beaucoup de joueurs différents autour de toi. Chaque carnet dit seulement qui a tué son propriétaire, ton jeu calcule la liste. Les chiffres exacts sont sous {reach_rules}."
+L.MANUAL_REACH_1 = "{tab_reach} montre qui tue beaucoup de joueurs différents autour de toi. Chaque carnet dit seulement qui a tué son propriétaire, ton jeu calcule la liste. Chiffres exacts : {reach_rules}."
 L.MANUAL_REACH_2_HEAD = "PARTICIPER"  -- [max 14]
 L.MANUAL_REACH_2 = "Sans {reach_join}, rien n'est envoyé et rien n'est reçu. Tu peux arrêter à tout moment, là ou sous {rules} > {sheet_guild}."
 L.MANUAL_REACH_3_HEAD = "ENVOYÉ"  -- [max 14]
-L.MANUAL_REACH_3 = "Sont envoyés tes morts par des joueurs et la vengeance sur les recherchés, avec nom, classe, niveau, guilde, heure et zone. Jamais les notes, les soupçons ni ta position exacte. Ce qui est envoyé ne se reprend pas, cela expire seulement."
+L.MANUAL_REACH_3 = "Sont envoyés tes morts par des joueurs et la vengeance sur les recherchés, avec nom, classe, niveau, guilde, heure et zone. Jamais les notes, les soupçons ni ta position exacte. L'envoi ne se reprend pas, il expire seulement."
 L.MANUAL_REACH_4_HEAD = "L'AFFICHE"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic sur une ligne ouvre son affiche, un crâne marque les pires. Filtre et niveaux sont sous la liste. {hide} retire un nom de ta liste, le filtre le ramène."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Les vengeurs"  -- [max 20]
+L.AV_BOARD = "Tableau des vengeurs"  -- [max 20]
 L.AV_WEEK = "Semaine"  -- [max 14]
 L.AV_ALL = "Total"  -- [max 14]
 L.AV_CATCHES = "{count} {count|prise|prises}"
@@ -1770,12 +1770,12 @@ L.EMPTY_AVENGERS_HEAD = "Aucune prise confirmée cette semaine."
 L.EMPTY_AVENGERS_SUB = "Les recherchés sont juste à côté."
 L.EMPTY_AVENGERSALL_HEAD = "Aucune prise confirmée."
 L.MANUAL_REACH_5_HEAD = "LE TABLEAU"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} montre qui a abattu des recherchés. Un témoin ou une prime versée doit le confirmer : un point, Most Wanted deux."
+L.MANUAL_REACH_5 = "{reach_avengers} montre qui a abattu des recherchés. Seul compte ce qu'un témoin ou une prime versée confirme. Si une prise t'a vengé aussi, remercie avec {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Prime pour tous"  -- [max 20]
-L.REACHB_ONLY_MOST = "Une prime pour tous ne vise que les plus recherchés."
-L.REACHB_PROMISE = "Tu promets {gold} au premier qui le tue. Le livre ne paie pas à ta place."
+L.REACHB_ONLY_MOST = "Une prime pour tous ne va que sur un Most Wanted."
+L.REACHB_PROMISE = "Tu promets {gold} au premier qui le tue. Le carnet ne paie pas à ta place."
 L.REACHB_SEEN = "Tous à ta portée voient ton nom, la cible et la somme. Elle tient {days} {days|jour|jours} : tu peux l'augmenter, pas la baisser."
 L.REACHB_FREE = "or, au plus {max}"
 L.REACHB_MAX = "Tu n'as pas plus d'or libre en ce moment."
@@ -1810,7 +1810,7 @@ L.REACHB_DONE_NOTE = "{name} a confirmé l'or."
 L.REACHB_HOW = "COMMENT PAYER"  -- [max 30]
 L.REACHB_TELL = "Écrire"  -- [max 18]
 L.REACHB_INVITE = "Inviter"  -- [max 18]
-L.REACHB_TO_MAIL = "Va à une boîte aux lettres : le livre y remplit la lettre. C'est toi qui l'envoies."
+L.REACHB_TO_MAIL = "Va à une boîte aux lettres : le carnet y remplit la lettre. C'est toi qui l'envoies."
 L.REACHB_CANT = "Ça ne marche pas ici pour l'instant. Écris toi-même à {name}."
 L.REACHB_INVITED = "{name} est invité dans ton groupe."
 L.REACHB_GOT = "Bien reçu"  -- [max 24]
@@ -1831,8 +1831,24 @@ L.EMPTY_REACHB_SUB = "Mets la première sur un Most Wanted."
 L.REACHB_OPEN = "Vérifier et payer"  -- [max 24]
 L.MANUAL_REACHB_TITLE = "Prime pour tous"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "PRIMES"  -- [max 14]
-L.MANUAL_REACHB_1 = "{reachb_post} se trouve sur l'affiche d'un Most Wanted. Tu promets l'or au premier qui le tue, le livre ne paie jamais à ta place."
+L.MANUAL_REACHB_1 = "{reachb_post} se trouve sur l'affiche d'un Most Wanted. Tu promets l'or au premier qui le tue, le carnet ne paie jamais à ta place."
 L.MANUAL_REACHB_2_HEAD = "PAYER"  -- [max 14]
 L.MANUAL_REACHB_2 = "Dettes et gains sont sous {reach_bounty}, et seul le tireur peut confirmer un paiement."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nouveau en 2.0.0 : chaque couleur a maintenant son signe, chaque ligne dit où vous en êtes, et une prime s'affiche comme un prix avec une pièce. La souris sur la photo dit ce que c'est. Plus sous « ? » > {signs}."
+L.REACH_RULE_8 = "Les victimes sous le niveau {level} ne comptent pas."
+L.REACH_RULE_9 = "Un nom n'apparaît que si tu as entendu parler de ses méfaits sur au moins {days} {days|jour|jours}. Si tu viens d'arriver, tu vois tout de suite ce que savent les autres."
+L.REACH_RULE_10 = "Une prime pour tous ne va que sur un Most Wanted, {count} au plus à la fois, pendant {days} {days|jour|jours}. Le premier kill gagne."
+L.REACH_RULE_11 = "Points pour le tableau : recherché {points}, Most Wanted {most}. La même cible compte une fois par jour, et si c'est toujours la même personne qui te confirme, la prise compte moins."
+L.REACH_RULE_12 = "Qui doit de l'or depuis plus de {days} {days|jour|jours} ne peut pas mettre de prime pour tous. Si ton or manque {unpaid} {unpaid|jour|jours} après le kill, tu peux le dire. Les autres ne le voient que si {count} tireurs différents disent la même chose."
+L.MANUAL_REACHR_TITLE = "Qui est recherché"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "RECHERCHÉ"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "QUI COMPTE"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "LES JOURS"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "EXPIRATION"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "POINTS"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "RÈGLES"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "PAS D'OR"  -- [max 14]
+-- <<< 2.0.0 text
 end)

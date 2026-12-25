@@ -1636,7 +1636,7 @@ L.MANUAL_SIGNS_TITLE = "Znakovi i fotografije"  -- [max 24]
 L.MANUAL_SIGNS_1_HEAD = "ZNAKOVI"  -- [max 14]
 L.MANUAL_SIGNS_1 = "Svaka boja ima svoj znak: krug {state_open} (on vodi ili se duguje zlato), kvačica {state_even} ili plaćeno, novčić ucjena, oko {m_fresh}, crta {m_rest}. Traka uz desni rub retka je boja klase."
 L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
-L.MANUAL_SIGNS_2 = "Na vidiku plakat pokazuje njegovo pravo lice. Inače fotorobot prema rasi, spolu i klasi ako igra ima slike, a ako nema, klasu ili siluetu. Miš iznad fotografije kaže što je."
+L.MANUAL_SIGNS_2 = "Na vidiku tjeralica pokazuje njegovo pravo lice. Inače fotorobot prema rasi, spolu i klasi ako igra ima slike, a ako nema, klasu ili siluetu. Miš iznad fotografije kaže što je."
 -- <<< 2.0.0 face
 -- 1.11.0 net
 L.NP_HEAD = "Test kanala"
@@ -1746,11 +1746,11 @@ L.MANUAL_REACH_2_HEAD = "SUDJELOVANJE"  -- [max 14]
 L.MANUAL_REACH_2 = "Bez tvojeg {reach_join} ništa se ne šalje i ništa se ne čuje. Možeš prestati bilo kada, ondje ili pod {rules} > {sheet_guild}."
 L.MANUAL_REACH_3_HEAD = "ŠALJE SE"  -- [max 14]
 L.MANUAL_REACH_3 = "Šalju se tvoje smrti od igrača i osveta nad traženima, s imenom, klasom, razinom, cehom, vremenom i zonom. Nikad bilješke, sumnje ni tvoje točno mjesto. Poslano se ne može vratiti, samo istječe."
-L.MANUAL_REACH_4_HEAD = "PLAKAT"  -- [max 14]
-L.MANUAL_REACH_4 = "Klik na redak otvara njegov plakat, lubanja označava najgore. Filtar i razine stoje ispod popisa. {hide} uklanja ime s tvojeg popisa, filtar ga vraća."
+L.MANUAL_REACH_4_HEAD = "TJERALICA"  -- [max 14]
+L.MANUAL_REACH_4 = "Klik na redak otvara njegovu tjeralicu, lubanja označava najgore. Filtar i razine stoje ispod popisa. {hide} uklanja ime s tvojeg popisa, filtar ga vraća."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Osvetnici"  -- [max 20]
+L.AV_BOARD = "Ploča osvetnika"  -- [max 20]
 L.AV_WEEK = "Tjedan"  -- [max 14]
 L.AV_ALL = "Ukupno"  -- [max 14]
 L.AV_CATCHES = "{count} {count|ulov|ulova|ulova}"
@@ -1783,11 +1783,11 @@ L.EMPTY_AVENGERS_HEAD = "Ovaj tjedan još nema potvrđenog ulova."
 L.EMPTY_AVENGERS_SUB = "Traženi su odmah do ovoga."
 L.EMPTY_AVENGERSALL_HEAD = "Još nema potvrđenog ulova."
 L.MANUAL_REACH_5_HEAD = "PLOČA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} pokazuje tko je ubio tražene. Računa se samo ono što potvrdi svjedok ili isplaćena ucjena: jedan bod, za Most Wanted dva."
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje tko je ubio tražene. Računa se samo ono što potvrdi svjedok ili isplaćena ucjena. Ako je ulov osvetio i tebe, zahvali gumbom „{av_thank}”."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Ucjena za sve"  -- [max 20]
-L.REACHB_ONLY_MOST = "Ucjena za sve ide samo na najtraženije."
+L.REACHB_ONLY_MOST = "Ucjena za sve ide samo na Most Wanted."
 L.REACHB_PROMISE = "Obećavaš {gold} prvome tko ga ubije. Knjiga ne plaća umjesto tebe."
 L.REACHB_SEEN = "Svi u tvojoj blizini vide tvoje ime, metu i iznos. Stoji {days} {days|dan|dana|dana}: možeš je povećati, smanjiti ne."
 L.REACHB_FREE = "zlata, najviše {max}"
@@ -1844,8 +1844,24 @@ L.EMPTY_REACHB_SUB = "Raspiši prvu na Most Wanted."
 L.REACHB_OPEN = "Provjeri i plati"  -- [max 24]
 L.MANUAL_REACHB_TITLE = "Ucjena za sve"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "UCJENE"  -- [max 14]
-L.MANUAL_REACHB_1 = "„{reachb_post}” stoji na plakatu svakog Most Wanted. Obećavaš zlato prvome tko ga ubije, knjiga nikad ne plaća umjesto tebe."
+L.MANUAL_REACHB_1 = "„{reachb_post}” stoji na tjeralici svakog Most Wanted. Obećavaš zlato prvome tko ga ubije, knjiga nikad ne plaća umjesto tebe."
 L.MANUAL_REACHB_2_HEAD = "PLAĆANJE"  -- [max 14]
 L.MANUAL_REACHB_2 = "Dugovi i zarada stoje pod „{reach_bounty}”, a plaćanje može potvrditi samo strijelac."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Novo u 2.0.0: svaka boja sada ima svoj znak, svaki redak kaže kako stojite, a ucjena se vidi kao cijena s novčićem. Miš iznad fotografije kaže što je. Više pod „?” > {signs}."
+L.REACH_RULE_8 = "Žrtve ispod razine {level} ne broje se."
+L.REACH_RULE_9 = "Ime se pojavi tek kad o njegovim djelima čuješ najmanje {days} {days|dan|dana|dana}. Ako si ovdje od nedavno, odmah vidiš što drugi znaju."
+L.REACH_RULE_10 = "Ucjena za sve ide samo na Most Wanted, najviše {count} odjednom, na {days} {days|dan|dana|dana}. Pobjeđuje prvo ubojstvo."
+L.REACH_RULE_11 = "Bodovi za ploču: traženi {points}, Most Wanted {most}. Ista meta broji se jednom dnevno, a ako te uvijek potvrđuje ista osoba, ulov vrijedi manje."
+L.REACH_RULE_12 = "Tko duguje zlato dulje od {days} {days|dana|dana|dana}, ne može raspisati ucjenu za sve. Ako tvojeg zlata nema {unpaid} {unpaid|dan|dana|dana} nakon ubojstva, možeš to reći. Drugi to vide tek kad isto kažu različiti strijelci, njih {count}."
+L.MANUAL_REACHR_TITLE = "Tko je tražen"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "TRAŽEN"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "TKO SE BROJI"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DANI"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "ISTEK"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "BODOVI"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "PRAVILA"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "NEMA ZLATA"  -- [max 14]
+-- <<< 2.0.0 text
 end)

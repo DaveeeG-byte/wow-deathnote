@@ -1627,7 +1627,7 @@ L.FACE_NONE = "Ingen bild: bara namnet är känt."
 L.EMPTY_STEP_ADD = "Skriv in ett namn"  -- [max 24]
 L.MANUAL_SIGNS_TITLE = "Tecken och foton"  -- [max 24]
 L.MANUAL_SIGNS_1_HEAD = "TECKEN"  -- [max 14]
-L.MANUAL_SIGNS_1 = "Varje färg har sitt tecken: cirkel {state_open} (han leder, eller guld återstår), bock {state_even} eller betalt, mynt en prissumma, öga {m_fresh}, streck {m_rest}. Stapeln vid radens högra kant är klassfärgen."
+L.MANUAL_SIGNS_1 = "Varje färg har sitt tecken: cirkel {state_open} (han leder, eller guld återstår), bock {state_even} eller betalt, mynt en belöning, öga {m_fresh}, streck {m_rest}. Stapeln vid radens högra kant är klassfärgen."
 L.MANUAL_SIGNS_2_HEAD = "FOTO"  -- [max 14]
 L.MANUAL_SIGNS_2 = "I sikte visar affischen hans riktiga ansikte. Annars en fantombild av ras, kön och klass om spelet har bilderna, annars klassen eller en siluett. Musen över fotot säger vilket."
 -- <<< 2.0.0 face
@@ -1759,7 +1759,7 @@ L.AV_PAID = "belöning utbetald"
 L.AV_NOWITNESS = "inget vittne än"
 L.AV_OLDER = "Och {count} äldre."
 L.AV_B_FIRST = "Veckans första"  -- [max 24]
-L.AV_B_FIRST_TIP = "Den första bekräftade fångsten i din närhet sedan måndag."
+L.AV_B_FIRST_TIP = "Den första bekräftade fångsten inom räckhåll sedan måndag."
 L.AV_B_MOST = "Fällde en Most Wanted"  -- [max 24]
 L.AV_B_PAID = "Belöning inkasserad"  -- [max 24]
 L.AV_B_THREE = "Tre olika"  -- [max 24]
@@ -1776,11 +1776,11 @@ L.EMPTY_AVENGERS_HEAD = "Ingen bekräftad fångst den här veckan."
 L.EMPTY_AVENGERS_SUB = "De efterlysta finns precis bredvid."
 L.EMPTY_AVENGERSALL_HEAD = "Ingen bekräftad fångst än."
 L.MANUAL_REACH_5_HEAD = "TAVLAN"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} visar vem som fällt efterlysta. Bara det som ett vittne eller en utbetald belöning bekräftar räknas: en poäng, för en Most Wanted två."
+L.MANUAL_REACH_5 = "{reach_avengers} visar vem som fällt efterlysta. Bara det som ett vittne eller en utbetald belöning bekräftar räknas. Hämnades en fångst dig också, tacka med {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Belöning för alla"  -- [max 20]
-L.REACHB_ONLY_MOST = "Belöning för alla finns bara på de mest eftersökta."
+L.REACHB_ONLY_MOST = "Belöning för alla går bara på en Most Wanted."
 L.REACHB_PROMISE = "Du lovar {gold} till den förste som dödar honom. Boken betalar inte åt dig."
 L.REACHB_SEEN = "Alla inom räckhåll ser ditt namn, målet och summan. Den står i {days} {days|dag|dagar}: du kan höja den, inte sänka."
 L.REACHB_FREE = "guld, högst {max}"
@@ -1841,4 +1841,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} står på affischen för en Most Wanted. Du l
 L.MANUAL_REACHB_2_HEAD = "BETALA"  -- [max 14]
 L.MANUAL_REACHB_2 = "Skulder och intjänat står under {reach_bounty}, och bara skytten kan bekräfta en betalning."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nytt i 2.0.0: varje färg har nu sitt tecken, varje rad säger hur det står mellan er, och en belöning visas som ett pris med mynt. Musen över fotot säger vad det är. Mer under ”?” > {signs}."
+L.REACH_RULE_8 = "Offer under nivå {level} räknas inte."
+L.REACH_RULE_9 = "Ett namn visas först när du har hört om hans dåd på minst {days} {days|dag|dagar}. Är du ny ser du genast vad de andra vet."
+L.REACH_RULE_10 = "Belöning för alla går bara på en Most Wanted, högst {count} åt gången, i {days} {days|dag|dagar}. Första dödandet vinner."
+L.REACH_RULE_11 = "Poäng för tavlan: efterlyst {points}, Most Wanted {most}. Samma mål räknas en gång om dagen, och bekräftar alltid samma person dig räknas fångsten mindre."
+L.REACH_RULE_12 = "Den som är skyldig guld i mer än {days} {days|dag|dagar} kan inte utlysa belöning för alla. Saknas ditt guld {unpaid} {unpaid|dag|dagar} efter dödandet kan du säga det. Andra ser det först när {count} olika skyttar säger samma sak."
+L.MANUAL_REACHR_TITLE = "Vem som är efterlyst"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "EFTERLYST"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "VEM RÄKNAS"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DAGARNA"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "GÅR UT"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "POÄNG"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGLER"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "INGET GULD"  -- [max 14]
+-- <<< 2.0.0 text
 end)

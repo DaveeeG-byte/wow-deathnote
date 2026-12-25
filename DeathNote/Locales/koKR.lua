@@ -1694,7 +1694,7 @@ L.REACH_V_BOUNTY = "현상금"  -- [max 14]
 L.REACH_V_AVENGERS = "복수자"  -- [max 14]
 L.REACH_RULES = "규칙"  -- [max 14]
 L.REACH_ASK = "함께할래?"  -- [max 24]
-L.REACH_PITCH = "이 근처에서 여러 플레이어를 죽이는 자는 누구일까? 희생자들의 책이 네 책에 알려 주고, 네 책이 목록을 쓴다."
+L.REACH_PITCH = "이 근처에서 여러 플레이어를 죽이는 자는 누구일까? 희생자들의 수첩이 네 수첩에 알려 주고, 네 수첩이 목록을 쓴다."
 L.REACH_JOIN = "참여하기"  -- [max 20]
 L.REACH_STAY = "길드와 친구만"  -- [max 28]
 L.REACH_L_SENT = "보내는 것"  -- [max 30]
@@ -1709,9 +1709,9 @@ L.REACH_FROM = "내 주변 {count}명의 소식으로 만든 목록, 마지막 �
 L.REACH_ST_WAIT = "연결하는 중. 몇 초 걸린다."
 L.REACH_ST_START = "목록을 펼치는 중."
 L.REACH_ST_ALONE = "아직 아무 소식이 없다. 다른 사람이 참여하면 목록이 찬다."
-L.REACH_ST_BLOCKED = "지금은 보낼 수 없다. 책이 알아서 다시 시도한다."
-L.REACH_ST_FULL = "게임에 빈자리가 없다. 직접 들어간 대화방 하나에서 나가면 책이 알아서 다시 시도한다."
-L.REACH_ST_MOVED = "예전 모임 장소가 막혀 있었다. 책이 자리를 옮겼고 모두 그대로 이어진다."
+L.REACH_ST_BLOCKED = "지금은 보낼 수 없다. 수첩이 알아서 다시 시도한다."
+L.REACH_ST_FULL = "게임에 빈자리가 없다. 직접 들어간 대화방 하나에서 나가면 수첩이 알아서 다시 시도한다."
+L.REACH_ST_MOVED = "예전 모임 장소가 막혀 있었다. 수첩이 자리를 옮겼고 모두 그대로 이어진다."
 L.REACH_SEES = "내 주변 모두가 볼 수 있음"  -- [max 40]
 L.REACH_SEES_TIP = "내 주변에서 참여하는 모두가 볼 수 있다. 네가 숨긴 것은 너만 안다."
 L.REACH_F_ZONE = "내 지역"  -- [max 24]
@@ -1742,13 +1742,13 @@ L.REACH_RULE_7 = "\"{hide}\"는 너에게만 적용된다. 아무도 모른다."
 L.OPT_REACH = "내 주변에서 참여하기"  -- [max 44]
 L.MANUAL_REACH_TITLE = "내 주변 목록"  -- [max 24]
 L.MANUAL_REACH_1_HEAD = "목록"  -- [max 14]
-L.MANUAL_REACH_1 = "{tab_reach}: 주변에서 서로 다른 플레이어를 많이 죽이는 자를 보여 준다. 각 책은 주인을 죽인 자만 말하고, 목록은 네 게임이 계산한다. 정확한 숫자는 {reach_rules}에 있다."
+L.MANUAL_REACH_1 = "{tab_reach}: 주변에서 서로 다른 플레이어를 많이 죽이는 자를 보여 준다. 각 수첩은 주인을 죽인 자만 말하고, 목록은 네 게임이 계산한다. 정확한 숫자는 {reach_rules}에 있다."
 L.MANUAL_REACH_2_HEAD = "참여"  -- [max 14]
 L.MANUAL_REACH_2 = "{reach_join} 없이는 아무것도 보내거나 듣지 않는다. 언제든 그곳이나 {rules} > {sheet_guild}에서 그만둘 수 있다."
 L.MANUAL_REACH_3_HEAD = "보내는 것"  -- [max 14]
 L.MANUAL_REACH_3 = "플레이어에게 죽은 일과 수배자에게 한 복수를 이름, 직업, 레벨, 길드, 시간, 지역과 함께 보낸다. 메모, 의심, 정확한 위치는 절대 보내지 않는다. 보낸 것은 되돌릴 수 없고 기한이 지날 뿐이다."
-L.MANUAL_REACH_4_HEAD = "수배 전단"  -- [max 14]
-L.MANUAL_REACH_4 = "줄을 누르면 전단이 열리고, 해골은 가장 나쁜 자를 표시한다. 필터와 레벨은 목록 아래에 있다. {hide}: 이름을 네 목록에서 빼고, 필터로 되돌린다."
+L.MANUAL_REACH_4_HEAD = "수배서"  -- [max 14]
+L.MANUAL_REACH_4 = "줄을 누르면 수배서가 열리고, 해골은 가장 나쁜 자를 표시한다. 필터와 레벨은 목록 아래에 있다. {hide}: 이름을 네 목록에서 빼고, 필터로 되돌린다."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
 L.AV_BOARD = "복수자들"  -- [max 20]
@@ -1784,7 +1784,7 @@ L.EMPTY_AVENGERS_HEAD = "이번 주에는 아직 확인된 처단이 없다."
 L.EMPTY_AVENGERS_SUB = "수배자는 바로 옆에 있다."
 L.EMPTY_AVENGERSALL_HEAD = "아직 확인된 처단이 없다."
 L.MANUAL_REACH_5_HEAD = "게시판"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}: 수배자를 처치한 자들을 보여 준다. 증인이나 지급된 현상금이 확인한 것만 인정된다: 1점, Most Wanted는 2점."
+L.MANUAL_REACH_5 = "{reach_avengers}: 수배자를 처치한 자들을 보여 준다. 증인이나 지급된 현상금이 확인한 것만 인정된다. 그 처단이 네 복수도 되었다면 \"{av_thank}\" 버튼으로 감사를 전하라."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "모두에게 현상금"  -- [max 20]
@@ -1845,8 +1845,24 @@ L.EMPTY_REACHB_SUB = "Most Wanted에게 첫 현상금을 걸어라."
 L.REACHB_OPEN = "확인하고 지급"  -- [max 24]
 L.MANUAL_REACHB_TITLE = "모두에게 현상금"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "현상금"  -- [max 14]
-L.MANUAL_REACHB_1 = "{reachb_post} 버튼은 Most Wanted 수배 전단에 있다. 처음 처치한 사람에게 골드를 약속하며, 수첩은 절대 대신 내주지 않는다."
+L.MANUAL_REACHB_1 = "{reachb_post} 버튼은 Most Wanted 수배서에 있다. 처음 처치한 사람에게 골드를 약속하며, 수첩은 절대 대신 내주지 않는다."
 L.MANUAL_REACHB_2_HEAD = "지급"  -- [max 14]
 L.MANUAL_REACHB_2 = "빚과 번 돈은 {reach_bounty}에 있고, 지급 확인은 처치한 사람만 할 수 있다."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "2.0.0 새 기능: 이제 색마다 표시가 있고, 줄마다 서로의 전적이 어떤지 말해 주며, 현상금은 동전이 붙은 가격으로 나온다. 사진에 마우스를 올리면 무엇인지 나온다. 자세한 내용: \"?\" > {signs}."
+L.REACH_RULE_8 = "{level}레벨 미만의 희생자는 세지 않는다."
+L.REACH_RULE_9 = "그가 한 짓을 적어도 {days}일에 걸쳐 들어야 이름이 나타난다. 처음 참여했다면 남들이 아는 것을 바로 본다."
+L.REACH_RULE_10 = "모두에게 거는 현상금은 Most Wanted에게만, 한 번에 최대 {count}개, {days}일 동안 걸 수 있다. 첫 처치가 이긴다."
+L.REACH_RULE_11 = "게시판 점수: 수배자 {points}점, Most Wanted {most}점. 같은 대상은 하루에 한 번만 세고, 늘 같은 사람이 확인해 주면 점수가 줄어든다."
+L.REACH_RULE_12 = "{days}일 넘게 골드를 빚진 사람은 모두에게 거는 현상금을 걸 수 없다. 처치 후 {unpaid}일이 지나도 골드가 없으면 그렇다고 말할 수 있다. 서로 다른 {count}명이 같은 말을 해야 남들에게 보인다."
+L.MANUAL_REACHR_TITLE = "누가 수배되는가"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "수배"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "세는 기준"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "날수"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "기한"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "점수"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "규칙"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "골드 미지급"  -- [max 14]
+-- <<< 2.0.0 text
 end)

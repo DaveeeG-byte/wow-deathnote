@@ -1691,7 +1691,7 @@ L.REACH_NEVER = "Note, sospetti, voci scritte a mano, la tua posizione esatta, d
 L.REACH_HONEST = "Quello che è inviato nessuno può riprenderlo. Scade soltanto: dopo {days} giorni non conta più."
 L.REACH_OUT = "Non partecipi. Non viene inviato nulla e non arriva nulla."
 L.REACH_LEAVE = "Non partecipare più"  -- [max 24]
-L.REACH_FROM = "Dalle segnalazioni di {count} {count|giocatore|giocatori} alla tua portata, l'ultima {time}."
+L.REACH_FROM = "Dai racconti di {count} {count|giocatore|giocatori} alla tua portata, l'ultimo {time}."
 L.REACH_ST_WAIT = "Collegamento in corso. Servono alcuni secondi."
 L.REACH_ST_START = "La lista si sta aprendo."
 L.REACH_ST_ALONE = "Ancora non si sente nessuno. La lista si riempie appena altri partecipano."
@@ -1728,7 +1728,7 @@ L.REACH_RULE_7 = "«{hide}» vale solo per te. Nessuno lo viene a sapere."
 L.OPT_REACH = "Partecipa alla tua portata"  -- [max 44]
 L.MANUAL_REACH_TITLE = "Alla tua portata"  -- [max 24]
 L.MANUAL_REACH_1_HEAD = "LA LISTA"  -- [max 14]
-L.MANUAL_REACH_1 = "{tab_reach} mostra chi uccide tanti giocatori diversi intorno a te. Ogni libro dice solo chi ha ucciso il suo proprietario, il tuo gioco calcola la lista. I numeri esatti stanno sotto {reach_rules}."
+L.MANUAL_REACH_1 = "{tab_reach} mostra chi uccide tanti giocatori diversi intorno a te. Ogni libro dice solo chi ha ucciso il suo proprietario, il tuo gioco calcola la lista. Numeri esatti: {reach_rules}."
 L.MANUAL_REACH_2_HEAD = "PARTECIPARE"  -- [max 14]
 L.MANUAL_REACH_2 = "Senza il tuo {reach_join} non viene inviato né ascoltato nulla. Puoi smettere quando vuoi, lì o in {rules} > {sheet_guild}."
 L.MANUAL_REACH_3_HEAD = "INVIATO"  -- [max 14]
@@ -1737,7 +1737,7 @@ L.MANUAL_REACH_4_HEAD = "IL MANIFESTO"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic su una riga apre il suo manifesto, un teschio segna i peggiori. Filtro e livelli stanno sotto la lista. {hide} toglie un nome dalla tua lista, il filtro lo riporta."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "I vendicatori"  -- [max 20]
+L.AV_BOARD = "Albo dei vendicatori"  -- [max 20]
 L.AV_WEEK = "Settimana"  -- [max 14]
 L.AV_ALL = "Totale"  -- [max 14]
 L.AV_CATCHES = "{count} {count|cattura|catture}"
@@ -1770,11 +1770,11 @@ L.EMPTY_AVENGERS_HEAD = "Nessuna cattura confermata questa settimana."
 L.EMPTY_AVENGERS_SUB = "I ricercati sono qui accanto."
 L.EMPTY_AVENGERSALL_HEAD = "Ancora nessuna cattura confermata."
 L.MANUAL_REACH_5_HEAD = "LA BACHECA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} mostra chi ha abbattuto ricercati. Conta solo ciò che conferma un testimone o una taglia pagata: un punto, Most Wanted due."
+L.MANUAL_REACH_5 = "{reach_avengers} mostra chi ha abbattuto ricercati. Conta solo ciò che conferma un testimone o una taglia pagata. Se vendica anche te, ringrazia con {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Taglia per tutti"  -- [max 20]
-L.REACHB_ONLY_MOST = "La taglia per tutti vale solo sui più ricercati."
+L.REACHB_ONLY_MOST = "La taglia per tutti va solo su un Most Wanted."
 L.REACHB_PROMISE = "Prometti {gold} al primo che lo uccide. Il libro non paga per te."
 L.REACHB_SEEN = "Tutti alla tua portata vedono il tuo nome, il bersaglio e la somma. Resta {days} {days|giorno|giorni}: puoi alzarla, non abbassarla."
 L.REACHB_FREE = "oro, al massimo {max}"
@@ -1835,4 +1835,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} sta sul manifesto di un Most Wanted. Prometti
 L.MANUAL_REACHB_2_HEAD = "PAGARE"  -- [max 14]
 L.MANUAL_REACHB_2 = "Debiti e guadagni stanno sotto {reach_bounty}, e solo il tiratore può confermare un pagamento."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Novità 2.0.0: ogni colore ora ha il suo segno, ogni riga dice come state tra voi e la taglia appare come un prezzo con moneta. Il mouse sulla foto dice che cos'è. Di più sotto «?» > {signs}."
+L.REACH_RULE_8 = "Le vittime sotto il livello {level} non contano."
+L.REACH_RULE_9 = "Un nome appare solo quando hai sentito delle sue malefatte in almeno {days} {days|giorno|giorni}. Se sei nuovo, vedi subito quello che sanno gli altri."
+L.REACH_RULE_10 = "La taglia per tutti va solo su un Most Wanted, al massimo {count} insieme, per {days} {days|giorno|giorni}. Vince la prima uccisione."
+L.REACH_RULE_11 = "Punti per la bacheca: ricercato {points}, Most Wanted {most}. Lo stesso bersaglio conta una volta al giorno, e se ti conferma sempre la stessa persona, la cattura conta meno."
+L.REACH_RULE_12 = "Chi deve oro da più di {days} {days|giorno|giorni} non può mettere taglie per tutti. Se il tuo oro manca {unpaid} {unpaid|giorno|giorni} dopo l'uccisione, puoi dirlo. Gli altri lo vedono solo quando {count} tiratori diversi dicono lo stesso."
+L.MANUAL_REACHR_TITLE = "Chi è ricercato"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "RICERCATO"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "CHI CONTA"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "I GIORNI"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "SCADENZA"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PUNTI"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGOLE"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "NIENTE ORO"  -- [max 14]
+-- <<< 2.0.0 text
 end)

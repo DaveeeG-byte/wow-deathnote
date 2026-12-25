@@ -1636,7 +1636,7 @@ L.MANUAL_SIGNS_TITLE = "Znaki i zdjęcia"  -- [max 24]
 L.MANUAL_SIGNS_1_HEAD = "ZNAKI"  -- [max 14]
 L.MANUAL_SIGNS_1 = "Każdy kolor ma swój znak: koło {state_open} (on prowadzi albo złoto czeka), ptaszek {state_even} albo zapłacone, moneta nagroda, oko {m_fresh}, kreska {m_rest}. Pasek przy prawej krawędzi wiersza to kolor klasy."
 L.MANUAL_SIGNS_2_HEAD = "ZDJĘCIE"  -- [max 14]
-L.MANUAL_SIGNS_2 = "W zasięgu wzroku plakat pokazuje jego prawdziwą twarz. W innym razie portret pamięciowy z rasy, płci i klasy, jeśli gra ma te obrazki, a jeśli nie, klasę albo sylwetkę. Mysz nad zdjęciem mówi, co to jest."
+L.MANUAL_SIGNS_2 = "W zasięgu wzroku list gończy pokazuje jego prawdziwą twarz. W innym razie portret pamięciowy z rasy, płci i klasy, jeśli gra ma te obrazki, a jeśli nie, klasę albo sylwetkę. Mysz nad zdjęciem mówi, co to jest."
 -- <<< 2.0.0 face
 -- 1.11.0 net
 L.NP_HEAD = "Test kanału"
@@ -1746,11 +1746,11 @@ L.MANUAL_REACH_2_HEAD = "UDZIAŁ"  -- [max 14]
 L.MANUAL_REACH_2 = "Bez twojego {reach_join} nic nie jest wysyłane ani odbierane. Możesz przestać w każdej chwili, tam lub w {rules} > {sheet_guild}."
 L.MANUAL_REACH_3_HEAD = "WYSYŁANE"  -- [max 14]
 L.MANUAL_REACH_3 = "Wysyłane są twoje śmierci z rąk graczy i zemsta na poszukiwanych: imię, klasa, poziom, gildia, czas i strefa. Nigdy notatki, podejrzenia ani twoje dokładne miejsce. Wysłanego nie da się cofnąć, ono tylko wygasa."
-L.MANUAL_REACH_4_HEAD = "PLAKAT"  -- [max 14]
-L.MANUAL_REACH_4 = "Kliknięcie wiersza otwiera jego plakat, czaszka oznacza najgorszych. Filtr i poziomy są pod listą. {hide} usuwa imię z twojej listy, filtr je przywraca."
+L.MANUAL_REACH_4_HEAD = "LIST GOŃCZY"  -- [max 14]
+L.MANUAL_REACH_4 = "Kliknięcie wiersza otwiera jego list gończy, czaszka oznacza najgorszych. Filtr i poziomy są pod listą. {hide} usuwa imię z twojej listy, filtr je przywraca."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Mściciele"  -- [max 20]
+L.AV_BOARD = "Tablica mścicieli"  -- [max 20]
 L.AV_WEEK = "Tydzień"  -- [max 14]
 L.AV_ALL = "Ogółem"  -- [max 14]
 L.AV_CATCHES = "{count} {count|zdobycz|zdobycze|zdobyczy}"
@@ -1783,11 +1783,11 @@ L.EMPTY_AVENGERS_HEAD = "W tym tygodniu nie ma jeszcze potwierdzonej zdobyczy."
 L.EMPTY_AVENGERS_SUB = "Poszukiwani są tuż obok."
 L.EMPTY_AVENGERSALL_HEAD = "Nie ma jeszcze potwierdzonej zdobyczy."
 L.MANUAL_REACH_5_HEAD = "TABLICA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} pokazuje, kto zabijał poszukiwanych. Liczy się tylko to, co potwierdzi świadek lub wypłacona nagroda: jeden punkt, za Most Wanted dwa."
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje, kto zabijał poszukiwanych. Liczy się tylko to, co potwierdzi świadek lub wypłacona nagroda. Jeśli zdobycz pomściła też ciebie, podziękuj przyciskiem „{av_thank}”."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Nagroda dla każdego"  -- [max 20]
-L.REACHB_ONLY_MOST = "Nagroda dla każdego jest tylko za najbardziej poszukiwanych."
+L.REACHB_ONLY_MOST = "Nagroda dla każdego jest tylko za Most Wanted."
 L.REACHB_PROMISE = "Obiecujesz {gold} pierwszemu, kto go zabije. Księga nie płaci za ciebie."
 L.REACHB_SEEN = "Wszyscy w pobliżu widzą twoje imię, cel i kwotę. Wisi {days} {days|dzień|dni|dni}: możesz podnieść, obniżyć nie."
 L.REACHB_FREE = "złota, najwyżej {max}"
@@ -1844,8 +1844,24 @@ L.EMPTY_REACHB_SUB = "Wyznacz pierwszą za Most Wanted."
 L.REACHB_OPEN = "Sprawdź i zapłać"  -- [max 24]
 L.MANUAL_REACHB_TITLE = "Nagroda dla każdego"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "NAGRODY"  -- [max 14]
-L.MANUAL_REACHB_1 = "„{reachb_post}” jest na plakacie każdego Most Wanted. Obiecujesz złoto pierwszemu, kto go zabije, księga nigdy nie płaci za ciebie."
+L.MANUAL_REACHB_1 = "„{reachb_post}” jest na liście gończym każdego Most Wanted. Obiecujesz złoto pierwszemu, kto go zabije, księga nigdy nie płaci za ciebie."
 L.MANUAL_REACHB_2_HEAD = "ZAPŁATA"  -- [max 14]
 L.MANUAL_REACHB_2 = "Długi i zarobki są w „{reach_bounty}”, a zapłatę może potwierdzić tylko strzelec."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nowość w 2.0.0: każdy kolor ma teraz swój znak, każdy wiersz mówi, jaki jest między wami stan, a nagroda stoi jako cena z monetą. Mysz nad zdjęciem mówi, co to jest. Więcej pod „?” > {signs}."
+L.REACH_RULE_8 = "Ofiary poniżej poziomu {level} się nie liczą."
+L.REACH_RULE_9 = "Imię pojawia się dopiero, gdy słyszysz o jego czynach przez co najmniej {days} {days|dzień|dni|dni}. Jeśli jesteś tu od niedawna, od razu widzisz to, co wiedzą inni."
+L.REACH_RULE_10 = "Nagroda dla każdego jest tylko za Most Wanted, najwyżej {count} naraz, na {days} {days|dzień|dni|dni}. Wygrywa pierwsze zabójstwo."
+L.REACH_RULE_11 = "Punkty na tablicę: poszukiwany {points}, Most Wanted {most}. Ten sam cel liczy się raz dziennie, a jeśli potwierdza cię zawsze ta sama osoba, zdobycz liczy się mniej."
+L.REACH_RULE_12 = "Kto jest winien złoto od ponad {days} {days|dnia|dni|dni}, nie może wyznaczyć nagrody dla każdego. Jeśli {unpaid} {unpaid|dzień|dni|dni} po zabójstwie złota nie ma, możesz to powiedzieć. Inni zobaczą to dopiero, gdy to samo powiedzą różni strzelcy, w liczbie {count}."
+L.MANUAL_REACHR_TITLE = "Kto jest poszukiwany"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "POSZUKIWANY"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "KTO SIĘ LICZY"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DNI"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "WYGASANIE"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PUNKTY"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "ZASADY"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "BRAK ZŁOTA"  -- [max 14]
+-- <<< 2.0.0 text
 end)

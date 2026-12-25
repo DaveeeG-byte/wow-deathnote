@@ -1750,7 +1750,7 @@ L.MANUAL_REACH_4_HEAD = "PLAKÁT"  -- [max 14]
 L.MANUAL_REACH_4 = "Kliknutí na řádek otevře jeho plakát, lebka značí nejhorší. Filtr a úrovně jsou pod seznamem. {hide} odebere jméno z tvého seznamu, filtr ho vrátí."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Mstitelé"  -- [max 20]
+L.AV_BOARD = "Tabule mstitelů"  -- [max 20]
 L.AV_WEEK = "Týden"  -- [max 14]
 L.AV_ALL = "Celkem"  -- [max 14]
 L.AV_CATCHES = "{count} {count|úlovek|úlovky|úlovků}"
@@ -1783,11 +1783,11 @@ L.EMPTY_AVENGERS_HEAD = "Tento týden zatím žádný potvrzený úlovek."
 L.EMPTY_AVENGERS_SUB = "Hledaní jsou hned vedle."
 L.EMPTY_AVENGERSALL_HEAD = "Zatím žádný potvrzený úlovek."
 L.MANUAL_REACH_5_HEAD = "TABULE"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} ukazuje, kdo skolil hledané. Počítá se jen to, co potvrdí svědek nebo vyplacená odměna: jeden bod, za Most Wanted dva."
+L.MANUAL_REACH_5 = "{reach_avengers} ukazuje, kdo skolil hledané. Počítá se jen to, co potvrdí svědek nebo vyplacená odměna. Pokud úlovek pomstil i tebe, poděkuj tlačítkem „{av_thank}“."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Odměna pro všechny"  -- [max 20]
-L.REACHB_ONLY_MOST = "Odměna pro všechny je jen na nejhledanější."
+L.REACHB_ONLY_MOST = "Odměna pro všechny jde jen na Most Wanted."
 L.REACHB_PROMISE = "Slibuješ {gold} prvnímu, kdo ho zabije. Kniha za tebe neplatí."
 L.REACHB_SEEN = "Všichni v dosahu vidí tvé jméno, cíl a částku. Visí {days} {days|den|dny|dní}: zvýšit jde, snížit ne."
 L.REACHB_FREE = "zlatých, nejvýš {max}"
@@ -1848,4 +1848,20 @@ L.MANUAL_REACHB_1 = "„{reachb_post}“ je na plakátu každého Most Wanted. S
 L.MANUAL_REACHB_2_HEAD = "PLACENÍ"  -- [max 14]
 L.MANUAL_REACHB_2 = "Dluhy a výdělky jsou v „{reach_bounty}“ a platbu může potvrdit jen střelec."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Novinka 2.0.0: každá barva má teď svou značku, každý řádek říká, jak to mezi vámi stojí, a odměna je vidět jako cena s mincí. Myš nad fotkou řekne, co to je. Více pod „?“ > {signs}."
+L.REACH_RULE_8 = "Oběti pod úrovní {level} se nepočítají."
+L.REACH_RULE_9 = "Jméno se objeví, až když o jeho činech slyšíš aspoň {days} {days|den|dny|dní}. Jsi-li tu nově, hned vidíš, co vědí ostatní."
+L.REACH_RULE_10 = "Odměna pro všechny jde jen na Most Wanted, nejvýš {count} najednou, na {days} {days|den|dny|dní}. Vyhrává první zabití."
+L.REACH_RULE_11 = "Body na tabuli: hledaný {points}, Most Wanted {most}. Stejný cíl se počítá jednou denně, a potvrzuje-li tě pořád tatáž osoba, úlovek se počítá méně."
+L.REACH_RULE_12 = "Kdo dluží zlato déle než {days} {days|den|dny|dní}, nemůže vypsat odměnu pro všechny. Chybí-li tvé zlato {unpaid} {unpaid|den|dny|dní} po zabití, můžeš to říct. Ostatní to uvidí, až totéž řeknou různí střelci v počtu {count}."
+L.MANUAL_REACHR_TITLE = "Kdo je hledaný"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "HLEDANÝ"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "KDO SE POČÍTÁ"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DNY"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "VYPRŠENÍ"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "BODY"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "PRAVIDLA"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "BEZ ZLATA"  -- [max 14]
+-- <<< 2.0.0 text
 end)

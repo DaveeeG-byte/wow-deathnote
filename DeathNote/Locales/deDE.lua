@@ -1772,11 +1772,11 @@ L.EMPTY_AVENGERS_HEAD = "Noch kein bestätigter Fang in dieser Woche."
 L.EMPTY_AVENGERS_SUB = "Die Gesuchten stehen gleich nebenan."
 L.EMPTY_AVENGERSALL_HEAD = "Noch kein bestätigter Fang."
 L.MANUAL_REACH_5_HEAD = "DIE TAFEL"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} zeigt, wer Gesuchte erlegt hat. Es zählt nur, was ein Zeuge oder ein ausgezahltes Kopfgeld bestätigt: ein Punkt, bei Most Wanted zwei."
+L.MANUAL_REACH_5 = "{reach_avengers} zeigt, wer Gesuchte erlegt hat. Es zählt nur, was ein Zeuge oder ein ausgezahltes Kopfgeld bestätigt. Hat ein Fang auch dich gerächt, dankst du mit {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Kopfgeld für alle"  -- [max 20]
-L.REACHB_ONLY_MOST = "Kopfgeld für alle gibt es nur auf die Meistgesuchten."
+L.REACHB_ONLY_MOST = "Kopfgeld für alle gibt es nur auf Most Wanted."
 L.REACHB_PROMISE = "Du versprichst {gold} an den Ersten, der ihn tötet. Das Buch zahlt nicht für dich."
 L.REACHB_SEEN = "Alle in deiner Reichweite sehen deinen Namen, das Ziel und den Betrag. Es hängt {days} {days|Tag|Tage}: erhöhen geht, senken nicht."
 L.REACHB_FREE = "Gold, höchstens {max}"
@@ -1837,4 +1837,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} steht auf dem Plakat eines Most Wanted. Du ve
 L.MANUAL_REACHB_2_HEAD = "ZAHLEN"  -- [max 14]
 L.MANUAL_REACHB_2 = "Schulden und Verdientes stehen unter {reach_bounty}, und nur der Schütze kann eine Zahlung bestätigen."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Neu in 2.0.0: Jede Farbe hat jetzt ihr Zeichen, jede Zeile sagt, wie es zwischen euch steht, und Kopfgeld steht als Preis mit Münze da. Die Maus über dem Foto sagt, was es ist. Mehr unter „?“ > {signs}."
+L.REACH_RULE_8 = "Opfer unter Stufe {level} zählen nicht."
+L.REACH_RULE_9 = "Ein Name erscheint erst, wenn du an mindestens {days} {days|Tag|Tagen} von seinen Taten gehört hast. Bist du neu dabei, siehst du gleich, was die anderen wissen."
+L.REACH_RULE_10 = "Kopfgeld für alle geht nur auf Most Wanted, höchstens {count} zugleich, {days} {days|Tag|Tage} lang. Der erste Kill gewinnt."
+L.REACH_RULE_11 = "Punkte für die Tafel: Gesucht {points}, Most Wanted {most}. Dasselbe Ziel zählt einmal am Tag, und bestätigt dich immer dieselbe Person, zählt der Fang weniger."
+L.REACH_RULE_12 = "Wer länger als {days} {days|Tag|Tage} Gold schuldet, kann kein Kopfgeld für alle aushängen. Fehlt dein Gold {unpaid} {unpaid|Tag|Tage} nach dem Kill, kannst du es sagen. Andere sehen es erst, wenn {count} verschiedene Schützen dasselbe sagen."
+L.MANUAL_REACHR_TITLE = "Wer gesucht wird"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "GESUCHT"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "WER ZÄHLT"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DIE TAGE"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "VERFALL"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PUNKTE"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGELN"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "KEIN GOLD"  -- [max 14]
+-- <<< 2.0.0 text
 end)

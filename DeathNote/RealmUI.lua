@@ -780,13 +780,20 @@ function RU.FillAsk()
 end
 
 -- the rules: one sentence each, the numbers straight from the core (Realm.C)
-RU.RULES = 7
-function RU.RuleText(i)
+RU.RULES = 12
+RU.RULE_ORDER = { 1, 2, 3, 4, 8, 9, 5, 11, 10, 12, 6, 7 }   -- the page: sentence i is REACH_RULE_<n>
+-- the sentence REACH_RULE_<n>, filled (the manual shows the same sentences, UI.lua UX.MANUAL_REACHR)
+function RU.RuleSentence(n)
   local X = R().C
-  local t = i == 2 and X.T2 or X.T1
-  return i .. ". " .. Fmt(L["REACH_RULE_" .. i], { victims = t.victims, guilds = t.guilds,
-    days = i == 5 and X.WINDOW_DAYS or t.days, hide = L.ACT_HUNT_HIDE })
+  local t = n == 2 and X.T2 or X.T1
+  local a = { victims = t.victims, guilds = t.guilds, days = t.days, hide = L.ACT_HUNT_HIDE, level = X.MIN_VICTIM_LEVEL,
+    points = X.HONOR.POINTS[1], most = X.HONOR.POINTS[2] }
+  if n == 5 then a.days = X.WINDOW_DAYS
+  elseif n == 10 then a.days, a.count = X.BOUNTY_DAYS, X.BOUNTY_OPEN_MAX
+  elseif n == 12 then a.days, a.unpaid, a.count = X.DEBT_BLOCK_DAYS, X.BOUNTY.UNPAID_DAYS, X.UNPAID_SHOOTERS end
+  return Fmt(L["REACH_RULE_" .. n], a)
 end
+function RU.RuleText(i) return i .. ". " .. RU.RuleSentence(RU.RULE_ORDER[i]) end
 local function RulesSheet()
   if RU.rules then return RU.rules end
   local k = kit()

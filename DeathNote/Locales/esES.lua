@@ -1729,7 +1729,7 @@ L.REACH_RULE_7 = "«{hide}» solo vale para ti. Nadie se entera."
 L.OPT_REACH = "Participar a mi alcance"  -- [max 44]
 L.MANUAL_REACH_TITLE = "A tu alcance"  -- [max 24]
 L.MANUAL_REACH_1_HEAD = "LA LISTA"  -- [max 14]
-L.MANUAL_REACH_1 = "{tab_reach} muestra quién mata a muchos jugadores distintos a tu alrededor. Cada libro solo dice quién mató a su dueño, tu juego calcula la lista. Las cifras exactas están en {reach_rules}."
+L.MANUAL_REACH_1 = "{tab_reach} muestra quién mata a muchos jugadores distintos a tu alrededor. Cada libro solo dice quién mató a su dueño, tu juego calcula la lista. Cifras exactas: {reach_rules}."
 L.MANUAL_REACH_2_HEAD = "PARTICIPAR"  -- [max 14]
 L.MANUAL_REACH_2 = "Sin tu {reach_join} no se envía ni se oye nada. Puedes dejarlo en cualquier momento, ahí o en {rules} > {sheet_guild}."
 L.MANUAL_REACH_3_HEAD = "SE ENVÍA"  -- [max 14]
@@ -1738,7 +1738,7 @@ L.MANUAL_REACH_4_HEAD = "EL CARTEL"  -- [max 14]
 L.MANUAL_REACH_4 = "Un clic en una fila abre su cartel, una calavera marca a los peores. El filtro y los niveles están bajo la lista. {hide} quita un nombre de tu lista, el filtro lo devuelve."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Los vengadores"  -- [max 20]
+L.AV_BOARD = "Tablón de vengadores"  -- [max 20]
 L.AV_WEEK = "Semana"  -- [max 14]
 L.AV_ALL = "Total"  -- [max 14]
 L.AV_CATCHES = "{count} {count|captura|capturas}"
@@ -1771,11 +1771,11 @@ L.EMPTY_AVENGERS_HEAD = "Ninguna captura confirmada esta semana."
 L.EMPTY_AVENGERS_SUB = "Los buscados están justo al lado."
 L.EMPTY_AVENGERSALL_HEAD = "Ninguna captura confirmada aún."
 L.MANUAL_REACH_5_HEAD = "EL TABLÓN"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} muestra quién abatió a buscados. Solo cuenta lo confirmado por testigo o recompensa pagada: un punto, Most Wanted dos."
+L.MANUAL_REACH_5 = "{reach_avengers} muestra quién abatió a buscados. Solo cuenta lo confirmado por testigo o recompensa pagada. Si también te vengó, agradécelo con {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
-L.REACHB_POST = "Para todos"  -- [max 20]
-L.REACHB_ONLY_MOST = "La recompensa para todos solo va sobre los más buscados."
+L.REACHB_POST = "Recompensa pública"  -- [max 20]
+L.REACHB_ONLY_MOST = "La recompensa pública solo va sobre un Most Wanted."
 L.REACHB_PROMISE = "Prometes {gold} al primero que lo mate. El libro no paga por ti."
 L.REACHB_SEEN = "Todos a tu alcance ven tu nombre, el objetivo y la suma. Dura {days} {days|día|días}: puedes subirla, no bajarla."
 L.REACHB_FREE = "oro, como mucho {max}"
@@ -1830,10 +1830,26 @@ L.REACHB_NEWS = "{count} {count|recompensa|recompensas} a tu alcance, {gold} en 
 L.EMPTY_REACHB_HEAD = "Aún no hay recompensas a tu alcance."
 L.EMPTY_REACHB_SUB = "Pon la primera sobre un Most Wanted."
 L.REACHB_OPEN = "Revisar y pagar"  -- [max 24]
-L.MANUAL_REACHB_TITLE = "Recompensa para todos"  -- [max 24]
+L.MANUAL_REACHB_TITLE = "Recompensa pública"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "RECOMPENSAS"  -- [max 14]
 L.MANUAL_REACHB_1 = "{reachb_post} está en el cartel de un Most Wanted. Prometes el oro al primero que lo mate, el libro nunca paga por ti."
 L.MANUAL_REACHB_2_HEAD = "PAGAR"  -- [max 14]
 L.MANUAL_REACHB_2 = "Deudas y ganancias están en {reach_bounty}, y solo el tirador puede confirmar un pago."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nuevo en 2.0.0: cada color tiene ahora su signo, cada fila dice cómo estáis y la recompensa aparece como un precio con moneda. El ratón sobre la foto dice qué es. Más en «?» > {signs}."
+L.REACH_RULE_8 = "Las víctimas por debajo del nivel {level} no cuentan."
+L.REACH_RULE_9 = "Un nombre solo aparece cuando has oído de sus fechorías en al menos {days} {days|día|días}. Si acabas de llegar, ves enseguida lo que saben los demás."
+L.REACH_RULE_10 = "La recompensa pública solo va sobre un Most Wanted, como mucho {count} a la vez, durante {days} {days|día|días}. Gana la primera muerte."
+L.REACH_RULE_11 = "Puntos para el tablón: buscado {points}, Most Wanted {most}. El mismo objetivo cuenta una vez al día, y si siempre te confirma la misma persona, la captura cuenta menos."
+L.REACH_RULE_12 = "Quien debe oro desde hace más de {days} {days|día|días} no puede poner recompensas públicas. Si tu oro falta {unpaid} {unpaid|día|días} después de la muerte, puedes decirlo. Los demás solo lo ven cuando {count} tiradores distintos dicen lo mismo."
+L.MANUAL_REACHR_TITLE = "A quién se busca"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "SE BUSCA"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "QUIÉN CUENTA"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "LOS DÍAS"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "CADUCIDAD"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PUNTOS"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGLAS"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "SIN ORO"  -- [max 14]
+-- <<< 2.0.0 text
 end)

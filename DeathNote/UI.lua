@@ -136,11 +136,14 @@ UX.MANUAL = {
 -- version: bring tests/ui/manual_inventar.lua up to date, change the chapters it touches in all 21 languages, then set it.
 -- tests/ui/ma171_stand.lua only reminds (TOC against this value, a line of the inventory for the version); it cannot
 -- see whether the chapters were really read against the code.
-UI.MANUAL_CHECKED = "1.11.0"
+UI.MANUAL_CHECKED = "2.0.0"
 function UX.ManualKeys(c)
   local K = "MANUAL_" .. (c.key or c.id:upper())
   c.title, c.paras = K .. "_TITLE", {}
-  for p = 1, c.n do c.paras[p] = { K .. "_" .. p .. "_HEAD", K .. "_" .. p } end
+  for p = 1, c.n do
+    local r = c.rules and c.rules[p]     -- 2.0.0 reach: a paragraph of sentences of the page "Rules" (one source for both)
+    c.paras[p] = { K .. "_" .. p .. "_HEAD", r and "REACH_RULE_" .. r[1] or K .. "_" .. p, rules = r or nil }
+  end
 end
 for i, c in ipairs(UX.MANUAL) do
   c.index = i
@@ -188,7 +191,7 @@ UX.MANUAL_WORDS = {
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
   tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
-  reach_avengers = "REACH_V_AVENGERS",
+  reach_avengers = "REACH_V_AVENGERS", av_thank = "AV_THANK",
   reach_bounty = "REACH_V_BOUNTY", reachb_post = "REACHB_POST",
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
@@ -200,20 +203,20 @@ for i, c in ipairs(UX.MANUAL) do UX.MANUAL_BY_ID[c.id] = i end
 -- 2.0.0 reach: the chapter of the tab "in reach", after the bounties, only while the tab is there. The page of the manual
 -- is built once: afterwards the list of chapters stays as it is until the next /reload
 UX.MANUAL_REACH = { id = "reach", n = 5 }
-UX.MANUAL_REACHB = { id = "reachb", n = 2 }      -- the bounties for all: a chapter of its own (at most 150 words each)
-UX.ManualKeys(UX.MANUAL_REACH)
-UX.ManualKeys(UX.MANUAL_REACHB)
+-- who is wanted, and the bounties for all: chapters of their own (at most 150 words each). rules[p] = the numbers n of the
+-- sentences REACH_RULE_<n> that make paragraph p, filled by RealmUI.lua from Realm.C
+UX.MANUAL_REACHR = { id = "reachr", n = 5, rules = { { 1, 2 }, { 8, 4 }, { 9 }, { 5 }, { 11 } } }
+UX.MANUAL_REACHB = { id = "reachb", n = 4, rules = { false, false, { 10 }, { 12 } } }
+UX.MANUAL_REACHES = { UX.MANUAL_REACH, UX.MANUAL_REACHR, UX.MANUAL_REACHB }
+for _, c in ipairs(UX.MANUAL_REACHES) do UX.ManualKeys(c) end
 function UX.ReachChapter()
   if UX.helpBuilt then return end
   local want, at = UX.RU("On") == true, UX.MANUAL_BY_ID.reach
   if want == (at ~= nil) then return end
-  if want then
-    table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 1, UX.MANUAL_REACH)
-    table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 2, UX.MANUAL_REACHB)
-  else
-    table.remove(UX.MANUAL, at); table.remove(UX.MANUAL, at)
+  for i, c in ipairs(UX.MANUAL_REACHES) do
+    if want then table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + i, c) else table.remove(UX.MANUAL, at) end
+    UX.MANUAL_BY_ID[c.id] = nil
   end
-  UX.MANUAL_BY_ID.reach, UX.MANUAL_BY_ID.reachb = nil, nil
   for i, c in ipairs(UX.MANUAL) do c.index = i; UX.MANUAL_BY_ID[c.id] = i end
 end
 UI.MANUAL_DATA = { chapters = UX.MANUAL, words = UX.MANUAL_WORDS, chapterWords = UX.MANUAL_CHAPTER_WORDS }   -- tests
@@ -5659,7 +5662,14 @@ function UI.Manual(plain)
   local out = { intro = { L.MANUAL_INTRO_HEAD, Fmt(L.MANUAL_INTRO, m) }, chapters = {} }
   for i, c in ipairs(UX.MANUAL) do
     local ch = { id = c.id, title = Fmt(L[c.title], a), paras = {} }
-    for p, k in ipairs(c.paras) do ch.paras[p] = { Fmt(L[k[1]], a), Fmt(GF.ManualText(L[k[2]]), m) } end
+    for p, k in ipairs(c.paras) do
+      local text
+      for _, n in ipairs(k.rules or {}) do 
+        -- (Chinese: no gap after its full stop)
+        text = (text and text .. (text:find("\227\128\130$") and "" or " ") or "") .. ns.RealmUI.RuleSentence(n)
+      end
+      ch.paras[p] = { Fmt(L[k[1]], a), text or Fmt(GF.ManualText(L[k[2]]), m) }
+    end
     out.chapters[i] = ch
   end
   return out
@@ -5680,7 +5690,10 @@ function GF.ManualContext()
   -- their chapter is Bounty, as in 1.8.0
   if f == "open" then return (FD and FD.oview == "claims" and not ns.BountyUI) and id.bounty or id.unsolved end
   if f == "bounty" then return id.bounty end      -- 1.9.0 bounty: every view of the tab Bounties
-  if f == "reach" then return ns.RealmUI and ns.RealmUI.view == "bounty" and id.reachb or id.reach end
+  if f == "reach" then
+    local U = ns.RealmUI
+    return U and (U.sheet == "rules" and id.reachr or U.view == "bounty" and id.reachb) or id.reach
+  end
   if f == "journal" then return id.log end
   if f == "record" then return id.record end
   if f == "guild" then return GF.HuntView() and id.hunt or id.guild end

@@ -1777,11 +1777,11 @@ L.EMPTY_AVENGERS_HEAD = "Ei vielä vahvistettua saalista tällä viikolla."
 L.EMPTY_AVENGERS_SUB = "Etsityt ovat aivan vieressä."
 L.EMPTY_AVENGERSALL_HEAD = "Ei vielä vahvistettua saalista."
 L.MANUAL_REACH_5_HEAD = "TAULU"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} näyttää, kuka on kaatanut etsittyjä. Vain todistajan tai maksetun palkkion vahvistama lasketaan: yksi piste, Most Wantedista kaksi."
+L.MANUAL_REACH_5 = "{reach_avengers} näyttää, kuka on kaatanut etsittyjä. Vain todistajan tai maksetun palkkion vahvistama lasketaan. Jos saalis kosti sinunkin puolestasi, kiitä napilla {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Palkkio kaikille"  -- [max 20]
-L.REACHB_ONLY_MOST = "Palkkion kaikille voi asettaa vain etsityimmistä."
+L.REACHB_ONLY_MOST = "Palkkion kaikille voi asettaa vain Most Wanted -pelaajasta."
 L.REACHB_PROMISE = "Lupaat {gold} ensimmäiselle, joka tappaa hänet. Kirja ei maksa puolestasi."
 L.REACHB_SEEN = "Kaikki lähistöllä näkevät nimesi, kohteen ja summan. Se on voimassa {days} {days|päivän|päivää}: voit nostaa, et laskea."
 L.REACHB_FREE = "kultaa, enintään {max}"
@@ -1842,4 +1842,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} on jokaisen Most Wanted -pelaajan julisteessa
 L.MANUAL_REACHB_2_HEAD = "MAKSU"  -- [max 14]
 L.MANUAL_REACHB_2 = "Velat ja ansiot ovat kohdassa {reach_bounty}, ja vain ampuja voi vahvistaa maksun."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Uutta 2.0.0:ssa: joka värillä on nyt merkkinsä, joka rivi kertoo, mikä on teidän tilanteenne, ja palkkio näkyy hintana kolikon kanssa. Hiiri kuvan päällä kertoo, mikä se on. Lisää: ”?” > {signs}."
+L.REACH_RULE_8 = "Alle tason {level} uhreja ei lasketa."
+L.REACH_RULE_9 = "Nimi ilmestyy vasta, kun olet kuullut hänen teoistaan vähintään {days} {days|päivänä|päivänä}. Jos olet uusi, näet heti sen, minkä muut tietävät."
+L.REACH_RULE_10 = "Palkkion kaikille voi asettaa vain Most Wanted -pelaajasta, enintään {count} kerralla, {days} {days|päiväksi|päiväksi}. Ensimmäinen tappo voittaa."
+L.REACH_RULE_11 = "Pisteet taululle: etsitty {points}, Most Wanted {most}. Sama kohde lasketaan kerran päivässä, ja jos sinut vahvistaa aina sama henkilö, saalis on vähemmän arvoinen."
+L.REACH_RULE_12 = "Se, joka on ollut kultaa velkaa yli {days} {days|päivän|päivää}, ei voi asettaa palkkiota kaikille. Jos kultasi puuttuu {unpaid} {unpaid|päivän|päivän} kuluttua taposta, voit sanoa sen. Muut näkevät sen vasta, kun {count} eri ampujaa sanoo samaa."
+L.MANUAL_REACHR_TITLE = "Ketä etsitään"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "ETSITTY"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "KUKA LASKETAAN"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "PÄIVÄT"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "VANHENEE"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PISTEET"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "SÄÄNNÖT"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "EI KULTAA"  -- [max 14]
+-- <<< 2.0.0 text
 end)

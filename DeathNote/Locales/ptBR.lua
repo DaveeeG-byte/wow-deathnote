@@ -1738,7 +1738,7 @@ L.MANUAL_REACH_4_HEAD = "O CARTAZ"  -- [max 14]
 L.MANUAL_REACH_4 = "Um clique numa linha abre o cartaz, uma caveira marca os piores. Filtro e níveis ficam embaixo da lista. {hide} tira um nome da sua lista, o filtro traz de volta."
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
-L.AV_BOARD = "Os vingadores"  -- [max 20]
+L.AV_BOARD = "Quadro de vingadores"  -- [max 20]
 L.AV_WEEK = "Semana"  -- [max 14]
 L.AV_ALL = "Total"  -- [max 14]
 L.AV_CATCHES = "{count} {count|captura|capturas}"
@@ -1771,11 +1771,11 @@ L.EMPTY_AVENGERS_HEAD = "Nenhuma captura confirmada nesta semana."
 L.EMPTY_AVENGERS_SUB = "Os procurados estão logo ao lado."
 L.EMPTY_AVENGERSALL_HEAD = "Nenhuma captura confirmada ainda."
 L.MANUAL_REACH_5_HEAD = "O QUADRO"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} mostra quem abateu procurados. Só conta o que uma testemunha ou uma recompensa paga confirma: um ponto, dois por um Most Wanted."
+L.MANUAL_REACH_5 = "{reach_avengers} mostra quem abateu procurados. Só conta o que uma testemunha ou uma recompensa paga confirma. Se uma captura vingou você também, agradeça com {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
-L.REACHB_POST = "Para todos"  -- [max 20]
-L.REACHB_ONLY_MOST = "Recompensa para todos só existe para os mais procurados."
+L.REACHB_POST = "Recompensa pública"  -- [max 20]
+L.REACHB_ONLY_MOST = "A recompensa pública só vale para um Most Wanted."
 L.REACHB_PROMISE = "Você promete {gold} ao primeiro que o matar. O livro não paga por você."
 L.REACHB_SEEN = "Todos ao seu alcance veem seu nome, o alvo e o valor. Fica por {days} {days|dia|dias}: dá para aumentar, não para baixar."
 L.REACHB_FREE = "ouro, no máximo {max}"
@@ -1830,10 +1830,26 @@ L.REACHB_NEWS = "{count} {count|recompensa|recompensas} ao seu alcance, {gold} n
 L.EMPTY_REACHB_HEAD = "Ainda não há recompensas ao seu alcance."
 L.EMPTY_REACHB_SUB = "Ofereça a primeira por um Most Wanted."
 L.REACHB_OPEN = "Conferir e pagar"  -- [max 24]
-L.MANUAL_REACHB_TITLE = "Recompensa para todos"  -- [max 24]
+L.MANUAL_REACHB_TITLE = "Recompensa pública"  -- [max 24]
 L.MANUAL_REACHB_1_HEAD = "RECOMPENSAS"  -- [max 14]
 L.MANUAL_REACHB_1 = "{reachb_post} fica no cartaz de um Most Wanted. Você promete o ouro ao primeiro que o matar, o livro nunca paga por você."
 L.MANUAL_REACHB_2_HEAD = "PAGAR"  -- [max 14]
 L.MANUAL_REACHB_2 = "Dívidas e ganhos ficam em {reach_bounty}, e só o atirador pode confirmar um pagamento."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Novo na 2.0.0: cada cor agora tem seu sinal, cada linha diz como está o placar entre vocês, e a recompensa aparece como preço com moeda. O mouse sobre a foto diz o que é. Mais em \"?\" > {signs}."
+L.REACH_RULE_8 = "Vítimas abaixo do nível {level} não contam."
+L.REACH_RULE_9 = "Um nome só aparece quando você ouviu falar dos atos dele em pelo menos {days} {days|dia|dias}. Se você é novo aqui, vê logo o que os outros sabem."
+L.REACH_RULE_10 = "A recompensa pública só vale para um Most Wanted, no máximo {count} ao mesmo tempo, por {days} {days|dia|dias}. A primeira morte ganha."
+L.REACH_RULE_11 = "Pontos para o quadro: procurado {points}, Most Wanted {most}. O mesmo alvo conta uma vez por dia, e se é sempre a mesma pessoa que confirma, a captura conta menos."
+L.REACH_RULE_12 = "Quem deve ouro há mais de {days} {days|dia|dias} não pode oferecer recompensa pública. Se seu ouro não chegou {unpaid} {unpaid|dia|dias} depois da morte, você pode dizer. Os outros só veem quando {count} atiradores diferentes disserem o mesmo."
+L.MANUAL_REACHR_TITLE = "Quem é procurado"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "PROCURADO"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "QUEM CONTA"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "OS DIAS"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "VALIDADE"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PONTOS"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGRAS"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "SEM OURO"  -- [max 14]
+-- <<< 2.0.0 text
 end)

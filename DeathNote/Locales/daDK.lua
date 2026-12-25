@@ -1776,11 +1776,11 @@ L.EMPTY_AVENGERS_HEAD = "Ingen bekræftet fangst i denne uge endnu."
 L.EMPTY_AVENGERS_SUB = "De efterlyste er lige ved siden af."
 L.EMPTY_AVENGERSALL_HEAD = "Ingen bekræftet fangst endnu."
 L.MANUAL_REACH_5_HEAD = "TAVLEN"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} viser, hvem der har nedlagt efterlyste. Kun det, et vidne eller en udbetalt dusør bekræfter, tæller: et point, to for en Most Wanted."
+L.MANUAL_REACH_5 = "{reach_avengers} viser, hvem der har nedlagt efterlyste. Kun det, et vidne eller en udbetalt dusør bekræfter, tæller. Hævnede en fangst også dig, så sig tak med {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Dusør for alle"  -- [max 20]
-L.REACHB_ONLY_MOST = "Dusør for alle findes kun på de mest eftersøgte."
+L.REACHB_ONLY_MOST = "Dusør for alle går kun på en Most Wanted."
 L.REACHB_PROMISE = "Du lover {gold} til den første, der dræber ham. Bogen betaler ikke for dig."
 L.REACHB_SEEN = "Alle i nærheden ser dit navn, målet og summen. Den står i {days} {days|dag|dage}: du kan hæve den, ikke sænke den."
 L.REACHB_FREE = "guld, højst {max}"
@@ -1841,4 +1841,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} står på plakaten for en Most Wanted. Du lov
 L.MANUAL_REACHB_2_HEAD = "BETALE"  -- [max 14]
 L.MANUAL_REACHB_2 = "Gæld og indtjening står under {reach_bounty}, og kun skytten kan bekræfte en betaling."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nyt i 2.0.0: hver farve har nu sit tegn, hver række siger, hvordan det står mellem jer, og en dusør vises som en pris med mønt. Musen over fotoet siger, hvad det er. Mere under „?“ > {signs}."
+L.REACH_RULE_8 = "Ofre under niveau {level} tæller ikke."
+L.REACH_RULE_9 = "Et navn vises først, når du har hørt om hans udåd på mindst {days} {days|dag|dage}. Er du ny, ser du straks, hvad de andre ved."
+L.REACH_RULE_10 = "Dusør for alle går kun på en Most Wanted, højst {count} ad gangen, i {days} {days|dag|dage}. Første drab vinder."
+L.REACH_RULE_11 = "Point til tavlen: efterlyst {points}, Most Wanted {most}. Samme mål tæller én gang om dagen, og bekræfter altid samme person dig, tæller fangsten mindre."
+L.REACH_RULE_12 = "Den, der har skyldt guld i mere end {days} {days|dag|dage}, kan ikke udlove dusør for alle. Mangler dit guld {unpaid} {unpaid|dag|dage} efter drabet, kan du sige det. Andre ser det først, når {count} forskellige skytter siger det samme."
+L.MANUAL_REACHR_TITLE = "Hvem der er efterlyst"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "EFTERLYST"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "HVEM TÆLLER"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DAGENE"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "UDLØB"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "POINT"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGLER"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "INTET GULD"  -- [max 14]
+-- <<< 2.0.0 text
 end)

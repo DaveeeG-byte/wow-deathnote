@@ -1776,11 +1776,11 @@ L.EMPTY_AVENGERS_HEAD = "Nog geen bevestigde vangst deze week."
 L.EMPTY_AVENGERS_SUB = "De gezochten staan hiernaast."
 L.EMPTY_AVENGERSALL_HEAD = "Nog geen bevestigde vangst."
 L.MANUAL_REACH_5_HEAD = "HET BORD"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} toont wie gezochten heeft neergehaald. Alleen wat een getuige of een uitbetaalde premie bevestigt, telt: één punt, voor een Most Wanted twee."
+L.MANUAL_REACH_5 = "{reach_avengers} toont wie gezochten heeft neergehaald. Alleen wat een getuige of een uitbetaalde premie bevestigt, telt. Heeft een vangst ook jou gewroken, bedank dan met {av_thank}."
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
 L.REACHB_POST = "Premie voor allen"  -- [max 20]
-L.REACHB_ONLY_MOST = "Een premie voor allen kan alleen op de meest gezochten."
+L.REACHB_ONLY_MOST = "Een premie voor allen kan alleen op een Most Wanted."
 L.REACHB_PROMISE = "Je belooft {gold} aan de eerste die hem doodt. Het boek betaalt niet voor jou."
 L.REACHB_SEEN = "Iedereen in je buurt ziet je naam, het doelwit en het bedrag. Hij staat {days} {days|dag|dagen}: verhogen kan, verlagen niet."
 L.REACHB_FREE = "goud, hoogstens {max}"
@@ -1841,4 +1841,20 @@ L.MANUAL_REACHB_1 = "{reachb_post} staat op het affiche van een Most Wanted. Je 
 L.MANUAL_REACHB_2_HEAD = "BETALEN"  -- [max 14]
 L.MANUAL_REACHB_2 = "Schulden en verdiensten staan onder {reach_bounty}, en alleen de schutter kan een betaling bevestigen."
 -- <<< 2.0.0 reach bounty
+-- >>> 2.0.0 text
+L.CHAT_NEWS_200 = "Nieuw in 2.0.0: elke kleur heeft nu een teken, elke regel zegt hoe het tussen jullie staat, en een premie staat er als prijs met een munt. De muis op de foto zegt wat het is. Meer onder „?” > {signs}."
+L.REACH_RULE_8 = "Slachtoffers onder level {level} tellen niet."
+L.REACH_RULE_9 = "Een naam verschijnt pas als je op minstens {days} {days|dag|dagen} van zijn daden hebt gehoord. Ben je nieuw, dan zie je meteen wat de anderen weten."
+L.REACH_RULE_10 = "Een premie voor allen kan alleen op een Most Wanted, hoogstens {count} tegelijk, {days} {days|dag|dagen} lang. De eerste kill wint."
+L.REACH_RULE_11 = "Punten voor het bord: gezocht {points}, Most Wanted {most}. Hetzelfde doelwit telt één keer per dag, en bevestigt steeds dezelfde persoon je, dan telt de vangst minder."
+L.REACH_RULE_12 = "Wie langer dan {days} {days|dag|dagen} goud schuldig is, kan geen premie voor allen uitloven. Is je goud er {unpaid} {unpaid|dag|dagen} na de kill nog niet, dan kun je dat zeggen. Anderen zien het pas als {count} verschillende schutters hetzelfde zeggen."
+L.MANUAL_REACHR_TITLE = "Wie gezocht wordt"  -- [max 24]
+L.MANUAL_REACHR_1_HEAD = "GEZOCHT"  -- [max 14]
+L.MANUAL_REACHR_2_HEAD = "WIE TELT"  -- [max 14]
+L.MANUAL_REACHR_3_HEAD = "DE DAGEN"  -- [max 14]
+L.MANUAL_REACHR_4_HEAD = "VERLOOPT"  -- [max 14]
+L.MANUAL_REACHR_5_HEAD = "PUNTEN"  -- [max 14]
+L.MANUAL_REACHB_3_HEAD = "REGELS"  -- [max 14]
+L.MANUAL_REACHB_4_HEAD = "GEEN GOUD"  -- [max 14]
+-- <<< 2.0.0 text
 end)
