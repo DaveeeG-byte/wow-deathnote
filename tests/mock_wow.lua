@@ -31,6 +31,7 @@ M.FILES = { "Locale.lua", "Locales/enUS.lua", "Locales/deDE.lua", "Locales/Theme
   "Theme.lua", "Themes/notebook.lua", "Themes/harbor.lua", "Themes/trade.lua", "Themes/parchment.lua",
   "Core.lua", "Store.lua", "Tracker.lua", "Attribution.lua", "Ranks.lua", "Ledger.lua", "Probe.lua", "Sync.lua",
   "Friends.lua", "Bounty.lua", "Feud.lua", "Claim.lua", "Payday.lua", "Ranking.lua", "Grudge.lua", "Scene.lua", "Chronicle.lua",
+  "NetProbe.lua",   -- 1.11.0 net: the guided channel test (logic; NetProbeUI.lua is UI)
   "GuildLog.lua",   -- 1.6.0 guildlog: the guild chronicle's data (Sync.lua's hook feeds it on every guild message)
   -- 1.6.0 call: the help call and the sighting T (logic only; CallUI.lua is UI)
   "Call.lua", "Fates.lua" }
@@ -568,6 +569,259 @@ function M.NewWorld(watch)
     for _ = 1, math.ceil(sec / 0.1) do M.Advance(0.1); W.deliver() end
   end
   return W
+end
+
+---------------------------------------------------------------------------
+-- 1.11.0 net: chat channels of our own between the clients of a world (additive; nothing changes for a test that does
+-- not call M.NewChannels). Used by the net probe (NetProbe.lua) and by whatever sends on a channel of its own:
+--   C_ChatInfo.SendAddonMessage(prefix, text, "CHANNEL", tostring(number)) -> 0, heard by every member of the channel
+--   (the sender too: echo) as CHAT_MSG_ADDON(prefix, text, "CHANNEL", sender, target, 0, number, channel name, 0).
+-- X = M.NewChannels(W) on a world of M.NewWorld; X.attach(c, { faction, realm }) gives a client the channel functions
+-- (JoinTemporaryChannel, JoinChannelByName, LeaveChannelByName, GetChannelName, GetChatWindowChannels,
+-- SetChannelPassword, DisplayChannelOwner) and routes CHANNEL and YELL through X. Everything runs on M.Advance (W.run too).
+-- Assumptions, not measured in the game: one channel per faction for one name, a channel name as target is refused
+-- (code 7), the first member owns the channel, a kicked member may come back, a banned one may not.
+-- Faults, each off until a test switches it on:
+--   X.deaf(from, to, on)            to no longer hears from (one direction; on = false ends it)
+--   X.lateRefusal(c, notice, after) c gets 0 back, nothing arrives, the notice comes after seconds; notice = false ends it
+--   X.lose(c, on)                   c gets 0 back, nothing arrives, no notice
+--   X.limit(n)                      a channel is full at n members (nil: no limit)
+--   X.kick(c, name) X.ban(c, name)  c is thrown out (by the owner); a ban keeps him out
+--   X.password(name, pw, faction)   somebody else sets a password (nil or "" takes it off again); X.takeOver(name,
+--                                   faction): all thrown out and a password set
+--   X.emptyRealm(on)                GetRealmName and GetNormalizedRealmName give "", senders come without "-Realm"
+--   X.throttle(c, n, code, per)     from the n-th message on the code (default 8), within per seconds (nil: for good);
+--                                   n = nil ends it
+--   X.refuse(c, code)               every send of c gives this code (nil ends it)
+--   X.secretSender(on)              the sender in the event is a secret value
+-- Settings: X.latency (0.1 s), X.joinDelay (0.3 s), X.crossFaction, X.nameTarget (both false), X.shown (the channel
+-- stands in a chat window), X.shift (a join takes number 1 and moves the others up). X.sent lists every accepted message
+-- { prefix, text, channel, name, from, sender, at }, X.calls every send { c, prefix, text, channel, target, code, at }.
+---------------------------------------------------------------------------
+function M.NewChannels(W)
+  local X = { latency = 0.1, joinDelay = 0.3, crossFaction = false, nameTarget = false, shown = false, shift = false,
+    clients = {}, rooms = {}, sent = {}, calls = {} }
+  local deaf, max, noRealm, hidden = {}, nil, false, false
+
+  local function after(sec, fn) M.timers[#M.timers + 1] = { at = M.now + sec, fn = fn } end
+  local function live(c) return c.loggedIn == true and c.online ~= false and X.clients[c] ~= nil end
+  local function roomKey(name, faction)
+    return name:lower() .. (X.crossFaction and "" or ("/" .. tostring(faction)))
+  end
+  local function room(name, faction)
+    local k = roomKey(name, faction)
+    local r = X.rooms[k]
+    if not r then r = { name = name, members = {}, banned = {} }; X.rooms[k] = r end
+    return r
+  end
+  -- the name the server gives a client: with surname for opts.fullSender, without "-Realm" while the realm is empty
+  function X.senderName(c)
+    local n = (c.fullSender and c.surname) and (c.name .. " " .. c.surname) or c.name
+    return noRealm and n or (n .. "-Forever")
+  end
+  local function slotOf(c, name)
+    for id, n in pairs(X.clients[c].slots) do if n:lower() == name:lower() then return id end end
+  end
+  -- CHAT_MSG_CHANNEL_NOTICE (type, "", "", "5. Name", "", "", 0, number, name)
+  local function notice(c, typ, name, id)
+    if live(c) then
+      c.fire("CHAT_MSG_CHANNEL_NOTICE", typ, "", "", (id and (id .. ". ") or "") .. name, "", "", 0, id or 0, name)
+    end
+  end
+  -- CHAT_MSG_CHANNEL_NOTICE_USER (type, who, "", "5. Name", by whom, "", 0, number, name)
+  local function noticeUser(r, typ, who, by, only)
+    for _, c in ipairs(W.clients) do
+      if live(c) and (only and only == c or not only and r.members[c]) then
+        local id = slotOf(c, r.name) or 0
+        c.fire("CHAT_MSG_CHANNEL_NOTICE_USER", typ, who or "", "", id .. ". " .. r.name, by or "", "", 0, id, r.name)
+      end
+    end
+  end
+  local function count(r) local n = 0; for _ in pairs(r.members) do n = n + 1 end; return n end
+  local function out(c, r)
+    r.members[c] = nil
+    local id = slotOf(c, r.name)
+    if id then X.clients[c].slots[id] = nil end
+    if r.owner == c then
+      r.owner = nil
+      for _, x in ipairs(W.clients) do if r.members[x] then r.owner = x; break end end
+      if r.owner then noticeUser(r, "OWNER_CHANGED", X.senderName(r.owner)) end
+    end
+    return id
+  end
+  local function join(c, name, pw)
+    if not live(c) then return end
+    local r = room(name, X.clients[c].faction)
+    if r.members[c] then return end
+    if r.banned[c.name] then return notice(c, "BANNED", name) end
+    if r.pw and r.pw ~= pw then return notice(c, "WRONG_PASSWORD", name) end
+    if max and count(r) >= max then return notice(c, "CHANNEL_FULL", name) end
+    local slots = X.clients[c].slots
+    local id = 1
+    if X.shift then
+      local top = 0
+      for i in pairs(slots) do if i > top then top = i end end
+      for i = top, 1, -1 do slots[i + 1] = slots[i] end
+    else
+      while slots[id] do id = id + 1 end
+    end
+    slots[id] = r.name
+    r.members[c] = true
+    r.owner = r.owner or c
+    notice(c, "YOU_CHANGED", r.name, id)
+  end
+  -- like on a server the requests keep their order: a leave ends a join that is still on its way
+  function X.join(c, name, pw)
+    local s, req = X.clients[c], {}
+    s.asked[name:lower()] = req
+    after(X.joinDelay, function() if s.asked[name:lower()] == req then join(c, name, pw) end end)
+  end
+  function X.leave(c, name)
+    local r = room(name, X.clients[c].faction)
+    X.clients[c].asked[name:lower()] = nil
+    if r.members[c] then notice(c, "YOU_LEFT", r.name, out(c, r)) end
+  end
+  function X.members(name, faction) return count(room(name, faction)) end
+  function X.isMember(c, name) return room(name, X.clients[c].faction).members[c] == true end
+
+  local function hand(m, c)
+    if not live(c) or (deaf[m.sender] and deaf[m.sender][c]) then return end
+    if m.room and not m.room.members[c] then return end
+    local id = m.room and slotOf(c, m.room.name) or 0
+    c.fire("CHAT_MSG_ADDON", m.prefix, m.text, m.channel, hidden and M.Secret("sender") or m.from, "", 0, id,
+      m.room and m.room.name or "", 0)
+  end
+  local function send(c, prefix, text, channel, target)
+    assert(type(text) == "string" and #text <= 255 and not text:find("%z"), "bad addon message")
+    local s = X.clients[c]
+    if s.code then return s.code end
+    local r
+    if channel == "CHANNEL" then
+      local id = tonumber(target)
+      local name = id and s.slots[id] or (not id and X.nameTarget and target) or nil
+      r = name and room(name, s.faction)
+      if not r or not r.members[c] then return 7 end
+    end
+    local th = s.throttle
+    if th then
+      local n = 1
+      for _, at in ipairs(th.times) do if not th.per or M.now - at < th.per then n = n + 1 end end
+      if n >= th.n then return th.code end
+      th.times[#th.times + 1] = M.now
+    end
+    if s.late then
+      local l = s.late
+      after(l.after, function() notice(c, l.notice, r and r.name or "", r and slotOf(c, r.name)) end)
+      return 0
+    end
+    if s.lose then return 0 end
+    local m = { prefix = prefix, text = text, channel = channel, room = r, name = r and r.name, from = X.senderName(c),
+      sender = c, at = M.now }
+    X.sent[#X.sent + 1] = m
+    after(X.latency, function()
+      local list = {}
+      for i, x in ipairs(W.clients) do list[i] = x end
+      for _, x in ipairs(list) do if X.clients[x] then hand(m, x) end end
+    end)
+    return 0
+  end
+
+  -- opts = { faction = "Horde" | "Alliance", realm = "..." }; opts.general = false: without the game's own /1 and /2
+  function X.attach(c, opts)
+    opts = opts or {}
+    local s = { faction = opts.faction or "Horde", realm = opts.realm or "Forever", slots = {}, asked = {} }
+    if opts.general ~= false then s.slots[1], s.slots[2] = "General", "Trade" end
+    X.clients[c] = s
+    local env = c.env
+    local old = env.C_ChatInfo.SendAddonMessage
+    env.C_ChatInfo.SendAddonMessage = function(prefix, text, channel, target)
+      if channel ~= "CHANNEL" and channel ~= "YELL" then return old(prefix, text, channel, target) end
+      local code = send(c, prefix, text, channel, target)
+      X.calls[#X.calls + 1] = { c = c, prefix = prefix, text = text, channel = channel, target = target, code = code, at = M.now }
+      return code
+    end
+    env.UnitFactionGroup = function(t) if t == "player" then return s.faction end return _G.UnitFactionGroup(t) end
+    env.GetRealmName = function() return noRealm and "" or s.realm end
+    env.GetNormalizedRealmName = function() return noRealm and "" or "Forever" end
+    env.JoinTemporaryChannel = function(name, pw) X.join(c, name, pw); return 0, name end
+    env.JoinChannelByName = env.JoinTemporaryChannel
+    env.LeaveChannelByName = function(name) X.leave(c, name) end
+    env.GetChannelName = function(q)
+      local id = tonumber(q)
+      if not id then id = slotOf(c, q) end
+      if id and s.slots[id] then return id, s.slots[id], 0 end
+      return 0, nil, 0
+    end
+    env.GetChatWindowChannels = function(i)
+      if i ~= 1 then return end
+      local o = {}
+      for id = 1, 20 do
+        local n = s.slots[id]
+        if n and (id <= 2 or X.shown) then o[#o + 1] = n; o[#o + 1] = 0 end
+      end
+      return unpack(o)
+    end
+    env.SetChannelPassword = function(name, pw)
+      local r = room(name, s.faction)
+      if not r.members[c] then return notice(c, "NOT_MEMBER", name) end
+      if r.owner ~= c then return notice(c, "NOT_MODERATOR", name, slotOf(c, name)) end
+      r.pw = pw ~= "" and pw or nil
+      after(X.latency, function() noticeUser(r, "PASSWORD_CHANGED", X.senderName(c)) end)
+    end
+    env.DisplayChannelOwner = function(name)
+      local r = room(name, s.faction)
+      after(X.latency, function() noticeUser(r, "CHANNEL_OWNER", r.owner and X.senderName(r.owner) or "", nil, c) end)
+    end
+    return c
+  end
+
+  -- a client came back (reload, relog): a new client object of the same character, in no channel any more
+  function X.replace(c, new)
+    local s = X.clients[c]
+    for _, r in pairs(X.rooms) do if r.members[c] then out(c, r) end end
+    X.clients[c] = nil
+    return X.attach(new, { faction = s.faction, realm = s.realm })
+  end
+
+  -- the faults
+  function X.deaf(from, to, on)
+    deaf[from] = deaf[from] or {}
+    deaf[from][to] = on ~= false or nil
+  end
+  function X.lateRefusal(c, typ, sec)
+    X.clients[c].late = typ ~= false and { notice = typ or "NOT_ALLOWED_IN_CHANNEL", after = sec or 1 } or nil
+  end
+  function X.lose(c, on) X.clients[c].lose = on ~= false or nil end
+  function X.limit(n) max = n end
+  local function throwOut(c, name, typ)
+    local r = room(name, X.clients[c].faction)
+    if not r.members[c] then return false end
+    noticeUser(r, typ, X.senderName(c), r.owner and X.senderName(r.owner) or "")
+    if typ == "PLAYER_BANNED" then r.banned[c.name] = true end
+    notice(c, "YOU_LEFT", r.name, out(c, r))
+    return true
+  end
+  function X.kick(c, name) return throwOut(c, name, "PLAYER_KICKED") end
+  function X.ban(c, name) return throwOut(c, name, "PLAYER_BANNED") end
+  function X.password(name, pw, faction)
+    local r = room(name, faction or "Horde")
+    r.pw = pw ~= "" and pw or nil
+    noticeUser(r, "PASSWORD_CHANGED", "Fremder Besitzer")
+  end
+  function X.takeOver(name, faction)
+    X.password(name, "besetzt", faction)
+    for _, c in ipairs(W.clients) do
+      local s = X.clients[c]
+      if s and (X.crossFaction or s.faction == (faction or "Horde")) then X.kick(c, name) end
+    end
+  end
+  function X.emptyRealm(on) noRealm = on ~= false end
+  function X.throttle(c, n, code, per)
+    X.clients[c].throttle = n and { n = n, code = code or 8, per = per, times = {} } or nil
+  end
+  function X.refuse(c, code) X.clients[c].code = code end
+  function X.secretSender(on) hidden = on ~= false end
+  return X
 end
 
 ---------------------------------------------------------------------------

@@ -1095,7 +1095,6 @@ L.SCENE_TIP_ATTACKER = "Attacker: {name}"  -- map pin tooltip line of a help cal
 L.SCENE_LEG_CALL = "call for help"  -- [max 32] legend in the tooltip of the map's switch: the red pulsing pin = a help call
 L.SCENE_LEG_SIGHT = "sighting"  -- [max 32] legend in the tooltip of the map's switch: the amber pin = a sighting of a killer by a guildmate or friend
 L.OPT_G_LAYERSIGHT = "Sightings of my killers to guild & friends"  -- [max 44] check box (House Rules, sheet Guild, group SHARE): sightings of my killers go to guild and friends with place and layer, and theirs come in
-L.PROBE_NET = "Net probe: own channel and yell tried once; results in two minutes (/dn probe)."  -- chat after '/dn probe net': the one-time test of an own chat channel and of yell has started
 -- 1.6.0 deaths
 L.FATE_VIEW_PLAYERS = "Players"  -- [max 12] Death Log, view word at the top right: only deaths by players (as before)
 L.FATE_VIEW_ALL = "All"  -- [max 12] Death Log, view word: all deaths (players, creatures, the world) mixed by time; the default
@@ -1634,4 +1633,52 @@ L.BU_POST_CHANGE_GOLD = "Change to {gold}"  -- [max 22] the same button when you
 L.MANUAL_BOUNTY_2 = "{post_new} (top left, or on a poster): name, 1 to 99999 gold, Enter. A name in no book goes into yours."  -- manual paragraph, 232 px wide, wraps; at most three sentences (1.10.0: replaces the line above)
 L.NEWS1100_INPUT = "Posting a bounty is easier: on every poster a word next to the value opens the sheet, and typing in the book is no longer cut off."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
 L.NEWS1100_DEBTS = "Bounty debts: a notice says whom you owe, mail and trade are recognised, and the guild sees who pays."  -- chat, part of the line once per account after the update to 1.10.0 (one sentence)
+-- 1.11.0 net
+L.NP_HEAD = "Channel test"  -- 1.11.0 net: head of the window of /dn probe net (a test for two testers: does a chat channel of our own carry addon messages)
+L.NP_INTRO = "Both testers open this window and press the steps from top to bottom, one after the other."  -- 1.11.0 net: first line under the steps: what the two testers do
+L.NP_S1 = "Send and receive"  -- 1.11.0 net: button of a step: join the channel, send, get an answer
+L.NP_S2 = "By number and by name"  -- 1.11.0 net: button of a step: send to the channel's number and to its name
+L.NP_S3 = "Third player"  -- 1.11.0 net: button of a step: the same with a third player who is no guildmate and no friend
+L.NP_S4 = "Sender's name"  -- 1.11.0 net: button of a step: is the sender's full name right although the text says another one
+L.NP_S5 = "Horde and Alliance"  -- 1.11.0 net: button of a step: do Horde and Alliance hear each other
+L.NP_S6 = "Numbers of /1 and /2"  -- 1.11.0 net: button of a step: do /1 and /2 keep their numbers after joining
+L.NP_S7 = "Combat, instance, reload, zone"  -- 1.11.0 net: button of a step: sending in combat, in an instance, after /reload, after a zone change
+L.NP_S8 = "Measure the throttle"  -- 1.11.0 net: button of a step: how many messages the game lets through (30 at most)
+L.NP_S9 = "Who owns the channel"  -- 1.11.0 net: button of a step: who owns the channel
+L.NP_S10 = "Remember target"  -- 1.11.0 net: button of a step: remember name and GUID of the targeted enemy
+L.NP_S11 = "Again tomorrow"  -- 1.11.0 net: button of a step: step 1 again on the next day
+L.NP_S12 = "YELL (measurement only)"  -- 1.11.0 net: button of a step: the same with YELL, only measured
+L.NP_H3 = "A third player who is neither guildmate nor friend has this window open and has pressed step 1."  -- 1.11.0 net: what to do for NP_S3
+L.NP_H5 = "A tester of the other faction has this window open and has pressed step 1."  -- 1.11.0 net: what to do for NP_S5
+L.NP_H7 = "Press it once each: in combat, in a dungeon, after /reload, after a zone change."  -- 1.11.0 net: what to do for NP_S7
+L.NP_H9 = "Whoever joined first also presses “{button}”."  -- 1.11.0 net: what to do for NP_S9; {button} = NP_PASS
+L.NP_H10 = "Both target the same enemy player and press it, one after the other."  -- 1.11.0 net: what to do for NP_S10
+L.NP_H11 = "Press it on the next day, both again."  -- 1.11.0 net: what to do for NP_S11
+L.NP_GO = "works"  -- 1.11.0 net: result of a step: it works
+L.NP_NO = "fails"  -- 1.11.0 net: result of a step: it does not work
+L.NP_UNCLEAR = "unclear"  -- 1.11.0 net: result of a step: nobody can tell yet
+L.NP_TODAY = "Today"  -- 1.11.0 net: head of a column: results of today
+L.NP_EARLIER = "Earlier"  -- 1.11.0 net: head of a column: results of an earlier day (before there is one)
+L.NP_NEXT = "Next: {step}."  -- 1.11.0 net: {step} = number and name of the next step
+L.NP_BUSY = "Running: {step}. Please wait."  -- 1.11.0 net: a step is running; {step} = its number and name
+L.NP_CHANNEL = "{name} (/{id})"  -- 1.11.0 net: the channel joined; {name} = its name, {id} = its number in the chat
+L.NP_NOCHANNEL = "Not in the channel"  -- 1.11.0 net: no channel joined
+L.NP_PASS = "Set password (test)"  -- 1.11.0 net: button: set a password on the channel and take it off again
+L.NP_RESULT = "Result"  -- 1.11.0 net: button: show the page with all results
+L.NP_BACK = "Steps"  -- 1.11.0 net: button: back to the page with the steps
+L.NP_GREEN = "Green: the channel carries. Build the whole plan."  -- 1.11.0 net: suggestion: everything needed works
+L.NP_YELLOW = "Yellow: it works in part. The realm list only as a beta, switched off."  -- 1.11.0 net: suggestion: works in part
+L.NP_RED = "Red: the channel does not carry. Only guild and friends."  -- 1.11.0 net: suggestion: does not work
+L.NP_OPEN = "Open: step 1 has no result yet."  -- 1.11.0 net: suggestion: step 1 has no result yet
+L.NP_SUGGEST = "A suggestion only; a human decides."  -- 1.11.0 net: line under the suggestion
+L.NP_WHY_NOACK = "No answer: is the second window open?"  -- 1.11.0 net: why a step is unclear
+L.NP_WHY_ONEWAY = "The other one is heard but does not answer: one direction only."  -- 1.11.0 net: why a step does not work
+L.NP_WHY_FIRST = "There is no result from an earlier day yet."  -- 1.11.0 net: why step 11 is unclear
+L.NP_WHY_TARGET = "Target an enemy player first."  -- 1.11.0 net: why step 10 is unclear
+L.NP_WHY_STATES = "Still missing: {list}."  -- 1.11.0 net: why step 7 is unclear; {list} = NP_ST_* joined by commas
+L.NP_WHY_CODE = "Refused: {code}."  -- 1.11.0 net: why a step does not work; {code} = result code or notice of the game
+L.NP_ST_COMBAT = "combat"  -- 1.11.0 net: one of the states of NP_S7: in combat
+L.NP_ST_INSTANCE = "instance"  -- 1.11.0 net: one of the states of NP_S7: in a dungeon, raid or battleground
+L.NP_ST_RELOAD = "reload"  -- 1.11.0 net: one of the states of NP_S7: after /reload
+L.NP_ST_ZONE = "zone change"  -- 1.11.0 net: one of the states of NP_S7: after a change of zone
 end)
