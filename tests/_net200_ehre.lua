@@ -37,7 +37,7 @@ function N.world()
       local text = table.concat(f, "\t")
       assert(#text + 8 <= 255, "too long: " .. #text)
       local m = { from = c, kind = kind, text = text, to = opt and opt.to, prio = opt and opt.prio, delay = opt and opt.delay or 0,
-        at = M.now + (opt and opt.delay or 0) }
+        at = M.now + (opt and opt.delay or 0), done = opt and opt.done }
       W.air[#W.air + 1] = m; W.said[#W.said + 1] = m
       return true
     end
@@ -69,6 +69,10 @@ function N.world()
     if tbl then spec.handle(sender, tbl, { level = level or 60, live = true }) end
     return true
   end
+  -- the word of the channel about what is on its way: it went out, or not (the real one never says it within Send)
+  function W.tell(ok, why)
+    for _, m in ipairs(W.air) do if m.done then m.done(ok, why); m.done = nil end end
+  end
   -- delivers what is due after sec seconds
   function W.pass(sec)
     M.Advance(sec or 200)
@@ -77,6 +81,7 @@ function N.world()
     W.air = later
     table.sort(due, function(a, b) return a.at < b.at end)
     for _, m in ipairs(due) do
+      if m.done then m.done(true); m.done = nil end
       for _, c in ipairs(W.clients) do
         if c ~= m.from and c.online ~= false and (not m.to or m.to == c.full) then
           W.hand(c, m.from.full .. "-Forever", m.kind, m.text, m.from.level)

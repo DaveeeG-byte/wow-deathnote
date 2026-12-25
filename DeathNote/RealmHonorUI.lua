@@ -470,8 +470,9 @@ local function Catch(i)
 end
 function HU.Thank(c)
   if not (c and HU.shown) then return end
-  local ok = H().Thank(HU.shown, c.key, c.t)
-  HU.fail = not ok and c.key .. c.t or nil
+  local id = c.key .. c.t
+  local ok = H().Thank(HU.shown, c.key, c.t, function() HU.fail = id end)
+  HU.fail = not ok and id or nil
   kit().Refresh()
 end
 -- what stands behind a catch: sign, word

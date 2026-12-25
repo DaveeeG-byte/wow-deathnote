@@ -25,7 +25,7 @@ local function filled()
   W = N.world(); c = W.join("Cora", "Klee"); N.toNoon(c); W.wanted("Grimm Zorn"); M.Advance(3600)
   c.ns:Fire("OWN_KILL", G, { t = time() - 60, name = "Grimm Zorn", f = "", mapID = 1 })
   ok((N.A(c, A))); ok((N.W(c, B, A))); ok((N.W(c, B, "Dora Dill"))); ok((N.W(c, B, c.full)))
-  ok((c.H.Hear("T", A, { to = c.full, name = "Grimm Zorn", t = time() - 60 }, { level = 60 }))); ok(c.H.Thank(A, G, time() - 60))
+  ok((c.H.Hear("T", A, { to = c.full, name = "Grimm Zorn", t = time() - 60 }, { level = 60 }))); ok(c.H.Thank(A, G, time() - 60)); W.tell(true)
   return c.env.DeathNoteDB
 end
 

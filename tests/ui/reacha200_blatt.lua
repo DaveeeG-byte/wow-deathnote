@@ -40,6 +40,11 @@ check("one click: one message to the avenger, no text of mine", #W.sent == 1 and
 check("then quiet words in the place of the button", not row(T(2)).thank:IsShown() and row(T(2)).done:IsVisible() and row(T(2)).done._text == L.AV_THANKED and not row(T(2)).got:IsShown())
 W.click(row(T(2)).thank); W.settle()
 check("a second click sends nothing", #W.sent == 1)
+W.hu.fail = nil      -- (the click on the hidden button left it)
+W.sent[1].opt.done(false, "stale"); W.pass()
+check("the channel gives up later: a sentence, the button is back", row(T(2)).thank:IsVisible() and not row(T(2)).done:IsShown() and row(T(2)).got:IsVisible() and row(T(2)).got._text == L.AV_THANK_FAIL)
+W.click(row(T(2)).thank); W.settle(); W.sent[2].opt.done(true); W.pass()
+check("once more, this time it went out", #W.sent == 2 and row(T(2)).done:IsVisible() and not row(T(2)).thank:IsShown() and not row(T(2)).got:IsShown())
 
 -- the poster of a target
 W.click(row(T(2))); W.settle()

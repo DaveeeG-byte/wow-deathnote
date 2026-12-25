@@ -25,6 +25,7 @@
 --   loose       = { { k, s = <shooter>, p = <person>, h = 1|2, t }, ... }  confirmations without the avenger's own word
 --   own         = { { kind = "A"|"W", k, s = <shooter, W only>, t, m, me, sent }, ... }  what I said (all own chars)
 --   got, said   = { { p = <person>, k, t, at, me }, ... }  thanks to me, thanks by me
+--                  (wait = true: still on its way out; not kept over a /reload, which empties the queue)
 
 local ADDON, ns = ...
 local Util = ns.Util
@@ -767,15 +768,23 @@ function Honor.CanThank(who, key, t)
   if n >= C.THANKS_PER_DAY then return false, "flood" end
   return true, nil, ak, key, c.t, me, at
 end
--- one click on somebody's confirmed kill; true, or false and the reason (of CanThank, or of the channel)
-function Honor.Thank(who, key, t)
+-- one click on somebody's confirmed kill; true, or false and the reason (of CanThank, or of the channel). It counts as said
+-- at once and is taken back when the channel gives up on it later (failed: called then, before REALM_HONOR_CHANGED)
+function Honor.Thank(who, key, t, failed)
   local ok, why, ak, k, ct, me, at = Honor.CanThank(who, key, t)
   if not ok then return false, why end
   local N = ns.RealmNet
   if not (N and N.Send) then return false, "off" end
-  local sent, reason = N.Send("T", { to = nameOf(ak), name = nameOf(k), t = ct }, { prio = "new", to = nameOf(ak) })
+  local x = { p = ak, k = k, t = ct, at = at, me = me, wait = true }
+  local function done(out)
+    if out then x.wait = nil; return end
+    for i, y in ipairs(hd and hd.said or {}) do if y == x then table.remove(hd.said, i); break end end
+    if type(failed) == "function" then failed() end
+    changed()
+  end
+  local sent, reason = N.Send("T", { to = nameOf(ak), name = nameOf(k), t = ct }, { prio = "new", to = nameOf(ak), done = done })
   if not sent then return false, reason end
-  table.insert(hd.said, 1, { p = ak, k = k, t = ct, at = at, me = me })
+  table.insert(hd.said, 1, x)
   while #hd.said > C.MAX_THANKS do table.remove(hd.said) end
   changed()
   return true
@@ -848,7 +857,7 @@ local function cleanHead(r, at)
   end)
   for _, f in ipairs({ "got", "said" }) do
     cleanList(r, f, C.MAX_THANKS, function(x)
-      return isKey(x.p) and isKey(x.k) and isKey(x.me) and goodTime(x.t, at) and goodTime(x.at, at) and x.at > at - C.THANKS_DAYS * DAY
+      return x.wait == nil and isKey(x.p) and isKey(x.k) and isKey(x.me) and goodTime(x.t, at) and goodTime(x.at, at) and x.at > at - C.THANKS_DAYS * DAY
     end)
   end
   return r
