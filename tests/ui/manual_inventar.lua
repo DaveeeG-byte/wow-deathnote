@@ -146,4 +146,8 @@ return {
   -- 1.10.0 announce
   { "notice board: a new bounty or hit list call of guildmates and friends pops up once; switch on the sheet Alert", "1.10.0", "start", "MANUAL_START_5" },
   { "wanted version of the alarm: head with the bounty, a line of its own naming who posted it", "1.10.0", "alert", "MANUAL_ALARM_3" },
+  -- versions that change nothing a player sees (format: ma171_stand.lua)
+  unchanged = {
+    ["1.11.0"] = "nothing the player sees changes, because the new interface RevengeBookAPI only speaks to other addons",
+  },
 }

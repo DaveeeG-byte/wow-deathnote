@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Revenge Book Example
+## Notes: Prints who avenged you. Shows how to use RevengeBookAPI.
+## OptionalDeps: DeathNote
+## SavedVariables: RevengeBookExampleDB
+
+RevengeBookExample.lua

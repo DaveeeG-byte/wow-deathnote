@@ -642,6 +642,8 @@ local function applyV(ctx, m, short, full, t)
   s.av = s.av + 1
   st.avengedReceived = (st.avengedReceived or 0) + 1
   B.updated()
+  -- 1.11.0 api: the fact, before the notice's switch, delay and "one notice per kill" (API.lua)
+  if mineHit then ns:Fire("AVENGED_HEARD", m.key, m.by, m.t, ctx.src) end
   -- "for you" only to whom the killer killed or with whom he took part; one notice per kill: when the same
   -- kill comes as "taken down" (target of the hit list), that message is the one
   -- (1.2.1 fix: also with e = 1 the notice waits and asks; when that E never came, "avenged" is the one notice)
