@@ -74,6 +74,8 @@ do
   w, early = login(db)
   s = shown[1]
   if s then s.open(); w.settle(); check("a click leads to the highest", w.ru.view == "bounty" and w.ui.sel == "t\0" .. B.KEY) end
+  w.ui.Open("t\0Zweiter-Mann"); w.settle()
+  check("the way in with another one: that one", w.ui.sel == "t\0Zweiter-Mann" and w.has("Zweiter Mann"))
   db = w.save()
   login(db); check("next login, nothing new: silence", #shown == 0)
   db = w.save()
