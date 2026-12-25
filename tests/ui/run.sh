@@ -225,5 +225,13 @@ for t in tests/ui/in1100_*.lua tests/ui/jo1100_0[125]_*.lua tests/ui/jn1100_05_*
   printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
 done
 
+# 1.11.0 net: the window of the guided channel test (/dn probe net)
+for t in "$adir"/NetProbeUI.lua tests/ui/sonde200_*.lua; do
+  luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; }
+done
+if [ "$src" = "$adir" ] && [ -f "$adir/NetProbeUI.lua" ]; then
+  for t in tests/ui/sonde200_*.lua; do luajit "$t" . || status=1; done
+fi
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status

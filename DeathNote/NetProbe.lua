@@ -299,7 +299,13 @@ function Net.IsStranger(short)
     local g = not IsSecret(a) and type(a) == "table" and a.gameAccountInfo or nil
     if not IsSecret(g) and type(g) == "table" and same(g.characterName) then return false end
   end
-  if True(Call_(_G.IsInGuild)) and not short:find(" ", 1, true) then return nil end
+  if True(Call_(_G.IsInGuild)) then
+    -- the roster may name guildmates without surname: the same first name counts as one of them here
+    for i = 1, math.min(1000, Num(Call_(_G.GetNumGuildMembers)) or 0) do
+      if same((Call_(_G.GetGuildRosterInfo, i))) then return false end
+    end
+    if not short:find(" ", 1, true) then return nil end
+  end
   return true
 end
 
@@ -578,9 +584,9 @@ run[6] = function()
   local info = ("/1 %s > %s, /2 %s > %s, chat window %s"):format(tostring(c.before1), tostring(c.after1), tostring(c.before2),
     tostring(c.after2), c.shown == nil and "?" or tostring(c.shown))
   busy = nil
-  if c.before1 ~= c.after1 or c.before2 ~= c.after2 then store(6, "no", "moved", info)
+  if not c.before1 and not c.before2 then store(6, "unclear", "nogeneral", info)
+  elseif c.before1 ~= c.after1 or c.before2 ~= c.after2 then store(6, "no", "moved", info)
   elseif c.shown == true then store(6, "no", "shown", info)
-  elseif not c.before1 and not c.before2 then store(6, "unclear", "nogeneral", info)
   else store(6, "go", nil, info) end
 end
 

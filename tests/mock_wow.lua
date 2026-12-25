@@ -740,6 +740,7 @@ function M.NewChannels(W)
       X.calls[#X.calls + 1] = { c = c, prefix = prefix, text = text, channel = channel, target = target, code = code, at = M.now }
       return code
     end
+    env.date = rawget(_G, "date") or os.date
     env.UnitFactionGroup = function(t) if t == "player" then return s.faction end return _G.UnitFactionGroup(t) end
     env.GetRealmName = function() return noRealm and "" or s.realm end
     env.GetNormalizedRealmName = function() return noRealm and "" or "Forever" end

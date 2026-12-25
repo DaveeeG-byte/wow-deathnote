@@ -158,8 +158,7 @@ local function Build()
   for i = 1, Net.STEPS do
     local y = -64 - (i - 1) * NU.ROW_H
     local b = Kit.InkButton(S, "", NU.BTN_W, 22, function()
-      lastStep = i
-      Net.Step(i)
+      if Net.Step(i) then lastStep = i end
       NU.Fill()
     end)
     b:SetPoint("TOPLEFT", 20, y)
@@ -171,8 +170,7 @@ local function Build()
     S.rows[i] = r
   end
   S.pass = Kit.InkButton(S, "", NU.BTN_W, 22, function()
-    lastStep = 9
-    Net.Password()
+    if Net.Password() then lastStep = 9 end
     NU.Fill()
   end)
   S.pass:SetPoint("TOPLEFT", 20, -368)
