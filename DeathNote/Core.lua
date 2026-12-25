@@ -653,7 +653,7 @@ function ns.HandleSlash(msg)
     Util.Print(on and L.CHAT_ALARM_ON or L.CHAT_ALARM_OFF)
   elseif cmd == "probe" then
     -- "/dn probe combatlog" also tries to register the (closed) combat log; plain "/dn probe" never does
-    -- 1.6.0 call: "/dn probe net" tries a channel of our own and YELL once (Call.lua)
+    -- 1.6.0 call: "/dn probe net" opens the guided channel test (Call.lua, NetProbe.lua)
     if rest:lower() == "net" then
       if ns.Call and ns.Call.ProbeNet then ns.Call.ProbeNet() end
       return

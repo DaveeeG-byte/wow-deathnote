@@ -10,7 +10,8 @@
 --   1 P map x y t key display      map ID, x and y in tenths of a percent (as L), time, the attacker (key and shown
 --                                  name, both empty when there is none; a name without a key when the target has no
 --                                  surname the book can read)
---   1 N t                          /dn probe net only: the test message on CHANNEL and YELL (counted, nothing else)
+--   1 N t                          the test message of /dn probe net up to 1.10.0 (counted, nothing else; the test since
+--                                  1.11.0 has a prefix of its own, NetProbe.lua)
 -- Ways: GUILD (in a guild), RAID or PARTY (in a group), each bound friend who answered with the book in this session
 -- (WHISPER, else Battle.net). Cooldown COOLDOWN seconds. Received: only from GUILD, PARTY, RAID and from friends
 -- (whisper of a name on the friend list, Battle.net), at most one call per sender per PER_SENDER seconds and
@@ -59,7 +60,6 @@ local C = {
   CODES_MAX = 12,           -- different result codes counted per way (probe)
   NAME_MAX = 48,            -- bytes of the attacker's shown name
   LINKS = 40,               -- chat links kept for a click
-  NET_CHANNEL = "RBkNetProbe", NET_STAY = 120, NET_WAIT = 2,
   HEARD_MAX = 999,
 }
 Call.C = C
@@ -791,46 +791,12 @@ function Call.Scenes(out, t)
 end
 
 ---------------------------------------------------------------------------
--- /dn probe net: one try of a channel of our own and of YELL (for a test with two clients)
+-- /dn probe net: the guided channel test (NetProbe.lua, 1.11.0). The counters of its first form (1.6.0) stay readable in
+-- DeathNoteDB.probe.call.net; messages 1 N of older versions are still counted there (netHeard).
 ---------------------------------------------------------------------------
-local function codeText(ok, code) return (ok and "ok:" or "no:") .. tostring(code) end
 function Call.ProbeNet()
-  L = ns.L
-  local p = Call.Probe()
-  if not p then return false end
-  local net = { at = now(), heard = type(p.net) == "table" and type(p.net.heard) == "table" and p.net.heard or {} }
-  p.net = net
-  local join = rawget(_G, "JoinChannelByName")
-  if type(join) == "function" then
-    local ok, a = pcall(join, C.NET_CHANNEL)
-    net.join = ok and (IsSecret(a) and "secret" or tostring(a)) or "error"
-  else
-    net.join = "noapi"
-  end
-  Util.Print(L.PROBE_NET)
-  local t = tostring(now())
-  After(C.NET_WAIT, function()
-    local gcn = rawget(_G, "GetChannelName")
-    local id = type(gcn) == "function" and Num(Call_(gcn, C.NET_CHANNEL)) or nil
-    net.channelId = id
-    if id and id > 0 then
-      net.channel = codeText(Call.SendOne(C.PREFIX, "1\tN\t" .. t, "CHANNEL", id))
-    else
-      net.channel = "nochannel"
-    end
-    net.yell = codeText(Call.SendOne(C.PREFIX, "1\tN\t" .. t, "YELL"))
-    Util.Print(("probe net: join %s · CHANNEL %s · YELL %s"):format(tostring(net.join), tostring(net.channel), tostring(net.yell)))
-  end)
-  After(C.NET_STAY, function()
-    local leave = rawget(_G, "LeaveChannelByName")
-    if type(leave) == "function" then
-      local ok = pcall(leave, C.NET_CHANNEL)
-      net.left = ok
-    end
-    local hd = net.heard
-    Util.Print(("probe net: heard CHANNEL %d · YELL %d"):format(tonumber(hd.CHANNEL) or 0, tonumber(hd.YELL) or 0))
-  end)
-  return true
+  local N = ns.NetProbe
+  return N ~= nil and N.Open()
 end
 
 -- for /dn probe: what is true right now (the counters themselves stay in DeathNoteDB.probe.call)

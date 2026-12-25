@@ -285,33 +285,29 @@ H.lauf("Sonde: Codes gedeckelt, bleibt ueber /dn probe erhalten, kaputte Sonde w
     and q.unsinn == nil and q.codes["T.calm"].GUILD ~= nil)
 end)
 
-H.lauf("/dn probe net: Kanal, CHANNEL und YELL einmal, Zaehler, Kanal wieder verlassen", function()
+-- 1.11.0: "/dn probe net" opens the guided test (NetProbe.lua, tests/test_sonde200_kanal.lua); it joins and sends nothing
+-- by itself any more. The counters of the first form stay readable, messages of older versions are still counted.
+H.lauf("/dn probe net: oeffnet nur, alte Probe-Nachrichten werden weiter gezaehlt", function()
   local W = welt()
-  local a = W.client("Anton", "Wurst", G)
+  local files = {}
+  for _, f in ipairs(require("mock_wow").Files()) do files[#files + 1] = f end
+  files[#files + 1] = "NetProbe.lua"
+  local a = W.client("Anton", "Wurst", G, { files = files })
   a.login(); W.run(45)
-  local joined, left = {}, {}
+  local joined = {}
   a.env.JoinChannelByName = function(n) joined[#joined + 1] = n; return 1, n end
-  a.env.LeaveChannelByName = function(n) left[#left + 1] = n end
-  a.env.GetChannelName = function(n) return n == "RBkNetProbe" and 5 or 0 end
-  H.erwartet("ohne Befehl nichts", #joined == 0)
+  a.env.GetChannelName = function() return 0 end
   a.ns.HandleSlash("probe net")
   W.run(3)
-  local net = a.env.DeathNoteDB.probe.call.net
-  local chan, yell = 0, 0
-  for _, m in ipairs(W.sent) do
-    if m.prefix == SOS and m.channel == "CHANNEL" then chan = chan + 1 end
-    if m.prefix == SOS and m.channel == "YELL" then yell = yell + 1 end
-  end
-  H.erwartet("einmal beigetreten, je eine Nachricht", #joined == 1 and chan == 1 and yell == 1, chan .. "/" .. yell)
-  H.erwartet("Codes gespeichert", net and net.join == "1" and net.channel == "ok:0" and net.yell == "ok:0",
-    net and (tostring(net.channel) .. " " .. tostring(net.yell)))
+  local net = 0
+  for _, m in ipairs(W.sent) do if m.channel == "CHANNEL" or m.channel == "YELL" then net = net + 1 end end
+  H.erwartet("Fenster offen, kein Beitritt, nichts gesendet", a.ns.NetProbe.IsOpen() and #joined == 0 and net == 0, #joined .. "/" .. net)
   a.fire("CHAT_MSG_ADDON", SOS, "1\tN\t5", "CHANNEL", "Kollege-Forever")
   a.fire("CHAT_MSG_ADDON", SOS, "1\tN\t5", "YELL", "Kollege-Forever")
   a.fire("CHAT_MSG_ADDON", SOS, "1\tN\t5", "YELL", "Anton-Forever")
-  H.erwartet("fremde Probe gezaehlt, eigenes Echo nicht", net.heard.CHANNEL == 1 and net.heard.YELL == 1)
+  local heard = a.env.DeathNoteDB.probe.call.net.heard
+  H.erwartet("fremde Probe gezaehlt, eigenes Echo nicht", heard.CHANNEL == 1 and heard.YELL == 1)
   H.erwartet("keine Meldung daraus", H.zaehle(a, "HELP_CALL") == 0)
-  W.run(120)
-  H.erwartet("nach zwei Minuten verlassen", #left == 1 and net.left == true)
 end)
 
 H.fertig()

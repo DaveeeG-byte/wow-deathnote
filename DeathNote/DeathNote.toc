@@ -88,6 +88,8 @@ Chronicle.lua
 GuildLog.lua
 # 1.6.0 call: the help call (own prefix) and sightings with place and layer (message T); data only, the screen is CallUI.lua
 Call.lua
+# 1.11.0 net: /dn probe net, the guided channel test for testers (logic; the window is NetProbeUI.lua)
+NetProbe.lua
 # 1.6.0 deaths: every own death with its cause (creatures, the world); data and words only, the views are FatesUI.lua
 Fates.lua
 # Most Wanted: the wanted players in reach, worked out by every client itself (data and rules only; off, see Realm.GATE)
@@ -121,6 +123,8 @@ Debt.lua
 DebtUI.lua
 # 1.6.4 move: the placing mode (/dn move): samples of the alarm and the notices to drag, their places kept
 Place.lua
+# 1.11.0 net: the window of /dn probe net
+NetProbeUI.lua
 # 1.10.0 announce: the notice board (a new bounty or hit list call of guildmates and friends pops up once)
 Notice.lua
 # 1.11.0 api: the interface for other addons (global RevengeBookAPI, see API.md); reads and listens only
