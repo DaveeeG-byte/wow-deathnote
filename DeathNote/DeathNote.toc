@@ -94,6 +94,7 @@ NetProbe.lua
 Fates.lua
 # Most Wanted: the wanted players in reach, worked out by every client itself (data and rules only; off, see Realm.GATE)
 Realm.lua
+RealmNet.lua
 # Most Wanted: the bounty everybody in reach can see (data, rules and messages only)
 RealmBounty.lua
 # Most Wanted: the board of the avengers (messages A, W, T; data and rules only)
