@@ -43,6 +43,12 @@ ns.Theme.Register("parchment", {
     tipListed     = "#c8704c",
     tabOn         = "#160c04",     -- 1.8.0 band: sepia on the parchment flap of the active tab
     tabOnAccent   = "#681a0c",     -- seal red number on the flap
+    -- 2.0.0 face: the five meanings (Theme.MEANINGS): writing on paper, always with their sign; `rest` is ink
+    meanOpen      = "#681a0c",
+    meanDone      = "#26400f",
+    meanGold      = "#4c3000",
+    meanFresh     = "#1f3a50",
+    meanRest      = "#160c04",
   },
   tex = {
     paper = "parchment_paper.tga", -- own pictures, not a tint of the white paper
@@ -50,6 +56,7 @@ ns.Theme.Register("parchment", {
     slip  = "parchment_slip.tga",
     cover = "g_cover.tga",         -- grey kit cover, tinted to dark warm leather
     pin   = "parchment_seal.tga",
+    silhouette = "parchment_face.tga",  -- 2.0.0 face: a cut-out profile
   },
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey; paper, page and slip keep their own colours
   tint = {

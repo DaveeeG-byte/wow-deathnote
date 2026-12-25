@@ -39,10 +39,17 @@ ns.Theme.Register("trade", {
     tipListed     = "#c86048",
     tabOn         = "#0e1628",     -- 1.8.0 band: ballpoint blue on the light card of the active tab
     tabOnAccent   = "#8a1414",     -- stamp-pad red number on the card
+    -- 2.0.0 face: the five meanings (Theme.MEANINGS): writing on paper, always with their sign; `rest` is ink
+    meanOpen      = "#731010",
+    meanDone      = "#184124",
+    meanGold      = "#4c3400",
+    meanFresh     = "#183672",
+    meanRest      = "#0e1628",
   },
   tex = {
     cover = "g_cover.tga",         -- grey kit cover, tinted to hardboard brown
     pin   = "trade_clamp.tga",
+    silhouette = "trade_face.tga",  -- 2.0.0 face: the head printed on a form
   },
   tint = {
     cover = "#775b3f",             -- mean #443424

@@ -74,13 +74,30 @@ Theme.COLORS = {
   "stampCount",    -- the "2x" next to the revenge stamp
   -- tooltip and chat lines (|cff colours)
   "tipLabel", "tipText", "tipListed", "tipNote",
+  -- 2.0.0 face: the five meanings of the book (Theme.MEANINGS), writing on paper of any size (4.5:1 on page and poster,
+  -- tests/test_gesicht200_farben.lua). Never alone: Look.Meaning hands out the sign with the colour
+  "meanOpen", "meanDone", "meanGold", "meanFresh", "meanRest",
 }
+-- 2.0.0 face: what a colour means, the same in every cover: colour role, sign (picture in Media\, white, tinted with the
+-- role), word (language key: the word where nothing more exact stands). A cover changes the colour, never the meaning.
+--   open   he leads, or gold is still owed          done   avenged, paid, even
+--   gold   a bounty stands                          fresh  in sight or just seen
+--   rest   nothing to do: pardoned, declined, does not count
+Theme.MEANINGS = {
+  open  = { color = "meanOpen",  sign = "sign_open.tga",  word = "STATE_OPEN" },
+  done  = { color = "meanDone",  sign = "sign_done.tga",  word = "STATE_EVEN" },
+  gold  = { color = "meanGold",  sign = "sign_gold.tga",  word = "POSTER_BOUNTY" },
+  fresh = { color = "meanFresh", sign = "sign_fresh.tga", word = "MEAN_FRESH" },
+  rest  = { color = "meanRest",  sign = "sign_rest.tga",  word = "MEAN_REST" },
+}
+Theme.MEANING_ORDER = { "open", "done", "gold", "fresh", "rest" }
 -- old names in ns.Look for the roles that had one (same table)
 Theme.LOOK_NAMES = { ink = "INK", accent = "RED", accentSmall = "RED_INK", accentOnCover = "RED_ON_BLACK",
   onCover = "BONE", faded = "FADED", black = "BLACK", tabOff = "TAB_OFF", warn = "WARN" }
 -- textures of the theme; value: file in Media\ ("paper.tga") or a client path ("Interface\\...")
 Theme.TEXTURES = { "paper", "page", "cover", "ink", "mugshot", "edge", "check", "pin", "skull", "tape", "tri",
-  "border", "coin", "gear", "slip" }
+  "border", "coin", "gear", "slip",
+  "silhouette" }   -- 2.0.0 face: the photo of somebody of whom the book knows neither race nor class (white, tinted)
 -- tints (SetVertexColor after the texture): every texture key plus "stamp" (all stamp pictures); absent = none
 Theme.TINTS = { "stamp" }
 for _, k in ipairs(Theme.TEXTURES) do Theme.TINTS[#Theme.TINTS + 1] = k end
@@ -89,6 +106,7 @@ Theme.STAMPS = { "nr1", "rache", "pardon", "suspect", "guild", "hunt" }
 -- fallback colours: shown instead of a texture whose file is missing (name = texture key or a variant)
 Theme.FALLBACKS = { "paper", "page", "cover", "coverDark", "ink", "inkRed", "mugshot", "mugshotDark", "edge",
   "check", "pin", "skull", "tape", "tri", "gear", "stamp", "stampNotice", "white", "classes", "icon", "slip",
+  "silhouette",
   "tab", "tabOn", "rail" }   -- 1.8.0 band: the band's pictures (the mean colour of each picture)
 -- 1.8.0 band: the look of the band (field band); every key optional, a theme without the field keeps the black book's
 -- band (glaze tabFill, red line under the active tab). Pictures are files in Media\ with their own colours (no tint):

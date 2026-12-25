@@ -40,12 +40,19 @@ ns.Theme.Register("harbor", {
     tipListed     = "#c06050",
     tabOn         = "#1a1206",     -- 1.8.0 band: engraved dark on the polished brass of the active tab
     tabOnAccent   = "#540810",     -- oxblood number on the brass
+    -- 2.0.0 face: the five meanings (Theme.MEANINGS): writing on paper, always with their sign; `rest` is ink
+    meanOpen      = "#6f0d17",
+    meanDone      = "#103d34",
+    meanGold      = "#493200",
+    meanFresh     = "#153856",
+    meanRest      = "#101a24",
   },
   tex = {
     cover   = "g_cover.tga",       -- grey kit cover, tinted to sailcloth blue
     mugshot = "g_cover.tga",       -- the same cloth, sand coloured: a sail behind the photo
     pin     = "harbor_dagger.tga",
     tape    = "harbor_nail.tga",   -- brass nails (tinted) where the black book has tape
+    silhouette = "harbor_face.tga",  -- 2.0.0 face: a head under a tricorn
   },
   -- tints (SetVertexColor multiplies): kit cover centre about 57 % grey, paper and page as in the black book
   tint = {

@@ -51,6 +51,12 @@ ns.Theme.Register("notebook", {
     tipText       = "#d8c8a8",
     tipListed     = "#b05040",
     tipNote       = "#a89878",
+    -- 2.0.0 face: the five meanings (Theme.MEANINGS): writing on paper, always with their sign; `rest` is ink
+    meanOpen      = "#820707",
+    meanDone      = "#1c4420",
+    meanGold      = "#533b00",
+    meanFresh     = "#1c3a66",
+    meanRest      = { 0.08, 0.07, 0.07 },
   },
   -- files in Media\ or client paths
   tex = {
@@ -69,6 +75,7 @@ ns.Theme.Register("notebook", {
     coin    = "Interface\\MoneyFrame\\UI-GoldIcon",    -- coin on a killer with a bounty
     gear    = "Interface\\Buttons\\UI-OptionsButton",  -- house rules button
     slip    = "slip.tga",       -- 1.3.0: torn-out strip of a page under the on-screen notice (no tint: falls back to tint.paper)
+    silhouette = "notebook_face.tga",  -- 2.0.0 face: a shadowed head
   },
   tint = {},                    -- the black book's textures carry their own colours
   stamp = {
@@ -104,6 +111,7 @@ ns.Theme.Register("notebook", {
     tab         = { 0.15, 0.14, 0.13, 1 },
     tabOn       = { 0.20, 0.19, 0.18, 1 },
     rail        = { 0.30, 0.28, 0.25, 1 },
+    silhouette  = { 0.45, 0.44, 0.42, 1 },
   },
   -- role -> kind in Locale.FONTS: title Skurri, head and hand Morpheus, body Friz Quadrata, type Nimrod;
   -- 1.8.0 band: the book title on the band in Skurri and the tabs in Friz Quadrata as before (no own fonts)
