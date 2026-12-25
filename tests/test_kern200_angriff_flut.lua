@@ -21,6 +21,13 @@ test("invented killers in masses: 6 a day per sender, the store stays capped, re
   ok(K.size(ks) <= R.C.MAX_KILLERS); eq(R.Tier(G), 1); ok(ks["Echter-Zorn"], "one honest voice is not pushed out by ten loud ones")
 end)
 
+test("loud senders lose their own inventions first: an older single deed of an honest victim stays", function()
+  K.load(); K.toNoon()
+  K.hear("Ehrlich Opfer", { name = "Echter Zorn", t = time() - 9000 })
+  for s = 1, 120 do for i = 1, 6 do K.hear(K.victim(s), { name = "K" .. K.word(s * 10 + i) .. " Zorn", t = time() - 60 }) end end
+  ok(_G.DeathNoteDB.realm.killers["Echter-Zorn"])
+end)
+
 test("an old message again and again: once, and after 14 days not at all", function()
   local _, R = K.load()
   local t = time() - 60

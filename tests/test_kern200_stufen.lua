@@ -106,6 +106,7 @@ end)
 test("full store: 500 killers, those with the fewest independent victims go first", function()
   local _, R = K.load(); K.toNoon()
   K.gank("Grimm Zorn", 5, 3, 2, 0)
+  M.Advance(10000)   -- every one of the 700 is newer than his deeds
   for i = 1, 700 do ok((K.hear(K.victim(1000 + i), { name = "K" .. K.word(i) .. " Zorn", t = time() - 7000 + i }))) end
   local ks = _G.DeathNoteDB.realm.killers
   ok(K.size(ks) <= 500 and K.size(ks) >= 480, K.size(ks)); eq(R.Tier(G), 1)

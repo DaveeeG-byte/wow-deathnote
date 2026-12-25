@@ -88,7 +88,11 @@ function S.run(o)
   local meta = { level = 60 }
   local truth, pair, perDay = {}, {}, {}   -- the same rules without any cap, worked out in the plainest way
   local sum, top, n, over, listTop, lists = 0, 0, 0, 0, 0, 0
+  -- the collector runs between the measurements only: most of what it walks through is the simulation's own data
+  collectgarbage(); collectgarbage("stop")
+  local slow = {}
   for i = 1, #ev do
+    if i % 20000 == 0 then collectgarbage(); collectgarbage("stop") end
     local e = ev[i]
     if e[1] >= stop then break end
     M.epoch = e[1] - M.now
@@ -102,6 +106,7 @@ function S.run(o)
     local dt = clock() - c0
     sum, n, top = sum + dt, n + 1, math.max(top, dt)
     if dt > 0.0001 then over = over + 1 end
+    if dt > 0.001 then slow[#slow + 1] = dt end
     if o.check then
       local day = R.DayOf(e[4])
       local pk, dk = v .. ":" .. x .. ":" .. day, v .. ":" .. day
@@ -118,8 +123,10 @@ function S.run(o)
     end
   end
   M.epoch = stop - M.now
+  collectgarbage("restart")
+  table.sort(slow, function(a, b) return a > b end)
   local c0 = clock(); R.List(); listTop = math.max(listTop, clock() - c0)
-  local out = { senders = N, enemies = enemies, gankers = gankers, heard = n, avg = sum / n * 1e3, top = top * 1e3, over = over,
+  local out = { senders = N, enemies = enemies, gankers = gankers, heard = n, avg = sum / n * 1e3, top = top * 1e3, over = over, slow = slow,
     list = listTop * 1e3, killers = K.size(_G.DeathNoteDB.realm.killers), counters = R.Counters() }
   out.wanted, out.most = R.Count()
   local function id(key) local s, i = key:match("^T(%a+)%-"), 0; for c in s:gmatch(".") do i = i * 26 + c:lower():byte() - 97 end return i end

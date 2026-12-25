@@ -63,6 +63,26 @@ never("the damage meter names him", function()
   K.die({ norecap = true })
 end)
 
+test("each condition alone keeps the statement back, with its reason", function()
+  local ns, R = K.load(); K.die()
+  local base = ns.Store.Deaths()[1]
+  ok(R.OwnDeed(base, "Grimm-Zorn"))
+  local function why(over, key)
+    local j = {}
+    for k, v in pairs(base) do j[k] = v end
+    for k, v in pairs(over) do j[k] = v end
+    local d, w = R.OwnDeed(j, key or "Grimm-Zorn"); eq(d, nil); return w
+  end
+  eq(why({ sure = false }), "unsure"); eq(why({ kind = "unknown" }), "unsure"); eq(why({ counted = false }), "place")
+  for _, s in ipairs({ "meter", "combatlog", "suspect", "manual" }) do eq(why({ source = s }), "unsure") end
+  eq(why({ killerKey = "Ein-Anderer" }), "killer"); eq(why({ me = "Zweit Char" }), "me"); eq(why({ me = "Varorak" }), "me")
+  eq(why({ t = base.t + 1 }), "unsure", "no deed in the book for it"); eq(why({ myLevel = 0 }), "level")
+  local e = ns.Store.Get("Grimm-Zorn")
+  for _, role in ipairs({ "assist", "suspect", "attack" }) do e.deaths[1].role = role; eq(why({}), "unsure") end
+  e.deaths[1].role, e.deaths[1].source = "kill", "manual"; eq(why({}), "unsure"); e.deaths[1].source = "recap"
+  e.guid = nil; eq(why({}), "guid")
+end)
+
 test("an assist never goes out, only the killing blow does", function()
   local ns = K.load()
   M.AddEnemy("nameplate1", { name = "Helfer", surname = "Tal", guid = "Player-93-0000DDDD" })

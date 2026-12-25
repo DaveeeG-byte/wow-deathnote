@@ -505,9 +505,11 @@ local function evict(at)
   table.sort(sorted)
   local n = min(#sorted, nKillers - C.MAX_KILLERS + C.EVICT)
   local limit = sorted[n]
-  for i = 1, #all do
-    local x = rank[all[i]]
-    if n > 0 and x and x <= limit then dropKiller(all[i], at); n = n - 1 end
+  for pass = 1, 2 do   -- those below the limit first, then as many at the limit as are left
+    for i = 1, #all do
+      local x = rank[all[i]]
+      if n > 0 and x and ((pass == 1 and x < limit) or (pass == 2 and x == limit)) then dropKiller(all[i], at); n = n - 1 end
+    end
   end
 end
 
