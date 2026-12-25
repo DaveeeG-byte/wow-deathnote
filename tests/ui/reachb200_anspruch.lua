@@ -53,6 +53,7 @@ for _, theme in ipairs(B.THEMES) do
   for _, c in ipairs(W.B.Claims()) do if c.by == "Anton Wurst" then c1 = c else c2 = c end end
   check(T .. "declined, the later one is open now", c1.state == "declined" and c2.state == "open", c1.state .. " " .. c2.state)
   W.tick(1); W.settle()
+  check(T .. "the stamp lies beside the button", B.Q.H.over(W, ui.sheet.stamp, ui.sheet.acts[1]) == false)
   check(T .. "the stamp DECLINED", ui.sheet.stamp:IsVisible() and W.has(L.STAMP_DECLINED) and not ui.sheet.how:IsVisible())
   W.press(L.ACT_REOPEN); W.settle()
   check(T .. "open again", c1.state == "open" and c2.state == "later" and not ui.sheet.stamp:IsVisible())
@@ -80,9 +81,12 @@ for _, theme in ipairs(B.THEMES) do
   local n; for _, m in ipairs(W.out()) do if m.kind == "N" then n = m end end
   check(T .. "told, once, with what it means", x.un ~= nil and n ~= nil and W.button(L.REACHB_NOT) == nil
     and W.has(F(L.REACHB_NOT_SAID, { count = 3, button = L.REACHB_GOT })), W.words())
+  local notes = 0
+  ns.Extras.Debt = function() notes = notes + 1 end
   W.press(L.REACHB_GOT); W.settle()
   check(T .. "the gold came after all: the stamp PAID", x.state == "paid" and x.un == nil and W.has(L.STAMP_PAID) and W.button(L.REACHB_GOT) == nil)
-  check(T .. "his own click brings no notice", not W.shown("DeathNoteBanner") or not W.frame("DeathNoteBanner").debt)
+  W.tick(3)
+  check(T .. "his own click brings no notice", notes == 0, notes)
   check(T .. "nothing asked of the client", #W.calls == 0)
   check(T .. "no error", W.errors() == 0, select(2, W.errors()))
 end

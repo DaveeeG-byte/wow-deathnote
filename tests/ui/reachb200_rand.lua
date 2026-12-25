@@ -69,6 +69,10 @@ do
   local s = shown[1]
   check("login: one notice for all, not in the first seconds", early == 0 and #shown == 1 and s.big == "160g"
     and s.line == w.ns.F(w.L.REACHB_NEWS, { count = 2, gold = "160g" }), #shown)
+  local early2 = 0
+  login(db, function(x) x.ns.Notice.Once(function() early2 = early2 + 1 end); x.tick(10); check("the quiet after the login holds for it too", early2 == 0) end)
+  w, early = login(db)
+  s = shown[1]
   if s then s.open(); w.settle(); check("a click leads to the highest", w.ru.view == "bounty" and w.ui.sel == "t\0" .. B.KEY) end
   db = w.save()
   login(db); check("next login, nothing new: silence", #shown == 0)
