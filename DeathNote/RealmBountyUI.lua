@@ -612,9 +612,9 @@ function RBU.EarnedSheet(x)
   lines[#lines + 1] = Fmt(L[RBU.EARNED_NOTE[x.state] or "EARNED_NOTE_SENT"], { name = owner, char = char, button = L.REACHB_GOT })
   local acts, stamp
   if x.state ~= "paid" and x.state ~= "gone" then
-    local days = X.C.UNPAID_DAYS
+    local days = ns.Realm.C.BOUNTY.UNPAID_DAYS
     local from = x.t + days * DAY
-    local early = time() < from
+    local early = ns.Realm.Now() < from
     local note
     if x.un then note = Fmt(L.REACHB_NOT_SAID, { count = ns.Realm.C.UNPAID_SHOOTERS, button = L.REACHB_GOT })
     elseif early then note = Fmt(L.REACHB_NOT_EARLY, { button = L.REACHB_NOT, time = Look.When(from), days = days }) end
