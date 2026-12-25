@@ -33,6 +33,7 @@ local PARENTLESS = {   -- file -> count of CreateFrame without a parent (never s
   ["FeudUI.lua"] = 1,   -- the page in the game's options (Settings takes it as its canvas)
   ["Plate.lua"] = 1,    -- the event frame of the nameplate mark
   ["Probe.lua"] = 1,    -- a scratch frame to test event registration
+  ["RealmNet.lua"] = 1,  -- the event frame of the channel (its events are given back when the realm part is off)
 }
 local CHILDREN = { DeathNoteMenu = "the row menu, child of the book", DeathNoteSearch = "the search field, in the book",
   DeathNoteMinimapButton = "the own minimap button, on the minimap edge" }
