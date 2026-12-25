@@ -289,7 +289,10 @@ end)
 -- by itself any more. The counters of the first form stay readable, messages of older versions are still counted.
 H.lauf("/dn probe net: oeffnet nur, alte Probe-Nachrichten werden weiter gezaehlt", function()
   local W = welt()
-  local a = W.client("Anton", "Wurst", G)
+  local files = {}
+  for _, f in ipairs(require("mock_wow").Files()) do files[#files + 1] = f end
+  files[#files + 1] = "NetProbe.lua"
+  local a = W.client("Anton", "Wurst", G, { files = files })
   a.login(); W.run(45)
   local joined = {}
   a.env.JoinChannelByName = function(n) joined[#joined + 1] = n; return 1, n end
