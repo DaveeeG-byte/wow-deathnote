@@ -393,7 +393,7 @@ local function rank(c0)
   for _, c in ipairs(d.claims) do
     if sameBounty(c, c0) then
       if c.state == "paid" then paid = c
-      elseif (c.state == "open" or c.state == "later") and (not first or c.t < first.t or (c.t == first.t and c.by < first.by)) then
+      elseif c.state ~= "declined" and (not first or c.t < first.t or (c.t == first.t and c.by < first.by)) then
         first = c
       end
     end
@@ -421,7 +421,8 @@ local function mineClaim(c)
 end
 
 -- what supports a kill, for the poster's decision: witnesses (names), map, level of the shooter, first = the earliest
--- waiting one, rivals = number of other claims on the bounty, again = he has been paid for this target before
+-- waiting one, rivals = number of other claims on the bounty, again = he has been paid for this target before, received =
+-- he says he has the gold
 function RB.Evidence(c)
   if not mineClaim(c) then return nil end
   local H = ns.RealmHonor
@@ -437,7 +438,8 @@ function RB.Evidence(c)
     local p = m.paid[shooter]
     if p and p.k == c.key and math.abs(p.t - c.t) >= C.SAME then again = true end
   end
-  return { witnesses = names, map = c.map, level = c.lv, t = c.t, first = c.state == "open", rivals = rivals, again = again }
+  return { witnesses = names, map = c.map, level = c.lv, t = c.t, first = c.state == "open", rivals = rivals, again = again,
+    received = c.conf ~= nil }
 end
 
 -- the poster decides: how = "paid" | "declined" | "open" (back), way = "mail" | "trade" | "hand". Debt.Pay comes here too.
@@ -456,7 +458,7 @@ function RB.Decide(c, how, way)
     local r = d.own[c.char] and d.own[c.char][c.key]
     if r and r.t == c.b then finish(c.char, c.key, now(), true) end
   else
-    c.how, c.pa = nil, nil
+    c.how, c.pa, c.conf = nil, nil, nil
   end
   for _, e in ipairs(d.ended) do
     if e.key == c.key and e.char == c.char and e.t == c.b then e.paid = how == "paid" or nil end
@@ -468,7 +470,10 @@ function RB.Decide(c, how, way)
   rank(c)
   receipt(c)
   count("decide." .. how)
-  if how == "paid" then ns:Fire("DEBT_PAID", c, c.how) end
+  if how == "paid" then
+    ns:Fire("DEBT_PAID", c, c.how)
+    if c.conf then settled(c.key, c.by, c.char, c.t, c.g) end   -- (the shooter spoke first)
+  end
   changed(c.key)
   arm()
   return true
@@ -726,10 +731,11 @@ function ON.R(m, sk, full, level, at)
     for _, c in ipairs(d.claims) do
       if c.key == m.key and c.by == full and c.char == mine and c.b == m.b and math.abs(c.t - m.t) < C.SAME then
         if c.conf then return "repeat" end
-        -- the poster forgot to say so: the shooter has his gold, the debt is settled
-        if c.state ~= "paid" and not RB.Decide(c, "paid", WAY[m.h]) then return "state" end
+        if c.state ~= "paid" and c.state ~= "open" then return "state" end
+        -- still open here: only noted (Evidence.received). A claimant must never book his own claim: that would end the
+        -- bounty and prove a kill nobody saw
         c.conf, c.un = at, nil
-        settled(c.key, full, mine, c.t, c.g)
+        if c.state == "paid" then settled(c.key, full, mine, c.t, c.g) end
         changed(c.key)
         return
       end
@@ -1009,7 +1015,7 @@ function RB.Confirmed(key, shooter, t)
   local function hit(x) return x and x.k == key and math.abs(x.t - t) < C.SAME end
   for _, m in pairs(d.morale) do if hit(m.paid[sk]) and hit(m.rep[sk]) then return m.by end end
   for _, c in ipairs(d.claims) do
-    if c.key == key and c.by == full and c.conf and math.abs(c.t - t) < C.SAME then return c.char end
+    if c.key == key and c.by == full and c.state == "paid" and c.conf and math.abs(c.t - t) < C.SAME then return c.char end
   end
   for _, x in ipairs(d.earned) do
     if x.key == key and x.char == full and x.state == "paid" and math.abs(x.t - t) < C.SAME then return x.owner end
