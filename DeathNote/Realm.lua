@@ -1048,7 +1048,7 @@ function Realm.Get(key)
   return rowOf(key, a, listed[key] and listed[key].place)
 end
 
--- filter: zone = mapID, killedMe, bounty, minLevel, maxLevel, hidden = true (only the ones hidden for me; without it they
+-- filter: zone = mapID (its whole zone), killedMe, bounty, minLevel, maxLevel, hidden = true (only the ones hidden for me; without it they
 -- are left out)
 function Realm.List(filter)
   local out = {}
@@ -1058,6 +1058,13 @@ function Realm.List(filter)
   fireTiers()
   local from = now() - WINDOW
   local B = ns.RealmBounty
+  -- a deed in a cave or a part of a zone belongs to the zone (without the client's word: the same map only)
+  local zones, up = {}, ns.Call and ns.Call.ZoneMap
+  local function zoneOf(m)
+    if not up then return m end
+    if not zones[m] then zones[m] = up(m) end
+    return zones[m]
+  end
   for i = 1, #(list or "") do
     local x = list[i]
     local k = rd.killers[x.key]
@@ -1071,6 +1078,9 @@ function Realm.List(filter)
       if fits and filter.zone then
         local _, n = mapsOf(k, from)
         fits = n[filter.zone] ~= nil
+        if not fits then
+          for m in pairs(n) do if zoneOf(m) == zoneOf(filter.zone) then fits = true; break end end
+        end
       end
       if fits then
         out[#out + 1] = rowOf(x.key, x.a, x.place)

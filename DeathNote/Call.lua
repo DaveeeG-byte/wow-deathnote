@@ -288,6 +288,7 @@ local function zoneMap(mapID)
   end
   return id
 end
+Call.ZoneMap = zoneMap
 -- true, false or nil (unknown) whether the player stands in the zone of mapID
 function Call.SameZone(mapID)
   local mine = Num(Call_(_G.C_Map and _G.C_Map.GetBestMapForUnit, "player"))
