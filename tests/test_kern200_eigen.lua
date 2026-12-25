@@ -76,7 +76,7 @@ test("each condition alone keeps the statement back, with its reason", function(
   eq(why({ sure = false }), "unsure"); eq(why({ kind = "unknown" }), "unsure"); eq(why({ counted = false }), "place")
   for _, s in ipairs({ "meter", "combatlog", "suspect", "manual" }) do eq(why({ source = s }), "unsure") end
   eq(why({ killerKey = "Ein-Anderer" }), "killer"); eq(why({ me = "Zweit Char" }), "me"); eq(why({ me = "Varorak" }), "me")
-  eq(why({ t = base.t + 1 }), "unsure", "no deed in the book for it"); eq(why({ myLevel = 0 }), "level")
+  eq(why({ t = base.t + 1 }), "unsure", "no deed in the book for it"); eq(why({ myLevel = 0 }), "level"); eq(why({ myLevel = 9 }), "young")
   local e = ns.Store.Get("Grimm-Zorn")
   for _, role in ipairs({ "assist", "suspect", "attack" }) do e.deaths[1].role = role; eq(why({}), "unsure") end
   e.deaths[1].role, e.deaths[1].source = "kill", "manual"; eq(why({}), "unsure"); e.deaths[1].source = "recap"
