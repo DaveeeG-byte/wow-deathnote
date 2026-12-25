@@ -57,9 +57,9 @@ for _, theme in ipairs({ "notebook", "harbor", "trade", "parchment" }) do   -- 1
     local T = ns.Humor.TEXTS[code]
     check(n .. "stamp is the cover's word STAMP_NR1_DOWN", stamp == ns.L.STAMP_NR1_DOWN, stamp)
     check(n .. "remark is the cover's one", quip == (T.MILESTONE["nr1_" .. theme] or T.MILESTONE.nr1), quip)
-    -- a cover with words of its own has its own remark; a cover that speaks the black book's words (1.8.0 parchment)
+    -- a cover with a top title of its own has its own remark; a cover that speaks the black book's words (1.8.0 parchment)
     -- has the black book's top title and so its remark (checked in the line above)
-    if theme ~= "notebook" and ns.Theme.Words(theme) then check(n .. "the cover has its own remark", T.MILESTONE["nr1_" .. theme] ~= nil) end
+    if TOP[code][theme] ~= TOP[code].notebook then check(n .. "the cover has its own remark", T.MILESTONE["nr1_" .. theme] ~= nil) end
     -- no text on screen names the top title of another cover
     for other, title in pairs(TOP[code]) do
       if other ~= theme and root(title) ~= root(TOP[code][theme]) then
