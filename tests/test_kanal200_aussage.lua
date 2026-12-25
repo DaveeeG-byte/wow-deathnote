@@ -25,7 +25,7 @@ test("the text: all fields there and back, at most 128 bytes in a usual case, ne
   ok(l <= 140, "length " .. l); ok(#table.concat(str(E(N.deed())), "\t") + 5 <= 90)
   -- Chinese guilds of 24 signs on both sides: the GUID gives way, the rest goes
   local long = ("夜"):rep(24)
-  ok(N.net(a).Send("D", N.deed({ name = ("夜"):rep(6) .. " " .. ("夜"):rep(6), guild = long, vg = long })))
+  ok(N.net(a).Send("D", N.deed({ name = ("夜"):rep(10) .. " " .. ("夜"):rep(10), guild = long, vg = long })))
   for _, bad in ipairs({ {}, { "a" }, { "Grimm Zorn", "", "", "x", "", "1", "1", "1", "", "1", "000" }, { "Grimm Zorn", "", "", "1", "", "1", "1", "1", "", "1", "00" } }) do
     eq(D(bad), nil)
   end
@@ -50,6 +50,7 @@ test("a level that fits nobody goes through the core's check: mute", function()
   local f = {}; for i, x in ipairs(N.net(a).EncodeDeed(N.deed({ vl = 60 }))) do f[i] = tostring(x) end
   N.raw(a, "1D40H\t" .. table.concat(f, "\t"), "Vera Opfer-Forever")
   eq(N.count(a, "deed.level"), 1); ok(a.ns.Realm.Muted("Vera Opfer"))
+  N.raw(a, "1D61H\t" .. table.concat(f, "\t"), "Paul Opfer-Forever"); eq(N.count(a, "deed.ok"), 1, "the level of the head counts")
 end)
 
 test("a newcomer learns it from the round of repetitions; who was offline at his death too", function()
@@ -80,6 +81,13 @@ test("rounds: 60 s after the join, then every 15 minutes give or take 3; the lon
   local starts = {}
   for i, x in ipairs(l) do if i == 1 or x.at - l[i - 1].at > 300 then starts[#starts + 1] = x.at end end
   for i = 2, #starts do local d = starts[i] - starts[i - 1]; ok(d >= 715 and d <= 1085, "distance " .. d) end
+end)
+
+test("what was said a moment ago waits for the next round", function()
+  local W, X, a = N.world(1, { wait = 1 })
+  N.fill(a, 1)
+  for _, l in pairs(a.env.DeathNoteDB.realm.own) do l[1].sent = time() - 100 end
+  W.run(300); eq(#X.calls, 0); W.run(900); eq(#X.calls, 1)
 end)
 
 test("a new deed goes before the repetitions; a crowd makes the rounds longer and smaller", function()

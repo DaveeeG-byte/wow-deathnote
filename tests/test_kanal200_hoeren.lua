@@ -20,11 +20,13 @@ end)
 
 test("broken: head, level, side, escape, character 0, over 255 bytes, bad recipient; after five the sender is mute", function()
   local list = { "1z", "1z\tx", "1zH\tx", "1z0H\tx", "1z999H\tx", "1z40X\tx", "1z40Hx\tx", "1z40H>\tx", "1z40H>Nurvorname\tx", "1z40H\t%zz", "1z40H\t%7C",
-    "1z40H\ta\0b", "1z40H\t" .. ("x"):rep(250), "1z40H" .. ("\tx"):rep(30), "1z40H\t%00" }
+    "1z40H\ta\0b", "1z40H\t" .. ("x"):rep(150) .. "\t" .. ("x"):rep(100), "1z40H" .. ("\tx"):rep(30), "1z40H\t%00" }
   for i, text in ipairs(list) do
     local _, _, a = one(); N.raw(a, text, V); eq(#a.got, 0, "nr " .. i); eq(N.count(a, "drop.broken"), 1, "nr " .. i)
   end
   local _, _, a = one()
+  for _ = 1, 5 do N.raw(a, "1z", V) end
+  ok(a.ns.Realm.Muted(V)); _, _, a = one()
   for _ = 1, 5 do N.raw(a, "1z40H\t%zz", V) end
   ok(a.ns.Realm.Muted(V)); N.raw(a, "1z40H\tx", V); eq(#a.got, 0); eq(N.count(a, "drop.muted"), 1)
   -- a module that cannot read it, or fails over it

@@ -124,6 +124,14 @@ test("out without a kick: once back to the same name, then on; a missing number 
     b.env.GetChannelName = get; W2.run(30)
   end
   eq(N.count(b, "moves"), 0); eq(N.state(b), "alone"); eq(#N.calls(X2, b, true), 4, "nothing lost")
+  -- one of each: the missing number neither counts as leaving nor is it taken for the second time
+  for _, order in ipairs({ "leave", "gone" }) do
+    W2, X2, b = N.world(1); N.kind(b, "z"); get = b.env.GetChannelName
+    local function gone() b.env.GetChannelName = function() return 0 end; N.net(b).Send("z", { "x" }); W2.run(3); b.env.GetChannelName = get; W2.run(30) end
+    local function leave() X2.leave(b, ROOM); W2.run(30) end
+    if order == "leave" then leave(); gone() else gone(); leave() end
+    eq(N.count(b, "left"), 2, order); eq(N.count(b, "moves"), 0, order); ok(X2.isMember(b, ROOM), order)
+  end
 end)
 
 test("no answer to the join: tried again on the same name first; without the game's functions: blocked, no error", function()

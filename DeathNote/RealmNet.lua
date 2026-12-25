@@ -161,7 +161,7 @@ function Net.Parse(text)
   if IsSecret(text) or type(text) ~= "string" then return nil, "secret" end
   if text:sub(1, 1) ~= C.PROTO then return nil, "proto" end
   if not kinds[text:sub(2, 2)] then return nil, "kind" end
-  if #text > C.MSG_MAX or text:find("%z") then return nil, "broken" end
+  if #text > C.MSG_MAX then return nil, "broken" end
   local head, body = text:match("^([^\t]*)\t(.*)$")
   local kind, level, side, to = (head or text):match("^%d(%a)(%d%d?%d?)([HA])(.*)$")
   level = tonumber(level)
@@ -774,7 +774,7 @@ function Net.EncodeDeed(d)
   local f = { name, guid and guid:match("^Player%-(.+)$") or "", CLASS[Str(d.class) or ""] or "", level, Str(d.guild) or "", t, map,
     vl, Str(d.vg) or "", vk, fe .. cr .. rp }
   -- the longest names of all: the GUID is an extra
-  if #f[1] + #f[2] + #f[5] + #f[9] > 200 then f[2] = "" end
+  if #f[1] + #f[2] + #f[5] + #f[9] > 210 then f[2] = "" end
   return f
 end
 local function digits(s, n) return s:match("^%d+$") and #s <= n and tonumber(s) or nil end
