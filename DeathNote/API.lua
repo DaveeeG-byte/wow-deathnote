@@ -26,7 +26,7 @@ local A = { LOG_MAX = 100,       -- remembered per event
 ns.PublicAPI = A                 -- for tests
 
 local EVENTS = { AVENGED = true, REVENGE_TAKEN = true, BOUNTY_PAID = true }
-local SOURCES = { guild = "guild", friends = "friend", self = "self" }
+local SOURCES = { guild = "guild", friends = "friend", self = "self", realm = "realm" }
 local CONFIDENCE = { certain = true, reported = true }
 
 local function finite(v)
