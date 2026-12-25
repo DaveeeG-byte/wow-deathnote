@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 (unreleased)
+
+### Added
+- **Interface for other addons**: the global table `RevengeBookAPI` tells them who avenged you (`AVENGED`), when you took
+  revenge (`REVENGE_TAKEN`) and when a bounty was paid out (`BOUNTY_PAID`); `GetAvengers` answers addons that load later.
+  Each event at most once, also after `/reload`. It only reads and listens: it changes nothing, sends nothing, and never
+  hands out your notes or mere suspicions. Description with an example: `API.md`. Nothing you see in the book changes.
+
 ## 1.10.0 (2026-12-19)
 
 ### Fixed

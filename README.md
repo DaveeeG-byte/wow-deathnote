@@ -868,6 +868,7 @@ Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledg
 | `Call.lua`, `CallUI.lua` | call for help (prefix `DeathNoteSOS`), sightings with place and layer (`T`), their slip and pins (1.6.0) |
 | `Feud.lua`, `FeudUI.lua` | guild per deed, enemy guilds, feuds, claims, filing and the cap, the options page (1.6.0) |
 | `Claim.lua` | cashing in a bounty: the killer's records and the claim sent again, `C` and `Q`, one bounty one paid claim, tombstones of ended own bounties, Paid takes it back (also for another own char), `probe.claim` (1.7.0) |
+| `API.lua` | the interface for other addons, `RevengeBookAPI` (1.11.0) |
 | `Libs/` | embedded LibStub, CallbackHandler, LibDataBroker and LibDBIcon for the minimap button (1.2.2) |
 
 ## Embedded libraries (1.2.2)
@@ -1063,6 +1064,14 @@ Fonts of the band (1.8.0), unchanged as published in Google Fonts, each with its
     `tests/test_de1100_misch.lua` with the real code of `v1.9.0`). Known limit: there is no way back for `P`. "Open again" undoes
     the payment for the payer and tells the shooter (receipt `Q` "open"), but a third party that heard the `P` keeps it
     as paid out (Cashed, "pays reliably") until it ages out after 30 days.
+
+## For other addons (1.11.0)
+`API.lua` offers the global table `RevengeBookAPI` (`API_VERSION = 1`): `RegisterCallback`, `UnregisterCallback` and
+`GetAvengers`, events `AVENGED`, `REVENGE_TAKEN` and `BOUNTY_PAID`. Read and listen only; fields are added, never renamed.
+`API.md` describes it for authors of other addons, `tests/api_example/RevengeBookExample` is a small addon that uses it.
+`AVENGED` hangs on the arriving `V` (bus event `AVENGED_HEARD`, Bounty.lua), not on the notice "avenged", so the switch
+"announceHunt" does not matter. Memory: `DeathNoteDB.api.log` (100 per event, additive; 1.10.0 leaves it alone), not in
+"Back up book". Tests: `tests/test_api200_*.lua`.
 
 ## Client limits
 No combat log for addons, no detection of stealthed players, no distance or direction. Only players visible as a

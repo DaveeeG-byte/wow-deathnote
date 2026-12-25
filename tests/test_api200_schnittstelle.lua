@@ -12,6 +12,8 @@ H.lauf("(1) Anmelden, ersetzen, abmelden, falsche Angaben", function()
   local API = b.env.RevengeBookAPI
   soll("Tabelle vor der Anmeldung da, Version 1", API and API.API_VERSION == 1)
   soll("GetAvengers vor der Anmeldung: leer, legt nichts an", #API.GetAvengers() == 0 and b.env.DeathNoteDB == nil)
+  b.env.DeathNoteDB = {}
+  soll("leere Daten bleiben leer (sonst hielte Store.Init sie fuer Version 1)", #API.GetAvengers() == 0 and next(b.env.DeathNoteDB) == nil)
   b.login()
   local x, y, z = {}, {}, {}
   local own = {}
