@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.0.0 (unreleased)
+
+### Visible for everybody
+- **Every colour has its sign and its word**: circle open, tick settled or paid, coin a bounty, eye in sight, stroke at
+  rest, the same in all four covers. Red now only means that something is still open.
+- **The score as a statement**: a row and the poster say "2 still open · 1 : 3", "even · 3 : 3" or "1 ahead · 4 : 3",
+  also before your first own kill.
+- **Photo on poster and alarm**: in sight the real portrait; otherwise a sketch from race and sex with a badge of the class,
+  if the game proves that it has these pictures; otherwise the class, or a silhouette of the cover. The tooltip
+  over the photo says what it is.
+- **A bounty stands there as a price** with a coin at the right of its row, on the target's sheet and on the poster.
+- **Class colour in three places**: a bar at the right edge of a row, the name in the row's tooltip, the edge of the badge.
+- **Empty pages show the next step**: a button (enter a name, post a bounty, show all, House Rules, Wanted) where
+  there is something to do.
+- The manual has a new chapter "Signs and photos"; one chat line after the update points to it (once per account).
+
+### For testers
+- `/dn probe net` opens a window with twelve steps that measure a chat channel of the addon's own between two or three
+  testers (it replaces the single try of 1.6.0). Nothing is joined or sent without a click; the results stand in
+  `DeathNoteDB.probe.net`.
+- `/dn probe faces` counts which pictures of the races this client has (`DeathNoteDB.probe.faces`, no names).
+
+### Most Wanted (built, still switched off: it is measured in the game first)
+As shipped there is no tab, no channel, no message and no saved data of it; the one switch is `Realm.GATE` in `Realm.lua`.
+- **Tab "In Reach"**: the players who killed many different others around you. Each book says only who killed its owner, and
+  every client works out the list itself: wanted from 5 victims of 3 guilds on 2 days, Most Wanted from 10 victims of 5
+  guilds on 3 days, gone after 14 days without a new deed. Nobody can put a name on it by hand.
+- First question before anything is joined or sent, with a complete list of what is sent and what never; stop at any time.
+- **Bounty for all** on a Most Wanted: at most 3 at a time, 7 days; claims with witnesses, ways to pay, "paid" only by the
+  word of the shooter. The book moves no gold.
+- **Avengers**: the board of those who took down wanted players, confirmed by a witness or a paid bounty; badges, thanks.
+- Page "Rules" and three chapters in the manual, their numbers taken from the code; all of it in 21 languages.
+
+### Not measured in the game
+- Everything above ran only against the test mock: the pictures of the races, widths in the real fonts, the look of the
+  signs, and all of Most Wanted (own channel, delivery, names of the senders, timing).
+- The new pictures need a **restart** of the client, `/reload` is not enough.
+
 ## 1.11.0 (unreleased)
 
 ### Added

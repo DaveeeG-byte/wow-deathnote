@@ -1,4 +1,4 @@
-# Revenge Book 1.11.0
+# Revenge Book 2.0.0
 
 An addon for WoW Forever (Interface 16001). In open-world PvP it writes down who killed you, shows your killers as a
 book and warns you when one of them is in sight again. Confirmed kills are shared silently with your guildmates (the
@@ -24,7 +24,7 @@ same as `/dn`. Who had the book before gets one chat line after the update (once
   `tests/fixtures/` holds real SavedVariables from 1.0.1 as a migration case, and `addon-1.1.0/` and `addon-1.2.0/` as
   old clients for the mixed-version tests
 - `DeathNote/Libs/` embedded libraries (see below)
-- `DeathNote/Themes/` one data file per cover, `DeathNote/Locales/Themes/` the words of each cover that has its own (1.3.0, see Covers; The Old Parchment has none)
+- `DeathNote/Themes/` one data file per cover, `DeathNote/Locales/Themes/` the words of each cover that has its own (1.3.0, see Covers; The Old Parchment has only the head of the board of the avengers)
 - `tests/ui/layout_guard.lua` checks every view in all 21 languages for overlapping or cut text (1.2.2);
   `tests/test_plates_libs.lua` and `tests/ui/minimap_real_libs.lua` (loader `tests/ui/real_libs.lua`) check the
   nameplate status and the minimap button with the real embedded libraries (1.2.2)
@@ -52,7 +52,7 @@ take it back; no gold: open the sheet Post a bounty with the name; nothing at al
 · `/dn theme <name>` cover of the book (name or id; nothing: show the current cover and the list; after `/reload`;
 also `/dn cover`, `/dn einband`) · `/dn start` the first-start window again (language and cover) · `/dn grudge` the
 notice after an attack on/off (`/dn grudge test`: a test notice with made-up names; German `/dn rachsucht`) · `/dn probe`
-troubleshooting (`/dn probe combatlog` also tries the combat log) · `/dn debug` detailed log of every death and of
+troubleshooting (`/dn probe combatlog` also tries the combat log; `/dn probe net` and `/dn probe faces`: see "Probes for testers") · `/dn debug` detailed log of every death and of
 your own kills (`probe.kills`) · `/dn help`. Same thing: `/rb`, `/revengebook` (1.5.0), `/deathnote`, `/todesliste`,
 `/deathlist`. The English subcommands work in every language (`help quiet guild friends test sync add del hunt calloff
 bounty lang theme cover start`, plus the aliases `?`, `mute`, `rm`, `delete` and `language`); the German ones
@@ -202,8 +202,8 @@ open world goes with place and layer (read from creature GUIDs) to guild and fri
 minutes after a random wait of 2 to 6 s, and not when someone else just reported him. The receiver (only for enemies in
 his own, the guild's or friends' book or on a hit list) gets his "last seen", a quiet chat line once per enemy every 5
 minutes and an amber eye pin for 10 minutes. Switch: House Rules, sheet Guild, "Sightings of my killers to guild &
-friends" (on by default; the only switch for sightings, it rules the old `S` as well, sent only for the same enemies). `/dn probe` writes `probe.call` (result codes per channel, in and out of combat); `/dn probe net` tries an own
-chat channel and yell once.
+friends" (on by default; the only switch for sightings, it rules the old `S` as well, sent only for the same enemies). `/dn probe` writes `probe.call` (result codes per channel, in and out of combat); the first try of an own channel (`probe.call.net`)
+is now the guided test `/dn probe net` (2.0.0, see "Probes for testers").
 
 ## Enemy guilds, feuds, claims, filing (1.6.0)
 Every deed keeps the guild the killer wore at that moment (`deed.guild`), revenge the guild of the avenged kill. Wanted >
@@ -805,9 +805,10 @@ and times are stored (`DeathNoteDB.humor`).
 House Rules, no chapter in the manual and no client event of it. First the question on the page (nothing pops up, no
 channel before the yes), then three views: Wanted (the list of `Realm.List`, filter and level bands, the poster),
 Bounties and Avengers. Those two hang themselves in with `ns.RealmUI.RegisterView(id, spec)` (comment in the file).
-"Rules" shows the numbers of `Realm.C`. "Hide for me" works locally; the filter "Hidden" brings a name back. The switch
-to take part or not stands in the tab and in House Rules > Guild. The manual gets the chapter `MANUAL_REACH_*` after
-Bounty while the tab is there. Tests: `tests/ui/reach200_*.lua`.
+"Rules" shows the numbers of `Realm.C` (`RU.RuleSentence(n)` fills `REACH_RULE_<n>`, `RU.RULE_ORDER` is the page). "Hide for me" works locally; the filter "Hidden" brings a name back. The switch
+to take part or not stands in the tab and in House Rules > Guild. While the tab is there, the
+manual has three more chapters after Bounty: `MANUAL_REACH_*`, `MANUAL_REACHR_*` (who is wanted: the sentences of the page
+"Rules", never written twice) and `MANUAL_REACHB_*`; their rows in `tests/ui/manual_inventar.lua` stand in its field `gated`. Tests: `tests/ui/reach200_*.lua`.
 
 `RealmHonorUI.lua` is the view Avengers: the board of `RealmHonor.lua` (the last seven days or all time, the titles are
 the ranks of the rap sheet), the own line always at its foot, on the right the sheet of an avenger with badges and
@@ -822,6 +823,22 @@ Most Wanted carries "Bounty for all"; the sheet takes digits only and never more
 invitation, letter): each is a click, the book sends no chat and moves no gold. "Paid" and its stamp come with the word of the
 shooter. After the login one bundled notice (`Notice.Once`); a target in sight has the alarm (`Look.OthersBounty` reads the
 bounties in reach too). The manual has the chapter `MANUAL_REACHB_*` for it. Tests: `tests/ui/reachb200_*.lua`.
+
+## Probes for testers (2.0.0)
+Both only answer questions for the author, no player needs them; `/dn help` does not name them.
+
+`/dn probe net` (`NetProbe.lua`, window `NetProbeUI.lua`) opens a window with twelve steps, one button each: send and receive,
+number and name as target, a third player, the sender's name, both factions, the numbers of /1 and /2, fight, instance, reload
+and zone, the throttle, who owns the channel (with a password test of its own button), the GUID of an enemy, the counter check
+on the next day, yell. Two testers with the same version open it and press the steps one after the other. Only a button joins
+the channel (`RevengeBookNet1` to `3`), closing the window leaves it. "Works" stands there only when the other client has
+answered; at most 30 messages per session, none in a fight, a stop at the first refusal. "Result" sums up all days as green,
+yellow or red, a proposal only. Data: `DeathNoteDB.probe.net` (seven days), after `/reload` in the saved file.
+
+`/dn probe faces` prints three lines: whether the sheet of race pictures exists here (`sheet file`, `sheet id` or `sheet set`:
+proved; `sheet false`: not) and how many pictures of the atlas the client knows; then for three GUIDs next to your own and for
+killers of your book whether the client tells race and sex, at once and again after a few seconds. Data:
+`DeathNoteDB.probe.faces`, no names, no GUIDs. The pictures of this version need a restart of the client before.
 
 ## How it works (1.7.1)
 The button "?" left of the gear opens the manual, a reference in 15 chapters in all 21 languages: First steps,
@@ -892,6 +909,10 @@ Settings added in 1.3.0 (`DeathNoteDB.settings`): `ledger.enabled` (true), `ledg
 | `Call.lua`, `CallUI.lua` | call for help (prefix `DeathNoteSOS`), sightings with place and layer (`T`), their slip and pins (1.6.0) |
 | `Feud.lua`, `FeudUI.lua` | guild per deed, enemy guilds, feuds, claims, filing and the cap, the options page (1.6.0) |
 | `Claim.lua` | cashing in a bounty: the killer's records and the claim sent again, `C` and `Q`, one bounty one paid claim, tombstones of ended own bounties, Paid takes it back (also for another own char), `probe.claim` (1.7.0) |
+| `NetProbe.lua`, `NetProbeUI.lua` | `/dn probe net`, the guided channel test for testers (2.0.0) |
+| `Realm.lua`, `RealmNet.lua` | Most Wanted: rules, data and the one switch `Realm.GATE`; its channel (prefix `RevengeBookNet`) (2.0.0, off) |
+| `RealmBounty.lua`, `RealmHonor.lua` | Most Wanted: bounties for all, the board of the avengers (data and messages) (2.0.0, off) |
+| `RealmUI.lua`, `RealmBountyUI.lua`, `RealmHonorUI.lua` | the tab "In Reach" with its views Wanted, Bounties, Avengers (2.0.0, off) |
 | `API.lua` | the interface for other addons, `RevengeBookAPI` (1.11.0) |
 | `Libs/` | embedded LibStub, CallbackHandler, LibDataBroker and LibDBIcon for the minimap button (1.2.2) |
 

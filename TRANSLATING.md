@@ -159,13 +159,22 @@ The block `-- >>> 2.0.0 reach`: the tab with the wanted players around you. Say 
 "server": nobody knows how far it really goes. No technical words (channel, prefix), nothing insulting, nothing that
 sounds like a report to the game. `REACH_SENT_*`, `REACH_NEVER` and `REACH_HONEST` say what is sent: complete and
 exact, not nicer than it is. `REALM_WHY*` and `REACH_WHY_SHORT`: the number of victims stands first in the sentence.
-`REACH_RULE_1..7` get their numbers from the code. `TAB_REACH` is also a word of the covers (`Locales/Themes`): short,
+`REACH_RULE_1..12` get their numbers from the code; the manual shows the same sentences. `TAB_REACH` is also a word of the covers (`Locales/Themes`): short,
 it is the sixth word in the band.
 
 The block `-- >>> 2.0.0 reach avengers`: the board of those who took down wanted players. `AV_BOARD` is its head and a
 word of the covers, in `Locales/Themes/parchment.lua` too: a group, never the name of a rank of that cover (`Ranks.lua`).
 A "catch" counts only when a witness (a group member who takes part) or a paid bounty confirms it: say "confirmed", not
 "proven" or "safe". `AV_THANK` is the word on a small button.
+
+## New keys in 2.0.0 (rules, manual, the line after the update)
+
+The block `-- >>> 2.0.0 text`: `CHAT_NEWS_200` (once after the update; `{signs}` is the title of the chapter on signs and
+photos; it says nothing of the tab "in reach", which is switched off as shipped), `REACH_RULE_8..12` and the heads of the manual
+chapter `MANUAL_REACHR_*` ("Who is wanted"). That chapter has no texts of its own: its paragraphs are the sentences
+`REACH_RULE_*`, so each of them stands alone and in at most three short sentences. One thing, one word, in every view: the word
+of the tab Wanted for "wanted", "Most Wanted" untranslated (Chinese: 头号通缉, 頭號通緝), the word of the tab Bounties for a
+bounty, your word for the poster and the book. `AV_BOARD` is not the title of a film: say board, roll or list of avengers.
 
 ## New keys in 2.0.0 (bounties in reach)
 

@@ -28,7 +28,7 @@ Call them with a dot, not with a colon. An unknown event returns `false`, so you
 ## Events
 
 - `AVENGED`: a guildmate or friend with Revenge Book took down somebody who killed one of the player's characters, or
-  helped to kill one. With Most Wanted also another player in reach.
+  helped to kill one. With Most Wanted (2.0.0, switched off as shipped) also another player in reach.
 - `REVENGE_TAKEN`: the player took revenge on somebody in his book.
 - `BOUNTY_PAID`: a bounty was paid out, by the player or to him.
 
