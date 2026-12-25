@@ -32,4 +32,12 @@ test("one clock: Realm.Now is the server's time, and nobody else asks for it", f
   end
 end)
 
+test("API.md names every source an event can have", function()
+  local list = source("API.lua"):match("local SOURCES = (%b{})")
+  local h = assert(io.open(ROOT .. "../API.md")); local doc = h:read("*a"); h:close()
+  local row, n = doc:match("| `source` |[^\n]+"), 0
+  for name in list:gmatch('= "(%a+)"') do ok(row:find('`"' .. name .. '"`', 1, true), name); n = n + 1 end
+  eq(n, 4); no(row:find("reserved", 1, true))
+end)
+
 M.done("test_nachzug200_ort")

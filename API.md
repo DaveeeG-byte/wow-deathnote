@@ -28,7 +28,7 @@ Call them with a dot, not with a colon. An unknown event returns `false`, so you
 ## Events
 
 - `AVENGED`: a guildmate or friend with Revenge Book took down somebody who killed one of the player's characters, or
-  helped to kill one.
+  helped to kill one. With Most Wanted also another player in reach.
 - `REVENGE_TAKEN`: the player took revenge on somebody in his book.
 - `BOUNTY_PAID`: a bounty was paid out, by the player or to him.
 
@@ -48,7 +48,7 @@ you use a field. Only `id`, `avenger`, `time` and `confidence` are always there.
 | `victim` | the player's character the target killed last. Always `nil` for `BOUNTY_PAID` |
 | `time` | server time in seconds, as from `time()`: of the kill, of the note for a revenge noted by hand, of the booking for `BOUNTY_PAID` |
 | `zone` | zone name in the client's language. Known only for a recognised `REVENGE_TAKEN` |
-| `source` | who says so: `"self"` (the player's own book), `"guild"`, `"friend"`. `"realm"` is reserved. `nil` when the player received a bounty |
+| `source` | who says so: `"self"` (the player's own book), `"guild"`, `"friend"`, or `"realm"`: another player in reach who takes part in Most Wanted (`AVENGED`: his kill was confirmed by a second player; `BOUNTY_PAID`: a Most Wanted bounty). `"realm"` comes only while the player takes part himself. `nil` when the player received any other bounty |
 | `confidence` | `"certain"`: the player's own game confirmed it (his killing blow, an honorable kill, gold by mail or trade). `"reported"`: somebody's word (every `AVENGED`, a revenge or payment noted by hand) or inferred from the fight |
 | `gold`, `payer`, `way`, `killTime` | `BOUNTY_PAID` only: whole gold, who paid, `"mail"`, `"trade"` or `"hand"`, time of the kill |
 
