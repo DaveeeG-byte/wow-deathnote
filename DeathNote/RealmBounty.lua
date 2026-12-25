@@ -18,7 +18,8 @@
 -- trades are booked there, nothing here moves gold.
 --
 -- Events: REALM_BOUNTY_CHANGED(key), REALM_CLAIM_NEW(claim), REALM_CLAIM_SETTLED(info) with info = { key, shooter,
--- payer, t, g } on every client that heard both sides (paid by the poster, received by the shooter), once,
+-- owner, t, g, confirmed = true } on every client that heard both sides (paid by the poster, received by the shooter),
+-- once,
 -- REALM_EARNED_CHANGED(record, old) (old = nil: new), REALM_REMIND(claims, day) with day = 1 or 3 (for the poster),
 -- and DEBT_PAID / DEBT_RECEIVED as for every other bounty.
 --
@@ -28,8 +29,8 @@
 --   claims           = { { key, name, by, t, g, char, b = first posting, state, s = heard at, at, via = "realm", map, lv,
 --                        how, pa = paid at, conf = confirmed at, un = "not paid" heard at, rm = last reminder, q }, ... }
 --                      state = open | later | paid | declined | gone; q = the receipt could not go out yet
---   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, how, pa, un, rs },
---                        ... } state = sent | open | reported | paid | declined | gone
+--   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, how, pa, un, rs,
+--                        rep = the poster said "paid" at }, ... } state = sent | open | reported | paid | declined | gone
 --   heard[key][poster key] = { by, g, t, at = heard, e = over since, lv = level of the target, was = { { t, e }, ... } }
 --   morale[poster key] = { by, at, paid = { [shooter key] = { t, k } }, rep = {...}, open = {...} }
 
@@ -168,7 +169,7 @@ function RB.Sanitize(x, at)
     y.name = (y.key:gsub("%-", " ", 1))
     y.map = int(y.map, 0, Realm.C.MAP_MAX) or 0
     if not HOW[y.how] then y.how = nil end
-    for _, f in ipairs({ "at", "s", "pa", "conf", "un", "rm", "lv", "rd", "c", "cn", "cd", "rs" }) do num(y, f) end
+    for _, f in ipairs({ "at", "s", "pa", "conf", "un", "rm", "lv", "rd", "c", "cn", "cd", "rs", "rep" }) do num(y, f) end
     return true
   end
   -- (over the cap the oldest go; what is paid or declined before what is open)
@@ -373,12 +374,12 @@ local function note(owner, field, shooterKey, key, t)
   if field == "paid" then m.open[shooterKey] = nil end
 end
 
-local function settled(key, shooter, payer, t, g)
-  local id = key .. "\t" .. shooter .. "\t" .. payer .. "\t" .. floor(t / C.SAME)
+local function settled(key, shooter, owner, t, g)
+  local id = key .. "\t" .. shooter .. "\t" .. owner .. "\t" .. floor(t / C.SAME)
   if told[id] then return end
   told[id] = true
   count("settled")
-  ns:Fire("REALM_CLAIM_SETTLED", { key = key, shooter = shooter, payer = payer, t = t, g = g })
+  ns:Fire("REALM_CLAIM_SETTLED", { key = key, shooter = shooter, owner = owner, t = t, g = g, confirmed = true })
 end
 
 ---------------------------------------------------------------------------
@@ -428,7 +429,9 @@ function RB.Evidence(c)
   local H = ns.RealmHonor
   local w = H and H.Witnesses and Call(H.Witnesses, c.key, c.by, c.t)
   local names = {}
-  for _, n in ipairs(type(w) == "table" and not IsSecret(w) and w or EMPTY) do names[#names + 1] = Str(n) end
+  for _, n in ipairs(type(w) == "table" and not IsSecret(w) and w or EMPTY) do
+    names[#names + 1] = Str(type(n) == "table" and n.name or n)
+  end
   local rivals, again, shooter = 0, false, who(c.by)
   for _, y in ipairs(d.claims) do
     if y ~= c and sameBounty(y, c) then rivals = rivals + 1 end
@@ -510,7 +513,7 @@ function RB.ConfirmReceived(x, how)
   local _, mine = me()
   if x.char == mine then sendWord(x) else x.rs = nil end
   ns:Fire("DEBT_RECEIVED", x, x.how)
-  settled(x.key, x.char, x.owner, x.t, x.g)
+  if x.rep then settled(x.key, x.char, x.owner, x.t, x.g) end   -- (else once the poster's receipt says so too)
   arm()
   return true
 end
@@ -712,8 +715,10 @@ function ON.Q(m, sk, full, level, at)
   for _, x in ipairs(d.earned) do
     if x.key == m.key and x.owner == full and x.char == mine and x.b == m.b and math.abs(x.t - m.t) < C.SAME then
       if m.g > x.g then x.g = m.g end
-      if x.state == "paid" then
-        return   -- the own word counts more
+      x.rep = m.s == 1 and (x.rep or at) or nil
+      if x.state == "paid" then   -- the own word counts more; now both have spoken
+        if x.rep then settled(x.key, mine, full, x.t, x.g) end
+        return
       end
       setEarned(x, STATE[m.s])
       return
@@ -1006,7 +1011,7 @@ function RB.OwnList()
   return out
 end
 
--- a confirmed payment for the kill of key by shooter at t (both sides spoke, or the own client saw the gold): the payer,
+-- a confirmed payment for the kill of key by shooter at t (both sides spoke): the poster's name,
 -- else nil. RealmHonor.lua takes it as proof of the kill.
 function RB.Confirmed(key, shooter, t)
   if not on() or not finite(t) then return nil end
@@ -1018,7 +1023,7 @@ function RB.Confirmed(key, shooter, t)
     if c.key == key and c.by == full and c.state == "paid" and c.conf and math.abs(c.t - t) < C.SAME then return c.char end
   end
   for _, x in ipairs(d.earned) do
-    if x.key == key and x.char == full and x.state == "paid" and math.abs(x.t - t) < C.SAME then return x.owner end
+    if x.key == key and x.char == full and x.state == "paid" and x.rep and math.abs(x.t - t) < C.SAME then return x.owner end
   end
   return nil
 end

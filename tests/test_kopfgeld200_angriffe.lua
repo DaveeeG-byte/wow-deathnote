@@ -36,7 +36,7 @@ end)
 test("a claimed kill that never was: a claim, never a payment; the poster sees no witness and declines", function()
   local b, _, c = T.drei(50)
   local t0 = b.B.OwnList()[1].t
-  b.ns.RealmHonor = { Witnesses = function(k, s, t) if s == W1 then return { "Cora Klee" } end return {} end }
+  b.ns.RealmHonor = { Witnesses = function(k, s, t) if s == W1 then return { { key = "Cora-Klee", name = "Cora Klee" } } end return {} end }
   T.falsch("Luegen Baron", "C", { B, KEY, t0 + 1, t0, 0 }); M.Advance(50)
   T.falsch(W1, "C", { B, KEY, time(), t0, 1434 })
   local w, l = b.B.Claims()[1], b.B.Claims()[2]

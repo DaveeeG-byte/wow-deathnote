@@ -39,7 +39,7 @@ test("post, see, kill, claim, receipt, letter, gold taken, confirmed", function(
   for _, y in ipairs({ a, b, c }) do
     eq(T.zahl(y, "REALM_CLAIM_SETTLED"), 1, y.full)
     local i = T.letztes(y, "REALM_CLAIM_SETTLED")[2]
-    eq(i.key, KEY); eq(i.shooter, "Anton Wurst"); eq(i.payer, "Berta Senf"); eq(i.t, cl.t)
+    eq(i.key, KEY); eq(i.shooter, "Anton Wurst"); eq(i.owner, "Berta Senf"); eq(i.confirmed, true); eq(i.t, cl.t)
     eq(y.B.Confirmed(KEY, "Anton Wurst", cl.t), "Berta Senf"); eq(y.B.Confirmed(KEY, "Anton Wurst", cl.t + 500), nil)
     local mo, n = y.B.Morale("Berta Senf"); eq(mo, "paid"); eq(n, 1)
   end
@@ -61,6 +61,14 @@ test("a trade: booked by the poster, recognised by the shooter", function()
   T.lauf()
   eq(b.B.Claims()[1].state, "paid"); eq(b.B.Claims()[1].how, "trade"); ok(b.B.Claims()[1].conf)
   eq(a.B.Earned()[1].state, "paid"); eq(a.B.Earned()[1].how, "trade")
+  eq(T.zahl(a, "REALM_CLAIM_SETTLED"), 1); eq(T.zahl(b, "REALM_CLAIM_SETTLED"), 1)
+end)
+
+test("the shooter's word alone proves nothing, not even in his own book", function()
+  local b, a = T.drei(50)
+  T.toetet(a); T.lauf(); ok(a.B.ConfirmReceived(a.B.Earned()[1])); T.lauf()
+  eq(T.zahl(a, "REALM_CLAIM_SETTLED"), 0); eq(a.B.Confirmed(KEY, "Anton Wurst", a.B.Earned()[1].t), nil)
+  ok(b.B.Pay(b.B.Claims()[1], "hand")); T.lauf(); eq(T.zahl(a, "REALM_CLAIM_SETTLED"), 1)
 end)
 
 test("a cancelled trade, too little gold and gold of somebody else confirm nothing", function()
