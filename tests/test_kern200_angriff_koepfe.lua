@@ -41,10 +41,10 @@ end)
 
 test("forged weights lift nobody in: the heaviest deeds of 4 victims, and a weight in the message", function()
   local _, R = K.load(); K.toNoon()
-  K.gank("Grimm Zorn", 4, 4, 4, 0, { vk = 0, vl = 1, level = 100, w = 1e9, score = 1e9, tier = 2 })
+  K.gank("Grimm Zorn", 4, 4, 4, 0, { vk = 0, vl = 10, level = 100, w = 1e9, score = 1e9, tier = 2 })
   eq(R.Tier(G), 0)
   -- in the list a forged weight moves a place, at most twice the normal weight per head
-  K.gank("Grimm Zorn", 1, 1, 1, 50, { vk = 0, vl = 1, level = 100 })
+  K.gank("Grimm Zorn", 1, 1, 1, 50, { vk = 0, vl = 10, level = 100 })
   ok(R.Get(G).score <= 5 * R.C.W_MAX)
 end)
 

@@ -50,6 +50,7 @@ local C = {
   MAX_HIDDEN = 200, MAPS = 3,
   DAY_SHIFT = 14400,        -- a day of the list begins at 04:00 UTC, the same for every client
   LEVEL_MAX = 100, LEVEL_FREE = 3, LEVEL_PER_HOUR = 6,   -- a sender's level: rises at most this fast
+  MIN_VICTIM_LEVEL = 10,    -- a victim below this level at the deed says nothing (throwaway characters)
   STRIKES = 5,              -- broken messages of one sender before he is muted for the session
   NAME_MAX = 48, GUILD_MAX = 96, MAP_MAX = 99999,        -- bytes, bytes, map id
   SERVE = 0.8, SERVE_GAP = 60, SERVE_MAX = 10,           -- each witnessed revenge: score x 0.8
@@ -682,6 +683,7 @@ local function hear(sender, deed, meta)
   end
   -- he was of a higher level at the deed than he is now: impossible
   if not own and d.vl > sLevel[vk] % 1000 then muted[vk] = "level"; return false, "level" end
+  if d.vl < C.MIN_VICTIM_LEVEL then return false, "young" end
   if d.t > at + C.CLOCK_SLACK then return false, "future" end
   if d.t <= at - WINDOW then return false, "old" end
   local day = dayOf(d.t)
@@ -744,8 +746,9 @@ local function hear(sender, deed, meta)
 end
 
 -- One statement "I was killed by X", from the channel or an own one (meta.own). sender = the name the server gives.
--- Returns true, or false and the reason (counted): off (also while the start runs), sender, muted, echo, level, broken, name, key, self, future, old,
--- known (this very deed is here already), day, full, killers, victims.
+-- Returns true, or false and the reason (counted): off (also while the start runs), sender, muted, echo, level, broken,
+-- name, key, self, young (the victim's level), future, old, known (this very deed is here already), day, full, killers,
+-- victims.
 function Realm.Hear(sender, deed, meta)
   if not rd or not Realm.Enabled() then return false, "off" end
   local ok, why = hear(sender, deed, type(meta) == "table" and not IsSecret(meta) and meta or {})
@@ -814,6 +817,7 @@ function Realm.OwnDeed(journal, key)
   if not me or not keyOfFull(me) or keyOfFull(me) ~= myKey() then return nil, "me" end
   local vl = int(journal.myLevel, 1, C.LEVEL_MAX)
   if not vl then return nil, "level" end
+  if vl < C.MIN_VICTIM_LEVEL then return nil, "young" end
   local class = Str(e.class)
   local vk, fe = myKills(key, t)
   return {
@@ -835,7 +839,7 @@ function Realm.OwnDeeds(at)
   if not rd or not me or not Realm.Enabled() then return out end
   at = finite(at) and at or now()
   for _, l in pairs(rd.own) do
-    for _, x in ipairs(l) do if x.me == me and x.t > at - WINDOW then out[#out + 1] = copyDeed(x, 1) end end
+    for _, x in ipairs(l) do if x.me == me and x.t > at - WINDOW and x.vl >= C.MIN_VICTIM_LEVEL then out[#out + 1] = copyDeed(x, 1) end end
   end
   table.sort(out, function(a, b) if a.t ~= b.t then return a.t > b.t end return a.key < b.key end)
   return out
