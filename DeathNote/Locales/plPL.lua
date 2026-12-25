@@ -1783,6 +1783,6 @@ L.EMPTY_AVENGERS_HEAD = "W tym tygodniu nie ma jeszcze potwierdzonej zdobyczy."
 L.EMPTY_AVENGERS_SUB = "Poszukiwani są tuż obok."
 L.EMPTY_AVENGERSALL_HEAD = "Nie ma jeszcze potwierdzonej zdobyczy."
 L.MANUAL_REACH_5_HEAD = "TABLICA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} pokazuje, kto zabijał poszukiwanych. Liczy się tylko to, co potwierdzi świadek lub wypłacona nagroda: jeden punkt, za Most Wanted dwa. Jeśli zdobycz pomściła też ciebie, {reach_thank} to jedno kliknięcie."
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje, kto zabijał poszukiwanych. Liczy się tylko to, co potwierdzi świadek lub wypłacona nagroda: jeden punkt, za Most Wanted dwa."
 -- <<< 2.0.0 reach avengers
 end)

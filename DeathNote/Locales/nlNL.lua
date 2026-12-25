@@ -1776,6 +1776,6 @@ L.EMPTY_AVENGERS_HEAD = "Nog geen bevestigde vangst deze week."
 L.EMPTY_AVENGERS_SUB = "De gezochten staan hiernaast."
 L.EMPTY_AVENGERSALL_HEAD = "Nog geen bevestigde vangst."
 L.MANUAL_REACH_5_HEAD = "HET BORD"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} toont wie gezochten heeft neergehaald. Alleen wat een getuige of een uitbetaalde premie bevestigt, telt: één punt, voor een Most Wanted twee. Heeft een vangst jou gewroken, dan is {reach_thank} één klik."
+L.MANUAL_REACH_5 = "{reach_avengers} toont wie gezochten heeft neergehaald. Alleen wat een getuige of een uitbetaalde premie bevestigt, telt: één punt, voor een Most Wanted twee."
 -- <<< 2.0.0 reach avengers
 end)

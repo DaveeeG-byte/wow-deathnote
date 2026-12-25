@@ -1776,6 +1776,6 @@ L.EMPTY_AVENGERS_HEAD = "Ingen bekreftet fangst denne uken ennå."
 L.EMPTY_AVENGERS_SUB = "De ettersøkte er rett ved siden av."
 L.EMPTY_AVENGERSALL_HEAD = "Ingen bekreftet fangst ennå."
 L.MANUAL_REACH_5_HEAD = "TAVLEN"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} viser hvem som har felt ettersøkte. Bare det et vitne eller en utbetalt dusør bekrefter, teller: ett poeng, to for en Most Wanted. Hevnet en fangst deg, holder det med et klikk på {reach_thank}."
+L.MANUAL_REACH_5 = "{reach_avengers} viser hvem som har felt ettersøkte. Bare det et vitne eller en utbetalt dusør bekrefter, teller: ett poeng, to for en Most Wanted."
 -- <<< 2.0.0 reach avengers
 end)

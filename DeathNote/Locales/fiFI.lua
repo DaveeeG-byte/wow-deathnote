@@ -1777,6 +1777,6 @@ L.EMPTY_AVENGERS_HEAD = "Ei vielä vahvistettua saalista tällä viikolla."
 L.EMPTY_AVENGERS_SUB = "Etsityt ovat aivan vieressä."
 L.EMPTY_AVENGERSALL_HEAD = "Ei vielä vahvistettua saalista."
 L.MANUAL_REACH_5_HEAD = "TAULU"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} näyttää, kuka on kaatanut etsittyjä. Vain todistajan tai maksetun palkkion vahvistama lasketaan: yksi piste, Most Wantedista kaksi. Jos saalis kosti sinun puolestasi, {reach_thank} on yksi napsautus."
+L.MANUAL_REACH_5 = "{reach_avengers} näyttää, kuka on kaatanut etsittyjä. Vain todistajan tai maksetun palkkion vahvistama lasketaan: yksi piste, Most Wantedista kaksi."
 -- <<< 2.0.0 reach avengers
 end)

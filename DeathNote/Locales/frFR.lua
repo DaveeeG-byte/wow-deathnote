@@ -1770,6 +1770,6 @@ L.EMPTY_AVENGERS_HEAD = "Aucune prise confirmée cette semaine."
 L.EMPTY_AVENGERS_SUB = "Les recherchés sont juste à côté."
 L.EMPTY_AVENGERSALL_HEAD = "Aucune prise confirmée."
 L.MANUAL_REACH_5_HEAD = "LE TABLEAU"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} montre qui a abattu des recherchés. Seul compte ce qu'un témoin ou une prime versée confirme : un point, deux pour un Most Wanted. Si une prise t'a vengé, {reach_thank} tient en un clic."
+L.MANUAL_REACH_5 = "{reach_avengers} montre qui a abattu des recherchés. Un témoin ou une prime versée doit le confirmer : un point, Most Wanted deux."
 -- <<< 2.0.0 reach avengers
 end)

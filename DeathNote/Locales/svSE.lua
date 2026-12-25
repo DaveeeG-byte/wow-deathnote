@@ -1776,6 +1776,6 @@ L.EMPTY_AVENGERS_HEAD = "Ingen bekräftad fångst den här veckan."
 L.EMPTY_AVENGERS_SUB = "De efterlysta finns precis bredvid."
 L.EMPTY_AVENGERSALL_HEAD = "Ingen bekräftad fångst än."
 L.MANUAL_REACH_5_HEAD = "TAVLAN"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} visar vem som fällt efterlysta. Bara det som ett vittne eller en utbetald belöning bekräftar räknas: en poäng, för en Most Wanted två. Om en fångst hämnades dig räcker ett klick på {reach_thank}."
+L.MANUAL_REACH_5 = "{reach_avengers} visar vem som fällt efterlysta. Bara det som ett vittne eller en utbetald belöning bekräftar räknas: en poäng, för en Most Wanted två."
 -- <<< 2.0.0 reach avengers
 end)

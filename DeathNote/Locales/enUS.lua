@@ -1794,6 +1794,6 @@ L.EMPTY_AVENGERS_HEAD = "No confirmed catch this week yet."  -- empty page, this
 L.EMPTY_AVENGERS_SUB = "The wanted ones are right next door."  -- under it; the button below leads to Wanted
 L.EMPTY_AVENGERSALL_HEAD = "No confirmed catch yet."  -- empty page, all time
 L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two. If a catch avenged you, {reach_thank} is one click."  -- manual paragraph: what counts, the points (1 and 2), saying thanks
+L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts: one point, for a Most Wanted two."  -- manual paragraph: what counts, the points (1 and 2)
 -- <<< 2.0.0 reach avengers
 end)

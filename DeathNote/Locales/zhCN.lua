@@ -1784,6 +1784,6 @@ L.EMPTY_AVENGERS_HEAD = "本周还没有得到证实的擒获。"
 L.EMPTY_AVENGERS_SUB = "通缉的人就在隔壁一页。"
 L.EMPTY_AVENGERSALL_HEAD = "还没有得到证实的擒获。"
 L.MANUAL_REACH_5_HEAD = "榜单"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}显示谁击倒了通缉者。只有证人或已付的赏金证实的才算数：一分，头号通缉两分。如果某次擒获也替你报了仇，点一下{reach_thank}即可。"
+L.MANUAL_REACH_5 = "{reach_avengers}显示谁击倒了通缉者。只有证人或已付的赏金证实的才算数：一分，头号通缉两分。"
 -- <<< 2.0.0 reach avengers
 end)

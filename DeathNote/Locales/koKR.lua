@@ -1784,6 +1784,6 @@ L.EMPTY_AVENGERS_HEAD = "이번 주에는 아직 확인된 처단이 없다."
 L.EMPTY_AVENGERS_SUB = "수배자는 바로 옆에 있다."
 L.EMPTY_AVENGERSALL_HEAD = "아직 확인된 처단이 없다."
 L.MANUAL_REACH_5_HEAD = "게시판"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}: 수배자를 처치한 자들을 보여 준다. 증인이나 지급된 현상금이 확인한 것만 인정된다: 1점, Most Wanted는 2점. 그 처단이 네 복수도 되었다면 {reach_thank}: 한 번만 누르면 된다."
+L.MANUAL_REACH_5 = "{reach_avengers}: 수배자를 처치한 자들을 보여 준다. 증인이나 지급된 현상금이 확인한 것만 인정된다: 1점, Most Wanted는 2점."
 -- <<< 2.0.0 reach avengers
 end)

@@ -1771,6 +1771,6 @@ L.EMPTY_AVENGERS_HEAD = "Nenhuma captura confirmada nesta semana."
 L.EMPTY_AVENGERS_SUB = "Os procurados estão logo ao lado."
 L.EMPTY_AVENGERSALL_HEAD = "Nenhuma captura confirmada ainda."
 L.MANUAL_REACH_5_HEAD = "O QUADRO"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} mostra quem abateu procurados. Só conta o que uma testemunha ou uma recompensa paga confirma: um ponto, dois por um Most Wanted. Se uma captura vingou você, {reach_thank} é um clique."
+L.MANUAL_REACH_5 = "{reach_avengers} mostra quem abateu procurados. Só conta o que uma testemunha ou uma recompensa paga confirma: um ponto, dois por um Most Wanted."
 -- <<< 2.0.0 reach avengers
 end)

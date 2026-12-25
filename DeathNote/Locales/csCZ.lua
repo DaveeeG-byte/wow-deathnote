@@ -1783,6 +1783,6 @@ L.EMPTY_AVENGERS_HEAD = "Tento týden zatím žádný potvrzený úlovek."
 L.EMPTY_AVENGERS_SUB = "Hledaní jsou hned vedle."
 L.EMPTY_AVENGERSALL_HEAD = "Zatím žádný potvrzený úlovek."
 L.MANUAL_REACH_5_HEAD = "TABULE"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} ukazuje, kdo skolil hledané. Počítá se jen to, co potvrdí svědek nebo vyplacená odměna: jeden bod, za Most Wanted dva. Pokud úlovek pomstil i tebe, {reach_thank} je jedno kliknutí."
+L.MANUAL_REACH_5 = "{reach_avengers} ukazuje, kdo skolil hledané. Počítá se jen to, co potvrdí svědek nebo vyplacená odměna: jeden bod, za Most Wanted dva."
 -- <<< 2.0.0 reach avengers
 end)

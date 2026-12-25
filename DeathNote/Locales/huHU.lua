@@ -1785,6 +1785,6 @@ L.EMPTY_AVENGERS_HEAD = "Ezen a héten még nincs megerősített elfogás."
 L.EMPTY_AVENGERS_SUB = "A körözöttek itt vannak a szomszédban."
 L.EMPTY_AVENGERSALL_HEAD = "Még nincs megerősített elfogás."
 L.MANUAL_REACH_5_HEAD = "A TÁBLA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}: itt látod, ki ejtett el körözötteket. Csak az számít, amit tanú vagy kifizetett vérdíj erősít meg: egy pont, Most Wanted után kettő. Ha egy elfogás téged is megbosszult, a {reach_thank} egy kattintás."
+L.MANUAL_REACH_5 = "{reach_avengers}: itt látod, ki ejtett el körözötteket. Csak az számít, amit tanú vagy kifizetett vérdíj erősít meg: egy pont, Most Wanted után kettő."
 -- <<< 2.0.0 reach avengers
 end)

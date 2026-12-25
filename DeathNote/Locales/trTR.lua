@@ -1786,6 +1786,6 @@ L.EMPTY_AVENGERS_HEAD = "Bu hafta henüz onaylı av yok."
 L.EMPTY_AVENGERS_SUB = "Arananlar hemen yan sayfada."
 L.EMPTY_AVENGERSALL_HEAD = "Henüz onaylı av yok."
 L.MANUAL_REACH_5_HEAD = "PANO"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers}, arananları kimin indirdiğini gösterir. Yalnız bir tanığın ya da ödenen ödülün onayladığı sayılır: bir puan, Most Wanted için iki. Bir av senin de intikamını aldıysa {reach_thank} tek tıktır."
+L.MANUAL_REACH_5 = "{reach_avengers}, arananları kimin indirdiğini gösterir. Yalnız bir tanığın ya da ödenen ödülün onayladığı sayılır: bir puan, Most Wanted için iki."
 -- <<< 2.0.0 reach avengers
 end)

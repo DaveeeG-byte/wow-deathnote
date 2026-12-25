@@ -1770,6 +1770,6 @@ L.EMPTY_AVENGERS_HEAD = "Nessuna cattura confermata questa settimana."
 L.EMPTY_AVENGERS_SUB = "I ricercati sono qui accanto."
 L.EMPTY_AVENGERSALL_HEAD = "Ancora nessuna cattura confermata."
 L.MANUAL_REACH_5_HEAD = "LA BACHECA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} mostra chi ha abbattuto ricercati. Conta solo ciò che conferma un testimone o una taglia pagata: un punto, due per un Most Wanted. Se una cattura ha vendicato te, {reach_thank} è un clic."
+L.MANUAL_REACH_5 = "{reach_avengers} mostra chi ha abbattuto ricercati. Conta solo ciò che conferma un testimone o una taglia pagata: un punto, Most Wanted due."
 -- <<< 2.0.0 reach avengers
 end)

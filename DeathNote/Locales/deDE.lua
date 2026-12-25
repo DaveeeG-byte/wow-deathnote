@@ -1772,6 +1772,6 @@ L.EMPTY_AVENGERS_HEAD = "Noch kein bestätigter Fang in dieser Woche."
 L.EMPTY_AVENGERS_SUB = "Die Gesuchten stehen gleich nebenan."
 L.EMPTY_AVENGERSALL_HEAD = "Noch kein bestätigter Fang."
 L.MANUAL_REACH_5_HEAD = "DIE TAFEL"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} zeigt, wer Gesuchte erlegt hat. Es zählt nur, was ein Zeuge oder ein ausgezahltes Kopfgeld bestätigt: ein Punkt, bei Most Wanted zwei. Hat ein Fang auch dich gerächt, genügt ein Klick auf {reach_thank}."
+L.MANUAL_REACH_5 = "{reach_avengers} zeigt, wer Gesuchte erlegt hat. Es zählt nur, was ein Zeuge oder ein ausgezahltes Kopfgeld bestätigt: ein Punkt, bei Most Wanted zwei."
 -- <<< 2.0.0 reach avengers
 end)

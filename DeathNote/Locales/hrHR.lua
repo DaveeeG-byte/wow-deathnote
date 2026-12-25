@@ -1783,6 +1783,6 @@ L.EMPTY_AVENGERS_HEAD = "Ovaj tjedan još nema potvrđenog ulova."
 L.EMPTY_AVENGERS_SUB = "Traženi su odmah do ovoga."
 L.EMPTY_AVENGERSALL_HEAD = "Još nema potvrđenog ulova."
 L.MANUAL_REACH_5_HEAD = "PLOČA"  -- [max 14]
-L.MANUAL_REACH_5 = "{reach_avengers} pokazuje tko je ubio tražene. Računa se samo ono što potvrdi svjedok ili isplaćena ucjena: jedan bod, za Most Wanted dva. Ako je ulov osvetio i tebe, {reach_thank} je jedan klik."
+L.MANUAL_REACH_5 = "{reach_avengers} pokazuje tko je ubio tražene. Računa se samo ono što potvrdi svjedok ili isplaćena ucjena: jedan bod, za Most Wanted dva."
 -- <<< 2.0.0 reach avengers
 end)

@@ -188,7 +188,7 @@ UX.MANUAL_WORDS = {
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
   tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
-  reach_avengers = "REACH_V_AVENGERS", reach_thank = "AV_THANK",
+  reach_avengers = "REACH_V_AVENGERS",
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
 }
 -- placeholders that name a chapter of the manual itself (its title, filled in turn)
