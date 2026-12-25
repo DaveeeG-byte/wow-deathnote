@@ -642,7 +642,7 @@ local function hear(sender, deed, meta)
   end
   addSender(vk)
   if killersOn(vk, day) >= C.KILLERS_PER_VICTIM_DAY then return false, "killers" end
-  local g = guildOf(full, d.vg)
+  local g = own and d.vg:lower() or guildOf(full, d.vg)   -- (the roster check never finds the player himself)
   if k and not v then
     local n = 0
     for _ in pairs(k.victims) do n = n + 1 end

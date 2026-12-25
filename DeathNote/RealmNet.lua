@@ -42,7 +42,7 @@ local C = {
   WINDOW_SLACK = 2,                      -- own windows are longer than the receivers' by this (running times differ)
   THROTTLE_WAIT = 20, THROTTLE_MAX = 300,   -- after a throttle code, doubled each time
   HOLD = 60,                             -- lockdown or battleground: look again
-  REFUSE_WAIT = 30, REFUSE_MAX = 3, BLOCK_WAIT = 900,
+  REFUSE_WAIT = 30, REFUSE_MAX = 3, REFUSE_MOVE = 6, BLOCK_WAIT = 900,
   LETTER_DELAY = 60, LETTER = 4,         -- first round of repetitions after the join; statements per round
   LIVE_FOR = 1200,                       -- "live": somebody was heard in this time (longer than one round)
   BRAKE_FROM = 0.5, BRAKE_MAX = 16,      -- from this share of HEAR_ALL_PER_MIN on everybody sends less often
@@ -445,27 +445,28 @@ local function arrived(fl)
   finish(fl.e, true)
 end
 
--- the server does not let us send: another name once (it may be the channel), then back to the first one and listen;
--- one message every C.BLOCK_WAIT finds out when it is over
+-- The server does not let us send: first stay and listen (blocked), one message every C.BLOCK_WAIT finds out when it is
+-- over. Only when that goes on (C.REFUSE_MOVE) it may be the channel itself: another name, once a session; refused there
+-- too, it is us: back to the first one. A short trouble so never parts us from the others.
 local function refused()
   count("refused")
   refusals = refusals + 1
-  holdTill = gt() + C.REFUSE_WAIT
-  if refusals < C.REFUSE_MAX then return end
-  refusals = 0
-  if not testedFrom and idx < #C.NAMES then
-    testedFrom = idx
+  if refusals < C.REFUSE_MAX then holdTill = gt() + C.REFUSE_WAIT; return end
+  if not testedFrom and refusals >= C.REFUSE_MOVE and idx < #C.NAMES then
+    testedFrom, refusals, blocked = idx, 0, false
+    holdTill = gt() + C.REFUSE_WAIT
     return advance("refused")
   end
   holdTill = gt() + C.BLOCK_WAIT
   local first = not blocked
   blocked = true
-  refusals = C.REFUSE_MAX - 1
-  if first and testedFrom and testedFrom ~= idx then
+  if first and testedFrom and testedFrom < idx then
     leaveRoom()
     takeBack("refused")
     count("moves")
-    goTo(testedFrom, between(C.MOVE_DELAY))
+    local back = testedFrom
+    testedFrom = #C.NAMES + 1   -- (tested: never again)
+    goTo(back, between(C.MOVE_DELAY))
   end
   notify()
 end

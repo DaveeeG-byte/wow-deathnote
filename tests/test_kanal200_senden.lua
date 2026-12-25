@@ -106,19 +106,28 @@ test("a late refusal is seen: not counted as sent, sent again; done says what be
   eq(said[2][1], false); eq(said[2][2], "lost"); eq(N.count(a, "lost"), 1)
 end)
 
-test("refused for good: another name once, then back to the first, blocked, listening; rare tries; free again", function()
+test("refused: blocked and listening, rare tries; only for good another name once, then back; free again", function()
   for _, late in ipairs({ false, true }) do
     local W, X, a, b = pair()
-    if late then X.lateRefusal(a, "NOT_ALLOWED_IN_CHANNEL", 1) else X.refuse(a, 9) end
-    for i = 1, 20 do send(a, "n" .. i) end
-    W.run(400)
-    eq(N.state(a), "blocked"); ok(X.isMember(a, ROOM)); eq(N.count(a, "moves"), 2)
-    local n = #N.calls(X, a); eq(n, 6)
+    local function off() if late then X.lateRefusal(a, "NOT_ALLOWED_IN_CHANNEL", 1) else X.refuse(a, 9) end end
+    local function on() if late then X.lateRefusal(a, false) else X.refuse(a, nil) end end
+    local function feed(sec) for _ = 1, sec / 600 do send(a, "n"); W.run(600) end end
+    off(); feed(1800)
+    eq(N.state(a), "blocked"); ok(X.isMember(a, ROOM)); eq(N.count(a, "moves"), 0, "a short trouble parts nobody")
+    ok(#N.calls(X, a) <= 5, "tries " .. #N.calls(X, a))
     send(b, "hallo"); W.run(5); eq(a.got[1][2][1], "hallo", "still hears")
-    W.run(3600); ok(#N.calls(X, a) - n <= 5, "rare"); eq(N.count(a, "moves"), 2, "no ping-pong")
-    if late then X.lateRefusal(a, false) else X.refuse(a, nil) end
-    send(a, "frei"); W.run(1000); ok(#b.got >= 1); ok(N.state(a) ~= "blocked")
+    on(); feed(1800); ok(#b.got >= 1); ok(N.state(a) ~= "blocked"); ok(X.isMember(a, ROOM))
+    off(); feed(6 * 3600)
+    eq(N.state(a), "blocked"); ok(X.isMember(a, ROOM)); eq(N.count(a, "moves"), 2, "there and back, once")
+    on(); feed(3600); ok(X.isMember(a, ROOM)); ok(N.state(a) ~= "blocked")
+    ok(#N.calls(X, a) < 80)
   end
+  -- the channel itself refuses: the spare name works, we stay there
+  local W, X, a = pair()
+  local call = a.env.C_ChatInfo.SendAddonMessage
+  a.env.C_ChatInfo.SendAddonMessage = function(p, t, ch, id) if X.isMember(a, ROOM) and ch == "CHANNEL" then return 9 end return call(p, t, ch, id) end
+  for _ = 1, 12 do send(a, "n"); W.run(600) end
+  ok(X.isMember(a, ROOM2)); eq(N.state(a), "moved"); eq(N.count(a, "moves"), 1)
 end)
 
 test("whisper: only to the one, with the full name; refused: over the channel, everybody else drops it", function()
