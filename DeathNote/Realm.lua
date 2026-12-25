@@ -17,12 +17,14 @@
 --   v, beta, join, joinT
 --   own[killer]     = { { t, name, class, level, guild, guid, map, vl, vg, vk, fe, cr, me = <victim key>, sent }, ... }
 --   killers[killer] = { name, class, level, lt, guild, guid, last, p = <values named by one victim only>,
---                       days = { [day] = newest time }, served = { times },
+--                       days = { [day] = newest time }, seen = { [day] = time }, served = { times },
+--                       (days: when the deeds were; seen: on which days this client learned of them, see newcomer)
 --                       victims = { [victim] = { g = <guild in lower case or "">, l = <level gap>, t1, w1, map1, ... } } }
 --                     the deeds of a victim lie flat in the array part, three numbers each, oldest first (a table per
 --                     deed would cost several times the memory)
 --   tiers[killer]   = { { t, tier }, ... } oldest first: what this client knew at a time (Realm.Tier(key, t))
 --   hidden[killer]  = true
+--   listened[day]   = true: a day on which this client was in the channel
 
 local ADDON, ns = ...
 local Util = ns.Util
@@ -50,6 +52,9 @@ local C = {
   MAX_HIDDEN = 200, MAPS = 3,
   DAY_SHIFT = 14400,        -- a day of the list begins at 04:00 UTC, the same for every client
   LEVEL_MAX = 100, LEVEL_FREE = 3, LEVEL_PER_HOUR = 6,   -- a sender's level: rises at most this fast
+  -- a day counts only once the client heard something new on a further day (Realm.lua, newcomer): a deed heard this
+  -- soon belongs to its own day; who has not listened for so many days learns the past at once
+  FRESH_MAX = 900, NEWCOMER_DAYS = 7,
   MIN_VICTIM_LEVEL = 10,    -- a victim below this level at the deed says nothing (throwaway characters)
   STRIKES = 5,              -- broken messages of one sender before he is muted for the session
   NAME_MAX = 48, GUILD_MAX = 96, MAP_MAX = 99999,        -- bytes, bytes, map id
@@ -202,9 +207,11 @@ local dirty = true
 local waiting, afterFight = false, false     -- REALM_LIST_CHANGED on its way / held back by a fight
 local lastFire
 
+local markedDay, newDay, isNew   -- (Realm.Listening, newcomer)
 local function resetRuntime()
   nKillers, nTiers, agg, sLevel, sDays, nSenders, anchor = 0, 0, {}, {}, {}, 0, nil
   muted, strikes, counters, lastHeard = {}, {}, {}, nil
+  markedDay, newDay, isNew = nil, nil, nil
   list, listed, listTill, dirty, waiting, afterFight, lastFire = nil, {}, 0, true, false, false, nil
 end
 
@@ -298,11 +305,12 @@ local function tierOf(victims, guilds, days)
 end
 
 local seenGuild, gen = {}, 0
--- heads of a killer at a time: victims, guilds, days (all victims without a guild are one guild)
+-- heads of a killer at a time: victims, guilds, days that count for the tier, days of the deeds (all victims without a
+-- guild are one guild). Days that count: never more than those on which this client learned of the deeds.
 local function heads(k, at)
   gen = gen + 1
   if gen % 1000 == 0 then seenGuild = {} end
-  local from, nv, ng, nd = at - WINDOW, 0, 0, 0
+  local from, nv, ng, nd, nl = at - WINDOW, 0, 0, 0, 0
   for _, v in pairs(k.victims) do
     if v[#v - 2] > from then
       nv = nv + 1
@@ -310,7 +318,8 @@ local function heads(k, at)
     end
   end
   for _, t in pairs(k.days) do if t > from then nd = nd + 1 end end
-  return nv, ng, nd
+  for _, t in pairs(k.seen) do if t > from then nl = nl + 1 end end
+  return nv, ng, min(nd, nl), nd
 end
 
 local function score(k, at)
@@ -328,6 +337,7 @@ local function score(k, at)
     if nth > 0 and v.l and v.l >= C.GAP_LOW then low = low + 1 end
   end
   for _, t in pairs(k.days) do if t > from and t < till then till = t end end
+  for _, t in pairs(k.seen) do if t > from and t < till then till = t end end
   local served = 0
   for i = 1, #(k.served or "") do
     local t = k.served[i]
@@ -375,6 +385,7 @@ local function replay(r, key, k, at)
   local ends = {}
   for _, v in pairs(k.victims) do local e = v[#v - 2] + WINDOW; if e <= at then ends[#ends + 1] = e end end
   for _, t in pairs(k.days) do if t + WINDOW <= at then ends[#ends + 1] = t + WINDOW end end
+  for _, t in pairs(k.seen) do if t + WINDOW <= at then ends[#ends + 1] = t + WINDOW end end
   table.sort(ends)
   for i = 1, #ends do
     local tier = tierOf(heads(k, ends[i]))
@@ -462,6 +473,46 @@ function Realm.Muted(sender)
 end
 
 ---------------------------------------------------------------------------
+-- Days
+---------------------------------------------------------------------------
+-- The time of a deed is the sender's own word: five liars could fill two days in one evening. So a day counts for the
+-- tier only as far as this client learned something new about the killer on as many different days. Whoever has not
+-- listened for C.NEWCOMER_DAYS days (new, or back from a break) cannot tell and takes the days as they are told: else
+-- his list would be empty on the first evening.
+local function newcomer(day)
+  if newDay ~= day then
+    newDay, isNew = day, true
+    for i = 1, C.NEWCOMER_DAYS do if rd.listened[day - i] then isNew = false; break end end
+  end
+  return isNew
+end
+-- the client is in the channel now (RealmNet says so with every round of repetitions; hearing somebody does, too)
+function Realm.Listening(at)
+  if not rd then return end
+  local day = dayOf(finite(at) and at or now())
+  if markedDay == day then return end
+  markedDay = day
+  rd.listened[day] = true
+  for d in pairs(rd.listened) do if d <= day - 2 * C.NEWCOMER_DAYS or d > day then rd.listened[d] = nil end end
+end
+
+local SEEN_MAX = max(C.T1.days, C.T2.days)   -- more never matter
+-- a new deed of the time t about k, heard now
+local function learn(k, t, at)
+  local seen, today = k.seen, dayOf(at)
+  local d, x = today, at
+  if at - t <= C.FRESH_MAX or newcomer(today) then d, x = dayOf(t), t end
+  if seen[d] then seen[d] = max(seen[d], x); return end
+  seen[d] = x
+  local n, old = 0, nil
+  for q, u in pairs(seen) do
+    n = n + 1
+    if not old or u < seen[old] or (u == seen[old] and q < old) then old = q end
+  end
+  if n > SEEN_MAX then seen[old] = nil end
+end
+
+---------------------------------------------------------------------------
 -- Killers
 ---------------------------------------------------------------------------
 local pendingTier = {}   -- REALM_TIER waits until the data is in order again
@@ -495,6 +546,7 @@ local function expire(k, at)
     if not v[1] then k.victims[vk] = nil end
   end
   for d, t in pairs(k.days) do if t <= from then k.days[d] = nil end end
+  for d, t in pairs(k.seen) do if t <= from then k.seen[d] = nil end end
   if k.served then
     for i = #k.served, 1, -1 do if k.served[i] <= from then table.remove(k.served, i) end end
     if #k.served == 0 then k.served = nil end
@@ -504,9 +556,10 @@ end
 
 local function compute(k, at, a)
   a = a or {}
-  a.victims, a.guilds, a.days = heads(k, at)
+  local counted
+  a.victims, a.guilds, counted, a.days = heads(k, at)
   a.score, a.low, a.served, a.till = score(k, at)
-  a.tier = tierOf(a.victims, a.guilds, a.days)
+  a.tier = tierOf(a.victims, a.guilds, counted)
   return a
 end
 
@@ -674,6 +727,7 @@ local function hear(sender, deed, meta)
     local level = int(meta.level, 1, C.LEVEL_MAX)
     if not level then return false, "level" end
     if not Realm.LevelOK(sender, level, at) then return false, "level" end
+    Realm.Listening(at)
   end
   local d, why = check(deed)
   if d and d.key == vk then d, why = nil, "self" end
@@ -711,7 +765,7 @@ local function hear(sender, deed, meta)
   end
   if not k then
     if nKillers >= C.MAX_KILLERS then evict(at) end
-    k = { name = (d.key:gsub("%-", " ", 1)), level = d.level, lt = d.t, last = d.t, victims = {}, days = {} }
+    k = { name = (d.key:gsub("%-", " ", 1)), level = d.level, lt = d.t, last = d.t, victims = {}, days = {}, seen = {} }
     rd.killers[d.key] = k
     nKillers = nKillers + 1
   end
@@ -731,6 +785,7 @@ local function hear(sender, deed, meta)
   end
   countKiller(vk, day, 1)
   k.days[day] = max(k.days[day] or 0, d.t)
+  learn(k, d.t, at)
   local newest = d.t >= k.last
   k.last = max(k.last, d.t)
   if d.level > 0 and d.t >= (k.lt or 0) then k.level, k.lt = d.level, d.t end
@@ -1087,6 +1142,14 @@ local function cleanKiller(key, k, at)
     end
   end
   k.days, k.last = days, last
+  -- the newest C.T2.days of them; a table without them takes the days of the deeds
+  local seen, order = {}, {}
+  for d, t in pairs(type(k.seen) == "table" and k.seen or days) do
+    if int(t, 1, at + C.CLOCK_SLACK) and dayOf(t) == d then order[#order + 1] = t; seen[t] = d end
+  end
+  table.sort(order)
+  k.seen = {}
+  for i = max(1, #order - SEEN_MAX + 1), #order do k.seen[seen[order[i]]] = order[i] end
   k.lt = int(k.lt, 0, last) or last
   if k.served ~= nil then
     local s = {}
@@ -1116,6 +1179,9 @@ local function cleanHead(r, at)
   if r.joinT ~= nil and not finite(r.joinT) then r.joinT = nil end
   local tiers, own, hidden = sub(r, "tiers"), sub(r, "own"), sub(r, "hidden")
   sub(r, "killers")
+  for d, v in pairs(sub(r, "listened")) do
+    if v ~= true or not int(d, dayOf(at) - 2 * C.NEWCOMER_DAYS, dayOf(at)) then r.listened[d] = nil end
+  end
   for key, l in pairs(tiers) do if type(key) ~= "string" or not cleanTiers(l, at) then tiers[key] = nil end end
   for key, l in pairs(own) do
     if type(key) ~= "string" or type(l) ~= "table" then own[key] = nil

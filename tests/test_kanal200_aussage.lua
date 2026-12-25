@@ -111,4 +111,10 @@ test("no own statement of another char, none after switching off", function()
   W, X, a = N.world(1); a.ns:Fire("REALM_OWN_DEED", N.deed()); a.ns.Realm.SetJoin(false); W.run(100); eq(#X.calls, 0)
 end)
 
+test("a quiet channel is listening, too: the day is noted, so nobody is a newcomer the next evening", function()
+  local W, _, a = N.world(1)
+  eq(next(a.env.DeathNoteDB.realm.listened), nil); W.run(70)
+  ok(a.env.DeathNoteDB.realm.listened[a.ns.Realm.DayOf(time())]); eq(N.state(a), "alone")
+end)
+
 M.done("test_kanal200_aussage")

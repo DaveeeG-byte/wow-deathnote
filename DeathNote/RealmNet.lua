@@ -810,6 +810,7 @@ end
 function letter()
   local f, R = Net.Brake(), Realm.C
   if room then
+    Realm.Listening()
     local list, at, n = Realm.OwnDeeds(), now(), 0
     table.sort(list, function(a, b)
       local x, y = a.sent or 0, b.sent or 0

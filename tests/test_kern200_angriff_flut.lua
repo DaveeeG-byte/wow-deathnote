@@ -42,7 +42,7 @@ test("the clock of the sender: ahead or far back is dropped", function()
   for _, dt in ipairs({ 3600, 86400, 1e9, -14 * 86400, -1e9 }) do no((K.hear("Aa Bb", { t = time() + dt }))) end
 end)
 
-test("OPEN (kept as it is): deeds dated back count for their day, 5 heads in one evening make 2 days", function()
+test("OPEN for a newcomer only (others: test_nachzug200_tage): deeds dated back count for their day, 5 heads in one evening make 2 days", function()
   local _, R = K.load(); K.toNoon()
   local t = time()
   K.gank("Grimm Zorn", 5, 3, 2); eq(R.Tier(G), 1)
