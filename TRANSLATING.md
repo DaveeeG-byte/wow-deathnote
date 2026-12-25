@@ -144,3 +144,11 @@ nine keys `MANUAL_<WORD>` / `MANUAL_<WORD>_HEAD` of 1.3.0.
 
 `bash tests/run.sh` and `bash tests/ui/run.sh` run all of them (the layout guard over all 21 languages).
 
+
+## New keys in 2.0.0 (signs and photos)
+
+The block `-- >>> 2.0.0 face` at the end of every language file: `MEAN_FRESH` and `MEAN_REST` (two of the five
+meanings, used by the manual as `{m_fresh}` and `{m_rest}`), `STAND_OPEN_N` and `STAND_AHEAD_N` (the score as a
+statement, `[max 22]`, the numbers follow by themselves), `FACE_*` (one sentence each: what the photo on a poster is;
+`FACE_RACE` must say that it is a sketch, never him), `EMPTY_STEP_ADD` (button on the empty page of Wanted) and the
+manual chapter `MANUAL_SIGNS_*`.
