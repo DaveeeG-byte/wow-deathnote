@@ -812,6 +812,7 @@ function Net.OnAddon(_, prefix, text, channel, sender)
   if way == "id" then heardAt = GetTime() end
   if m.kind == "L" then
     local n = 0
+    if m.n == 1 then loadHeard[m.session] = nil end      -- a new run: an aborted one before it does not count
     for _ in pairs(loadHeard) do n = n + 1 end
     if loadHeard[m.session] or n < C.SENDERS then loadHeard[m.session] = (loadHeard[m.session] or 0) + 1 end
     return
