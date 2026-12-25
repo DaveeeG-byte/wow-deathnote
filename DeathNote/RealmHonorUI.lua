@@ -63,12 +63,12 @@ end
 -- badge -> sign, word, sentence of the tooltip
 HU.BADGE = {
   first_of_week = { "star", "AV_B_FIRST", "AV_B_FIRST_TIP" },
-  most_wanted = { "skull", "AV_B_MOST" },
-  paid = { "gold", "AV_B_PAID" },
-  three_targets = { "done", "AV_B_THREE" },
-  catches_10 = { "done", "AV_B_COUNT", count = 10 },
-  catches_25 = { "done", "AV_B_COUNT", count = 25 },
-  catches_50 = { "done", "AV_B_COUNT", count = 50 },
+  most_wanted = { "skull", "AV_B_MOST", "AV_B_MOST_TIP" },
+  paid = { "gold", "AV_B_PAID", "AV_B_PAID_TIP" },
+  three_targets = { "done", "AV_B_THREE", "AV_B_THREE_TIP" },
+  catches_10 = { "done", "AV_B_COUNT", "AV_B_COUNT_TIP", count = 10 },
+  catches_25 = { "done", "AV_B_COUNT", "AV_B_COUNT_TIP", count = 25 },
+  catches_50 = { "done", "AV_B_COUNT", "AV_B_COUNT_TIP", count = 50 },
 }
 -- the star in the colour of the board; without the picture it stays away (place and head say the same)
 local function Star(tex)
@@ -233,7 +233,7 @@ function HU.BindMe()
   me:SetShown(m ~= nil)
   if not m then return end
   Look.FitText(me.text, Look.Join(L.AV_YOU, m.place and Fmt(L.REACH_PLACE, { place = m.place }),
-    m.catches > 0 and HU.Catches(m.catches) or L.AV_YOU_NONE), HU.FIT_ME)
+    m.catches > 0 and HU.Catches(m.catches) or (m.open or 0) > 0 and L.AV_YOU_WAIT or L.AV_YOU_NONE), HU.FIT_ME)
   local open = (m.open or 0) > 0 and Fmt(L.AV_OPEN_N, { count = m.open }) or nil
   local thanks = HU.Thanked()
   Look.FitText(me.sub, Look.Join(open, thanks), HU.FIT_BADGE)
