@@ -266,5 +266,13 @@ if [ "$src" = "$adir" ] && [ -f "$adir/RealmBountyUI.lua" ]; then
   done
 fi
 
+# 2.0.0 text: the line after the update
+for t in tests/ui/text200_*.lua; do
+  luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }
+  [ "$src" = "$adir" ] || continue
+  out=$(luajit "$t" . 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^luajit\|error"; }
+  printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+done
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status

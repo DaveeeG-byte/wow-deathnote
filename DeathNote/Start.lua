@@ -165,7 +165,11 @@ end
 -- made of up to three sentences, one per package (NEWS1100_INPUT, NEWS1100_ANNOUNCE, NEWS1100_DEBTS): a missing key
 -- is skipped, and a part with need = a function that says false is skipped too (a new file not loaded before the
 -- restart: no sentence promises what is not there yet).
-Start.NEWS = "news1100"
+-- 2.0.0: the line of 2.0.0 (signs, the score as a statement, the price of a bounty, the photo) under settings.news200,
+-- after the chain of 1.10.0 for whoever has not seen that one yet. It names only what everybody sees: nothing of the tab
+-- "in reach", which is off as shipped (Realm.GATE).
+Start.NEWS = "news200"
+Start.NEWS_1100 = "news1100"
 Start.NEWS_190 = "news190"
 Start.NEWS_180 = "news180"
 Start.NEWS_171 = "news171"
@@ -211,6 +215,7 @@ function Start.NewsLine190()
     rules = L.HEAD_RULES, sheet = L.SHEET_GUILD,   -- fixer D4: "Share my rank" stands on the sheet Guild
     unsolved = L.TAB_UNSOLVED, log = L.TAB_DEATHLOG })   -- package 3: Unsolved is a view of the Death Log
 end
+function Start.NewsLine200() return ns.F(ns.L.CHAT_NEWS_200, { signs = ns.L.MANUAL_SIGNS_TITLE }) end
 -- 1.10.0: the sentences that name a new file come only once the client loaded it (Notice.lua; Debt.lua and DebtUI.lua)
 Start.NEWS1100_PARTS = { { key = "NEWS1100_INPUT" },
   { key = "NEWS1100_ANNOUNCE", need = function() return type(ns.Notice) == "table" end },
@@ -253,12 +258,21 @@ function Start.News()
     return
   end
   state.newsWait = false
+  if st[Start.NEWS_1100] == nil then Start.News1100(st) end
+  -- an update while the game ran: the pictures of the signs come only with the restart, as every new file does. RealmUI.lua
+  -- is such a file, too: while it is missing, neither the line nor its marker
+  if st[Start.NEWS_1100] == nil or not ns.RealmUI then return end
+  Print(Start.NewsLine200())
+  Set(Start.NEWS, true)
+end
+-- the chain up to 1.10.0 (as 1.10.0 told it); sets news1100 once every part was told
+function Start.News1100(st)
   if st[Start.NEWS_190] == nil then Start.News190(st) end
   if st[Start.NEWS_190] == nil then return end
   local line, told = Start.NewsLine1100(st)
   if line then Print(line) end
   for _, key in ipairs(told) do Set("news1100_" .. key, true) end
-  if Start.News1100Done(st) then Set(Start.NEWS, true) end
+  if Start.News1100Done(st) then Set(Start.NEWS_1100, true) end
 end
 -- the chain up to 1.9.0 (as 1.9.0 told it); sets news190 once its line went out (only with BountyUI.lua loaded)
 function Start.News190(st)
@@ -360,6 +374,7 @@ ns:On("READY", function()
     state.armed = "dialog"
     -- a new installation knows 1.6.0 from the start: no news line, now or later (the first-start window greets)
     if st[Start.NEWS] == nil then st[Start.NEWS] = true end
+    if st[Start.NEWS_1100] == nil then st[Start.NEWS_1100] = true end
     if st[Start.NEWS_190] == nil then st[Start.NEWS_190] = true end
     if st[Start.NEWS_180] == nil then st[Start.NEWS_180] = true end
     if st[Start.NEWS_171] == nil then st[Start.NEWS_171] = true end
