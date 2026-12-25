@@ -266,6 +266,15 @@ if [ "$src" = "$adir" ] && [ -f "$adir/RealmBountyUI.lua" ]; then
   done
 fi
 
+# 2.0.0: proofs of the hunt "tempo" for the alarm and the photos (Alert.lua)
+for t in tests/jagd200/_tempo.lua tests/jagd200/tempo_03_*.lua; do
+  luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }
+  case "$t" in */_*) continue ;; esac
+  [ "$src" = "$adir" ] || continue
+  out=$(luajit "$t" 2>&1) || { status=1; printf '%s\n' "$out" | grep "^  ROT\|^luajit\|error"; }
+  printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+done
+
 # 2.0.0 text: the line after the update
 for t in tests/ui/text200_*.lua; do
   luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }

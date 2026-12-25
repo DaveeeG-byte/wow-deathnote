@@ -2612,8 +2612,14 @@ local function AnyOthersBounty()
   local F = ns.Friends
   local fb = type(F) == "table" and type(F.ctx) == "table" and F.ctx.bounty
   if type(fb) == "table" and next(fb) ~= nil then return true end
-  local R = ns.RealmBounty and ns.Realm      -- 2.0.0 reach bounty
-  return R ~= nil and R.Enabled() and #R.List({ bounty = true }) > 0
+  -- 2.0.0 reach bounty: never over Realm.List (it builds the list, and in combat it does not: the hook stayed off).
+  -- Whether his bounty counts is asked per sighting (Look.ReachBounty).
+  local R, RB = ns.Realm, ns.RealmBounty
+  if not (R and RB and R.Enabled()) then return false end
+  if RB.Any then return RB.Any() == true end
+  local db = ns.Store.DB()
+  local b = type(db.realm) == "table" and db.realm.bounty
+  return type(b) == "table" and type(b.heard) == "table" and next(b.heard) ~= nil
 end
 
 -- the tracker's hook for such targets only while it can matter: the logic has Bounty.Others, the hit list alarm is on
@@ -2888,6 +2894,7 @@ end)
 
 -- After combat: update the click target or clear away a button left behind
 ns:RegisterEvent("PLAYER_REGEN_ENABLED", function()
+  if ns.Tracker and not ns.Tracker.bountyHook then Alert.Watch() end   -- a bounty heard in the fight
   if popup and popup:IsShown() and currentEntry then
     ArmButton()
   elseif button and button:IsShown() then
