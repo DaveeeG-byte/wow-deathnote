@@ -74,7 +74,7 @@ function RBU.MoraleWord(kind)
 end
 function RBU.Left(sec)
   if sec < DAY then return L.REACHB_LEFT_TODAY end
-  return Fmt(L.REACHB_LEFT, { days = math.floor(sec / DAY) })
+  return Fmt(L.REACHB_LEFT, { days = math.floor(sec / DAY + 0.5) })
 end
 local function Who(r) return r.own and L.BU_YOU or First(r.by) end
 function RBU.From(rows)
@@ -157,7 +157,7 @@ function RBU.Load()
     if a.sum ~= b.sum then return a.sum > b.sum end
     return (a.row.place or 99) < (b.row.place or 99)
   end)
-  section(L.REACHB_ALL, all)
+  section(L.MANUAL_REACH_TITLE, all)
   section(L.SECTION_SETTLED, done)
   RBU.items = out
   return out
@@ -719,7 +719,7 @@ function RU.PosterMore(x, E)
     local word, mean
     if not rows[1].own then word, mean = RBU.MoraleWord(rows[1].morale) end
     if mean and mean ~= "rest" then Look.MeanInk(fs, mean) end
-    if not Look.FitText(fs, Look.Join(Fmt(L.REACHB_LINE, { gold = gold }), from, word), RBU.FIT_LINE)
+    if not Look.FitText(fs, Look.Join(L.REACHB_TAG, gold, from, word), RBU.FIT_LINE)
       and not Look.FitText(fs, Look.Join(gold, from, word), RBU.FIT_LINE) then
       Look.FitText(fs, Look.Join(from, word), RBU.FIT_LINE)
     end
@@ -831,13 +831,12 @@ local function BuildPost()
   eb:SetScript("OnEnterPressed", function(self)
     if not Safe(RBU.DoPost)() then self:HighlightText() end
   end)
-  eb:SetScript("OnTextChanged", function(self)
+  eb:SetScript("OnTextChanged", function(self, user)
     local now = self:GetText()
     local t, over = RBU.Clean(now, R.max or 0)
-    if over then R.over = true end
-    if t ~= now then self:SetText(t); return end
+    if user then R.over = over end
+    if t ~= now then self:SetText(t) end
     RBU.FillPost()
-    R.over = nil
   end)
   frame:SetScript("OnMouseDown", function() eb:SetFocus() end)
   R.goldFrame, R.gold = frame, eb
@@ -852,8 +851,10 @@ local function BuildPost()
   for i, g in ipairs(RBU.QUICK) do
     local b = k.InkButton(R.body, tostring(g), 52, 20, function()
       if R.quick[i].off then return end
+      R.over = nil
       eb:SetText(tostring(g))
       eb:SetFocus()
+      RBU.FillPost()
     end)
     b:SetPoint("TOPLEFT", 34 + (i - 1) * 60, -130)
     b.gold = g
