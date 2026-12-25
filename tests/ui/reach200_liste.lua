@@ -47,7 +47,8 @@ for _, theme in ipairs(Q.THEMES) do
   check(T .. "poster: stamp Most Wanted", E.stampOther:IsVisible() and E.stampOther.label._text == L.STAMP_MOST and not E.stampNr1:IsVisible())
   check(T .. "poster: no note, no chronicle, no striking out, nothing to post on", not E.note:IsVisible() and not E.chron:IsVisible() and not E.strike:IsVisible()
     and not E.postBounty:IsVisible() and not E.share:IsVisible())
-  check(T .. "poster: into my book", E.buttons[1]:IsVisible() and E.buttons[1].text._text == L.ACT_TO_OWN_BOOK and not E.buttons[2]:IsVisible())
+  check(T .. "poster: into my book", E.buttons[1]:IsVisible() and E.buttons[1].text._text == L.ACT_TO_OWN_BOOK
+    and E.buttons[2]:IsVisible() and E.buttons[2].text._text == L.REACHB_POST)      -- (2.0.0 reach bounty: beside it the bounty for all)
   W.click(E.buttons[1]); W.settle()
   check(T .. "in the book now: the same tab, the book's own poster", ns.UI.Kit.state.filter == "reach" and ns.Store.Get("Rabe-Schwarz") ~= nil
     and E.note:IsVisible() and E.chron:IsVisible() and E.buttons[1].text._text == L.ACT_REVENGE, E.buttons[1].text._text)
@@ -139,6 +140,7 @@ A.scroll._scripts.OnValueChanged(A.scroll, 5)
 check("the bar moves the list", ru.offset == 5 and W.rows()[1].item == ru.items[6])
 
 -- the list is read only when something changed, and only while the tab is open
+W.tick(3); W.settle()      -- (the alarm asks once after a change whether there are bounties: Alert.Watch)
 local reads, list = 0, W.R.List
 W.R.List = function(f) reads = reads + 1; return list(f) end
 ns.UI.Refresh(); ns.UI.Refresh(); W.settle()

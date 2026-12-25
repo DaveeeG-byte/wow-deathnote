@@ -7,6 +7,7 @@ local ns, ru, L = W.ns, W.ru, W.L
 W.wanted(2); W.open(); W.pass()
 local A = ru.area
 local function word(id) for _, b in ipairs(A.views) do if b.view == id then return b end end end
+ru.specs, ru.hosts = {}, {}      -- (as before the two views came)
 check("three words, the first is on", A.views[1]:IsVisible() and A.views[2]:IsVisible() and A.views[3]:IsVisible() and A.views[1].mark:IsShown() and not A.views[2].mark:IsShown())
 W.click(word("bounty")); W.settle()
 local X = W.RP().empty

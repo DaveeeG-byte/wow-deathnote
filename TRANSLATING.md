@@ -166,3 +166,9 @@ The block `-- >>> 2.0.0 reach avengers`: the board of those who took down wanted
 word of the covers, in `Locales/Themes/parchment.lua` too: a group, never the name of a rank of that cover (`Ranks.lua`).
 A "catch" counts only when a witness (a group member who takes part) or a paid bounty confirms it: say "confirmed", not
 "proven" or "safe". `AV_THANK` is the word on a small button.
+## New keys in 2.0.0 (bounties in reach)
+
+The block `-- >>> 2.0.0 reach bounty`: a bounty everybody in reach can see, claims and paying. Three things must stay exact:
+the book never pays (`REACHB_PROMISE`), "reported as paid" (`REACHB_REPORTED`, only the poster says so) is not "paid" (the
+shooter has confirmed it), and `REACHB_M_NONE` blames nobody. `REACHB_TELL` opens the chat line, it sends nothing. Buttons
+(`[max N]`) short; `REACHB_TAG` is lower case, it stands inside a line.
