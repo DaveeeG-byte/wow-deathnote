@@ -1440,6 +1440,7 @@ L.BU_CHANGE = "Change yours"  -- [max 24] button on a target's sheet: change the
 L.BU_TAKEBACK = "Take yours back"  -- [max 24] button on a target's sheet: take your own bounty back
 L.BU_YOU = "you"  -- who posted it, when it is you ("from you", "you 50g")
 L.BU_FROM = "from {names}"  -- row and notice: who posted; {names} = first name or NAMES_PLUS
+L.BU_FROM_YOU = "from you"  -- the same when you posted it yourself; with more posters it stands in NAMES_PLUS
 L.BU_MARK_MINE = "yours"  -- [max 10] small word at the right of a row: one of these bounties is yours
 L.BU_MARK_EARNED = "earned"  -- [max 10] small word at the right of a row in Cashed: your killing blow
 L.BU_MARK_OWED = "yours"  -- [max 10] small word at the right of a row in Cashed: your bounty was cashed
@@ -1708,13 +1709,18 @@ L.REACH_PITCH = "Who kills many different players around you? Their victims' boo
 L.REACH_JOIN = "Join in"  -- [max 20] ink button, 148 px, Friz 10
 L.REACH_STAY = "Guild and friends only"  -- [max 28] ink button, 148 px, Friz 10 (9 when longer)
 L.REACH_L_SENT = "WHAT IS SENT"  -- [max 30] label, 296 px, letter-spaced, Friz 10
-L.REACH_SENT_1 = "When a player kills you: his name, class, level, guild and ID, time and zone, with your level, your guild, your number of kills and whether it was a feud or a crowd."  -- complete list of what is sent when a player kills you; "feud" = you had killed him the day before; also the tooltip of the switch in the House Rules
+L.REACH_SENT_1 = "When a player kills you: his name, class, level, guild and character number, time and zone, with your level, your guild, your number of kills and whether it was a feud or a crowd."  -- complete list of what is sent when a player kills you; "feud" = you had killed him the day before; also the tooltip of the switch in the House Rules
 L.REACH_SENT_2 = "When you or your group takes down a wanted player: who, when and where, with your class and rank."  -- complete list of what is sent after a revenge or as a witness of one
+L.REACH_SENT_3 = "With a bounty for all: your name, the target, the gold, who earned it and whether the gold was paid and arrived. Every message also carries your level and your faction."  -- complete list of what is sent around a bounty for all, also without a click (paid, received); level and faction stand in every message
 L.REACH_L_NEVER = "WHAT IS NEVER SENT"  -- [max 30] label, 296 px, letter-spaced, Friz 10
 L.REACH_NEVER = "Notes, suspicions, entries by hand, your exact spot, duels, battlegrounds, instances."  -- what is never sent
 L.REACH_HONEST = "What was sent nobody can take back. It only runs out: after {days} days it no longer counts."  -- {days} = days (14)
 L.REACH_OUT = "You are not taking part. Nothing is sent, nothing comes in."  -- after the answer Guild and friends only; two lines at most, 304 px
-L.REACH_LEAVE = "Stop taking part"  -- [max 24] ink button in the foot line, 84 to 140 px, Friz 10 (9 when longer)
+L.REACH_LEAVE = "Stop taking part"  -- [max 24] ink button at the foot of the page Rules, 148 px, Friz 10 (9 when longer)
+L.REACH_LEAVE_SURE = "Really stop?"  -- [max 24] the same button after the first click, while a bounty or gold is open: the second click stops
+L.REACH_LEAVE_BOUNTY = "The book takes your bounty back if it can send right now. If not, others still see it for up to {days} {days|day|days}."  -- above that button and on the page afterwards: what becomes of his own bounty for all; true whether the message still goes out or not; {days} = days one stands (7)
+L.REACH_LEAVE_DEBT = "You still owe {gold}. It stays under {tab} > {view}."  -- the same places: gold he owes for a bounty for all; {gold} = "50g", {tab} = TAB_BOUNTY, {view} = VIEW_CLAIMS
+L.REACH_LEAVE_EARNED = "You are still owed {gold}. You only see that again once you join in."  -- the same places: gold others still owe him; {gold} = "50g"
 L.REACH_FROM = "As told by {count} {count|player|players} in your reach, last word {time}."  -- the situation above the list, two lines at most, 316 px; {count} = players heard, {time} = "5 min ago"
 L.REACH_ST_WAIT = "Getting connected. This takes a few seconds."  -- situation: joining
 L.REACH_ST_START = "The list is being opened."  -- situation: the saved list is being read
@@ -1728,6 +1734,8 @@ L.REACH_F_ZONE = "My zone"  -- [max 24] word and menu entry of the filter, 156 p
 L.REACH_F_ME = "Killed me"  -- [max 24] word and menu entry of the filter, 156 px, Friz 11
 L.REACH_F_BOUNTY = "With a bounty"  -- [max 24] word and menu entry of the filter, 156 px, Friz 11
 L.REACH_F_HIDDEN = "Hidden"  -- [max 24] word and menu entry of the filter, 156 px, Friz 11
+L.REACH_HIDE = "Hide"  -- [max 14] word on the poster of the tab, 64 to 120 px, Morpheus 13 (11), and menu entry: hides him on this list for the player alone
+L.REACH_UNHIDE = "Show again"  -- [max 14] the same word on a hidden player: brings him back
 L.REACH_LEVELS = "Level {range}"  -- [max 20] word and menu entry of the levels, 116 px, Friz 11
 L.REACH_LEVELS_ALL = "All levels"  -- [max 20] word and menu entry of the levels, 116 px, Friz 11
 L.REALM_WHY = "{victims} {victims|victim|victims} from {guilds} {guilds|guild|guilds}, {days} {days|day|days}"  -- why he is on the list, sub line of a row and strip on the poster; the victims stand first
@@ -1741,6 +1749,8 @@ L.REACH_SERVED = "Paid for it: {times}"  -- fact line on the poster: how often o
 L.REACH_ZONES = "ZONES"  -- [max 14] label on the poster, letter-spaced
 L.EMPTY_REACH_HEAD = "Nobody has enough independent victims yet."  -- empty page, large
 L.EMPTY_REACH_SUB = "Quiet around here. Enjoy it."  -- under it, small
+L.EMPTY_REACH_HID_HEAD = "You have hidden everybody."  -- empty page, large: everybody on the list is hidden by the player himself
+L.REACH_SHOW_HIDDEN = "Show the hidden"  -- [max 24] ink button on that page: shows the hidden players
 L.EMPTY_REACH_SOON_HEAD = "This page is still to come."  -- a view that is not built yet
 L.REACH_RULE_1 = "Only who killed many different players gets on the list: {victims} {victims|victim|victims} from {guilds} {guilds|guild|guilds} on {days} {days|day|days}."  -- page Rules, one sentence; the numbers come from the code
 L.REACH_RULE_2 = "Most Wanted takes {victims} {victims|victim|victims} from {guilds} {guilds|guild|guilds} on {days} {days|day|days}."  -- page Rules
@@ -1748,17 +1758,17 @@ L.REACH_RULE_3 = "Everybody speaks only for himself: who killed me. Nobody can p
 L.REACH_RULE_4 = "All victims without a guild count as one guild."  -- page Rules
 L.REACH_RULE_5 = "After {days} {days|day|days} without a new deed the name goes by itself. Each witnessed revenge moves it down the list."  -- page Rules
 L.REACH_RULE_6 = "Your game works out the list itself. With others it can look a little different."  -- page Rules
-L.REACH_RULE_7 = "\"{hide}\" works only for you. Nobody hears of it."  -- page Rules; {hide} = the button ACT_HUNT_HIDE
+L.REACH_RULE_7 = "\"{hide}\" works only for you. Nobody hears of it."  -- page Rules; {hide} = the word REACH_HIDE
 L.OPT_REACH = "Take part in your reach"  -- [max 44] check box label on the House Rules, 300 px, Friz 11
 L.MANUAL_REACH_TITLE = "In your reach"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_REACH_1_HEAD = "THE LIST"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_1 = "{tab_reach} shows who kills many different players around you. Each book tells only who killed its owner, your game works out the list. Exact numbers: {reach_rules}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what the list is
 L.MANUAL_REACH_2_HEAD = "JOINING IN"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACH_2 = "Without your {reach_join} nothing is sent and nothing is heard. You can stop at any time, there or under {rules} > {sheet_guild}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: how to take part and to stop
+L.MANUAL_REACH_2 = "Without your {reach_join} nothing is sent and nothing is heard. You can stop at any time, under {reach_rules} or {rules} > {sheet_guild}."  -- manual paragraph, 232 px wide, wraps; at most three sentences: how to take part and to stop
 L.MANUAL_REACH_3_HEAD = "WHAT IS SENT"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACH_3 = "Sent are your deaths by players and revenge on the wanted, with name, class, level, guild, time and zone. Never notes, suspicions or your exact spot. What was sent cannot be taken back, it only runs out."  -- manual paragraph, 232 px wide, wraps; at most three sentences: what is sent
 L.MANUAL_REACH_4_HEAD = "THE POSTER"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACH_4 = "A click on a row opens his poster, a skull marks the worst. Filter and levels stand below the list. {hide} takes a name off your list, the filter brings it back."  -- manual paragraph, 232 px wide, wraps; at most three sentences: row, poster, filter, hiding
+L.MANUAL_REACH_4 = "A click on a row opens his poster, a skull marks the worst. Filter and levels stand below the list. {reach_hide} takes a name off your list, the filter brings it back."  -- manual paragraph, 232 px wide, wraps; at most three sentences: row, poster, filter, hiding
 -- <<< 2.0.0 reach
 -- >>> 2.0.0 reach avengers
 L.AV_BOARD = "Roll of Avengers"  -- [max 20] head of the board, 270 px, Morpheus 22 (19, 16), a word of the covers
@@ -1767,6 +1777,7 @@ L.AV_ALL = "All time"  -- [max 14] view word under the head, Friz 11 (10, 9)
 L.AV_CATCHES = "{count} {count|catch|catches}"  -- how many wanted players he took down (confirmed)
 L.AV_YOU = "You"  -- start of my own line at the foot of the board: "You · Place 3 · 2 catches"
 L.AV_YOU_NONE = "no catch yet"  -- the same line without a catch
+L.AV_YOU_WAIT = "no confirmed catch yet"  -- the same line without a confirmed catch while one of mine still waits for a witness
 L.AV_OPEN_N = "{count} without a witness"  -- on that line: kills of mine nobody has confirmed yet
 L.AV_OPEN = "Still without a witness: {count}. It counts as soon as somebody from your group who takes part confirms it, or the bounty is paid out."  -- my sheet: what is missing; {count} = such kills. A witness is a group member who saw it and takes part, too
 L.AV_HOW = "Take down somebody who stands under {wanted}. If somebody from your group who takes part is there, he is your witness, and you are on the board."  -- my sheet without a catch: how to get on the board; {wanted} = the view word Wanted
@@ -1779,9 +1790,13 @@ L.AV_OLDER = "And {count} older."  -- under the catches: more that are too old t
 L.AV_B_FIRST = "First of the week"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
 L.AV_B_FIRST_TIP = "The first confirmed catch in your reach since Monday."  -- tooltip of that badge
 L.AV_B_MOST = "Took a Most Wanted"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_MOST_TIP = "Took down somebody who was Most Wanted at the time."  -- tooltip of that badge
 L.AV_B_PAID = "Cashed a bounty"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
-L.AV_B_THREE = "Three different ones"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_PAID_TIP = "Was paid a bounty for a catch."  -- tooltip of that badge
+L.AV_B_THREE = "Three different targets"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_THREE_TIP = "Took down three different wanted players."  -- tooltip of that badge
 L.AV_B_COUNT = "{count} catches reached"  -- [max 24] badge, 130 px, Friz 10 (9 when longer), tooltip
+L.AV_B_COUNT_TIP = "At least {count} confirmed catches."  -- tooltip of that badge; {count} = 10, 25 or 50
 L.AV_THANK = "Thank"  -- [max 14] ink button at a catch, 76 px, Friz 10 (9 when longer)
 L.AV_THANKED = "Thanked"  -- [max 18] word in the place of the button, 100 px, Friz 10 (9 when longer)
 L.AV_THANK_TIP = "This catch avenged you, too. Only the avenger sees your thanks."  -- tooltip of the button: he caught somebody who had killed me
@@ -1797,7 +1812,7 @@ L.MANUAL_REACH_5_HEAD = "THE BOARD"  -- [max 14] keyword of a manual paragraph, 
 L.MANUAL_REACH_5 = "{reach_avengers} shows who took down wanted players. Only what a witness or a paid bounty confirms counts. If a catch avenged you, too, say thanks with {av_thank}."  -- manual paragraph, at most three sentences: what counts, thanks; {av_thank} = the button AV_THANK
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
-L.REACHB_POST = "Bounty for all"  -- [max 20] second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees
+L.REACHB_POST = "Post a bounty"  -- [max 20] second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees
 L.REACHB_ONLY_MOST = "A bounty for all is only for a Most Wanted."  -- line on the poster of anybody else, 312 px, Friz 10 (9), and reason on the sheet: why there is no such button
 L.REACHB_PROMISE = "You promise {gold} to the first who kills him. The book does not pay for you."  -- sheet "Bounty on X", handwriting, four lines at most: the promise before posting; {gold} = "50g"
 L.REACHB_SEEN = "All in your reach see your name, the target and the gold. It stands {days} {days|day|days}; you can raise it, not lower it."  -- small print there and on the sheet of an own bounty: who sees it, how long it stands; {days} = days (7)
@@ -1807,9 +1822,10 @@ L.REACHB_ERR_OFF = "You have to take part for that. Press \"Join in\"."  -- why 
 L.REACHB_ERR_NAME = "His full name is not known yet. Take him into your target once."  -- the same: only half of the target's name is known
 L.REACHB_ERR_ME = "Your own name is not loaded yet. Try again in a moment."  -- the same: the game has not told the own name yet
 L.REACHB_ERR_GOLD = "Enter whole gold, from 1 to {max}."  -- red line under an empty field; {max} = the most possible now
-L.REACHB_ERR_LOWER = "{gold} already stand here. You can only raise it. To lower it, take it back first."  -- red line: his bounty stands already with more; {gold} = its amount
-L.REACHB_ERR_CAP = "You already have {count} bounties up. Take one back first."  -- the same: too many own bounties; {count} = how many he may have (3)
+L.REACHB_ERR_LOWER = "You have already posted {gold} here. You can only raise it. To lower it, take it back first."  -- red line: his bounty stands already with more; {gold} = its amount
+L.REACHB_ERR_CAP = "You have already posted {count} bounties. Take one back first."  -- the same: too many own bounties; {count} = how many he may have (3)
 L.REACHB_ERR_MONEY = "Your gold does not cover all your bounties together. Take one back or fetch gold."  -- the same: his gold does not cover all his bounties together
+L.REACHB_ERR_NOGOLD = "You have no gold free right now."  -- the same without another own bounty: no gold at all, or all of it is in this one bounty
 L.REACHB_ERR_DEBT = "You have owed somebody gold for more than {days} {days|day|days}. Pay first, then you can post again."  -- the same: he owes somebody gold for too long; {days} = days (7)
 L.REACHB_MINE = "Your bounties"  -- [max 24] head row in the list over the own bounties, and button that leads there
 L.REACHB_TAG = "in your reach"  -- label, lower case, in a sub line: this debt or sum belongs to the tab "in reach"
@@ -1821,7 +1837,7 @@ L.REACHB_M_UNPAID = "several payments open"  -- the same: three or more shooters
 L.REACHB_M_OPEN = "still owes you gold"  -- the same: he still owes the reader
 L.REACHB_LATER = "came later"  -- [max 16] mark of a claim: somebody else was first
 L.REACHB_REPORTED = "reported as paid"  -- [max 26] mark: the poster says he paid, the shooter has not confirmed it
-L.REACHB_EV_WHO = "Shooter: {name}, level {level}"  -- sheet of a claim: who claims it; {name} = full name, {level} = his level
+L.REACHB_EV_WHO = "Avenger: {name}, level {level}"  -- sheet of a claim: who claims it; {name} = full name, {level} = his level
 L.REACHB_EV_WITNESS = "Witnessed by {names}"  -- sheet of a claim: who else saw the kill
 L.REACHB_EV_ALONE = "Nobody else has witnessed it. When in doubt, ask him."  -- sheet of a claim: nobody else saw the kill
 L.REACHB_EV_RIVALS = "More claims on this bounty: {count}. The first kill wins, in a dispute you decide."  -- sheet of a claim: more claims on the same bounty; {count} = how many
@@ -1840,7 +1856,7 @@ L.REACHB_INVITED = "{name} is invited to your group."  -- answer after the invit
 L.REACHB_GOT = "Received"  -- [max 24] ink button, 148 px, Friz 10 (9): the shooter confirms the gold
 L.REACHB_NOT = "Not received"  -- [max 24] ink button, 148 px, Friz 10 (9): the shooter says no gold came
 L.REACHB_NOT_EARLY = "\"{button}\" works from {time} on, {days} {days|day|days} after the kill."  -- why that button rests; {button} = REACHB_NOT, {time} = date and time, {days} = days (7)
-L.REACHB_NOT_SAID = "Noted. Others only see it once {count} different shooters say the same. If the gold still comes, press \"{button}\"."  -- after that button; {count} = shooters it takes (3), {button} = REACHB_GOT
+L.REACHB_NOT_SAID = "Noted. Others only see it once {count} different avengers say the same. If the gold still comes, press \"{button}\"."  -- after that button; {count} = shooters it takes (3), {button} = REACHB_GOT
 L.REACHB_REPORTED_NOTE = "{name} says he paid. Look into your mailbox, then press \"{button}\"."  -- the poster says he paid; {name} = poster, {button} = REACHB_GOT
 L.REACHB_GOT_NOTE = "You have the gold. Your confirmation shows all in your reach that {name} pays."  -- after the confirmation; {name} = poster
 L.REACHB_OTHER_CHAR = "That only works while you play {char}."  -- this belongs to another own character; {char} = his full name
@@ -1857,15 +1873,15 @@ L.MANUAL_REACHB_TITLE = "Bounty for all"  -- [max 24] manual chapter: page head 
 L.MANUAL_REACHB_1_HEAD = "BOUNTIES"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACHB_1 = "{reachb_post} stands on the poster of a Most Wanted. You promise the gold to the first who kills him, the book never pays for you."  -- manual paragraph, 232 px wide, wraps; at most three sentences: posting a bounty for all
 L.MANUAL_REACHB_2_HEAD = "PAYING"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
-L.MANUAL_REACHB_2 = "Debts and earnings stand under {reach_bounty}, and only the shooter can confirm a payment."  -- manual paragraph, 232 px wide, wraps; at most three sentences: debts, earnings, who confirms
+L.MANUAL_REACHB_2 = "Debts and earnings stand under {reach_bounty}, and only the avenger can confirm a payment."  -- manual paragraph, 232 px wide, wraps; at most three sentences: debts, earnings, who confirms
 -- <<< 2.0.0 reach bounty
 -- >>> 2.0.0 text
 L.CHAT_NEWS_200 = "New in 2.0.0: every colour now has its sign, every row says how things stand between you, and a bounty stands there as a price with a coin. The mouse over the photo says what it is. More under \"?\" > {signs}."  -- the line in the chat after the update, once; {signs} = MANUAL_SIGNS_TITLE. Only what everybody sees: no word about "in reach"
 L.REACH_RULE_8 = "Victims below level {level} do not count."  -- page Rules and manual; {level} = level (10) at the deed
-L.REACH_RULE_9 = "A name only appears once you have heard of his deeds on at least {days} {days|day|days}. If you are new, you see at once what the others know."  -- page Rules and manual; {days} = days (2) on which this book heard of him
+L.REACH_RULE_9 = "A name only appears once your book has heard something new about him on at least {days} {days|day|days}. If you are new, you see at once what the others know."  -- page Rules and manual; {days} = days (2) on which this book heard of him
 L.REACH_RULE_10 = "A bounty for all only goes on a Most Wanted, at most {count} at a time, for {days} {days|day|days}. The first kill wins."  -- page Rules and manual; {count} = own bounties at a time (3), {days} = how long one stands (7)
 L.REACH_RULE_11 = "Points for the board: wanted {points}, Most Wanted {most}. The same target counts once a day, and if it is always the same person who confirms you, the catch counts less."  -- page Rules and manual; {points}, {most} = points of a catch (1 and 2)
-L.REACH_RULE_12 = "Whoever owes gold for more than {days} {days|day|days} cannot post a bounty for all. If your gold is missing {unpaid} {unpaid|day|days} after the kill, you can say so. Others only see it once {count} different shooters say the same."  -- page Rules and manual; {days} = days of owing (7), {unpaid} = days after the kill (7), {count} = shooters (3)
+L.REACH_RULE_12 = "Whoever owes gold for more than {days} {days|day|days} cannot post a bounty for all. If your gold is missing {unpaid} {unpaid|day|days} after the kill, you can say so. Others only see it once {count} different avengers say the same."  -- page Rules and manual; {days} = days of owing (7), {unpaid} = days after the kill (7), {count} = shooters (3)
 L.MANUAL_REACHR_TITLE = "Who is wanted"  -- [max 24] manual chapter: page head (320 px, Morpheus 26/22/19, one line, tooltip when cut) and a row of the contents (232 px, Morpheus 13, then 11, then two lines, tooltip when cut)
 L.MANUAL_REACHR_1_HEAD = "WANTED"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word
 L.MANUAL_REACHR_2_HEAD = "WHO COUNTS"  -- [max 14] keyword of a manual paragraph, 100 px, Friz: letter-spaced 10, letter-spaced 9, two lines broken only at a gap between words (10, 9), plain one line (10, 9), last cut with a tooltip; never broken inside a word

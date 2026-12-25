@@ -563,12 +563,16 @@ LIMITS.REACH_JOIN = { max = 20, field = "ink button, 148 px, Friz 10" }
 LIMITS.REACH_STAY = { max = 28, field = "ink button, 148 px, Friz 10 (9 when longer)" }
 LIMITS.REACH_L_SENT = { max = 30, field = "label, 296 px, letter-spaced, Friz 10" }
 LIMITS.REACH_L_NEVER = { max = 30, field = "label, 296 px, letter-spaced, Friz 10" }
-LIMITS.REACH_LEAVE = { max = 24, field = "ink button in the foot line, 84 to 140 px, Friz 10 (9 when longer)" }
+LIMITS.REACH_LEAVE = { max = 24, field = "ink button at the foot of the page Rules, 148 px, Friz 10 (9 when longer)" }
+LIMITS.REACH_LEAVE_SURE = { max = 24, field = "ink button at the foot of the page Rules, 148 px, Friz 10 (9 when longer)" }
 LIMITS.REACH_SEES = { max = 40, field = "label in the foot line, about 160 px, Friz 10 (9 when longer), tooltip" }
 LIMITS.REACH_F_ZONE = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
 LIMITS.REACH_F_ME = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
 LIMITS.REACH_F_BOUNTY = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
 LIMITS.REACH_F_HIDDEN = { max = 24, field = "word and menu entry of the filter, 156 px, Friz 11" }
+LIMITS.REACH_SHOW_HIDDEN = { max = 24, field = "ink button on the empty page" }
+LIMITS.REACH_HIDE = { max = 14, field = "word on the poster of the tab, 64 to 120 px, Morpheus 13 (11), and menu entry" }
+LIMITS.REACH_UNHIDE = { max = 14, field = "word on the poster of the tab, 64 to 120 px, Morpheus 13 (11), and menu entry" }
 LIMITS.REACH_LEVELS = { max = 20, field = "word and menu entry of the levels, 116 px, Friz 11" }
 LIMITS.REACH_LEVELS_ALL = { max = 20, field = "word and menu entry of the levels, 116 px, Friz 11" }
 LIMITS.REACH_MOST = { max = 20, field = "head row, poster line, Friz 11" }
@@ -595,15 +599,15 @@ LIMITS.AV_THANKED = { max = 18, field = "word in the place of the button, 100 px
 LIMITS.STAMP_CATCH = { max = 20, field = "stamp on the notice, text area 96 px, two lines" }
 LIMITS.MANUAL_REACH_5_HEAD = { max = 14, field = FIELD.head }
 -- >>> 2.0.0 reach bounty
-LIMITS.REACHB_POST = { max = 20, field = "second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): opens the sheet for a bounty everybody in reach sees" }
+LIMITS.REACHB_POST = { max = 20, field = "second button on the poster of a Most Wanted, about 100 px, Friz 10 (9): the words of ACT_POST_BOUNTY; opens the sheet for a bounty everybody in reach sees" }
 LIMITS.REACHB_MINE = { max = 24, field = "head row in the list over the own bounties, and button that leads there" }
 LIMITS.REACHB_LATER = { max = 16, field = "mark of a claim: somebody else was first" }
-LIMITS.REACHB_REPORTED = { max = 26, field = "mark: the poster says he paid, the shooter has not confirmed it" }
+LIMITS.REACHB_REPORTED = { max = 26, field = "mark: the poster says he paid, the avenger has not confirmed it" }
 LIMITS.REACHB_HOW = { max = 30, field = "label over the three buttons, capitals, letter-spaced, Friz 10" }
 LIMITS.REACHB_TELL = { max = 18, field = "ink button, 96 px, Friz 10 (9): opens the chat line to him, sends nothing" }
 LIMITS.REACHB_INVITE = { max = 18, field = "ink button, 96 px, Friz 10 (9): invites him to the group" }
-LIMITS.REACHB_GOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the shooter confirms the gold" }
-LIMITS.REACHB_NOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the shooter says no gold came" }
+LIMITS.REACHB_GOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the avenger confirms the gold" }
+LIMITS.REACHB_NOT = { max = 24, field = "ink button, 148 px, Friz 10 (9): the avenger says no gold came" }
 LIMITS.REACHB_OWN_HEAD = { max = 20, field = "head of the sheet of an own bounty, 180 px, Morpheus 26 (16)" }
 LIMITS.REACHB_RAISE = { max = 24, field = "ink button there, 148 px, Friz 10 (9)" }
 LIMITS.STAMP_PAID = { max = 16, field = "stamp 140x70 px, two lines: the payment is confirmed" }
