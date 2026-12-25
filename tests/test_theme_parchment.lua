@@ -22,7 +22,7 @@ local function packed(file)
   return n
 end
 
-test("parchment: registered as the fourth cover, its name key, no words of its own, the black book stays the default", function()
+test("parchment: registered as the fourth cover, its name key, one word of its own, the black book stays the default", function()
   local ns = M.Load()
   local T = ns.Theme
   ok(T.Known("parchment"))
@@ -33,9 +33,9 @@ test("parchment: registered as the fourth cover, its name key, no words of its o
   local d = T.Get("parchment")
   eq(d.order, 4)
   eq(d.nameKey, "THEME_PARCHMENT")
-  eq(d.words, nil)
-  eq(T.Words("parchment"), nil)
-  eq(read(DIR .. "Locales/Themes/parchment.lua"), nil)
+  -- 2.0.0 reach: only the head of the board of the avengers
+  eq(T.Words("parchment"), "parchment")
+  ok(read(DIR .. "Locales/Themes/parchment.lua"))
   eq(d.font, nil)
   eq(T.DEFAULT, "notebook")
   eq(ns.Theme.id, "notebook")
@@ -44,7 +44,8 @@ end)
 
 -- the picture of the black book each texture of the cover stands in for (same role, same edges)
 local MODEL = { paper = "paper.tga", page = "page.tga", slip = "slip.tga", pin = "pin.tga",
-  silhouette = "notebook_face.tga" }   -- 2.0.0 face
+  silhouette = "notebook_face.tga",   -- 2.0.0 face
+  board = "notebook_board.tga", strike = "notebook_strike.tga" }   -- 2.0.0 reach
 test("parchment: every own texture exists, has the edges of its model and packs no bigger", function()
   local ns = M.Load()
   local T = ns.Theme
@@ -61,10 +62,12 @@ test("parchment: every own texture exists, has the edges of its model and packs 
       ok(w and w == mw and h == mh, ("%s %sx%s, model %s %sx%s"):format(file, tostring(w), tostring(h), model, tostring(mw), tostring(mh)))
       eq(bpp, 32, file)
       local a, b = packed(file), packed(model)
+      -- another drawing than the black book's, not the same one aged: small limits of their own
+      if key == "board" then b = 2600 elseif key == "strike" then b = 1600 end
       ok(a and b and a <= b, ("%s packs to %s, %s to %s"):format(file, tostring(a), model, tostring(b)))
     end
   end
-  eq(n, 5, "paper, page, slip, pin, silhouette")
+  eq(n, 7, "paper, page, slip, pin, silhouette, board, strike")
   -- stamp frames: the edges and the packed size of the black book's frames without text
   for _, k in ipairs(T.STAMPS) do
     local file = d.stamp.blank[k]
@@ -88,8 +91,11 @@ test("parchment: stored choice activates it; its pictures, the black book's word
     eq(ns.Theme.id, "parchment", code)
     eq(#M.errors, 0, tostring(M.errors[1]))
     no(ns.Theme.Pending())
-    eq(ns.Locale.themeWords, 0, code)
-    for k in pairs(ns.Locale.THEME_KEYS) do eq(rawget(ns.L, k), rawget(base.L, k), code .. " " .. k) end
+    eq(ns.Locale.themeWords, 1, code)
+    for k in pairs(ns.Locale.THEME_KEYS) do
+      if k == "AV_BOARD" then ok(rawget(ns.L, k) ~= rawget(base.L, k), code .. " " .. k)
+      else eq(rawget(ns.L, k), rawget(base.L, k), code .. " " .. k) end
+    end
     local Look = { MEDIA = "Interface\\AddOns\\DeathNote\\Media\\" }
     ns.Theme.Fill(Look)
     ok(Look.TEX.paper:find("parchment_paper.tga", 1, true), Look.TEX.paper)

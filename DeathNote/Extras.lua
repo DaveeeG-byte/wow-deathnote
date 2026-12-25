@@ -491,6 +491,7 @@ function Extras.ShowSample()
   banner.sample = true
   banner.open, banner.key, banner.guild, banner.kind, banner.tip = nil, nil, false, nil, nil
   if banner.dnShare then banner.dnShare:Hide() end
+  if banner.dnCatch then banner.dnCatch:Hide() end   -- 2.0.0 reach: the photo of a confirmed catch (RealmHonorUI.lua)
   if banner.dnQuip then banner.dnQuip:Hide() end
   banner.line:ClearAllPoints()
   banner.line:SetPoint("BOTTOM", 0, 7)
@@ -607,6 +608,7 @@ local function Banner(kicker, name, nameRGB, line, stamp, guild, key, open)
     banner.line:SetPoint("BOTTOM", 0, 7)
     banner.line:SetWidth(LINE_W)
   end
+  if banner.dnCatch then banner.dnCatch:Hide() end   -- 2.0.0 reach
   local kc = Colours()
   banner.kicker:SetTextColor(kc[1], kc[2], kc[3], 1)
   Look.FitText(banner.kicker, kicker, Extras.FIT_KICKER)
@@ -852,6 +854,7 @@ local function NextSheet()
   -- 1.9.0 overview: a rank or notch notice carries its stamp, a click (open) and a sound of the stock
   Banner(n[1], n[2], nil, n[3] or "", n[4], false, nil, n[5])
   if n[6] then Look.Alarm(n[6]) end
+  if n[7] then local ok, err = pcall(n[7], banner); if not ok and ns.ReportError then ns.ReportError(err) end end
 end
 
 -- waiting notices: { function, arguments ... }; guild notices first, then the rap sheet's
@@ -967,9 +970,10 @@ end
 -- notice "n awards" naming them in its line, and a chat line naming them all).
 ------------------------------------------------------------------------
 -- 1.9.0 overview: stamp (a kind of STAMPS), open (function for the click) and sound (a kind for Look.Alarm) are optional
-function Extras.Notice(kicker, name, line, stamp, open, sound)
+-- 2.0.0 reach: dress(banner) puts something of its own on the notice once it is up (RealmHonorUI.lua: a photo)
+function Extras.Notice(kicker, name, line, stamp, open, sound, dress)
   if type(name) ~= "string" or name == "" then return end
-  sheetQueue[#sheetQueue + 1] = { kicker, name, line, stamp, open, sound }
+  sheetQueue[#sheetQueue + 1] = { kicker, name, line, stamp, open, sound, dress }
   NextSheet()
 end
 local function FlushNotices()
