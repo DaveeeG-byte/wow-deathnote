@@ -21,6 +21,7 @@ local RULES = {
   DeathNoteDebtBar = { "exception", "1.10.0 debts: the small bar next to the mail window, only while the mailbox is open; it follows the mail window" },
   DeathNoteSheetEsc = { "exception", "1.10.0 input: one invisible pixel while a sheet with a field is open: Esc closes the sheet before the book" },
   DeathNoteStart = { "exception", "the first-start window: once on a new installation (or /dn start), in the middle, dragged but not kept; it asks once and goes" },
+  DeathNoteNetProbe = { "exception", "1.11.0 net: the channel test for testers (only /dn probe net), in the middle, dragged but not kept" },
 }
 
 -- (1) static: every CreateFrame( call in the addon's files (also over several lines), by its arguments: on UIParent it
