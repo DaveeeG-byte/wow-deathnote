@@ -155,7 +155,13 @@ function BU.OpenClaims()
   local Fe = ns.Feud
   if not (Fe and Fe.OpenClaims) then return 0 end
   local ok, n = pcall(Fe.OpenClaims)
-  return ok and tonumber(n) or 0
+  n = ok and tonumber(n) or 0
+  -- 2.0.0 reach bounty: the list of the claims holds those on the bounties in reach too (FeudUI.lua, the same condition;
+  -- none while that part is off), so the number counts them as its head does
+  if ns.Debt and ns.RealmBounty and ns.RealmBountyUI then
+    for _, c in ipairs(ns.RealmBounty.Claims()) do if c.state == "open" then n = n + 1 end end
+  end
+  return n
 end
 function BU.Urgent() return BU.OpenClaims() > 0 end
 
@@ -1174,7 +1180,7 @@ ns:On("PAYDAY_SAID", Safe(function(kill)
   local X = ns.Extras
   if X and X.PaydaySaid and type(kill) == "table" then X.PaydaySaid(kill.key) end
 end))
-for _, ev in ipairs({ "PAYDAY_HELP", "GUILD_UPDATED", "EARNED_CHANGED", "CLAIMS_CHANGED" }) do
+for _, ev in ipairs({ "PAYDAY_HELP", "GUILD_UPDATED", "EARNED_CHANGED", "CLAIMS_CHANGED", "REALM_CLAIM_NEW" }) do
   ns:On(ev, function()
     local k = kit()
     if k and k.state.filter == "bounty" then k.Refresh() end
