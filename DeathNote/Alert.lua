@@ -270,7 +270,9 @@ local function plainNum(v) if Look.Secret(v) then return nil end return tonumber
 function Look.TextureAnswer(tex, path)
   local a = {}
   local ok, v = pcall(tex.SetTexture, tex, path)
-  if ok and not Look.Secret(v) then a.set = v == true or v == 1 or (v == false and false or nil) end
+  if ok and not Look.Secret(v) then
+    if v == true or v == 1 then a.set = true elseif v == false then a.set = false end
+  end
   local o, id = pcall(tex.GetTexture, tex)      -- a number is the file's id; a path only repeats the question
   if o and not Look.Secret(id) and type(id) == "number" then a.id = id end
   local fn = rawget(_G, "GetFileIDFromPath")
@@ -294,14 +296,15 @@ local proof
 function Look.FaceProof(fresh)
   if proof and not fresh then return proof end
   local p = {}
-  local ok, tex = pcall(function()
-    local f = CreateFrame("Frame")
-    f:Hide()
-    return f:CreateTexture()
-  end)
-  if ok and tex then
+  if not Look.proofTex then
+    Look.proofTex = UIParent:CreateTexture(nil, "BACKGROUND")    -- never shown, only asked
+    Look.proofTex:Hide()
+  end
+  local tex = Look.proofTex
+  if tex then
     p.real, p.bogus = Look.TextureAnswer(tex, Look.RACE_SHEET), Look.TextureAnswer(tex, Look.RACE_BOGUS)
     p.sheet = proves(p.real, p.bogus)
+    pcall(tex.SetTexture, tex, nil)
   end
   local T = rawget(_G, "C_Texture")
   p.atlas = type(T) == "table" and type(T.GetAtlasInfo) == "function" or false

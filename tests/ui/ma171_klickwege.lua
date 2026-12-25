@@ -55,7 +55,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     for p, x in ipairs(ch.paras) do same = same and Hp.paras[p][2]:GetText() == x[2] end
     check(code .. " Kapitel " .. i .. " aus dem Inhalt: Titel und Absaetze", same, Hp.head:GetText())
     check(code .. " Kapitel " .. i .. ": Inhalt da, Weiter " .. (i < 15 and "da" or "weg"), Hp.toc:IsShown()
-      and Hp.next:IsShown() == (i < 14) and not Hp.back:IsShown() and not Hp.intro[2]:IsShown())
+      and Hp.next:IsShown() == (i < 15) and not Hp.back:IsShown() and not Hp.intro[2]:IsShown())
     check(code .. " Kapitel " .. i .. ": oben", atTop(Hp))
     check(code .. " Kapitel " .. i .. ": kein Impressum, Fuss 44", not (Hp.foot and Hp.foot:IsShown()) and Hp.page.footH == 44,
       Hp.page.footH)
@@ -64,7 +64,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   end
   -- Next through the whole book, each page at the top even when the one before was rolled down
   W.click(Hp.rows[1])
-  for i = 2, 14 do
+  for i = 2, 15 do
     scrollDown(Hp)
     W.click(Hp.next)
     check(code .. " Weiter zu Kapitel " .. i .. ", oben", Hp.at == i and atTop(Hp), Hp.at)
@@ -75,7 +75,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   W.click(F.help)
   check(code .. " ? schliesst", not Hp:IsShown())
   W.click(F.help)
-  check(code .. " ? auf Gesucht: die zuletzt gelesene Seite (14), oben", Hp:IsShown() and Hp.at == 14 and atTop(Hp), Hp.at)
+  check(code .. " ? auf Gesucht: die zuletzt gelesene Seite (15), oben", Hp:IsShown() and Hp.at == 15 and atTop(Hp), Hp.at)
   W.click(Hp.toc); W.click(Hp.rows[7]); W.click(F.help)
   W.click(F.help)
   check(code .. " Gedaechtnis: Kapitel 7", Hp.at == 7, Hp.at)
@@ -145,7 +145,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   W.click(F.help)
   local Hp = helpOf(W)
   W.click(Hp.rows[1])
-  for i = 2, 14 do
+  for i = 2, 15 do
     scrollDown(Hp)
     check(code .. " lang: Kapitel " .. (i - 1) .. " rollt wirklich", Hp.page.offset > 0, Hp.page.offset)
     W.click(Hp.next)
@@ -180,16 +180,16 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     if math.abs((ya - yb) - want) > 0.01 or want > 20 then tight = false end
   end
   -- B8: this holds the spacing (the numbers) and, elsewhere in this test, the clean scrolling; the goal "room under
-  -- row 14" itself is measured only in the picture (the image tool), a longer title does not turn this red
+  -- row 15" itself is measured only in the picture (the image tool), a longer title does not turn this red
   check(code .. " Inhalt: Zeilen eng (18 oder Text plus 4, hoechstens 20)", tight and GF.HELP_ROW_H == 18 and GF.HELP_ROW_PAD == 4
     and GF.HELP_INTRO_GAP == 6)
   local pg = Hp.page
   print(("      %s Inhalt im Kabel: Hoehe %d, Fenster %d, Rollweg %d"):format(code, pg.used or 0, pg.viewH, pg.range))
   if pg.range > 0 then
     scrollDown(Hp)
-    local bottom = -select(5, Hp.rows[14]:GetPoint(1)) + ns.Look.TextH(Hp.rows[14].title)   -- in the body, from its top
+    local bottom = -select(5, Hp.rows[15]:GetPoint(1)) + ns.Look.TextH(Hp.rows[15].title)   -- in the body, from its top
     local seen = pg.offset + (pg.pin or 0) + pg.viewH
-    check(code .. " Inhalt rollt sauber: am Ende steht Zeile 14 ganz im Fenster", pg.offset == pg.range and pg.bar:IsShown()
+    check(code .. " Inhalt rollt sauber: am Ende steht Zeile 15 ganz im Fenster", pg.offset == pg.range and pg.bar:IsShown()
       and bottom <= seen + 0.01, ("%.1f > %.1f"):format(bottom, seen))
     W.click(Hp.rows[2]); W.click(Hp.toc)
     check(code .. " Inhalt nach dem Rollen: zurueck oben", atTop(Hp))

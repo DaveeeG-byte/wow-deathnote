@@ -1177,12 +1177,14 @@ function UX.MakeRow(parent, i)
   r.classBar:SetPoint("BOTTOMRIGHT", 0, 5)
   r.classBar:SetWidth(3)
   r.classBar:Hide()
+  r.classBar.facePart = true   -- (tests: a part of 2.0.0)
   r.classEdge = r:CreateTexture(nil, "ARTWORK")
   r.classEdge:SetPoint("TOPRIGHT", r.classBar, "TOPLEFT", 0, 0)
   r.classEdge:SetPoint("BOTTOMRIGHT", r.classBar, "BOTTOMLEFT", 0, 0)
   r.classEdge:SetWidth(1)
   r.classEdge:SetColorTexture(C(Look.INK, 0.55))
   r.classEdge:Hide()
+  r.classEdge.facePart = true
   -- 1.2.1: small coin left of the class icon when a bounty is posted on the killer (quiet, desaturated)
   r.coin = r:CreateTexture(nil, "ARTWORK")
   r.coin:SetSize(11, 11)
@@ -1404,7 +1406,7 @@ function UX.BindEnemyRow(r, e)
     if not suspect then mark, mean = Look.StandMark(e) end
   else
     local rv = tonumber(e.revenge) or 0
-    if rv > 0 then mark, mean = Fmt(L.MARK_REVENGE, { times = Look.Times(rv) }), "done" end
+    if rv > 0 then mark = Fmt(L.MARK_REVENGE, { times = Look.Times(rv) }) end   -- a count, no statement
   end
   SetRow(r, Look.Name(e), sub, mark, (rank == 1 and "red") or ((pardoned or settled) and "pale") or "normal", mean)
   if mark and m then
@@ -2464,6 +2466,8 @@ function UX.BuildPoster()
     Look.Skin(X.pic, "skull")
   end
   X.pic:SetVertexColor(C(Look.COLOR.skullFaint))
+  X.pic.facePart = true
+  if X.frame then X.frame.facePart, X.sheet.facePart = true, true end
   -- 1.9.0 overview (U9): nobody in the guild has the book yet: the button of the chronicle's page "Who has the book"
   -- (GuildLog.Recommend, at most every 30 minutes) right here
   X.rec = InkButton(X, "", 200, 22, function() UX.RecommendEmpty() end)

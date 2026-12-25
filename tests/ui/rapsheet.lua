@@ -110,12 +110,14 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   open(); ns.UI.SetFilter("wanted"); K.tick()
   local function score(m, h) return m .. " : " .. h end
   local r = rowOf(open1)
-  check(code .. ": open row shows the score, red, no 'REVENGE'", r and r.mark._text == score(1, 3), r and r.mark._text)
+  -- 2.0.0 face: the mark is a statement with the score behind it (tests/ui/gesicht200_liste.lua: colour and sign)
+  local function n(key, c) return ns.F(L[key], { count = c }) end
+  check(code .. ": open row says what is open, no 'REVENGE'", r and r.mark._text == n("STAND_OPEN_N", 2) .. " · " .. score(1, 3), r and r.mark._text)
   r = rowOf(even)
-  check(code .. ": even row: score in ink, pale, state word first", r and r.mark._text == score(2, 2) and (r.sub._text or ""):find(L.STATE_EVEN, 1, true) == 1,
+  check(code .. ": even row: state word and score in the mark", r and r.mark._text == L.STATE_EVEN .. " · " .. score(2, 2) and not (r.sub._text or ""):find(L.STATE_EVEN, 1, true),
     r and (r.mark._text .. " | " .. tostring(r.sub._text)))
   r = rowOf(plain)
-  check(code .. ": no kill of mine: no mark (as 1.2.2 without revenge)", r and (r.mark._text or "") == "", r and r.mark._text)
+  check(code .. ": no kill of mine: everything is open", r and r.mark._text == n("STAND_OPEN_N", 2) .. " · " .. score(0, 2), r and r.mark._text)
   local P = poster()
   local want = { [open1] = L.STAMP_REVENGE, [even] = L.STAMP_QUITT, [ahead] = L.STAMP_OVERPAID }
   for key, word in pairs(want) do
@@ -125,7 +127,7 @@ for _, code in ipairs({ "deDE", "enUS" }) do
     check(code .. ": second stamp of " .. key, ok, got)
     check(code .. ": at most two stamps on " .. key, (P.enemy.stampNr1:IsShown() and 1 or 0) + (P.enemy.stampOther:IsShown() and 1 or 0) + (P.enemy.stampRache:IsShown() and 1 or 0) <= 2)
     check(code .. ": no count next to the stamp", not P.enemy.racheCount:IsShown())
-    check(code .. ": key number is the score", (P.enemy.tally._text or ""):find(L.STAND_LINE:gsub("{score}.*", ""), 1, true) ~= nil, P.enemy.tally._text)
+    check(code .. ": key number is the score", (P.enemy.tally._text or ""):find(ns.Look.Score(key), 1, true) == 1, P.enemy.tally._text)
   end
   ns.UI.ShowEnemy(plain); K.tick(); K.settle()
   check(code .. ": 0 : 2 has no second stamp", not P.enemy.stampRache:IsShown())

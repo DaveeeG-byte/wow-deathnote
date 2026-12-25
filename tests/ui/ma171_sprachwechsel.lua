@@ -23,7 +23,7 @@ local function shows(W, Hp, code, label)
   check(label .. ": Einstieg in dieser Sprache", Hp.intro[2]:GetText() == M.intro[2], Hp.intro[2]:GetText())
   local rows = 0
   for i, r in ipairs(Hp.rows) do if r.title:GetText() == M.chapters[i].title then rows = rows + 1 end end
-  check(label .. ": 14 Zeilen in dieser Sprache", rows == 14, rows)
+  check(label .. ": 15 Zeilen in dieser Sprache", rows == 15, rows)
   W.click(Hp.rows[6])
   check(label .. ": Kapitel 6 in dieser Sprache", Hp.head:GetText() == M.chapters[6].title
     and Hp.paras[1][2]:GetText() == M.chapters[6].paras[1][2], Hp.head:GetText())

@@ -191,6 +191,8 @@ for _, code in ipairs(CODES) do
   local ns = world(code, "notebook")
   check(code .. ": base theme active", ns.Theme.id == "notebook", ns.Theme.id)
   FIXED_TEX[ns.Look.TEX.icon], FIXED_TEX[ns.Look.TEX.white], FIXED_TEX[ns.Look.TEX.classes] = true, true, true
+  -- 2.0.0 face: the signs of the five meanings have one shape in every cover (their colour is the cover's)
+  for _, m in pairs(ns.Theme.MEANINGS) do FIXED_TEX[ns.Look.MEDIA .. m.sign] = true end
   -- 1.3.0: the language grid of the first-start window shows every language in a font of its writing; Korean and
   -- Chinese have one file for several kinds, so a swapped role may land on the same file there
   for _, script in ipairs({ "korean", "hans", "hant" }) do

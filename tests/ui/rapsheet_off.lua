@@ -88,6 +88,8 @@ local function run(addon, code)
       if o.ovPart or o.scenePart or (o.arrow and o.ul) or o == rawget(G, "DeathNoteSearch") then return true end
       -- 1.10.0 input: the button "Post a bounty" in the column of the details is new on purpose (in1100_ausloben)
       if o.inPart then return true end
+      -- 2.0.0 face: the class bar at the edge of a row, the photo of the empty page (gesicht200_*)
+      if o.facePart then return true end
       -- 1.9.0 package 3: the band changed on purpose (Unsolved is a view of the Death Log, five tabs in the row of
       -- 1.8.0); the tabs are measured by tabs_five, band180_reiter, kg190_band and zk190_ansicht: left out here
       if o.base and o.id and o.mark and o.label then return true end

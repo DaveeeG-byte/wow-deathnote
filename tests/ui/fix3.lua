@@ -279,11 +279,11 @@ check("Trockene Bemerkungen aus: Reisszwecke nicht klickbar", pin and not pin:Is
 ns.Store.Setting("humor", true)
 ns.UI.OpenPanel("help"); tick()
 local MAN = ns.UI.Manual()
-check("Gebrauchsanweisung: 14 Kapitel (1.7.1)", #MAN.chapters == 14, #MAN.chapters)
+check("Gebrauchsanweisung: 15 Kapitel (1.7.1)", #MAN.chapters == 15, #MAN.chapters)
 local heads = {}
 for _, ch in ipairs(MAN.chapters) do for _, p in ipairs(ch.paras) do heads[#heads + 1] = p[1] end end
 check("kein Absatz IMPRESSUM", not table.concat(heads, ","):find("IMPRESSUM", 1, true), table.concat(heads, ","))
-local huntPara = MAN.chapters[9].paras[1][2]
+local huntPara = MAN.chapters[10].paras[1][2]
 check("Kapitel Abschussliste nennt das Freigeben", huntPara:find(L.ACT_RELEASE, 1, true) ~= nil, huntPara)
 local foot = vis(ns.UI.HELP_FOOT or "\1")
 -- 1.2.2: in the standing foot bar of the page, above the button, at most two lines (was one line hanging at BOTTOM 44)

@@ -41,8 +41,8 @@ for _, code in ipairs({ "deDE", "enUS" }) do
   check(code .. ": Knopf Kopfgeld ausloben oben links", LP.buPost and LP.buPost:IsVisible())
   check(code .. ": kein Suchfeld im Reiter", not LP.search:IsVisible())
   check(code .. ": Ansichten oben", LP.buViews and LP.buViews:IsVisible())
-  check(code .. ": ? oeffnet Kapitel Kopfgeld", Kit.GF.ManualContext() == ns.UI.MANUAL_DATA.chapters[10].index
-    and ns.UI.MANUAL_DATA.chapters[10].id == "bounty")
+  check(code .. ": ? oeffnet Kapitel Kopfgeld", Kit.GF.ManualContext() == ns.UI.MANUAL_DATA.chapters[11].index
+    and ns.UI.MANUAL_DATA.chapters[11].id == "bounty")
 
   -- a bounty of a guildmate on a target in no book
   W.bounty(KEY, "Berta", 50)
