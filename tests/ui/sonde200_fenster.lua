@@ -12,7 +12,7 @@ local LANGS = { "deDE", "enUS", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", 
 local function world(lang, theme, probe)
   local S = { partner = true, slots = { "General", "Trade" }, joins = 0, sent = 0 }
   local ns = K.world(lang, { ui = { "Alert.lua", "UI.lua", "Extras.lua", "NetProbeUI.lua" }, before = function(AM)
-    AM.FILES[#AM.FILES + 1] = "NetProbe.lua"
+    -- (NetProbe.lua stands in AM.FILES)
     _G.DeathNoteDB = { version = 4, settings = { firstRun = "done", lang = lang, ui = { theme = theme } },
       enemies = {}, deaths = {}, probe = probe and { net = probe } or nil }
     _G.date = _G.date or os.date

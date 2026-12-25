@@ -6,7 +6,6 @@ K.test, K.eq, K.ok, K.no = M.test, M.eq, M.ok, M.no
 
 K.FILES = {}
 for _, f in ipairs(M.FILES) do K.FILES[#K.FILES + 1] = f end
-K.FILES[#K.FILES + 1] = "Realm.lua"
 
 -- a client; opts.off = true: the realm part stays as shipped; opts.db: saved data
 function K.load(opts)

@@ -12,7 +12,7 @@ test("off as shipped: nothing registered, nothing stored, the stock's debts as b
     local on, reg = c.ns.On, c.ns.RegisterEvent
     c.ns.On = function(s, e, f) bus[#bus + 1] = e; return on(s, e, f) end
     c.ns.RegisterEvent = function(s, e, f) ev[#ev + 1] = e; return reg(s, e, f) end
-    c.ns.RealmNet.Register = function() kinds = kinds + 1 end
+    c.ns.RealmNet.Register = function(kind) if ("BbCQRN"):find(kind, 1, true) then kinds = kinds + 1 end end   -- (not the board's)
   end })
   T.lauf(2000)
   eq(#ev, 0, table.concat(ev, ",")); eq(#bus, 0, table.concat(bus, ",")); eq(kinds, 0); eq(c.env.DeathNoteDB.realm, nil)

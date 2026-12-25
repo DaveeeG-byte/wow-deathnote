@@ -33,7 +33,9 @@ M.FILES = { "Locale.lua", "Locales/enUS.lua", "Locales/deDE.lua", "Locales/Theme
   "Friends.lua", "Bounty.lua", "Feud.lua", "Claim.lua", "Payday.lua", "Ranking.lua", "Grudge.lua", "Scene.lua", "Chronicle.lua",
   "GuildLog.lua",   -- 1.6.0 guildlog: the guild chronicle's data (Sync.lua's hook feeds it on every guild message)
   -- 1.6.0 call: the help call and the sighting T (logic only; CallUI.lua is UI)
-  "Call.lua", "Fates.lua" }
+  "Call.lua", "NetProbe.lua", "Fates.lua",
+  -- 2.0.0: Most Wanted (data, rules, channel; off as shipped). The TOC loads API.lua last of all, after the drawing files
+  "Realm.lua", "RealmNet.lua", "RealmBounty.lua", "RealmHonor.lua", "API.lua" }
 M.locale = os.getenv("DN_LANG") or "deDE"
 
 -- the file list for the active M.locale (its file is added after deDE when it is another one)
@@ -48,6 +50,16 @@ function M.Files(list)
   end
   return out
 end
+
+-- every file once, at its first place: a test may name a file more that M.FILES has by now
+local function once(list)
+  local out, have = {}, {}
+  for _, f in ipairs(list) do if not have[f] then have[f] = true; out[#out + 1] = f end end
+  return out
+end
+-- the files 1.11.0 and 2.0.0 brought: the folder of an older version (opts.dir) goes without them, every other file must be there
+local NEW = { ["Locales/Themes/parchment.lua"] = true, ["NetProbe.lua"] = true, ["Realm.lua"] = true, ["RealmNet.lua"] = true,
+  ["RealmBounty.lua"] = true, ["RealmHonor.lua"] = true, ["API.lua"] = true }
 
 ---------------------------------------------------------------------------
 -- Secrets
@@ -328,12 +340,11 @@ function M.Load(opts)
   if opts.before then opts.before() end
   local ns = {}
   -- opts.dir / opts.files (1.3.0): another addon folder in this Lua state (the differential run against 1.2.2)
-  for _, f in ipairs(opts.files or M.Files()) do
+  for _, f in ipairs(once(opts.files or M.Files())) do
     local path = (opts.dir or ADDON_DIR) .. f
-    -- 2.0.0 reach: the folder of an older version has no words for the parchment cover (every other file must be there)
-    local h = opts.dir and f == "Locales/Themes/parchment.lua" and io.open(path) or nil
+    local h = opts.dir and NEW[f] and io.open(path) or nil
     if h then h:close() end
-    local chunk = assert((opts.dir and f == "Locales/Themes/parchment.lua" and not h) and function() end or loadfile(path))
+    local chunk = assert((opts.dir and NEW[f] and not h) and function() end or loadfile(path))
     chunk("DeathNote", ns)
   end
   M.ns = ns
@@ -482,10 +493,10 @@ function M.NewWorld(watch)
     end
     c.env = env
     local ns = {}
-    for _, f in ipairs(opts.files or M.Files()) do
+    for _, f in ipairs(once(opts.files or M.Files())) do
       local h = io.open((opts.dir or M.ADDON_DIR) .. f, "rb")
       -- an older folder (opts.dir: 1.0.0/1.1.0) has no Locale.lua and no Locales/
-      if not h and opts.dir and f:find("Locale", 1, true) then goto continue end
+      if not h and opts.dir and (NEW[f] or f:find("Locale", 1, true)) then goto continue end
       assert(h, f)
       local src = h:read("*a"); h:close()
       if opts.patch then src = opts.patch(f, src) end

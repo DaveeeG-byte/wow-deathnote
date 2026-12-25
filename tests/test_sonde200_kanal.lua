@@ -5,7 +5,6 @@
 package.path = (arg[0]:match("^(.*)/") or ".") .. "/?.lua;" .. package.path
 local M = require("mock_wow")
 local test, eq, ok, no = M.test, M.eq, M.ok, M.no
-M.FILES[#M.FILES + 1] = "NetProbe.lua"
 local ROOM = "RevengeBookNet1"
 
 -- anton and berta (same guild), curt (no guild) on one channel model; opts.b, opts.c: settings of X.attach

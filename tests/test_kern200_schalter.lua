@@ -5,7 +5,9 @@ local M, test, eq, ok, no = K.M, K.test, K.eq, K.ok, K.no
 
 test("off as shipped: no table, no handler, a death and a message leave nothing", function()
   local bus, events = {}, {}
-  local ns, R = K.load({ off = true })
+  local files = {}      -- the core alone: the channel, the bounty and the board have handlers of their own
+  for _, f in ipairs(K.FILES) do if not f:find("^Realm%u") then files[#files + 1] = f end end
+  local ns, R = K.load({ off = true, files = files })
   no(R.GATE); no(R.Available()); eq(R.Joined(), nil); no(R.Enabled())
   local on, reg = ns.On, ns.RegisterEvent
   ns.On = function(s, ev, fn) bus[#bus + 1] = ev; return on(s, ev, fn) end

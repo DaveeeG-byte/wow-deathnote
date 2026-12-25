@@ -43,7 +43,7 @@ test("off as shipped: the file hears only READY and REALM_STATE; nothing registe
   c.R.SetBeta(true); eq(next(c.net.kinds), nil); eq(c.env.DeathNoteDB.realm.honor, nil)
   c.R.SetJoin(false); eq(next(c.net.kinds), nil)
   c.R.SetJoin(true); c.R.SetJoin(false); c.R.SetJoin(true); M.Advance(1)
-  local k = {}; for x in pairs(c.net.kinds) do k[#k + 1] = x end; table.sort(k); eq(table.concat(k), "ATW")
+  local k = {}; for x in pairs(c.net.kinds) do if not ("BbCQRN"):find(x, 1, true) then k[#k + 1] = x end end; table.sort(k); eq(table.concat(k), "ATW")
   eq(c.net.kinds.T.whisper, true); eq(c.net.kinds.A.whisper, false); ok(c.net.kinds.A.perMinute >= 1 and c.net.kinds.T.perHour >= 1)
 end)
 
