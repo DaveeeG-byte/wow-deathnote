@@ -126,9 +126,9 @@ function S.run(o)
     end
   end
   M.epoch = stop - M.now
-  collectgarbage("restart")
   table.sort(slow, function(a, b) return a > b end)
   local c0 = clock(); R.List(); listTop = math.max(listTop, clock() - c0)
+  collectgarbage("restart")
   local out = { senders = N, enemies = enemies, gankers = gankers, heard = n, avg = sum / n * 1e3, top = top * 1e3, over = over, slow = slow,
     list = listTop * 1e3, killers = K.size(_G.DeathNoteDB.realm.killers), counters = R.Counters() }
   out.wanted, out.most = R.Count()
