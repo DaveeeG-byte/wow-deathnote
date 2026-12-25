@@ -820,7 +820,7 @@ Most Wanted carries "Bounty for all"; the sheet takes digits only and never more
 `RealmBounty.CanPost` has its sentence. A claim shows level, zone and witnesses and three ways to the shooter (chat line,
 invitation, letter): each is a click, the book sends no chat and moves no gold. "Paid" and its stamp come with the word of the
 shooter. After the login one bundled notice (`Notice.Once`); a target in sight has the alarm (`Look.OthersBounty` reads the
-bounties in reach too). Tests: `tests/ui/reachb200_*.lua`.
+bounties in reach too). The manual has the chapter `MANUAL_REACHB_*` for it. Tests: `tests/ui/reachb200_*.lua`.
 
 ## How it works (1.7.1)
 The button "?" left of the gear opens the manual, a reference in 15 chapters in all 21 languages: First steps,

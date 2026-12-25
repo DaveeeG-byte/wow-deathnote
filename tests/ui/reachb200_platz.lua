@@ -72,6 +72,18 @@ for _, theme in ipairs(B.THEMES) do
     end
     check(T .. "earned was shown", #W.B.Earned() >= 1)
     W.combat(false)
+    -- the manual: "?" opens the chapter of this view; short, nothing open; the contents hold every chapter
+    ns.RealmUI.Open("bounty"); W.settle()
+    W.click(F.help); clean("manual, bounties for all")
+    local Hp, ch = W.RP().help, nil
+    local M = ns.UI.Manual(true)
+    for _, c in ipairs(M.chapters) do if c.id == "reachb" then ch = c end end
+    check(T .. "? opens its chapter", ch ~= nil and Hp:IsVisible() and Hp.head.full == ch.title, Hp.head.full)
+    local all, words = "", 0
+    for _, p in ipairs(ch.paras) do all = all .. " " .. p[1] .. " " .. p[2] end
+    for _ in all:gmatch("%S+") do words = words + 1 end
+    check(T .. "its words of the surface, short", all:find(L.REACHB_POST, 1, true) and all:find(L.REACH_V_BOUNTY, 1, true) and not all:find("[{}]") and words <= 150, words)
+    ns.UI.ClosePanel()
     ns.FeudUI.ShowClaims(); W.tick(); clean("Bounties > Claims")
     check(T .. "no error", W.errors() == 0, select(2, W.errors()))
   end

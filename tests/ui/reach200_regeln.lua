@@ -25,13 +25,13 @@ for _, lang in ipairs(Q.LANGS) do
   W.click(W.ru.area.rules); W.settle()
   check(T .. "the button closes the page again", not W.ru.rules:IsVisible())
 
-  -- the manual: sixteen chapters, "?" opens the one of the tab
+  -- the manual: seventeen chapters (2.0.0 reach bounty: one more for the bounties), "?" opens the one of the tab
   local F = W.frame("DeathNoteFrame")
   W.click(F.help); W.settle()
   local Hp, M = W.RP().help, ns.UI.Manual(true)
   local ch
   for _, c in ipairs(M.chapters) do if c.id == "reach" then ch = c end end
-  check(T .. "manual: its chapter, opened by ?", #M.chapters == 16 and ch and Hp:IsVisible() and Hp.head.full == ch.title, Hp.head.full)
+  check(T .. "manual: its chapter, opened by ?", #M.chapters == 17 and ch and Hp:IsVisible() and Hp.head.full == ch.title, Hp.head.full)
   local all = ch.title
   for _, p in ipairs(ch.paras) do all = all .. " " .. p[1] .. " " .. p[2] end
   check(T .. "manual: no placeholder open, the tab's word in it", not all:find("[{}]") and all:find(L.TAB_REACH, 1, true) ~= nil)

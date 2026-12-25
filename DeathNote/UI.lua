@@ -200,13 +200,20 @@ for i, c in ipairs(UX.MANUAL) do UX.MANUAL_BY_ID[c.id] = i end
 -- 2.0.0 reach: the chapter of the tab "in reach", after the bounties, only while the tab is there. The page of the manual
 -- is built once: afterwards the list of chapters stays as it is until the next /reload
 UX.MANUAL_REACH = { id = "reach", n = 5 }
+UX.MANUAL_REACHB = { id = "reachb", n = 2 }      -- the bounties for all: a chapter of its own (at most 150 words each)
 UX.ManualKeys(UX.MANUAL_REACH)
+UX.ManualKeys(UX.MANUAL_REACHB)
 function UX.ReachChapter()
   if UX.helpBuilt then return end
   local want, at = UX.RU("On") == true, UX.MANUAL_BY_ID.reach
   if want == (at ~= nil) then return end
-  if want then table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 1, UX.MANUAL_REACH) else table.remove(UX.MANUAL, at) end
-  UX.MANUAL_BY_ID.reach = nil
+  if want then
+    table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 1, UX.MANUAL_REACH)
+    table.insert(UX.MANUAL, UX.MANUAL_BY_ID.bounty + 2, UX.MANUAL_REACHB)
+  else
+    table.remove(UX.MANUAL, at); table.remove(UX.MANUAL, at)
+  end
+  UX.MANUAL_BY_ID.reach, UX.MANUAL_BY_ID.reachb = nil, nil
   for i, c in ipairs(UX.MANUAL) do c.index = i; UX.MANUAL_BY_ID[c.id] = i end
 end
 UI.MANUAL_DATA = { chapters = UX.MANUAL, words = UX.MANUAL_WORDS, chapterWords = UX.MANUAL_CHAPTER_WORDS }   -- tests
@@ -5673,7 +5680,7 @@ function GF.ManualContext()
   -- their chapter is Bounty, as in 1.8.0
   if f == "open" then return (FD and FD.oview == "claims" and not ns.BountyUI) and id.bounty or id.unsolved end
   if f == "bounty" then return id.bounty end      -- 1.9.0 bounty: every view of the tab Bounties
-  if f == "reach" then return id.reach end
+  if f == "reach" then return ns.RealmUI and ns.RealmUI.view == "bounty" and id.reachb or id.reach end
   if f == "journal" then return id.log end
   if f == "record" then return id.record end
   if f == "guild" then return GF.HuntView() and id.hunt or id.guild end
