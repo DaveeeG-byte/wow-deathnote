@@ -96,6 +96,8 @@ Fates.lua
 Realm.lua
 # Most Wanted: the bounty everybody in reach can see (data, rules and messages only)
 RealmBounty.lua
+# Most Wanted: the board of the avengers (messages A, W, T; data and rules only)
+RealmHonor.lua
 Alert.lua
 UI.lua
 # 1.3.0: the first-start window (language and cover), only on a new installation; /dn start
