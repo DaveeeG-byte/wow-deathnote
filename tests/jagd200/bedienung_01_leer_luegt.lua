@@ -1,6 +1,7 @@
 -- hunt 200 bedienung 01: the empty page of Wanted says "nobody has enough independent victims yet. Quiet around here.
 -- Enjoy it." in cases where that is not true: (a) I hid the only wanted player myself (the way back is only in the menu of
 -- the word "All"), (b) the book is not connected yet or cannot send. Run: luajit tests/jagd200/bedienung_01_leer_luegt.lua
+-- (changed by the fixer: the word on the poster is the short one now, REACH_HIDE)
 local D = dofile((debug.getinfo(1, "S").source:sub(2):match("^(.*)/") or ".") .. "/_bed.lua")
 local check = D.check
 
@@ -10,15 +11,15 @@ local L = W.L
 W.most(1); W.pass()
 W.ns:Fire("TOGGLE_UI"); W.tick(); W.click(W.tab("reach")); W.settle()
 local F = W.frame("DeathNoteFrame")
-check("setup: one wanted player, his poster lies open", #W.rows() == 1 and W.button(L.ACT_HUNT_HIDE) ~= nil)
-W.press(L.ACT_HUNT_HIDE); W.settle()
+check("setup: one wanted player, his poster lies open", #W.rows() == 1 and W.button(L.REACH_HIDE) ~= nil)
+W.press(L.REACH_HIDE); W.settle()
 local all = D.texts(W, F)
 check("setup: he is hidden, the list is empty", #W.rows() == 0 and W.R.Hidden(W.ns.Util.KeyFor("Maaab", "Meist")))
 check("(a) the page does not claim that nobody is wanted", not all:find(L.EMPTY_REACH_HEAD, 1, true), L.EMPTY_REACH_HEAD .. " / " .. L.EMPTY_REACH_SUB)
 local back = false
 for _, f in ipairs(W.BM.frames) do
   if f.IsVisible and f:IsVisible() and D.under(f, F) and f._kind == "Button" and f.text and type(f.text._text) == "string"
-    and (f.text._text:find(L.REACH_F_HIDDEN, 1, true) or f.text._text:find(L.ACT_HUNT_SHOW, 1, true)) then back = true end
+    and (f.text._text:find(L.REACH_F_HIDDEN, 1, true) or f.text._text:find(L.REACH_UNHIDE, 1, true)) then back = true end
 end
 check("(a) a visible way back to the hidden one (without opening a menu)", back or all:find(L.REACH_F_HIDDEN, 1, true) ~= nil)
 

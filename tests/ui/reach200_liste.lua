@@ -9,6 +9,7 @@ for _, theme in ipairs(Q.THEMES) do
   local T = theme .. ": "
   local W = Q.world(theme, "deDE", { join = true })
   local ns, R, ru, L, F = W.ns, W.R, W.ru, W.L, W.ns.F
+  ns.RealmNet = { State = function() return "live" end }      -- (connected: only then the empty page may say "quiet")
   W.open()
   local A, X = ru.area, W.RP().empty
   -- 0
@@ -101,11 +102,11 @@ for _, theme in ipairs(Q.THEMES) do
   -- hiding and the way back
   for _, x in ipairs(W.rows()) do if x.item.key == "Zwanzig-Leute" then W.click(x) end end
   W.settle()
-  check(T .. "hide: the word on the poster", E.reachHide:IsVisible() and E.reachHide.text._text == L.ACT_HUNT_HIDE)
+  check(T .. "hide: the word on the poster", E.reachHide:IsVisible() and E.reachHide.text._text == L.REACH_HIDE)
   W.click(E.reachHide); W.settle()
   check(T .. "hidden: gone from the list, the next one selected", R.Hidden("Zwanzig-Leute") and keys() == "Grimm-Zorn Rabe-Schwarz" and E.current.key == "Rabe-Schwarz", keys())
   check(T .. "the filter offers the hidden with their number", filter(A.what, L.REACH_F_HIDDEN .. " (1)") and keys() == "Zwanzig-Leute", keys())
-  check(T .. "the word leads back", E.reachHide.text._text == L.ACT_HUNT_SHOW)
+  check(T .. "the word leads back", E.reachHide.text._text == L.REACH_UNHIDE)
   W.click(E.reachHide); W.settle()
   check(T .. "back: everybody, the filter on all again", not R.Hidden("Zwanzig-Leute") and ru.what == "all" and keys() == "Grimm-Zorn Rabe-Schwarz Zwanzig-Leute", keys())
   W.click(A.what)
@@ -116,7 +117,7 @@ for _, theme in ipairs(Q.THEMES) do
   -- right click
   W.click(W.rows()[1], "RightButton")
   check(T .. "right click: menu", #W.menu() == 2)
-  check(T .. "menu: hide for me", W.pick(L.ACT_HUNT_HIDE) and R.Hidden("Zwanzig-Leute"))
+  check(T .. "menu: hide for me", W.pick(L.REACH_HIDE) and R.Hidden("Zwanzig-Leute"))
   R.Hide("Zwanzig-Leute", false); W.pass()
 end
 

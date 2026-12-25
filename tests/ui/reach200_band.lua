@@ -9,7 +9,10 @@ for _, theme in ipairs(Q.THEMES) do
     local W = Q.world(theme, lang, { join = true })
     local GF = W.ns.UI.Kit.GF
     local UX = W.ns.UI.Kit.UX
-    for _, n in ipairs({ 99, 999 }) do
+    for _, n in ipairs({ 99, 999, 9 }) do
+      -- 9: something waits for me: the tab in reach carries its digit, the others three
+      local waits = n == 9
+      if waits then n = 999; W.ru.Waiting = function() return 12 end end
       UX.TabCount = function(id) return (id == "record" or id == "reach" or id == "open") and 0 or n end
       if not W.shown("DeathNoteFrame") then W.ns:Fire("TOGGLE_UI") end
       W.frame("DeathNoteFrame").tabSig = nil
@@ -18,7 +21,7 @@ for _, theme in ipairs(Q.THEMES) do
       local list = {}
       for _, t in ipairs(F.tabs) do if t:IsVisible() then list[#list + 1] = t end end
       table.sort(list, function(a, b) return a.pos < b.pos end)
-      local id = ("%s %s %d: "):format(theme, lang, n)
+      local id = ("%s %s %d%s: "):format(theme, lang, n, waits and " waits" or "")
       check(id .. "six tabs", #list == 6, #list)
       local worst, what, over = -99, nil, nil
       for i, t in ipairs(list) do
@@ -35,8 +38,8 @@ for _, theme in ipairs(Q.THEMES) do
       check(id .. "no word cut", worst <= 0.5, ("%s by %.1f"):format(tostring(what), worst))
       check(id .. "nothing over anything", over == nil, over)
       local reach = W.tab("reach")
-      check(id .. "the tab stands between Guild and the Rap Sheet, without a number", list[5] == reach and list[4].id == "guild"
-        and reach.text._text == W.L.TAB_REACH, reach.text._text)
+      check(id .. "the tab stands between Guild and the Rap Sheet, no number, or one digit when something waits", list[5] == reach and list[4].id == "guild"
+        and (waits and reach.text._text:find("9", 1, true) ~= nil and reach.text._text ~= W.L.TAB_REACH or not waits and reach.text._text == W.L.TAB_REACH), reach.text._text)
       if n == 999 then tight[#tight + 1] = { worst, theme .. " " .. lang, reach.text._fontSize } end
     end
   end

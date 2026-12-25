@@ -56,10 +56,47 @@ end
 function RU.Joined() return RU.On() and R().Joined() or nil end
 function RU.SetJoin(on)
   if not RU.On() then return end
+  RU.left = not on and RU.Joined() and RU.LeaveLines() or nil     -- the page says afterwards what stays open
+  RU.sure = nil
   R().SetJoin(on and true or false)
   RU.sheet, RU.offset, RU.dirty = nil, 0, true
   local k = kit()
   if k then k.Refresh() end
+end
+-- the check box in the House Rules: before the first answer it only leads to the question (what is sent stands there)
+function RU.Switch(on)
+  if on and RU.On() and RU.Mode() == "ask" then
+    kit().ClosePanel(true)
+    RU.Open("wanted")
+    return
+  end
+  RU.SetJoin(on)
+end
+-- what stays open when I stop now, one sentence each: my bounties, gold I owe, gold owed to me. Empty: nothing
+function RU.LeaveLines()
+  local out, B = {}, ns.RealmBounty
+  if not B then return out end
+  local function gold(list, open)
+    local sum = 0
+    for _, x in ipairs(list) do if open[x.state] then sum = sum + (tonumber(x.g) or 0) end end
+    return sum > 0 and kit().GF.Gold(sum) or nil
+  end
+  if #B.OwnList() > 0 then out[1] = Fmt(L.REACH_LEAVE_BOUNTY, { days = R().C.BOUNTY_DAYS }) end
+  local owe = gold(B.Claims(), { open = true })
+  if owe then out[#out + 1] = Fmt(L.REACH_LEAVE_DEBT, { gold = owe, tab = L.TAB_BOUNTY, view = L.VIEW_CLAIMS }) end
+  local earned = gold(B.Earned(), { sent = true, open = true, reported = true })
+  if earned then out[#out + 1] = Fmt(L.REACH_LEAVE_EARNED, { gold = earned }) end
+  return out
+end
+-- the button on the page Rules: with something open the first click only asks, in the same button
+function RU.Leave()
+  if not RU.sure and #RU.LeaveLines() > 0 then
+    RU.sure = GetTime()
+    RU.FillRules()
+    return
+  end
+  if RU.sure and GetTime() - RU.sure < 0.5 then return end      -- the second click of a double click is no answer
+  RU.SetJoin(false)
 end
 -- "ask" (never answered), "out" (guild and friends only), "in"
 function RU.Mode()
@@ -88,7 +125,12 @@ function RU.Filter(what, band)
   elseif what == "hidden" then f.hidden = true end
   return f
 end
-function RU.HiddenCount() return #R().List({ hidden = true }) end
+function RU.HiddenCount()
+  local db = ns.Store.DB and ns.Store.DB()
+  local r = type(db) == "table" and db.realm
+  if not (type(r) == "table" and type(r.hidden) == "table" and next(r.hidden)) then return 0 end
+  return #R().List({ hidden = true })
+end
 
 -- the rows of the page: { row = <Realm row> } and heads { head = "most" | "wanted" } as soon as there is a Most Wanted
 -- player. Read from Realm only when something changed (RU.dirty), never while the tab is closed
@@ -96,7 +138,8 @@ RU.items, RU.n, RU.dirty = {}, 0, true
 function RU.Load()
   if not RU.dirty then return end
   RU.dirty = false
-  if RU.what == "hidden" and RU.HiddenCount() == 0 then RU.what = "all" end
+  RU.hiddenN = RU.HiddenCount()
+  if RU.what == "hidden" and RU.hiddenN == 0 then RU.what = "all" end
   local rows = R().List(RU.Filter())
   local out, most, any = {}, false, false
   for i = 1, #rows do
@@ -201,7 +244,7 @@ local function SetWord(b, text, max, right, on)
 end
 
 local function Select(item)
-  RU.sel, RU.sheet = item.key, nil
+  RU.sel, RU.sheet, RU.sure = item.key, nil, nil
   local k = kit()
   if k.state.panel then k.ClosePanel(true) end
   RU.BindList()
@@ -364,15 +407,28 @@ function RU.Menu(x, anchor)
   if own then spec[1] = { L.ACT_OPEN_OWN, function() ns.UI.ShowEnemy(x.key) end }
   elseif RU.CanBook() then spec[1] = { L.ACT_TO_OWN_BOOK, function() RU.ToBook(x.key) end } end
   spec[#spec + 1] = RU.HideAct(x.key)
+  if own then spec[#spec + 1] = { L.ACT_STRIKE, function() ns.UI.ConfirmDelete(x.key) end } end
   kit().OpenMenu(spec, anchor)
 end
 function RU.CanBook() return ns.BountyUI ~= nil and type(ns.BountyUI.ToOwnBook) == "function" end
 function RU.ToBook(key)
-  ns.BountyUI.ToOwnBook(key)      -- the book's one way in (Guild.Adopt, else by hand), says it in the chat, refreshes
+  local x = R().Get(key)
+  local k = ns.BountyUI.ToOwnBook(key)      -- the book's one way in (Guild.Adopt, else by hand), says it in the chat, refreshes
+  local e = k and ns.Store.Get(k)
+  if not (e and x) then return end
+  -- what the list knows of him goes along, only where the book knows nothing
+  if not e.class and x.class then e.class = x.class end
+  if (tonumber(e.level) or 0) == 0 and (x.level or 0) > 0 then e.level = x.level end
+  if (e.guild or "") == "" and x.guild ~= "" then e.guild = x.guild end
+  if not e.race then
+    local race, sex = RU.RaceSex(x)
+    if race then e.race, e.sex = race, e.sex or sex end
+  end
+  kit().Refresh()
 end
 function RU.HideAct(key)
   local hidden = R().Hidden(key)
-  return { hidden and L.ACT_HUNT_SHOW or L.ACT_HUNT_HIDE, function()
+  return { hidden and L.REACH_UNHIDE or L.REACH_HIDE, function()
     R().Hide(key, not hidden)
     RU.dirty = true
     if RU.sel == key then RU.sel = nil end
@@ -419,7 +475,7 @@ function RU.SetView(v)
   for _, x in ipairs(RU.VIEWS) do
     if x[1] == v then
       if RU.view == v and not RU.sheet then return end
-      RU.view, RU.sheet = v, nil
+      RU.view, RU.sheet, RU.sure = v, nil, nil
       local k = kit()
       k.HideMenu()
       if k.state.panel then k.ClosePanel(true) end
@@ -431,7 +487,7 @@ end
 -- the way into the tab from outside (a notice, a key): the view, and in Wanted the player
 function RU.Open(view, key)
   if not RU.On() or not ns.UI.Open then return false end
-  RU.view, RU.sheet = view or "wanted", nil
+  RU.view, RU.sheet, RU.sure = view or "wanted", nil, nil
   if key then RU.what, RU.band, RU.sel, RU.dirty = "all", 1, key, true end
   ns.UI.Open()
   local k = kit()
@@ -440,7 +496,7 @@ function RU.Open(view, key)
 end
 function RU.ShowRules()
   local k = kit()
-  RU.sheet = RU.sheet ~= "rules" and "rules" or nil
+  RU.sheet, RU.sure = RU.sheet ~= "rules" and "rules" or nil, nil
   if k.state.panel then k.ClosePanel(true) end
   k.ShowRight()
 end
@@ -454,6 +510,7 @@ end
 --                                          the right side shows the empty page of the view (EMPTY kind in spec.empty)
 --     hide  = function() end,              the view is left
 --     count = function() return n end,     the number beside its word (0 or nil: none)
+--     sees = false,                        its list holds rows only I know of: no label "seen by all"
 --     empty = "<kind of UI.Kit.EMPTY>" })
 -- Until then the page says that it is still to come.
 ---------------------------------------------------------------------------
@@ -502,6 +559,8 @@ local function Build(LP)
   local k = kit()
   -- the empty pages and the stamp of this tab
   k.EMPTY.reach = { "EMPTY_REACH", 2 }
+  k.EMPTY.reachhidden = { "EMPTY_REACH_HID", 1 }
+  k.GF.EMPTY_STEP.reachhidden = { "REACH_SHOW_HIDDEN", function() RU.SetWhat("hidden", 1) end }
   k.EMPTY.reachsoon = { "EMPTY_REACH_SOON", 1 }
   k.EMPTY.reachfiltered = { "EMPTY_FILTERED", 2 }
   k.GF.EMPTY_STEP.reachfiltered = { "SORT_ALL_ROWS", function() RU.SetWhat("all", 1) end }
@@ -577,7 +636,7 @@ local function Build(LP)
   A.what:SetPoint("BOTTOMLEFT", 44, 34)
   A.band = Words(A, function(b) RU.BandMenu(b) end)
   A.band:SetPoint("BOTTOMRIGHT", -14, 34)
-  -- the foot line: who sees this, and the way out
+  -- the foot line: who sees this, and at the right how many I have hidden: a click shows them, another one everybody again
   A.sees = CreateFrame("Frame", nil, A, "BackdropTemplate")
   A.sees:SetPoint("BOTTOMLEFT", 44, 8)
   A.sees:SetHeight(20)
@@ -592,8 +651,10 @@ local function Build(LP)
   A.sees:SetScript("OnEnter", function(self) k.Tip(self, { L.REACH_SEES, L.REACH_SEES_TIP }, "ANCHOR_TOP") end)
   A.sees:SetScript("OnLeave", function() GameTooltip:Hide() end)
   Look.TipShows(A.sees, A.sees.text)
-  A.leave = k.InkButton(A, L.REACH_LEAVE, 100, 20, function() RU.SetJoin(false) end)
-  A.leave:SetPoint("BOTTOMRIGHT", -14, 8)
+  A.hidden = k.WordButton(A, "", "body", 11)
+  A.hidden:SetPoint("BOTTOMRIGHT", -14, 8)
+  A.hidden:SetScript("OnClick", function() Look.Sound("click"); RU.SetWhat(RU.what == "hidden" and "all" or "hidden", 1) end)
+  Look.TipIfCut(A.hidden, A.hidden.text)
   -- before the yes: what the list is
   A.big = Look.Text(A, "head", 22, Look.INK)
   A.big:SetPoint("TOP", 0, -108)
@@ -648,7 +709,7 @@ function RU.Layout(on)
     if A and A:IsShown() then
       A:Hide()
       LeaveViews()
-      RU.sheet, RU.dirty = nil, true      -- the next visit reads the list again
+      RU.sheet, RU.sure, RU.left, RU.dirty = nil, nil, nil, true      -- the next visit reads the list again
     end
     return
   end
@@ -660,12 +721,23 @@ function RU.Layout(on)
   LayoutTop()
   A.say:SetShown(wanted); A.sayHit:SetShown(wanted)
   A.list:SetShown(wanted); A.what:SetShown(wanted); A.band:SetShown(wanted)
-  A.sees:SetShown(inside); A.leave:SetShown(inside)
+  -- the label only where it is true: not under my own claims, not under the ones I have hidden
+  local spec = inside and RU.specs[RU.view]
+  if wanted then RU.Load() end
+  local hidden = wanted and RU.hiddenN > 0
+  A.sees:SetShown(inside and not (spec and spec.sees == false) and not (wanted and RU.what == "hidden"))
+  A.hidden:SetShown(hidden)
   A.big:SetShown(not inside); A.small:SetShown(not inside)
   if inside then
-    local lw = math.max(84, math.min(140, math.ceil(k.GF.MeasureAt(A.leave.text, L.REACH_LEAVE, 10) or 80) + 16))
-    A.leave:SetWidth(lw)
-    A.leave:SetLabel(L.REACH_LEAVE)
+    local lw = 0
+    if hidden then
+      local word = RU.what == "hidden" and L.SORT_ALL_ROWS or L.REACH_F_HIDDEN .. " (" .. RU.hiddenN .. ")"
+      A.hidden.text:SetWidth(140)
+      Look.FitText(A.hidden.text, word, RU.FIT_WORD)
+      lw = math.min(140, math.ceil(k.TextWidth(A.hidden.text, 60)) + 3)
+      A.hidden.text:SetWidth(lw)
+      A.hidden:SetWidth(lw)
+    end
     local room = RU.AREA.w - 44 - 14 - lw - 10
     A.sees.text:SetWidth(room - 12)
     Look.FitText(A.sees.text, L.REACH_SEES, RU.FIT_SMALL)
@@ -676,7 +748,6 @@ function RU.Layout(on)
     Look.FitText(A.big, L.TAB_REACH, RU.FIT_BIG)
     A.small:SetText(L.REACH_PITCH)
   end
-  local spec = inside and RU.specs[RU.view]
   LeaveViews(spec and RU.view or nil)
   if spec then
     local h = Host(RU.view)
@@ -685,7 +756,6 @@ function RU.Layout(on)
   end
   if not wanted then return end
   Look.FitText(A.say, (RU.Situation()), RU.FIT_SAY)
-  RU.Load()
   SetWord(A.what, RU.WhatWord(), 170, false, RU.what ~= "all")
   SetWord(A.band, RU.BandWord(RU.band), 130, true, RU.band ~= 1)
   RU.BindList()
@@ -742,14 +812,14 @@ local function AskSheet()
   -- what is sent and what never, in short print that rolls when a language needs more room
   S.page = Look.Page(S, { top = 126, foot = 18, w = 352, h = 452, paper = "paper" })
   S.parts = {}
-  for i, key in ipairs({ "REACH_L_SENT", "REACH_SENT_1", "REACH_SENT_2", "REACH_L_NEVER", "REACH_NEVER", "REACH_HONEST" }) do
+  for i, key in ipairs({ "", "REACH_L_SENT", "REACH_SENT_1", "REACH_SENT_2", "REACH_SENT_3", "REACH_L_NEVER", "REACH_NEVER", "REACH_HONEST" }) do
     local label = key:find("_L_") ~= nil
     local fs = label and k.Label(S.page.body, L[key]) or Look.Text(S.page.body, "type", 11, Look.INK)
     fs:SetWidth(296)
     fs:SetJustifyH("LEFT")
     if not label then
       fs:SetSpacing(2)
-      fs:SetText(Fmt(L[key], { days = R().C.WINDOW_DAYS }))
+      if key ~= "" then fs:SetText(Fmt(L[key], { days = R().C.WINDOW_DAYS })) end
     end
     fs.label = label
     S.parts[i] = fs
@@ -768,12 +838,19 @@ function RU.FillAsk()
   S.yes:SetLabel(L.REACH_JOIN)
   S.yes:SetPoint("TOPLEFT", 24, -92)
   S.no:SetPoint("TOPLEFT", 180, -92)
+  -- stopped just now with something open: what becomes of it stands first
+  local open = out and RU.left and table.concat(RU.left, "\n") or ""
+  S.parts[1]:SetText(open)
+  S.parts[1]:SetTextColor(C(Look.RED_INK))
   local y = 2
   for i, fs in ipairs(S.parts) do
-    if i > 1 then y = y + (fs.label and 10 or 6) end
-    fs:ClearAllPoints()
-    fs:SetPoint("TOPLEFT", 24, -y)
-    y = y + math.ceil(Look.TextH(fs))
+    fs:SetShown(i > 1 or open ~= "")
+    if fs:IsShown() then
+      if y > 2 then y = y + (fs.label and 10 or 6) end
+      fs:ClearAllPoints()
+      fs:SetPoint("TOPLEFT", 24, -y)
+      y = y + math.ceil(Look.TextH(fs))
+    end
   end
   S.page:Layout(y)
   S:Show()
@@ -786,7 +863,7 @@ RU.RULE_ORDER = { 1, 2, 3, 4, 8, 9, 5, 11, 10, 12, 6, 7 }   -- the page: sentenc
 function RU.RuleSentence(n)
   local X = R().C
   local t = n == 2 and X.T2 or X.T1
-  local a = { victims = t.victims, guilds = t.guilds, days = t.days, hide = L.ACT_HUNT_HIDE, level = X.MIN_VICTIM_LEVEL,
+  local a = { victims = t.victims, guilds = t.guilds, days = t.days, hide = L.REACH_HIDE, level = X.MIN_VICTIM_LEVEL,
     points = X.HONOR.POINTS[1], most = X.HONOR.POINTS[2] }
   if n == 5 then a.days = X.WINDOW_DAYS
   elseif n == 10 then a.days, a.count = X.BOUNTY_DAYS, X.BOUNTY_OPEN_MAX
@@ -810,8 +887,15 @@ local function RulesSheet()
     fs:SetSpacing(2)
     S.lines[i] = fs
   end
-  S.back = k.InkButton(S.page.foot, L.BTN_BACK, 104, 22, function() RU.sheet = nil; k.Refresh() end)
-  S.back:SetPoint("BOTTOM", 0, 10)
+  S.back = k.InkButton(S.page.foot, L.BTN_BACK, 104, 22, function() RU.sheet, RU.sure = nil, nil; k.Refresh() end)
+  -- the way out (only while I am in): what stays open stands right above the two buttons
+  S.leave = k.InkButton(S.page.foot, L.REACH_LEAVE, 148, 22, function() RU.Leave() end)
+  S.leave:SetPoint("BOTTOMRIGHT", -24, 10)
+  S.ask = Look.Text(S.page.foot, "type", 11, Look.RED_INK)
+  S.ask:SetPoint("BOTTOMLEFT", 24, 40)
+  S.ask:SetWidth(304)
+  S.ask:SetJustifyH("LEFT")
+  S.ask:SetSpacing(2)
   return S
 end
 function RU.FillRules()
@@ -823,6 +907,15 @@ function RU.FillRules()
     fs:SetPoint("TOPLEFT", 24, -y)
     y = y + math.ceil(Look.TextH(fs)) + 9
   end
+  local inside = RU.Mode() == "in"
+  local ask = inside and RU.sure and table.concat(RU.LeaveLines(), "\n") or ""
+  S.back:ClearAllPoints()
+  if inside then S.back:SetPoint("BOTTOMLEFT", 24, 10) else S.back:SetPoint("BOTTOM", 0, 10) end
+  S.leave:SetShown(inside)
+  S.leave:SetLabel(ask ~= "" and L.REACH_LEAVE_SURE or L.REACH_LEAVE)
+  S.ask:SetText(ask)
+  S.ask:SetShown(ask ~= "")
+  S.page:SetFoot(ask ~= "" and 40 + math.ceil(Look.TextH(S.ask)) + 10 or 42)
   S.page:Layout(y - 9)
   S:Show()
 end
@@ -891,6 +984,25 @@ function RU.FillPoster(x)
       T.Buttons(E, RU.CanBook() and { { L.ACT_TO_OWN_BOOK, function() RU.ToBook(x.key) end } } or {})
     end
   end
+  if own then
+    -- in the book without a deed of its own: what the list knows of him stays on the poster
+    if #(own.deaths or scratch) == 0 and (tonumber(own.kills) or 0) == 0 then
+      E.fileLabel:SetText(k.Spaced(L.REACH_ZONES))
+      T.Lines(E, x.maps or {}, ZoneName, nil, L.PLACE_UNKNOWN)
+      if select(2, GF.BountyRows(x.key)) == 0 then
+        E.bountyLabel:SetText("")
+        T.Bounty(E, Look.Count(x.victims, L.ROW_VICTIMS), false)
+        E.bounty:SetTextColor(C(Look.INK))
+        T.Place(E, E.stampRache:IsShown() and true or false)
+      end
+    end
+    -- taken in just now: the way back for a few seconds, in the place of the first button
+    local undo = ns.BountyUI and ns.BountyUI.UndoAct and ns.BountyUI.UndoAct(x.key)
+    if undo then
+      E.buttons[1]:SetLabel(undo[1]); E.buttons[1].fn = undo[2]; E.buttons[1]:Show()
+      E.specSig = nil
+    end
+  end
   -- the bounty in reach takes the large place when the book itself knows of none
   local gold = RU.Price(x.key)
   if gold and not (own and select(2, GF.BountyRows(x.key)) > 0) then
@@ -920,7 +1032,13 @@ function RU.FillPoster(x)
     local b = k.WordButton(E, "", "hand", 13)
     b:SetPoint("BOTTOMRIGHT", -20, 11)
     b:SetScript("OnClick", function(self) Look.Sound("click"); if self.key then RU.HideAct(self.key)[2]() end end)
-    Look.TipIfCut(b, b.text)
+    -- "Hide" works only for me: the tooltip says so
+    b:HookScript("OnEnter", function(self)
+      local word = self.text.full or self.text:GetText()
+      k.Tip(self, { word, Fmt(L.REACH_RULE_7, { hide = L.REACH_HIDE }) }, "ANCHOR_TOP")
+    end)
+    b:HookScript("OnLeave", function() GameTooltip:Hide() end)
+    Look.TipShows(b, b.text)
     E.reachHide = b
   end
   E.strike.key = nil
@@ -971,7 +1089,17 @@ function RU.ShowRight()
     if x then RU.sel = x.key; RU.BindList() end
   end
   if not x then
-    k.ShowEmpty((RU.what ~= "all" or RU.band ~= 1) and "reachfiltered" or "reach")
+    -- (hidden by myself, or nothing can be heard yet: never "quiet around here")
+    local st = RU.State()
+    if RU.what ~= "all" or RU.band ~= 1 then k.ShowEmpty("reachfiltered")
+    elseif (RU.hiddenN or 0) > 0 then k.ShowEmpty("reachhidden")
+    else
+      k.ShowEmpty("reach")
+      if RU.SAY[st] and st ~= "alone" and st ~= "moved" then
+        RP.empty.big:SetText((RU.Situation()))
+        RP.empty.small:SetText("")
+      end
+    end
     return true
   end
   RU.FillPoster(x)
@@ -995,6 +1123,8 @@ ns:On("REALM_STATE", function()
   if not k then return end
   local F = k.Frames()
   if not F then return end
+  -- the sheet "Bounty on X" goes with the right to post one (stopped, or the switch is off)
+  if RU.HidePost and not (RU.On() and RU.Joined()) then safe(RU.HidePost) end
   k.UX.ReachTab()
   k.Refresh()
 end)

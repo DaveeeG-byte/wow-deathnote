@@ -31,7 +31,7 @@ for _, theme in ipairs(Q.THEMES) do
   W.click(W.rows()[2]); W.settle()
   check(T .. "third click: his poster", W.P().enemy:IsVisible() and W.P().enemy.current.key == W.rows()[2].item.key)
   -- out again in the tab
-  W.click(ru.area.leave); W.settle()
+  W.leave()
   check(T .. "the button in the tab leaves", joins[3] == false and S:IsVisible() and not ru.area.list:IsVisible())
   -- the switch in the House Rules says the same
   ns.UI.OpenPanel("settings"); ns.UI.Kit.state.spage = 3; ns.UI.FillSettings(); W.tick(); W.settle()
@@ -43,5 +43,22 @@ for _, theme in ipairs(Q.THEMES) do
   cb:SetChecked(false); W.click(cb); W.settle()
   check(T .. "House Rules: off", joins[5] == false and not R.Enabled() and not cb:GetChecked())
   check(T .. "it is no stored setting of its own", (_G.DeathNoteDB.settings.reach or nil) == nil)
+end
+-- the switch in the House Rules before the first answer: it does not join, it leads to the question (hunt feature 10)
+do
+  local W = Q.world("notebook", "deDE", {})
+  local ns = W.ns
+  ns:Fire("TOGGLE_UI"); W.tick()
+  ns.UI.OpenPanel("settings"); ns.UI.Kit.state.spage = 3; ns.UI.FillSettings(); W.tick(); W.settle()
+  local cb
+  for _, c in ipairs(W.RP().settings.checks) do if c.opt.path == "reach.join" then cb = c end end
+  cb:SetChecked(true); W.click(cb); W.settle()
+  check("first time in the House Rules: not joined, the question lies open", W.R.Joined() == nil and W.ru.ask and W.ru.ask:IsVisible()
+    and not W.RP().settings:IsVisible() and ns.UI.Kit.state.filter == "reach")
+  local said = {}
+  for _, fs in ipairs(W.ru.ask.parts) do said[fs._text or ""] = true end
+  check("the question names what a bounty sends, too", said[W.L.REACH_SENT_3])
+  W.click(W.ru.ask.yes); W.settle()
+  check("the answer there joins", W.R.Joined() == true)
 end
 Q.done("reach200 frage")

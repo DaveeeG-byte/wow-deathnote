@@ -47,6 +47,26 @@ for _, theme in ipairs(Q.THEMES) do
     Q.clean(W, T .. "filtered", F)
     W.click(W.RP().empty.step); W.settle()
     W.click(A.rules); W.settle(); Q.clean(W, T .. "rules", F)
+    -- stopping with a bounty, a debt and earnings open: the question in the button, the page afterwards
+    local B = ns.RealmBounty
+    local own, claims, earned = B.OwnList, B.Claims, B.Earned
+    B.OwnList = function() return { { key = "x", char = "y", g = 99999, t = 0, left = 9 } } end
+    B.Claims = function() return { { state = "open", g = 99999, t = 0, by = "Anna Berg", key = "x" } } end
+    B.Earned = function() return { { state = "open", g = 99999, t = 0, owner = "Anna Berg", key = "x" } } end
+    W.click(ru.rules.leave); W.settle(); Q.clean(W, T .. "really stop", F)
+    check(T .. "really stop: three sentences, nothing cut", #ru.LeaveLines() == 3 and not ru.rules.leave.text:IsTruncated() and not ru.rules.leave.text.cut)
+    W.click(ru.rules.leave); W.settle(); Q.clean(W, T .. "stopped with something open", F)
+    B.OwnList, B.Claims, B.Earned = own, claims, earned
+    W.click(ru.ask.yes); W.settle()
+    -- the hidden: the word at the foot, everybody hidden
+    ru.SetWhat("all", 1); W.settle()
+    for i = 1, #ru.items do if ru.items[i].key then W.R.Hide(ru.items[i].key, true) end end
+    ru.SetWhat("all", 1); W.settle(); Q.clean(W, T .. "everybody hidden", F)
+    check(T .. "everybody hidden: head, step, word", W.RP().empty.big._text == L.EMPTY_REACH_HID_HEAD and A.hidden:IsVisible())
+    ru.SetWhat("hidden", 1); W.settle(); Q.clean(W, T .. "the hidden", F)
+    check(T .. "the word on the poster is whole", W.P().enemy.reachHide:IsVisible() and not W.P().enemy.reachHide.text:IsTruncated())
+    for i = 1, #ru.items do if ru.items[i].key then W.R.Hide(ru.items[i].key, false) end end
+    ru.SetWhat("all", 1); W.settle(); W.click(A.rules); W.settle()
     -- the last rule can be read (the page rolls when it must)
     local pg = ru.rules.page
     check(T .. "rules: all of them reachable", pg.used <= pg.viewH + pg.range + (pg.pin or 0) + 0.5)
@@ -55,9 +75,9 @@ for _, theme in ipairs(Q.THEMES) do
     -- the same places in every cover (Notizbuch gives the measure per language of the fixed ones)
     ns.UI.ClosePanel(); W.settle()
     local s = {}
-    for _, f in ipairs({ A.say, A.list, A.rules, A.sees, A.leave }) do
+    for _, f in ipairs({ A.say, A.list, A.rules, A.sees }) do
       local l, b, r, t = W.rect(f); local L0, B0 = W.rect(F)
-      s[#s + 1] = ("%.0f/%.0f"):format((f == A.leave and r or l) - L0, t - B0)
+      s[#s + 1] = ("%.0f/%.0f"):format(l - L0, t - B0)
     end
     s = table.concat(s, " ")
     anchors = anchors or s

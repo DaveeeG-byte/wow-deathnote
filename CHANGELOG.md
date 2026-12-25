@@ -29,7 +29,7 @@ As shipped there is no tab, no channel, no message and no saved data of it; the 
   guilds on 3 days, gone after 14 days without a new deed. Nobody can put a name on it by hand.
 - First question before anything is joined or sent, with a complete list of what is sent and what never; stop at any time.
 - **Bounty for all** on a Most Wanted: at most 3 at a time, 7 days; claims with witnesses, ways to pay, "paid" only by the
-  word of the shooter. The book moves no gold.
+  word of the avenger. The book moves no gold.
 - **Avengers**: the board of those who took down wanted players, confirmed by a witness or a paid bounty; badges, thanks.
 - Page "Rules" and three chapters in the manual, their numbers taken from the code; all of it in 21 languages.
 

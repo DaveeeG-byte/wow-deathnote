@@ -6,6 +6,7 @@
 -- the book stands on "Gesucht", the sheet of the part that is off still lies over the right page.
 -- (UI.lua hides RP.reachPost only in its own clearing of the right page; RealmUI.lua does not call it on REALM_STATE.)
 -- luajit tests/jagd200/funktion_03_blatt_bleibt.lua
+-- (changed by the fixer: the button moved to the page Rules; the case itself is reached by SetJoin from outside)
 local root = (arg[0]:match("^(.*)/tests/jagd200/") or ".")
 arg[0], arg[1] = root .. "/tests/ui/funktion_03_blatt_bleibt.lua", root
 local B = dofile(root .. "/tests/ui/_reachb200.lua")
@@ -25,9 +26,13 @@ local function opened()
 end
 
 local W = opened()
-local b = leave(W)
-check("Vorbedingung: 'Nicht mehr mitmachen' ist bei offenem Blatt zu sehen", b ~= nil)
-if b then W.click(b); W.tick(1); W.settle() end
+check("der Knopf liegt nicht mehr neben dem offenen Blatt (Seite Regeln)", leave(W) == nil)
+W.click(W.ru.area.rules); W.settle()
+check("Regeln: das Blatt geht zu", not W.ui.post:IsVisible())
+W.click(leave(W)); W.tick(1); W.settle()
+check("Vorbedingung: macht nicht mehr mit", W.R.Joined() == false)
+W = opened()
+W.R.SetJoin(false); W.tick(1); W.settle()      -- (from outside, while the sheet lies open)
 check("Vorbedingung: macht nicht mehr mit", W.R.Joined() == false)
 check("nach 'Nicht mehr mitmachen' liegt kein Blatt 'Kopfgeld auf X' mehr offen", not W.ui.post:IsVisible(), (W.words():gsub("\n", " | ")):sub(1, 120))
 

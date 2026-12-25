@@ -52,6 +52,12 @@ function Q.world(theme, code, o)
     local F = W.frame("DeathNoteFrame")
     for _, t in ipairs(F and F.tabs or {}) do if t.id == id then return t end end
   end
+  -- the way out: the page Rules, its button (twice while a bounty or gold is open: W.leave(true) presses only once)
+  function W.leave(once)
+    if not (W.ru.rules and W.ru.rules:IsVisible()) then W.click(W.ru.area.rules); W.settle() end
+    W.click(W.ru.rules.leave); W.settle()
+    if not once and W.R.Joined() then W.tick(1); W.click(W.ru.rules.leave); W.settle() end
+  end
   function W.P() return select(4, ns.UI.Kit.Frames()) end
   function W.RP() return select(3, ns.UI.Kit.Frames()) end
   function W.menu()

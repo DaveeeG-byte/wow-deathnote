@@ -44,5 +44,9 @@ done
 for t in tests/jagd200/funktion_0[1245678]_*.lua tests/jagd200/feature_0[12456]_*.lua tests/jagd200/tempo_0[12567]_*.lua; do
   luajit "$t" || { echo "RED: $t"; status=1; }
 done
+# 2.0.0 hunts: the proofs without the screen (fixer bedienung)
+for t in tests/jagd200/feature_03_*.lua tests/jagd200/feature_08_*.lua; do
+  luajit "$t" || status=1
+done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"
 exit $status

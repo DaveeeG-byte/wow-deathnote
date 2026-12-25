@@ -41,7 +41,7 @@ do
   W.tick(30); W.settle()
   st = N.State()
   check("real channel: and later on", W.ru.area.say._text == (L[W.ru.SAY[st] or "REACH_ST_ALONE"]), st .. ": " .. tostring(W.ru.area.say._text))
-  W.click(W.ru.area.leave); W.settle()
+  W.leave()
   check("real channel: off after leaving", N.State() == "off" and W.ru.ask:IsVisible(), N.State())
 end
 Q.done("reach200 zustand")

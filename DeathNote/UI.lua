@@ -190,7 +190,7 @@ UX.MANUAL_WORDS = {
   chron_view = "VIEW_CHRONICLE", log_head = "RECORD_LOG_HEAD",
   seen = "VIEW_SEEN",   -- 1.9.0 overview (U17): the third view word of Wanted
   victims_view = "VIEW_VICTIMS", ranking = "VIEW_RANKING", share_rank = "OPT_SHARE_RANK",   -- 1.9.0 overview (U16)
-  tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_rules = "REACH_RULES",   -- 2.0.0 reach
+  tab_reach = "TAB_REACH", reach_join = "REACH_JOIN", reach_hide = "REACH_HIDE", reach_rules = "REACH_RULES",   -- 2.0.0 reach
   reach_avengers = "REACH_V_AVENGERS", av_thank = "AV_THANK",
   reach_bounty = "REACH_V_BOUNTY", reachb_post = "REACHB_POST",
   deaths = "VIEW_DEATHS",   -- 1.9.0 package 3: the first view word of the Death Log (Unsolved is {unsolved}, a view there)
@@ -4933,10 +4933,11 @@ GF.RECORD_OPTIONS = {
 GF.RANK_SHARE = {
   { "ledger.shareRank", "OPT_SHARE_RANK", true, tip = "OPT_SHARE_RANK_TIP" },
 }
--- 2.0.0 reach: join in or not, the same switch as in the tab (Realm.SetJoin, no setting of its own: get and set)
+-- 2.0.0 reach: join in or not, the same switch as in the tab (Realm.SetJoin, no setting of its own: get and set); before
+-- the first answer it leads to the question in the tab (RU.Switch)
 GF.REACH_SHARE = {
   { "reach.join", "OPT_REACH", false, tip = "REACH_SENT_1",
-    get = function() return UX.RU("Joined") == true end, set = function(on) UX.RU("SetJoin", on) end },
+    get = function() return UX.RU("Joined") == true end, set = function(on) UX.RU("Switch", on) end },
 }
 function GF.RankShareOn() return type(ns.Ranking) == "table" end
 -- fixer D4: with the row gone sheet 4 has the spacing of 1.8.0 again (rows of OPT_H 24, sections 14 below)
@@ -6535,7 +6536,7 @@ end -- house rules
 
 -- number on the tab: only when there is something; the open cases in red (1.9.0 package 3: on the Death Log)
 function UX.TabCount(id)
-  if id == "reach" then return 0 end      -- 2.0.0 reach: no number either (a band of six has no room for it)
+  if id == "reach" then return 0 end      -- 2.0.0 reach: only what waits for me (GF.TabText)
   if id == "record" then return 0 end     -- 1.3.0: the rap sheet's tab carries no number (it stays calm and narrow)
   if id == "journal" then return #UX.Journal(true) end
   if id == "guild" then return UX.GuildCount() end
@@ -8353,6 +8354,12 @@ function GF.TabSep()
 end
 function GF.TabText(t, on)
   local n = UX.TabCount(t.id) or 0
+  -- 2.0.0 reach: a claim on my bounty for all or gold that is mine waits there: in red, one digit (the room of the band)
+  if t.id == "reach" then
+    n = math.min(9, tonumber(UX.RU("Waiting")) or 0)
+    if n <= 0 then return t.label end
+    return t.label .. " " .. (on and Look.HEX.tabOnAccent or Look.HEX.accentOnCover) .. n .. "|r"
+  end
   -- fix jk05: while a claim on an own bounty waits, the tab Bounties shows the number of open claims in red (it asks
   -- for a decision), also when no bounty stands any more; otherwise the standing bounties in plain ink
   local urgent = t.id == "bounty" and UX.BU("Urgent")
@@ -8415,7 +8422,7 @@ function GF.BandSize()
     local sum, wide = 0, false
     for _, t in ipairs(F.tabs) do
       if GF.InBand(t) then
-        local w = GF.MeasureAt(t.text, GF.PLAIN_TAB[t.id] and t.label or (t.label .. (six and " " or "  ") .. "999"), s)
+        local w = GF.MeasureAt(t.text, GF.PLAIN_TAB[t.id] and (t.id == "reach" and t.label .. " 9" or t.label) or (t.label .. (six and " " or "  ") .. "999"), s)
         if not knownWidth(w) then measured = false end
         local need = math.ceil((knownWidth(w) and w or 0) + GF.BAND_PAD)
         if need > tmax then wide = true end      -- no tab grows beyond the most a tab may have: this one would be cut

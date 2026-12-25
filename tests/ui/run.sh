@@ -283,5 +283,14 @@ for t in tests/ui/text200_*.lua; do
   printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
 done
 
+# 2.0.0 hunts: the proofs of the hunt "bedienung" and those of the others about the tab in reach (what the fixer changed in
+# them stands in their heads)
+if [ "$src" = "$adir" ]; then
+  for t in tests/jagd200/bedienung_*.lua tests/jagd200/funktion_03_*.lua tests/jagd200/feature_07_*.lua; do
+    out=$(luajit "$t" 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^FAIL\|^luajit\|error"; }
+    printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
+  done
+fi
+
 [ $status -eq 0 ] && echo "UI: ALL GREEN" || echo "UI: SOME TESTS ARE RED"
 exit $status
