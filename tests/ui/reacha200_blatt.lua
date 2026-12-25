@@ -77,8 +77,8 @@ for _, r in ipairs(W.catches()) do
   if r.catch.name == nil then gone = gone + 1; if r.name._text ~= L.AV_GONE or r.target then n = n + 1 end end
 end
 check("no longer wanted: no name, no way", gone > 0 and n == 0, gone)
-W.tick(7 * 86400); W.pass()
-W.gank(T(3), 5, 3, 2); W.pass(); W.catch("Anna Berg", T(3), {}); W.pass()
+W.tick(6 * 86400); W.pass(); W.gank(T(3), 3, 3, 1)      -- heard on two days: a day counts only as it is heard
+W.tick(86400); W.pass(); W.gank(T(3), 3, 3, 1); W.pass(); W.catch("Anna Berg", T(3), {}); W.pass()
 check("older ones: counted under the list", S.older:IsVisible() and S.older._text == ns.F(L.AV_OLDER, { count = 3 }), S.older._text)
 W.sound()
 
