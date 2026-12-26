@@ -42,5 +42,14 @@ ru.RaceSex = race
 
 -- the amount offered: 50; with a bounty of mine the next pick above it; at most what is free
 check("offer", W.ui.Offer(nil, 500) == 50 and W.ui.Offer(nil, 20) == 20 and W.ui.Offer(50, 500) == 100 and W.ui.Offer(100, 300) == 300 and W.ui.Offer(700, 900) == 701)
+-- stopped with a debt: the book of debts keeps it (RealmBounty.Claims, here a stand-in) and settles it there
+local claim = { key = B.KEY, name = "Taeter Lamm", by = "Anton Wurst", t = _G.time() - 60, g = 50, char = "Berta Senf", b = 1, state = "open", via = "realm" }
+W.R.SetJoin(false)
+W.B.Claims = function() return { claim } end
+W.B.Decide = function(c, how) c.state = how; return true end
+ns.FeudUI.ShowClaims(); W.tick(1); W.settle()
+check("stopped: the debt can be settled in Bounties > Claims, no button into the closed tab", W.button(L.ACT_PAID) ~= nil and W.button(L.ACT_DECLINE) ~= nil and W.button(L.REACHB_OPEN) == nil, W.words())
+W.press(L.ACT_PAID); W.settle()
+check("paid there", claim.state == "paid" and W.button(L.ACT_REOPEN) ~= nil, W.words())
 check("no error", W.errors() == 0, select(2, W.errors()))
 B.done("reach200 bedienung")

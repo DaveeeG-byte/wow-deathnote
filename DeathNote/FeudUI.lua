@@ -763,6 +763,22 @@ function FD.ShowRight()
     local c = w.c
     if c.via == "realm" then      -- 2.0.0 reach bounty: one way to decide and pay it, its sheet in the tab "in reach"
       local word = ns.RealmBountyUI.ClaimWord(c)
+      -- he takes no part any more: the tab is closed to him, the debt is settled right here
+      if not ns.RealmBountyUI.On() then
+        local function set(how)
+          return function()
+            if not ns.RealmBounty.Decide(c, how, "hand") and ns.Util and ns.Util.Print then ns.Util.Print(L.CHAT_CLAIM_UNCHANGED) end
+            k.Refresh()
+          end
+        end
+        local open, again = c.state == "open", c.state == "paid" and not c.conf
+        Page(L.SHEET_CLAIM, Look.When(c.t), Fmt(L.CLAIM_HEAD, { gold = k.GF.Gold(c.g), name = Look.First(c.by) }),
+          Fmt(L.CLAIM_FOR, { target = w.name }) .. "\n" .. L.REACHB_TAG .. "\n" .. word,
+          open and Fmt(L.DEBT_SHEET_HOW, { name = Look.First(c.by), gold = k.GF.Gold(c.g) }) or nil,
+          open and L.ACT_PAID or again and L.ACT_REOPEN or nil, set(open and "paid" or "open"),
+          open and L.ACT_DECLINE or nil, set("declined"))
+        return true
+      end
       Page(L.SHEET_CLAIM, Look.When(c.t), Fmt(L.CLAIM_HEAD, { gold = k.GF.Gold(c.g), name = Look.First(c.by) }),
         Fmt(L.CLAIM_FOR, { target = w.name }) .. "\n" .. L.REACHB_TAG .. "\n" .. word, nil,
         L.REACHB_OPEN, function() ns.RealmBountyUI.OpenClaim(c) end)
