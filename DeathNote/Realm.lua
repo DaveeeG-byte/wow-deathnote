@@ -11,10 +11,15 @@
 -- the list, it never lifts anybody into it.
 --
 -- Events (ns:Fire): REALM_STATE(state), REALM_LIST_CHANGED() (at most once per C.LIST_GAP seconds, never in combat),
--- REALM_TIER(key, old, new), REALM_OWN_DEED(deed) (a new own statement, for the channel to send).
+-- REALM_TIER(key, old, new), REALM_OWN_DEED(deed) (a new own statement, for the channel to send), REALM_LEAVING() (the
+-- player stops taking part; fired while everything still runs).
 --
--- Data (DeathNoteDB.realm, account-wide, language-neutral; an older version leaves the table alone):
---   v, beta, join, joinT, heard = when somebody else was heard last (so that a /reload does not forget it)
+-- Data (DeathNoteDB.realm, language-neutral; an older version leaves the table alone). For the account: v, beta, join,
+-- joinT (one person decides once) and net (RealmNet.lua). Everything else belongs to one side of the game: a list of the
+-- Horde names players of the Alliance, so a character of the Alliance must never see it.
+--   side  = "H" | "A": the side whose data lies here; other = the same fields (PER_SIDE) of the other side, put away.
+--           They change places when a character of the other side logs in (sided).
+--   heard = when somebody else was heard last (so that a /reload does not forget it)
 --   own[killer]     = { { t, name, class, level, guild, guid, map, vl, vg, vk, fe, cr, me = <victim key>, sent }, ... }
 --   killers[killer] = { name, class, level, lt, guild, guid, last, p = <values named by one victim only>,
 --                       days = { [day] = newest time }, seen = { [day] = time }, served = { times },
@@ -73,7 +78,7 @@ local C = {
     HEARD_DAYS = 21,          -- a bounty heard is remembered this long after its posting (to check N and R)
     SKEW = 60,                -- a kill this much before the posting or after the end still counts (the server's clock)
     SAME = 60,                -- one kill told twice
-    PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 300, SHOOTERS_MAX = 20, WAS_MAX = 3,
+    PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 150, SHOOTERS_MAX = 6, WAS_MAX = 3,
     CLAIMS_PER_BOUNTY = 10, CLAIMS_MAX = 60, CLAIMS_PER_SHOOTER = 3, EARNED_MAX = 50, ENDED_MAX = 50,
     CLAIM_GAP = 600, CLAIM_GAP_LONG = 4 * 3600, CLAIM_DAY_MAX = 6,   -- a claim sent again (as Claim.lua)
     RECEIPT_GAP = 60,         -- a repeated claim is answered at most this often
@@ -81,8 +86,10 @@ local C = {
     WORD_GAP = 86400, WORD_DAYS = 7,   -- R (for WORD_DAYS days) and N are repeated once a day
     ROUND_MAX = 6,            -- messages per round of repeats
     LEVEL_GAP = 20,           -- "not paid" by somebody this far below the target does not count
-    LETTER_SAME = 10,         -- two clicks on one letter
+    LETTER_SAME = 10,         -- two clicks on one letter (as long as the inbox holds as many letters as before)
+    LETTER_BLIND = 1,         -- the same for a client that does not count the letters
     REMIND = { 1, 3 },        -- days
+    START_STEP = 12,          -- targets and posters looked through per frame at the start
   },
   -- the board of the avengers (RealmHonor.lua)
   HONOR = {
@@ -104,7 +111,11 @@ local C = {
     MAX_AVENGERS = 150, MAX_LOOSE = 300, EVICT = 10, MAX_ROWS = 50,
     MAX_OWN = 60, LETTER = 6, LETTER_GAP = 21600,   -- own statements kept; said again per login, not within 6 hours
     THANKS_PER_DAY = 10, THANKS_PER_CATCH = 20, MAX_THANKS = 100, THANKS_DAYS = 14,
-    FRESH = 900,                -- a kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
+    THANKS_GAP = 1800, THANKS_TRIES = 6, THANKS_ROUND = 4,   -- a thank you to somebody who may not be there: again
+                                -- this far apart, this often by the clock (then only when he is heard), so many at a time
+    THANKS_NEAR = 60,           -- heard within this time: he is there
+    THANKS_SEEN = 120,          -- he is heard: tried again, but not sooner than this after the last time
+    FRESH = 900,                -- somebody else's kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
     PER_MIN = 8, PER_HOUR = 30, THANKS_PER_MIN = 3, THANKS_PER_HOUR = 10,   -- received per sender (RealmNet)
   },
 }
@@ -199,6 +210,7 @@ local agg = {}          -- killer -> { tier, victims, guilds, days, score, low, 
 local sLevel = {}       -- sender -> minute * 1000 + level at its last change
 local sDays = {}        -- sender -> killers per day, one octal digit per day (digit 0 = the day after `anchor`)
 local nSenders, anchor = 0, nil
+local reports, nReports = {}, 0   -- others with an accepted statement (Realm.Stats)
 local muted, strikes = {}, {}
 local counters = {}
 local list, listed, listTill = nil, {}, 0   -- the built list (Realm.List), its rows by key
@@ -210,6 +222,7 @@ local markedDay, newDay, isNew   -- (Realm.Listening, newcomer)
 local function resetRuntime()
   nKillers, nTiers, agg, sLevel, sDays, nSenders, anchor = 0, 0, {}, {}, {}, 0, nil
   muted, strikes, counters = {}, {}, {}
+  reports, nReports = {}, 0
   markedDay, newDay, isNew = nil, nil, nil
   list, listed, listTill, dirty, waiting, afterFight, lastFire = nil, {}, 0, true, false, false, nil
 end
@@ -218,6 +231,27 @@ local function saved()
   local d = ns.Store and ns.Store.DB and ns.Store.DB()
   local r = type(d) == "table" and d.realm
   return type(r) == "table" and r or nil, d
+end
+
+-- "H", "A", or nil while the client does not say
+function Realm.Side()
+  local f = Str(Call(_G.UnitFactionGroup, "player"))
+  return f == "Horde" and "H" or f == "Alliance" and "A" or nil
+end
+local PER_SIDE = { "own", "killers", "tiers", "hidden", "listened", "heard", "bounty", "honor" }
+local noSide = false    -- the side is not known yet: the realm part stays off, whose data it is cannot be told
+-- puts the data of the logged-in character's side in place
+local function sided(r)
+  local side = Realm.Side()
+  noSide = side == nil
+  if noSide then return false end
+  if r.side ~= "H" and r.side ~= "A" then r.side = side
+  elseif r.side ~= side then
+    local was, away = type(r.other) == "table" and r.other or {}, {}
+    for _, f in ipairs(PER_SIDE) do away[f], r[f] = r[f], was[f] end
+    r.side, r.other = side, next(away) ~= nil and away or nil
+  end
+  return true
 end
 
 ---------------------------------------------------------------------------
@@ -233,7 +267,7 @@ function Realm.Joined()
   if r and type(r.join) == "boolean" then return r.join end
   return nil
 end
-function Realm.Enabled() return Realm.Available() and Realm.Joined() == true end
+function Realm.Enabled() return not noSide and Realm.Available() and Realm.Joined() == true end
 
 local function state()
   if not Realm.Available() then return "off" end
@@ -246,9 +280,9 @@ end
 
 local function ensure()
   local r, d = saved()
-  if r or not d then return r end
-  d.realm = { v = 1 }
-  return d.realm
+  if not r and d then r = { v = 1 }; d.realm = r end
+  if r then sided(r) end
+  return r
 end
 
 local start   -- (below)
@@ -256,6 +290,7 @@ function Realm.SetBeta(on)
   if not on and not saved() then return end
   local r = ensure()
   if not r then return end
+  if not on and Realm.GATE ~= true and Realm.Enabled() then ns:Fire("REALM_LEAVING") end
   r.beta = on and true or nil
   start()
   ns:Fire("REALM_STATE", state())
@@ -264,6 +299,8 @@ function Realm.SetJoin(on)
   if not Realm.Available() then return false end
   local r = ensure()
   if not r then return false end
+  -- last chance to send something (RealmBounty takes the own bounties back, RealmNet leaves after that)
+  if not on and Realm.Enabled() then ns:Fire("REALM_LEAVING") end
   r.join, r.joinT = on and true or false, now()
   start()
   ns:Fire("REALM_STATE", state())
@@ -424,8 +461,13 @@ local function countKiller(s, day, by)
   local n = killersOn(s, day) + by
   if n >= 0 and n <= 7 then sDays[s] = (sDays[s] or 0) + by * POW[p] end
 end
+local dropOwnSide   -- (below)
+local function addReport(s)
+  if not reports[s] and nReports < C.MAX_SENDERS then reports[s] = true; nReports = nReports + 1 end
+end
 local function addSender(s)
   if sDays[s] then return end
+  if rd and rd.killers[s] then dropOwnSide(s) end   -- he speaks on my side: no killer of my side
   if nSenders >= C.MAX_SENDERS then
     -- full: half of them is forgotten in one go (their deeds stay, only their counters start again)
     local n = 0
@@ -670,6 +712,11 @@ local function announce()
   local gt = Num(Call(_G.GetTime)) or 0
   After(lastFire and max(0, min(C.LIST_GAP, lastFire + C.LIST_GAP - gt)) or 0, fireList)
 end
+dropOwnSide = function(key)
+  dropKiller(key, now())
+  fireTiers()
+  if dirty then announce() end
+end
 
 ---------------------------------------------------------------------------
 -- Hearing
@@ -693,9 +740,20 @@ local function guildOf(full, vg)
   local mine = G and G.Name and Str(Call(G.Name))
   if not mine then return vg end
   mine = mine:lower()
-  if Util.True(Call(G.IsGuildmate, full)) then return mine end
-  if vg == mine and Util.True(Call(G.SurelyNoMate, full)) then return "" end
+  -- (true: from the roster read last; a message of the channel never makes the client read it in a fight)
+  if Util.True(Call(G.IsGuildmate, full, true)) then return mine end
+  if vg == mine and Util.True(Call(G.SurelyNoMate, full, true)) then return "" end
   return vg
+end
+
+-- A killer is of the other side. Named here is somebody this client knows to be of mine: myself, an own character, a
+-- sender heard in the channel, a guildmate, a friend (the full name each time).
+local function ownSide(key, full)
+  if key == myKey() or sDays[key] then return true end
+  local G, F = ns.Guild, ns.Friends
+  if G and (Util.True(Call(G.IsOwnChar, full)) or Util.True(Call(G.IsGuildmate, full, true))) then return true end
+  local f = F and F.FriendOf and Call(F.FriendOf, full)
+  return type(f) == "table" and Str(f.surname) ~= nil
 end
 
 -- the fields of a statement, or nil and the reason
@@ -750,6 +808,7 @@ local function hear(sender, deed, meta)
   if d.vl < C.MIN_VICTIM_LEVEL then return false, "young" end
   if d.t > at + C.CLOCK_SLACK then return false, "future" end
   if d.t <= at - WINDOW then return false, "old" end
+  if not own and ownSide(d.key, (d.key:gsub("%-", " ", 1))) then return false, "side" end
   local day = dayOf(d.t)
   figures(d.key, at)   -- what ran out goes first (and into the history at its own time)
   local k = rd.killers[d.key]
@@ -794,6 +853,7 @@ local function hear(sender, deed, meta)
     table.remove(v, 1); table.remove(v, 1); table.remove(v, 1)
   end
   countKiller(vk, day, 1)
+  if not own then addReport(vk) end
   k.days[day] = max(k.days[day] or 0, d.t)
   learn(k, d.t, at)
   local newest = d.t >= k.last
@@ -812,7 +872,7 @@ end
 
 -- One statement "I was killed by X", from the channel or an own one (meta.own). sender = the name the server gives.
 -- Returns true, or false and the reason (counted): off (also while the start runs), sender, muted, echo, level, broken,
--- name, key, self, young (the victim's level), future, old, known (this very deed is here already), day, full, killers,
+-- name, key, self, side (the killer is of my own side), young (the victim's level), future, old, known (this very deed is here already), day, full, killers,
 -- victims.
 function Realm.Hear(sender, deed, meta)
   if not rd or not Realm.Enabled() then return false, "off" end
@@ -1104,8 +1164,9 @@ function Realm.Count()
   return one, two
 end
 
+-- senders = the others whose statements were taken (of the last 14 days, and of this session)
 function Realm.Stats()
-  return { senders = nSenders, last = Realm.LastHeard(), state = state(), starting = job ~= nil }
+  return { senders = nReports, last = Realm.LastHeard(), state = state(), starting = job ~= nil }
 end
 
 -- the sentence under a name: language key, victims, guilds, days
@@ -1248,16 +1309,24 @@ end
 
 -- The start. A full table takes far more than a frame to look through, so it goes in pieces of C.START_STEP killers, one
 -- per frame; until the last one the realm part knows nobody, and an own death waits. atOnce = true: all in one go.
+local waitStart = {}
+-- fn runs once the start is through (at once when it is not running), in a frame of its own: the other parts of the
+-- realm part begin their pieces after the last one of the list
+function Realm.WhenStarted(fn)
+  if job then waitStart[#waitStart + 1] = fn else fn() end
+end
 function Realm.Init(d, atOnce)
   resetRuntime()
   rd, job = nil, nil
   local r = type(d) == "table" and d.realm
-  if type(r) ~= "table" or not Realm.Enabled() then return end
+  if type(r) ~= "table" or not sided(r) or not Realm.Enabled() then return end
   local at = now()
   cleanHead(r, at)
   setAnchor(at)
   local keys, ready = {}, {}
   for key in pairs(r.killers) do keys[#keys + 1] = key end
+  local mineToo = { [myKey() or ""] = true }   -- my characters: their statements are no reports of others
+  for _, l in pairs(r.own) do for _, x in ipairs(l) do mineToo[x.me] = true end end
   local me, i = {}, 0
   job = me
   local After = _G.C_Timer and _G.C_Timer.After
@@ -1272,6 +1341,7 @@ function Realm.Init(d, atOnce)
         nKillers = nKillers + 1
         for vk, v in pairs(k.victims) do
           addSender(vk)
+          if not mineToo[vk] then addReport(vk) end
           for j = 1, #v, 3 do countKiller(vk, dayOf(v[j]), 1) end
         end
         ready[key] = compute(k, at)
@@ -1286,17 +1356,34 @@ function Realm.Init(d, atOnce)
     rd, agg = r, ready
     for _ in pairs(r.tiers) do nTiers = nTiers + 1 end
     for key, a in pairs(ready) do noteTier(r, key, a.tier, at) end
+    local mine = myKey()
+    for key in pairs(ready) do if sDays[key] or key == mine then dropKiller(key, at) end end   -- (of my own side, see hear)
     if nKillers > C.MAX_KILLERS then evict(at) end
     pendingTier = {}   -- no change of tier is reported at the start
     local late = lateDeaths
     lateDeaths = {}
     for n = 1, #late do onDeath(late[n][1], late[n][2]) end
     if next(r.killers) then announce() end
+    local list_ = waitStart
+    waitStart = {}
+    for n = 1, #list_ do
+      -- (not in the frame of the announcement)
+      if After and not atOnce then After(0, function() After(0, list_[n]) end) else list_[n]() end
+    end
   end
   step()
 end
 
+local asks = 0
 start = function()
+  -- the client did not name the side yet: ask again, a dozen times
+  if noSide and Realm.Available() and asks < 12 and _G.C_Timer and _G.C_Timer.After then
+    asks = asks + 1
+    _G.C_Timer.After(5, function()
+      local r = noSide and saved()
+      if r and sided(r) then start(); ns:Fire("REALM_STATE", state()) elseif r then start() end
+    end)
+  end
   if not Realm.Enabled() then rd, job = nil, nil; return end
   if not started then
     started = true
@@ -1308,4 +1395,9 @@ start = function()
   if not rd and not job then Realm.Init(ns.Store.DB()) end
 end
 
-ns:On("READY", function() rd, job = nil, nil; start() end)
+ns:On("READY", function()
+  rd, job = nil, nil
+  local r = saved()
+  if r then sided(r) end   -- (also while switched off: own debts are read from it)
+  start()
+end)
