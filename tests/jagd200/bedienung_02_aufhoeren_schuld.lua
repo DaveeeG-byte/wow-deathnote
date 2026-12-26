@@ -1,7 +1,7 @@
 -- hunt 200 bedienung 02: "Stop joining in" is one click without a word, also while a bounty of mine hangs and somebody
 -- has earned it. Afterwards no page of the book mentions the debt ("No claims."), the page says "nothing arrives".
 -- Run from the project root: luajit tests/jagd200/bedienung_02_aufhoeren_schuld.lua
--- (changed by the fixer: the button stands on the page Rules now; the second click and the page after it are checked too. That the debt stays under Bounties > Claims afterwards is the side of the data, funktion/feature)
+-- (changed by the fixer: the button stands on the page Rules now; the second click and the page after it are checked too.)
 local D = dofile((debug.getinfo(1, "S").source:sub(2):match("^(.*)/") or ".") .. "/_bed.lua")
 local check, B = D.check, D.B
 local W = B.world("notebook", "deDE", { gold = 500 })
@@ -35,4 +35,9 @@ W.tick(1); W.click(S.leave); W.settle()
 page = D.texts(W, F)
 check("second click: out, and the page says what stays open", W.R.Joined() == false and page:find("50g", 1, true) ~= nil
   and page:find(ns.F(L.REACH_LEAVE_BOUNTY, { days = 7 }), 1, true) ~= nil)
+ns.FeudUI.ShowClaims(); W.tick(); W.settle()
+page = D.texts(W, F)
+check("stopped: Bounties > Claims still shows the debt and settles it", page:find("Anton", 1, true) ~= nil and D.btn(W, F, L.ACT_PAID, true) ~= nil)
+W.click(D.btn(W, F, L.ACT_PAID, true)); W.settle()
+check("paid there", W.B.Claims()[1] and W.B.Claims()[1].state == "paid", W.B.Claims()[1] and W.B.Claims()[1].state)
 D.done("bedienung 02 aufhoeren schuld")
