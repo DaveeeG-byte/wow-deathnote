@@ -34,8 +34,10 @@
 --                        how, pa = paid at, conf = confirmed at, un = "not paid" heard at, rm = last reminder, q,
 --                        qs = last said "paid" to all }, ... }
 --                      state = open | later | paid | declined | gone; q = the receipt could not go out yet
---   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, how, pa, un, rs,
---                        rep = the poster said "paid" at, as = booked on a guess (Incoming) }, ... } state = sent | open | reported | paid | declined | gone
+--   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, no, how, pa, un, rs,
+--                        rep = the poster said "paid" at, as = booked on a guess (Incoming) }, ... } c = last asked,
+--                        cn = times asked on the day cd after the poster was heard, no = times asked since then without a sign
+--                        of him (nil: he was there the last time, or has answered). state = sent | open | reported | paid | declined | gone
 --   heard[key][poster key] = { by, g, t, at = heard, e = over since, lv = level of the target, was = { { t, e }, ... } }
 --   morale[poster key] = { by, at, paid = { [shooter key] = { t, k, q = true } }, rep = {...}, open = {...} }
 --                          (paid without q: heard before the poster's own word, does not count yet)
@@ -171,7 +173,7 @@ function RB.Sanitize(x, at, pause)
     y.name = (y.key:gsub("%-", " ", 1))
     y.map = int(y.map, 0, Realm.C.MAP_MAX) or 0
     if not HOW[y.how] then y.how = nil end
-    for _, f in ipairs({ "at", "s", "pa", "conf", "un", "rm", "lv", "rd", "c", "cn", "cd", "rs", "rep", "qs" }) do num(y, f) end
+    for _, f in ipairs({ "at", "s", "pa", "conf", "un", "rm", "lv", "rd", "c", "cn", "cd", "no", "rs", "rep", "qs" }) do num(y, f) end
     return true
   end
   -- (over the cap the oldest go; what is paid or declined before what is open)
@@ -269,22 +271,36 @@ local function sendB(key, r, prio)
   if send("B", { key = key, g = r.g, t = r.t }, { prio = prio or "new" }) then r.at = now() end
 end
 
-local function sendC(x)
+-- here = the poster was heard since the last time. Asked into the silence it does not count: he is probably not there
+-- (an answer sets that right, ON.Q)
+local function sendC(x, here)
   local t = now()
   if x.cd ~= dayOf(t) then x.cd, x.cn = dayOf(t), 0 end
-  x.c, x.cn = t, (x.cn or 0) + 1
+  x.c = t
+  if here then x.cn, x.no = (x.cn or 0) + 1, nil else x.no = (x.no or 0) + 1 end
+  local n = x.no or x.cn
   local msg = { to = x.owner, key = x.key, t = x.t, b = x.b, map = x.map }
   -- every second try goes over the channel: a whisper to somebody out of reach is not refused
-  if x.cn % 2 == 0 then return send("C", msg, { prio = "repeat" }) end
-  return sendTo("C", msg, x.cn == 1 and "new" or "repeat")
+  if n % 2 == 0 then return send("C", msg, { prio = "repeat" }) end
+  return sendTo("C", msg, n == 1 and "new" or "repeat")
 end
 -- Is it still worth asking for this record? Also when the poster said no, that somebody was first or that he paid: he may
 -- have changed that while this player was away, and his answer to a claim always names the state as it is now.
 local function claims(x, t) return x.state ~= "paid" and t - x.t <= C.CLAIM_DAYS * DAY end
--- round = true: by the clock only (nobody knows whether the poster is there), so seldom, and half of the day's tries are
--- left for the moment he is heard
+-- was the poster heard since he was asked last (any message of his)?
+local function heardSince(x, t)
+  local N = ns.RealmNet
+  return N ~= nil and N.Heard ~= nil and N.Heard(x.owner, max(0, min(C.NEAR, t - (x.c or 0))))
+end
+-- round = true: by the clock only (not called up by a word of the poster), so seldom, and half of the day's tries are
+-- left for the moment he is heard. Was there no answer the last time (x.no), he is asked once he is heard, and until then
+-- once an hour: he may be there and have nothing to say, and an evening together is short.
 local function mayResend(x, t, round)
   if not claims(x, t) then return false end
+  if x.no then
+    if x.c == nil or t < x.c or t - x.c >= C.CLAIM_GAP_SILENT then return true end
+    return t - x.c >= C.CLAIM_GAP and (not round or heardSince(x, t)) and (x.cd ~= dayOf(t) or (x.cn or 0) < C.CLAIM_DAY_MAX)
+  end
   if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX / (round and 2 or 1) then return false end
   local gap = t - x.t <= DAY and (x.state == "sent" or x.state == "open") and C.CLAIM_GAP or C.CLAIM_GAP_LONG
   if round then gap = x.state == "sent" and C.CLAIM_GAP_LONG or C.WORD_GAP end
@@ -710,7 +726,7 @@ local function ownerSeen(full)
   local _, mine = me()
   local t = now()
   for _, x in ipairs(d.earned) do
-    if x.owner == full and x.char == mine and mayResend(x, t) then sendC(x) end
+    if x.owner == full and x.char == mine and mayResend(x, t) then sendC(x, true) end
   end
 end
 
@@ -874,6 +890,7 @@ function ON.Q(m, sk, full, level, at)
   if m.to ~= mine then return "other" end
   for _, x in ipairs(d.earned) do
     if x.key == m.key and x.owner == full and x.char == mine and x.b == m.b and math.abs(x.t - m.t) < C.SAME then
+      x.no = nil   -- (he knows of the kill)
       if m.g > x.g then x.g = m.g end
       x.rep = m.s == 1 and (x.rep or at) or nil
       if x.state == "paid" then   -- the own word counts more; now both have spoken
@@ -1299,14 +1316,17 @@ function RB.Round()
       end
     end
   end
-  -- claims again, also without a word of the poster: is his bounty over, he has nothing to say that would call them up
-  local asked = 0
+  -- claims again, also without a word of the poster: is his bounty over, he has nothing to say that would call them up.
+  -- Those not asked for the longest time first, so that many into the silence never keep the others waiting
+  local due = {}
   for _, x in ipairs(d.earned) do
     if x.char == mine and claims(x, at) then
       again = true
-      if asked < C.CLAIM_ROUND and mayResend(x, at, true) and may() then asked = asked + 1; sendC(x) end
+      if mayResend(x, at, true) then due[#due + 1] = x end
     end
   end
+  table.sort(due, function(a, b) return (a.c or 0) < (b.c or 0) end)
+  for i = 1, min(#due, C.CLAIM_ROUND) do if may() then sendC(due[i], due[i].no ~= nil and heardSince(due[i], at)) end end
   return again
 end
 

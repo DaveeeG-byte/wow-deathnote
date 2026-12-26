@@ -97,7 +97,7 @@ test("4: who has a confirmed payment keeps his place, the same gold pushes nobod
   eq(#rows, 10); eq(rows[10].by, B, "nine richer ones took the places of the others")
 end)
 
-test("5, 8: the shooter asks again by the clock, three times a day at most, and ends after 14 days", function()
+test("5, 8: the shooter asks again by the clock, once an hour at most while the poster is silent, and ends after 14 days", function()
   local b, a, _, net = T.drei(50)
   b.n.online = false
   T.toetet(a); T.lauf()
@@ -106,7 +106,7 @@ test("5, 8: the shooter asks again by the clock, three times a day at most, and 
     for _ = 1, 24 do a.B.Round(); T.lauf(3600) end
     return #net.of("C") - n
   end
-  ok(day() >= 1); local n = day(); ok(n >= 2 and n <= 6, "a day: " .. n)
+  ok(day() >= 1); local n = day(); ok(n >= 20 and n <= 24, "a day: " .. n)
   T.tage(12); eq(day(), 0)
   no(a.B.Round())
 end)

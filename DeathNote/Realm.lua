@@ -86,6 +86,8 @@ local C = {
     PER_TARGET = 10, HEARD_MAX = 300, POSTERS_MAX = 150, SHOOTERS_MAX = 6, WAS_MAX = 3,
     CLAIMS_PER_BOUNTY = 10, CLAIMS_MAX = 60, CLAIMS_PER_SHOOTER = 3, EARNED_MAX = 50, ENDED_MAX = 50,
     CLAIM_GAP = 600, CLAIM_GAP_LONG = 4 * 3600, CLAIM_DAY_MAX = 6,   -- a claim sent again (as Claim.lua)
+    NEAR = 1200,              -- a poster heard within this time is in reach (a bit longer than one round)
+    CLAIM_GAP_SILENT = 3600,  -- a claim sent while nothing was heard of the poster: again after this time
     RECEIPT_GAP = 540,        -- a repeated claim is answered at most this often (a bit under CLAIM_GAP)
     NONE_GAP = 3600, NONE_HOUR = 6,   -- "no bounty": to one player at most this often, and so many an hour in all
     END_GAP = 7200,           -- the taking back is repeated this often until the bounty would have run out
