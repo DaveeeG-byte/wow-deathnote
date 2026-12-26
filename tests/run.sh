@@ -49,7 +49,8 @@ for t in tests/jagd200/feature_03_*.lua tests/jagd200/feature_08_*.lua; do
   luajit "$t" || status=1
 done
 # 2.0.0: the proofs of the hunt "fehler" (attacks and disputes of the realm part); the edges: tests/test_fixfehler200.lua
-for t in tests/jagd200/fehler_*.lua; do
+# and of the hunt after the fixes (nach_a_01, nach_a_02)
+for t in tests/jagd200/fehler_*.lua tests/jagd200/nach_a_0[12]_*.lua; do
   luajit "$t" || { echo "RED: $t"; status=1; }
 done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"

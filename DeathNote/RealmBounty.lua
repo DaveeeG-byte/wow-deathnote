@@ -97,6 +97,7 @@ local d                 -- DeathNoteDB.realm.bounty (also while the realm part i
 local running, ready = false, false   -- taking part / the start has looked through the whole table
 local started = false
 local counters = {}
+local job               -- the start is still looking through the table (load)
 local answered = setmetatable({}, { __mode = "k" })   -- claim -> GetTime of its last receipt
 local told = {}         -- settled kills already fired in this session
 local armed = false
@@ -1324,16 +1325,22 @@ end
 ---------------------------------------------------------------------------
 -- The client: the own killing blow, gold that comes in
 ---------------------------------------------------------------------------
+local lateKills = {}    -- own killing blows while the start still looks through the table (load): { GUID, time }
+local function killOf(target, t)
+  local G = ns.Guild
+  local key = G and G.KeyOfGUID and G.KeyOfGUID(target, function(k) return d.heard[k] ~= nil end)
+  if key then onKill(key, t) end
+end
 local function onPartyKill(_, attacker, target)
-  if not on() then return end
+  local starting = job ~= nil and Realm.Enabled()
+  if not on() and not starting then return end
   attacker, target = Str(attacker), Str(target)
   if not attacker or not target or not target:find("^Player%-") then return end
   if attacker ~= Str(Call(_G.UnitGUID, "player")) and attacker ~= Str(Call(_G.UnitGUID, "pet")) then return end
   if not Util.IsOpenWorld() then return end
-  local A, G = ns.Attribution, ns.Guild
+  local A = ns.Attribution
   if A and A.DuelFoe and A.DuelFoe(target) then return end
-  local key = G and G.KeyOfGUID and G.KeyOfGUID(target, function(k) return d.heard[k] ~= nil end)
-  if key then onKill(key, now()) end
+  if starting then lateKills[#lateKills + 1] = { target, now() } else killOf(target, now()) end
 end
 
 -- a trade: the partner's gold once both accepted, booked when the client says it is complete (as Debt.lua does with mine)
@@ -1412,12 +1419,12 @@ local function register()
   end
 end
 
-local job
 -- The table is looked through: what is owed and earned at once (the debts are shown while the part is off, too), the
 -- bounties heard and the words about posters in pieces of C.START_STEP, one per frame, when they are many. Until the
--- last one this part is not on().
+-- last one this part is not on(), and an own killing blow waits.
 local function load(r)
   local t, mine = r.bounty, {}
+  if d ~= t then lateKills = {} end   -- (kills of another table belong nowhere here)
   job, ready, d = mine, false, nil
   local units, left = 0, 0
   for _, f in ipairs({ "heard", "morale" }) do
@@ -1442,6 +1449,9 @@ local function load(r)
     left = C.START_STEP
     if coroutine.status(co) ~= "dead" then return After(0, step) end
     job, ready = nil, true
+    local late = lateKills
+    lateKills = {}
+    if on() then for i = 1, #late do killOf(late[i][1], late[i][2]) end end
     local key = After and next(d.heard)
     if key and on() then changed(key) end
   end
