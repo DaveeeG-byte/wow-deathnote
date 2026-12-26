@@ -39,5 +39,10 @@ done
 for t in tests/jl1100_*.lua tests/jn1100_0[3]_*.lua; do
   luajit "$t" . || status=1
 done
+# 2.0.0: the proofs of the hunts "funktion", "feature" and "tempo" for the data modules (tests/jagd200; those that draw run
+# in tests/ui/run.sh)
+for t in tests/jagd200/funktion_0[1245678]_*.lua tests/jagd200/feature_0[12456]_*.lua tests/jagd200/tempo_0[12567]_*.lua; do
+  luajit "$t" || { echo "RED: $t"; status=1; }
+done
 [ $status -eq 0 ] && echo "ALL GREEN" || echo "SOME TESTS ARE RED"
 exit $status
