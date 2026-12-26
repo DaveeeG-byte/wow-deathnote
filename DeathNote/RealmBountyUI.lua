@@ -453,21 +453,13 @@ local function Build(left, right)
     S.acts[i] = k.InkButton(F, "", 148, 24)
     S.acts[i]:SetPoint("BOTTOMLEFT", 24 + (i - 1) * 156, 12)
   end
-  -- the three ways: each as wide as its word needs, the rest shared (the same places on every claim)
-  do
-    local words, w, sum = { L.REACHB_TELL, L.REACHB_INVITE, L.DEBT_PREPARE }, {}, 0
-    for i, b in ipairs(S.ways) do
-      w[i] = math.max(64, math.ceil(k.GF.MeasureAt(b.text, words[i], 10) or 88) + 12)
-      sum = sum + w[i]
-    end
-    local x = 24
-    for i, b in ipairs(S.ways) do
-      local width = sum <= 288 and w[i] + math.floor((288 - sum) / 3) or math.floor(w[i] * 288 / sum)
-      b:ClearAllPoints()
-      b:SetPoint("BOTTOMLEFT", x, 44)
-      b:SetWidth(width)
-      x = x + width + 8
-    end
+  -- the three ways: the letter has the longest word in every language, so it gets the most room (the same places everywhere)
+  local x = 24
+  for i, w in ipairs({ 88, 80, 120 }) do
+    S.ways[i]:ClearAllPoints()
+    S.ways[i]:SetPoint("BOTTOMLEFT", x, 44)
+    S.ways[i]:SetWidth(w)
+    x = x + w + 8
   end
   S.stamp = F:CreateTexture(nil, "OVERLAY", nil, 3)
   S.stamp:SetSize(k.GF.STAMP_W, k.GF.STAMP_H)
