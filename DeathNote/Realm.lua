@@ -46,6 +46,7 @@ local C = {
   WINDOW_DAYS = 14,
   T1 = { victims = 5, guilds = 3, days = 2 },    -- wanted
   T2 = { victims = 10, guilds = 5, days = 3 },   -- most wanted
+  GUILD = { victims = 3, guilds = 2 },           -- so many victims must name his guild before it is shown (guildOfKiller)
   PER_PAIR_DAY = 1, KILLERS_PER_VICTIM_DAY = 6,  -- (the day counter holds at most 7)
   W_MIN = 0.25, W_MAX = 2.0, REPEAT_HALF = 0.5,
   -- the factors of a deed's weight (Realm.Weight)
@@ -752,8 +753,8 @@ local function vote(k, field, value, vk)
   k.q[field] = other
   if next(k.q) == nil then k.q = nil end
 end
--- the class: from two victims on; the guild is a free text, so it is shown only when as many independent victims name it
--- as it takes to be wanted at all, and more than half of all: else nil
+-- the class: from two victims on; the guild is a free text, so it is shown only when enough independent victims name it
+-- (C.GUILD) and more than half of those who name one at all: who did not see it says nothing against it. Else nil
 local function classOf(k)
   local n = 0
   for vk in pairs(k.victims) do if word(k, "class", vk) == k.class then n = n + 1 end end
@@ -763,13 +764,14 @@ local function guildOfKiller(k)
   if not k.guild then return nil end
   local n, all, ng, seen = 0, 0, 0, {}
   for vk, v in pairs(k.victims) do
-    all = all + 1
-    if word(k, "guild", vk) == k.guild then
+    local w = word(k, "guild", vk)
+    if w ~= "" then all = all + 1 end
+    if w == k.guild then
       n = n + 1
       if not seen[v.g] then seen[v.g] = true; ng = ng + 1 end
     end
   end
-  return n >= C.T1.victims and ng >= C.T1.guilds and n * 2 > all and k.guild or nil
+  return n >= C.GUILD.victims and ng >= C.GUILD.guilds and n * 2 > all and k.guild or nil
 end
 
 -- the GUID is kept only when two different victims name the same, and stays then

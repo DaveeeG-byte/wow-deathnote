@@ -57,15 +57,15 @@ test("6: 450 invented WANTED players do not lock the store: a real one gets in, 
   eq(R.Tier(G), 1); eq(R.Tier("Alter-Zorn"), 1)
 end)
 
-test("3: the guild: five victims of three guilds and more than half of all, whatever the time; it survives a reload", function()
+test("3: the guild: three victims of two guilds and more than half of those who name one, whatever the time; it survives a reload", function()
   local _, R = K.load(); K.toNoon()
   K.gank("Grimm Zorn", 5, 3, 2, 0, { guild = "" }); eq(R.Get(G).guild, "")
-  for i = 1, 4 do K.hear(K.victim(100 + i), { vg = "Bande " .. K.word(i), guild = "Text", t = time() + 500 }) end
-  eq(R.Get(G).guild, "", "four of nine")
-  K.gank("Grimm Zorn", 10, 5, 2, 200); eq(R.Get(G).guild, "Nacht", "ten of nineteen")
+  for i = 1, 2 do K.hear(K.victim(100 + i), { vg = "Bande " .. K.word(i), guild = "Text", t = time() + 500 }) end
+  eq(R.Get(G).guild, "", "two of the two who name one")
+  K.gank("Grimm Zorn", 10, 5, 2, 200); eq(R.Get(G).guild, "Nacht", "ten of the twelve who name one")
   R.Init(_G.DeathNoteDB, true); eq(R.Get(G).guild, "Nacht")
   local k = _G.DeathNoteDB.realm.killers[G]
-  eq(k.guild, "Nacht"); eq(K.size(k.q.guild), 9)
+  eq(k.guild, "Nacht"); eq(K.size(k.q.guild), 7)
   k.q = { guild = { [5] = 1, ["Weg-Da"] = "x" }, class = 7 }; R.Init(_G.DeathNoteDB, true); eq(k.q, nil)
   k.q = "kaputt"; R.Init(_G.DeathNoteDB, true); eq(k.q, nil); eq(R.Get(G).guild, "Nacht"); eq(#M.errors, 0)
 end)

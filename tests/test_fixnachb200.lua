@@ -111,4 +111,23 @@ test("2: after two weeks an unknown one gives way to the next", function()
   paid(a, R1, b + 2, b); ok(rep(a)["Emil-Rot"])
 end)
 
+-- from..to: victims who name the killer; their guilds repeat after g
+local function name3(R, from, to, guild, g)
+  for i = from, to do
+    ok(R.Hear("V" .. string.char(96 + i) .. " Opfer", { name = "Grimm Zorn", class = "ROGUE", level = 60, guild = guild, t = time() - 60 - (i % 3) * F.DAY,
+      map = 1434, vl = 40, vg = "Gilde " .. string.char(97 + i % g), vk = 9, fe = 0, cr = 0, rp = 0 }, { level = 60 }))
+  end
+  return R.Get("Grimm-Zorn") and R.Get("Grimm-Zorn").guild
+end
+test("3: the guild: two name it, or three of one guild: nothing; three of two guilds: shown; half of those who name one: nothing", function()
+  local W, X, a = F.world(1)
+  local R = a.ns.Realm
+  name3(R, 1, 5, "", 5)
+  eq(name3(R, 6, 7, "Nacht", 5), ""); eq(name3(R, 8, 8, "Nacht", 5), "Nacht")
+  eq(name3(R, 9, 11, "Morgen", 5), ""); eq(name3(R, 12, 12, "Nacht", 5), "Nacht", "four of seven")
+  W, X, a = F.world(1); R = a.ns.Realm
+  name3(R, 1, 5, "", 5)
+  eq(name3(R, 6, 9, "Nacht", 1), "")
+end)
+
 M.done("test_fixnachb200")
