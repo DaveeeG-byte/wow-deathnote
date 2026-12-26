@@ -90,6 +90,7 @@ local C = {
     END_GAP = 7200,           -- the taking back is repeated this often until the bounty would have run out
     WORD_GAP = 86400, WORD_DAYS = 7,   -- R (for WORD_DAYS days) and N are repeated once a day
     ROUND_MAX = 6,            -- messages per round of repeats
+    CLAIM_ROUND = 2,          -- of these claims sent again
     LEVEL_GAP = 20,           -- "not paid" by somebody this far below the target does not count
     LETTER_SAME = 10,         -- two clicks on one letter (as long as the inbox holds as many letters as before)
     LETTER_BLIND = 1,         -- the same for a client that does not count the letters

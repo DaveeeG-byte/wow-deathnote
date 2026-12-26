@@ -272,11 +272,16 @@ local function sendC(x)
   if x.cn % 2 == 0 then return send("C", msg, { prio = "repeat" }) end
   return sendTo("C", msg, x.cn == 1 and "new" or "repeat")
 end
-local function mayResend(x, t)
-  if x.state ~= "sent" and x.state ~= "open" then return false end
-  if t - x.t > C.CLAIM_DAYS * DAY then return false end
-  if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX then return false end
-  return x.c == nil or t < x.c or t - x.c >= (t - x.t > DAY and C.CLAIM_GAP_LONG or C.CLAIM_GAP)
+-- is it still worth asking for this record?
+local function claims(x, t) return (x.state == "sent" or x.state == "open") and t - x.t <= C.CLAIM_DAYS * DAY end
+-- round = true: by the clock only (nobody knows whether the poster is there), so seldom, and half of the day's tries are
+-- left for the moment he is heard
+local function mayResend(x, t, round)
+  if not claims(x, t) then return false end
+  if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX / (round and 2 or 1) then return false end
+  local gap = t - x.t <= DAY and C.CLAIM_GAP or C.CLAIM_GAP_LONG
+  if round then gap = x.state == "sent" and C.CLAIM_GAP_LONG or C.WORD_GAP end
+  return x.c == nil or t < x.c or t - x.c >= gap
 end
 
 -- the receipt; only the char that posted may send it, another own char leaves it for his next login
@@ -1233,6 +1238,14 @@ function RB.Round()
         again = true
         if at - (x.rs or 0) >= C.WORD_GAP and may() then sendWord(x) end
       end
+    end
+  end
+  -- claims again, also without a word of the poster: is his bounty over, he has nothing to say that would call them up
+  local asked = 0
+  for _, x in ipairs(d.earned) do
+    if x.char == mine and claims(x, at) then
+      again = true
+      if asked < C.CLAIM_ROUND and mayResend(x, at, true) and may() then asked = asked + 1; sendC(x) end
     end
   end
   return again

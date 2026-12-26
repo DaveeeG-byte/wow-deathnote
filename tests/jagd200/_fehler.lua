@@ -44,6 +44,9 @@ F.copy = copy
 -- the client logs out: his saved table as it is now; the old object goes silent
 function F.logout(c, W)
   local db = copy(c.env.DeathNoteDB)
+  -- (nothing goes out any more: a player who logs out does not "stop taking part", which takes his bounties back since
+  -- the fix of funktion 02)
+  c.env.C_ChatInfo.SendAddonMessage = function() return 7 end
   c.ns.Realm.SetJoin(false); c.online = false
   -- (the world finds a character by its name: the old object must not catch the whispers for the new one)
   if W then c.gone = true end
