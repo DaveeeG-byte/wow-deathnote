@@ -646,7 +646,7 @@ local function hear(text, way, sender, chan)
     if not room then return "room" end
     local name = Str(chan)
     if name and not name:lower():find(room:lower(), 1, true) then return "room" end
-    tickLoad(1)
+    if not Realm.Muted(sender) then tickLoad(1) end   -- (who is muted brakes nobody)
   end
   if IsSecret(sender) or IsSecret(text) then return "secret" end
   local key = Realm.SenderKey(sender)
