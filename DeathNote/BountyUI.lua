@@ -163,7 +163,12 @@ function BU.OpenClaims()
   end
   return n
 end
-function BU.Urgent() return BU.OpenClaims() > 0 end
+-- the red number of the tab: a claim in reach stands on the tab "in reach" while that part runs, never on both tabs
+function BU.TabClaims()
+  local RB = ns.RealmBountyUI
+  return math.max(0, BU.OpenClaims() - (RB and RB.Count() or 0))
+end
+function BU.Urgent() return BU.TabClaims() > 0 end
 
 local cashed = {}
 function BU.Cashed()

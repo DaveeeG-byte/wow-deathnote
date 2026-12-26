@@ -807,8 +807,10 @@ channel before the yes), then three views: Wanted (the list of `Realm.List`, fil
 Bounties and Avengers. Those two hang themselves in with `ns.RealmUI.RegisterView(id, spec)` (comment in the file).
 "Rules" shows the numbers of `Realm.C` (`RU.RuleSentence(n)` fills `REACH_RULE_<n>`, `RU.RULE_ORDER` is the page). "Hide" works locally; the word
 "Hidden (n)" at the foot (or the filter) brings a name back. The way out stands on the page "Rules" and in House Rules > Guild: with
-a bounty or gold open the same button asks once and says what becomes of it (`RU.LeaveLines`). The tab carries a red digit while a
-claim or gold waits (`RU.Waiting`). While the tab is there, the
+a bounty or gold open the same button asks once and says what becomes of it (`RU.LeaveLines`); the check
+box in House Rules then leads to that question. The tab carries a red digit while something waits for a click of mine: a claim
+on my bounty, or gold reported as paid (`RU.Waiting`). Such a claim is not counted in the number of the tab Bounties
+(`BU.TabClaims`) as long as this part runs. A character whose side the client does not name gets a sentence of its own. While the tab is there, the
 manual has three more chapters after Bounty: `MANUAL_REACH_*`, `MANUAL_REACHR_*` (who is wanted: the sentences of the page
 "Rules", never written twice) and `MANUAL_REACHB_*`; their rows in `tests/ui/manual_inventar.lua` stand in its field `gated`. Tests: `tests/ui/reach200_*.lua`.
 

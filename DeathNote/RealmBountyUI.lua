@@ -177,12 +177,12 @@ function RBU.Count()
   return n
 end
 
--- what waits for me: claims on my bounties and gold that is mine (granted or reported as paid): the number beside the
--- word of the view and on the tab
+-- what waits for a click of mine: claims on my bounties, and gold reported as paid (did it come?). Gold only granted waits
+-- for the other one and does not count. The number beside the word of the view and on the tab
 function RBU.Waiting()
   local n = RBU.Count()
   if not RBU.On() then return 0 end
-  for _, x in ipairs(B().Earned()) do if x.state == "open" or x.state == "reported" then n = n + 1 end end
+  for _, x in ipairs(B().Earned()) do if x.state == "reported" then n = n + 1 end end
   return n
 end
 RU.Waiting = RBU.Waiting

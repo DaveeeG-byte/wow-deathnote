@@ -8363,7 +8363,7 @@ function GF.TabText(t, on)
   -- fix jk05: while a claim on an own bounty waits, the tab Bounties shows the number of open claims in red (it asks
   -- for a decision), also when no bounty stands any more; otherwise the standing bounties in plain ink
   local urgent = t.id == "bounty" and UX.BU("Urgent")
-  if urgent then n = tonumber(UX.BU("OpenClaims")) or n end
+  if urgent then n = tonumber(UX.BU("TabClaims")) or n end
   -- 1.9.0 package 3: the Death Log carries the red number of the open cases (cases and suspects, the view Unsolved)
   -- in the place of its deaths, as Bounties does with its claims: red asks for a hand; the tab's tooltip says both
   local cases = t.id == "journal" and UX.TabCount("open") or 0
