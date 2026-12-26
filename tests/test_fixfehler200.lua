@@ -23,7 +23,7 @@ local function flood(n, each, g)
   end
 end
 
-test("6: a real killer still gathers his victims when the store is full of names of 42 liars", function()
+test("6: a real killer still gathers his victims when the store is full of names of 36 liars (OPEN: from 42 on he does not)", function()
   local _, R = K.load(); K.toNoon()
   flood(500, 6, 6)
   for i = 1, 5 do
