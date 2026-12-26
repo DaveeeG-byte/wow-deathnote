@@ -63,8 +63,16 @@ function RU.SetJoin(on)
   local k = kit()
   if k then k.Refresh() end
 end
--- the check box in the House Rules: before the first answer it only leads to the question (what is sent stands there)
+-- the check box in the House Rules: before the first answer it only leads to the question (what is sent stands there);
+-- ticked off with something open it leads to the page Rules with the question of its button asked
 function RU.Switch(on)
+  if not on and RU.Joined() and #RU.LeaveLines() > 0 then
+    kit().ClosePanel(true)
+    RU.Open("wanted")
+    RU.sheet, RU.sure = "rules", GetTime()
+    kit().Refresh()
+    return
+  end
   if on and RU.On() and RU.Mode() == "ask" then
     kit().ClosePanel(true)
     RU.Open("wanted")
