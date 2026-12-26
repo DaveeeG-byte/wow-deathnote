@@ -259,10 +259,10 @@ local function confirmed(ak, av, c, at)
   Realm.Serve(c.k, c.t)
   local mine = ak == myKey()
   count("caught")
-  -- fresh: my own kill counts from now on, and I learn it now. A letter with the gold takes an hour, a witness may come
-  -- back tomorrow; this place is passed once per kill (c.sv)
+  -- fresh: my own kill counts from now on, and I learn it now. A letter with the gold takes an hour, so mine has longer
+  -- (C.FRESH_MINE), but a kill of days ago is no news. This place is passed once per kill (c.sv)
   ns:Fire("REALM_HONOR_CATCH", { avenger = ak, by = nameOf(ak), key = c.k, t = c.t, tier = c.g, mine = mine,
-    fresh = mine or at - c.t <= C.FRESH })
+    fresh = at - c.t <= (mine and C.FRESH_MINE or C.FRESH) })
   -- my own killer: the interface for other addons hears of it (API.lua, source "realm"), in the clock of the book
   local e = not mine and ns.Store.Get(c.k)
   if e and finite(e.kills) and e.kills > 0 then

@@ -123,6 +123,7 @@ local C = {
     THANKS_NEAR = 60,           -- heard within this time: he is there
     THANKS_SEEN = 120,          -- he is heard: tried again, but not sooner than this after the last time
     FRESH = 900,                -- somebody else's kill confirmed this soon is news (REALM_HONOR_CATCH fresh)
+    FRESH_MINE = 86400,         -- the own kill confirmed this soon after it: the moment opens
     PER_MIN = 8, PER_HOUR = 30, THANKS_PER_MIN = 3, THANKS_PER_HOUR = 10,   -- received per sender (RealmNet)
   },
 }

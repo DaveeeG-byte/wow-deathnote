@@ -191,4 +191,14 @@ lauf("der eigene Fang ist neu, wenn er belegt wird", function()
   soll("beim Raecher: frisch", catch(a) and catch(a).mine and catch(a).fresh == true)
   soll("bei den anderen nicht", catch(c) and catch(c).fresh == false)
 end)
+
+-- after-hunt a, N2
+lauf("der eigene Fang, erst nach mehr als einem Tag belegt, ist nicht mehr neu", function()
+  local W, X, a, b = F.runde(3)
+  b.B.Post(KEY, 50); W.run(20); F.toetet(a); W.run(60)
+  F.M.epoch = F.M.epoch + 86460
+  F.brief(b, a, 50); W.run(20); F.nimmt(a); W.run(60)
+  local e = F.letztes(a, "REALM_HONOR_CATCH")
+  soll("belegt, der eigene, nicht frisch", e and e[2].mine and e[2].fresh == false)
+end)
 F.fertig()
