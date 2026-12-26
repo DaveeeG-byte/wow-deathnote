@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-12-26)
 
 ### Visible for everybody
 - **Every colour has its sign and its word**: circle open, tick settled or paid, coin a bounty, eye in sight, stroke at
@@ -17,6 +17,9 @@
 - **Wording**: the German alarm and the news of 1.10.0 say "ausgelobt" like the rest of the book (was "ausgesetzt"), and in
   the tab Bounties your own bounty reads "von dir" (was "von du"), corrected in twelve languages.
 - The manual has a new chapter "Signs and photos"; one chat line after the update points to it (once per account).
+
+### For other addons
+- The interface `RevengeBookAPI` (see 1.11.0 below and `API.md`) ships with this version.
 
 ### For testers
 - `/dn probe net` opens a window with twelve steps that measure a chat channel of the addon's own between two or three
@@ -40,7 +43,7 @@ As shipped there is no tab, no channel, no message and no saved data of it; the 
   signs, and all of Most Wanted (own channel, delivery, names of the senders, timing).
 - The new pictures need a **restart** of the client, `/reload` is not enough.
 
-## 1.11.0 (unreleased)
+## 1.11.0 (not released on its own: it ships with 2.0.0)
 
 ### Added
 - **Interface for other addons**: the global table `RevengeBookAPI` tells them who avenged you (`AVENGED`), when you took
