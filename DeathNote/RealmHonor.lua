@@ -16,8 +16,8 @@
 -- confirmation by the same person within C.HALF_DAYS is worth half.
 --
 -- Events (ns:Fire): REALM_HONOR_CHANGED() (at most once per Realm.C.LIST_GAP seconds, never in combat),
--- REALM_HONOR_CATCH(info) (a kill was confirmed: { avenger, by, key, t, tier, mine, fresh = it is news: always for
--- my own kill, for somebody else's only soon after it }), REALM_THANKS(info)
+-- REALM_HONOR_CATCH(info) (a kill was confirmed: { avenger, by, key, t, tier, mine, fresh = it is news: my own
+-- kill within C.FRESH_MINE, somebody else's only soon after it }), REALM_THANKS(info)
 -- (somebody thanked me: { from, by, key, t }).
 --
 -- Data (DeathNoteDB.realm.honor, account-wide, language-neutral; an older version leaves it alone):
@@ -798,14 +798,15 @@ end
 local sending = {}      -- thanks on their way (this session)
 local thanksArmed = false
 local armThanks         -- (below)
--- A thank you is one message, and nobody answers it. It counts as delivered when he was heard lately (seen: just now);
--- else he may be offline (the game may say so or not): it stays "late" and is tried again. He drops what he has already.
+-- A thank you is one message, and nobody answers it. A whisper the game took without saying that he is not there has
+-- arrived. One that had to go over the channel has when he was heard lately (seen: just now); else it stays "late" and is
+-- tried again, as after the game's word that he is offline. He drops what he has already.
 local function sayThanks(x, again, seen, failed)
   local N = ns.RealmNet
   if not (N and N.Send) then return false, "off" end
   local function done(ok, why)
     sending[x] = nil
-    if ok and (seen or not N.Heard or N.Heard(nameOf(x.p), C.THANKS_NEAR)) then x.wait, x.late = nil, nil
+    if ok and (why == "WHISPER" or seen or not N.Heard or N.Heard(nameOf(x.p), C.THANKS_NEAR)) then x.wait, x.late = nil, nil
     elseif ok or why == "offline" or x.late then
       if ok or why == "offline" then x.n = (x.n or 0) + 1 end
       x.wait, x.late, x.tl = nil, true, now()

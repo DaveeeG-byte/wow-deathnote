@@ -56,6 +56,21 @@ function F.welt()
     local un = e.UnitName
     e.UnitName = function(t) if t == "NPC" then return c.tradeName, c.tradeSurname end return un(t) end
     X.attach(c, o.attach)
+    -- a whisper to somebody who is not there: the game says so to the sender a moment later (assumed, as in the head of
+    -- funktion_07; not measured for whispers of addons)
+    e.ERR_CHAT_PLAYER_NOT_FOUND_S = "No player named '%s' is currently playing."
+    local send = e.C_ChatInfo.SendAddonMessage
+    e.C_ChatInfo.SendAddonMessage = function(prefix, text, channel, target)
+      if channel == "WHISPER" then
+        local x = W.find(target)
+        if not (x and x.online ~= false and x.loggedIn) then
+          M.timers[#M.timers + 1] = { at = M.now + 0.2, fn = function()
+            if c.loggedIn then c.fire("CHAT_MSG_SYSTEM", e.ERR_CHAT_PLAYER_NOT_FOUND_S:format(target)) end
+          end }
+        end
+      end
+      return send(prefix, text, channel, target)
+    end
     return c
   end
   return W, X
