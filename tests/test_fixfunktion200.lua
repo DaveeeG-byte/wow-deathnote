@@ -1,9 +1,8 @@
 -- 2.0.0, fixes after the hunts "funktion", "feature" and "tempo": the edges of the fixes (the finds themselves are in
 -- tests/jagd200). The real modules on the channel model. All names are made up.
 package.path = (arg[0]:match("^(.*)/") or ".") .. "/?.lua;" .. package.path
-arg[0] = (arg[0]:match("^(.*)/tests/[^/]*$") or (arg[0]:find("^tests/") and ".") or "..") .. "/tests/jagd200/x.lua"
-local F = dofile((arg[0]:match("^(.*)/")) .. "/_funktion.lua")
-arg[0] = "tests/test_fixfunktion200.lua"
+arg[0] = (arg[0]:match("^(.*)/tests/[^/]*$") or (arg[0]:find("^tests/") and ".") or "..") .. "/tests/jagd200/../test_fixfunktion200.lua"
+local F = dofile((arg[0]:match("^(.*/jagd200)/")) .. "/_funktion.lua")
 local soll, lauf, KEY, KEY2, G, M = F.soll, F.lauf, F.KEY, F.KEY2, F.G, F.M
 
 local function sent(X, c, kind, from)
@@ -102,6 +101,14 @@ lauf("Aufhoeren mit drei Kopfgeldern: drei b, dann sofort weg; vorher zurueck: g
   b.R.SetJoin(true); W.run(90); b.B.Post(KEY, 10); W.run(20)
   b.R.SetJoin(false); b.R.SetJoin(true); W.run(30)
   soll("Umentscheiden im selben Augenblick: im Kanal geblieben, lebt", X.isMember(b, "RevengeBookWanted1") and b.N.State() ~= "off")
+  -- an own statement still waiting at that moment is dropped, not lost: a later round says it
+  local at = b.R.Now() - 60
+  b.B.Post("Zora-Zahn", 10); b.ns:Fire("REALM_OWN_DEED", { key = KEY, name = "Taeter Lamm", class = "ROGUE", level = 60, guild = "", t = at, map = 1,
+    vl = 40, vg = "", vk = 9, fe = 0, cr = 0, rp = 0 })
+  b.R.SetJoin(false); b.R.SetJoin(true)
+  n = #X.sent; b.ns:Fire("REALM_OWN_DEED", { key = KEY, name = "Taeter Lamm", class = "ROGUE", level = 60, guild = "", t = at, map = 1,
+    vl = 40, vg = "", vk = 9, fe = 0, cr = 0, rp = 0 }); W.run(90)
+  soll("eine verworfene Aussage darf wieder in die Schlange", sent(X, b, "D", n) == 1, sent(X, b, "D", n))
   F.wanted(a, KEY2); b.B.Post(KEY2, 10); W.run(30); soll("und sendet wieder", a.B.Has(KEY2))
 end)
 

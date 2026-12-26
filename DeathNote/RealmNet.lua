@@ -939,6 +939,8 @@ local function startUp(r)
   After(Realm.C.JOIN_DELAY, begin)
 end
 
+local function giveUp(list) for i = 1, #list do if list[i].done then safe(list[i].done, false, "off") end end end
+
 function shutDown()
   leaving = nil
   local left = queue
@@ -949,19 +951,20 @@ function shutDown()
   epoch = epoch + 1
   for ev in pairs(EVENTS) do pcall(frame.UnregisterEvent, frame, ev) end
   queue, flights, stated, gaveUp, net, armedAt = {}, {}, {}, nil, nil, nil
-  for i = 1, #left do if left[i].last and left[i].done then safe(left[i].done, false, "off") end end
+  giveUp(left)
 end
 
 -- The player stopped taking part. What must still be said (opt.last: his bounties are taken back) goes out first, within
 -- the budget; nothing is heard any more, everything else is dropped. Without such a message, or without a way to send
 -- it, the channel is left at once.
 local function depart()
-  local keep = {}
-  for i = 1, #queue do if queue[i].last then keep[#keep + 1] = queue[i] end end
+  local keep, drop = {}, {}
+  for i = 1, #queue do local l = queue[i].last and keep or drop; l[#l + 1] = queue[i] end
   if #keep == 0 or not room or blocked then return shutDown() end
   queue = keep
   local mine = {}
   leaving = mine
+  giveUp(drop)
   After(C.LEAVE_WAIT, function() if leaving == mine then shutDown() end end)
 end
 
