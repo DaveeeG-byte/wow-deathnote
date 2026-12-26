@@ -71,7 +71,8 @@ for _, theme in ipairs(B.THEMES) do
   local t6 = W.catch(W.ME, X(6), { w = 0 })
   W.tick(3600)
   W.H.Hear("W", "Zeuge Spaet", { name = X(6), by = W.ME, t = t6, map = 1434 }, { level = 60 }); W.tick()
-  check(T .. "confirmed an hour later: nothing pops up", up() == nil and ns.RealmHonor.Mine("week").open == 1, up())
+  -- (a letter with the gold takes an hour: the moment belongs to the confirmation, not to the kill)
+  check(T .. "confirmed an hour later: it pops up then", up() ~= nil and ns.RealmHonor.Mine("week").open == 1, up())
   W.sound(T .. "no error")
 end
 B.done("reacha200 moment")

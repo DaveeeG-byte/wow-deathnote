@@ -6,7 +6,8 @@
 --   A  "I killed X"               name, time, map, class, rank tier (0 = none), rank path ("-" = none)
 --   W  "I saw how Y killed X"     name of X, name of Y, time, map
 --   T  "thank you for X"          name of the avenger, name of X, time (one click; a whisper to the avenger)
--- A goes out after an own killing blow of the rap sheet (OWN_KILL, never a mate's one, never the honour line's guess),
+-- A goes out after an own killing blow of the rap sheet (OWN_KILL, never a mate's one, never the honour line's guess;
+-- with the rap sheet switched off after the PARTY_KILL itself),
 -- W after GROUP_KILL (a mate's killing blow I proved to have taken part in), both only on somebody who was wanted here.
 --
 -- What counts is decided on receipt: X was wanted for the RECEIVER at the time of the kill, and somebody else stands
@@ -15,7 +16,8 @@
 -- confirmation by the same person within C.HALF_DAYS is worth half.
 --
 -- Events (ns:Fire): REALM_HONOR_CHANGED() (at most once per Realm.C.LIST_GAP seconds, never in combat),
--- REALM_HONOR_CATCH(info) (a kill was confirmed: { avenger, by, key, t, tier, mine, fresh }), REALM_THANKS(info)
+-- REALM_HONOR_CATCH(info) (a kill was confirmed: { avenger, by, key, t, tier, mine, fresh = it is news: always for
+-- my own kill, for somebody else's only soon after it }), REALM_THANKS(info)
 -- (somebody thanked me: { from, by, key, t }).
 --
 -- Data (DeathNoteDB.realm.honor, account-wide, language-neutral; an older version leaves it alone):
@@ -25,7 +27,8 @@
 --   loose       = { { k, s = <shooter>, p = <person>, h = 1|2, t }, ... }  confirmations without the avenger's own word
 --   own         = { { kind = "A"|"W", k, s = <shooter, W only>, t, m, me, sent }, ... }  what I said (all own chars)
 --   got, said   = { { p = <person>, k, t, at, me }, ... }  thanks to me, thanks by me
---                  (wait = true: still on its way out; not kept over a /reload, which empties the queue)
+--                  (wait = true: still on its way out; not kept over a /reload, which empties the queue. late = true:
+--                  he was not there; tried again: tl = last time, n = how often)
 
 local ADDON, ns = ...
 local Util = ns.Util
@@ -256,8 +259,10 @@ local function confirmed(ak, av, c, at)
   Realm.Serve(c.k, c.t)
   local mine = ak == myKey()
   count("caught")
+  -- fresh: my own kill counts from now on, and I learn it now. A letter with the gold takes an hour, a witness may come
+  -- back tomorrow; this place is passed once per kill (c.sv)
   ns:Fire("REALM_HONOR_CATCH", { avenger = ak, by = nameOf(ak), key = c.k, t = c.t, tier = c.g, mine = mine,
-    fresh = at - c.t <= C.FRESH })
+    fresh = mine or at - c.t <= C.FRESH })
   -- my own killer: the interface for other addons hears of it (API.lua, source "realm"), in the clock of the book
   local e = not mine and ns.Store.Get(c.k)
   if e and finite(e.kills) and e.kills > 0 then
@@ -574,6 +579,24 @@ local function onOwnKill(key, row)
   if not ok then count("own-" .. tostring(why)) end
 end
 
+-- The rap sheet is switched off, so there is no OWN_KILL: the same sure killing blow as RealmBounty.lua takes it (mine or
+-- my pet's, open world, no duel), on somebody who is wanted here.
+local function onPartyKill(_, attacker, target)
+  local Lg = ns.Ledger
+  if not ready() or (Lg and Lg.Enabled and Lg.Enabled()) then return end
+  attacker, target = Str(attacker), Str(target)
+  if not attacker or not target or not target:find("^Player%-") then return end
+  if attacker ~= Str(Call(_G.UnitGUID, "player")) and attacker ~= Str(Call(_G.UnitGUID, "pet")) then return end
+  if not Util.IsOpenWorld() then return end
+  local A, G = ns.Attribution, ns.Guild
+  if A and A.DuelFoe and A.DuelFoe(target) then return end
+  local key = G and G.KeyOfGUID and G.KeyOfGUID(target, function(k) return Realm.Tier(k) > 0 end)
+  if not key then return count("own-name") end
+  local _, _, map = Util.Zone()
+  local ok, why = state({ kind = "A", k = key, t = now(), m = int(map, 0, Realm.C.MAP_MAX) or 0 })
+  if not ok then count("own-" .. tostring(why)) end
+end
+
 -- the full name of a group member, only while his token still shows the GUID
 local function mateName(guid, unit)
   local function at(u)
@@ -697,12 +720,16 @@ function Honor.Mine(span)
   return row
 end
 
+-- nil: not thanked; false: thanked, but it may not have reached him yet; true: it did
 local function said(me, person, key, t)
-  for _, x in ipairs(hd.said) do if x.me == me and x.p == person and x.k == key and x.t == t then return true end end
-  return false
+  for _, x in ipairs(hd.said) do
+    if x.me == me and x.p == person and x.k == key and x.t == t then return not (x.wait or x.late) end
+  end
+  return nil
 end
 
--- the kept kills of an avenger, newest first: { key, name, t, map, tier, points, witnesses, paid, thanked, open }.
+-- the kept kills of an avenger, newest first: { key, name, t, map, tier, points, witnesses, paid, thanked,
+-- thanksWaiting = thanked, but it did not reach him yet, open }.
 -- Of others only confirmed ones, of mine also the open ones. name only while the target is wanted (whoever fell off the
 -- list stands nowhere with his name); key and t are for Honor.Thank.
 function Honor.Catches(who)
@@ -718,7 +745,7 @@ function Honor.Catches(who)
       for _, how in pairs(c.w) do if how == 2 then paid = true else n = n + 1 end end
       out[#out + 1] = { key = c.k, name = Realm.Tier(c.k) > 0 and nameOf(c.k) or nil, t = c.t, map = c.m, tier = c.g,
         points = v[i] or 0, witnesses = n, paid = paid, open = next(c.w) == nil,
-        thanked = me ~= nil and said(me, ak, c.k, c.t) }
+        thanked = me ~= nil and said(me, ak, c.k, c.t) ~= nil, thanksWaiting = me ~= nil and said(me, ak, c.k, c.t) == false }
     end
   end
   return out
@@ -762,39 +789,92 @@ function Honor.CanThank(who, key, t)
   local c = nearest(av or nil, key, t)
   if not c or not values(av)[indexOf(av, c)] then return false, "claim" end
   if c.t <= at - C.THANKS_DAYS * DAY then return false, "old" end
-  if said(me, ak, key, c.t) then return false, "known" end
+  if said(me, ak, key, c.t) ~= nil then return false, "known" end
   local n = 0
   for _, x in ipairs(hd.said) do if x.me == me and dayOf(x.at) == dayOf(at) then n = n + 1 end end
   if n >= C.THANKS_PER_DAY then return false, "flood" end
   return true, nil, ak, key, c.t, me, at
 end
+local sending = {}      -- thanks on their way (this session)
+local thanksArmed = false
+local armThanks         -- (below)
+-- A thank you is one message, and nobody answers it. It counts as delivered when he was heard lately (seen: just now);
+-- else he may be offline (the game may say so or not): it stays "late" and is tried again. He drops what he has already.
+local function sayThanks(x, again, seen, failed)
+  local N = ns.RealmNet
+  if not (N and N.Send) then return false, "off" end
+  local function done(ok, why)
+    sending[x] = nil
+    if ok and (seen or not N.Heard or N.Heard(nameOf(x.p), C.THANKS_NEAR)) then x.wait, x.late = nil, nil
+    elseif ok or why == "offline" or x.late then
+      if ok or why == "offline" then x.n = (x.n or 0) + 1 end
+      x.wait, x.late, x.tl = nil, true, now()
+      armThanks(C.THANKS_GAP)
+    else
+      for i, y in ipairs(hd and hd.said or {}) do if y == x then table.remove(hd.said, i); break end end
+      if type(failed) == "function" then failed() end
+    end
+    changed()
+  end
+  local ok, why = N.Send("T", { to = nameOf(x.p), name = nameOf(x.k), t = x.t },
+    { prio = again and "repeat" or "new", to = nameOf(x.p), done = done, present = true })
+  if ok then sending[x] = true end
+  return ok, why
+end
+-- the late ones that are due, those not tried for the longest time first; person = only to him, he was heard
+local function thanksRound(person)
+  local me, at, due = myKey(), now(), {}
+  local again = false
+  if not ready() or not me then return hd ~= nil or job ~= nil end
+  for _, x in ipairs(hd.said) do
+    if x.late and x.me == me and x.t > at - C.THANKS_DAYS * DAY then
+      if (x.n or 0) < C.THANKS_TRIES then again = true end
+      local gap = person and C.THANKS_SEEN or C.THANKS_GAP
+      if not sending[x] and (person == x.p or (not person and (x.n or 0) < C.THANKS_TRIES))
+        and not (x.tl and x.tl <= at and at - x.tl < gap - 5) then due[#due + 1] = x end
+    end
+  end
+  table.sort(due, function(a, b) return (a.tl or 0) < (b.tl or 0) end)
+  for i = 1, min(#due, C.THANKS_ROUND) do sayThanks(due[i], true, person ~= nil) end
+  return again
+end
+armThanks = function(sec)
+  local After = _G.C_Timer and _G.C_Timer.After
+  if thanksArmed or not After then return end
+  thanksArmed = true
+  After(sec, function()
+    thanksArmed = false
+    if not Realm.Enabled() then return end
+    if thanksRound() then armThanks(C.THANKS_GAP) end
+  end)
+end
+-- somebody was heard in the channel (RealmNet.lua)
+function Honor.Seen(key)
+  if not hd then return end
+  for _, x in ipairs(hd.said) do if x.late and x.p == key then thanksRound(key); return end end
+end
+
 -- one click on somebody's confirmed kill; true, or false and the reason (of CanThank, or of the channel). It counts as said
--- at once and is taken back when the channel gives up on it later (failed: called then, before REALM_HONOR_CHANGED)
+-- at once and is taken back when the channel gives up on it later (failed: called then, before REALM_HONOR_CHANGED). Is he
+-- perhaps not there, it is said again later, for C.THANKS_DAYS (Honor.Catches, Honor.Thanks: waiting)
 function Honor.Thank(who, key, t, failed)
   local ok, why, ak, k, ct, me, at = Honor.CanThank(who, key, t)
   if not ok then return false, why end
-  local N = ns.RealmNet
-  if not (N and N.Send) then return false, "off" end
   local x = { p = ak, k = k, t = ct, at = at, me = me, wait = true }
-  local function done(out)
-    if out then x.wait = nil; return end
-    for i, y in ipairs(hd and hd.said or {}) do if y == x then table.remove(hd.said, i); break end end
-    if type(failed) == "function" then failed() end
-    changed()
-  end
-  local sent, reason = N.Send("T", { to = nameOf(ak), name = nameOf(k), t = ct }, { prio = "new", to = nameOf(ak), done = done })
+  local sent, reason = sayThanks(x, false, false, failed)
   if not sent then return false, reason end
   table.insert(hd.said, 1, x)
   while #hd.said > C.MAX_THANKS do table.remove(hd.said) end
   changed()
   return true
 end
--- who thanked me ("got") or whom I thanked ("said"), newest first, of the logged-in char: { key, name, target, t, at }
+-- who thanked me ("got") or whom I thanked ("said"), newest first, of the logged-in char: { key, name, target, t, at,
+-- waiting = it did not reach him yet }
 function Honor.Thanks(which)
   local out, me = {}, myKey()
   if not ready() then return out end
   for _, x in ipairs(which == "said" and hd.said or hd.got) do
-    if x.me == me then out[#out + 1] = { key = x.p, name = nameOf(x.p), target = x.k, t = x.t, at = x.at } end
+    if x.me == me then out[#out + 1] = { key = x.p, name = nameOf(x.p), target = x.k, t = x.t, at = x.at, waiting = (x.wait or x.late) == true } end
   end
   return out
 end
@@ -857,6 +937,9 @@ local function cleanHead(r, at)
   end)
   for _, f in ipairs({ "got", "said" }) do
     cleanList(r, f, C.MAX_THANKS, function(x)
+      if x.late ~= true then x.late = nil end
+      if x.tl ~= nil and not finite(x.tl) then x.tl = nil end
+      if x.n ~= nil and not finite(x.n) then x.n = nil end
       return x.wait == nil and isKey(x.p) and isKey(x.k) and isKey(x.me) and goodTime(x.t, at) and goodTime(x.at, at) and x.at > at - C.THANKS_DAYS * DAY
     end)
   end
@@ -887,8 +970,10 @@ function Honor.Init(d, atOnce)
     hd, job, sound = h, nil, {}
     if next(h.av) then changed() end
     letter()
+    for _, x in ipairs(h.said) do if x.late then armThanks(120); break end end
   end
-  step()
+  -- (never in the frames in which the list looks through its killers)
+  if After then Realm.WhenStarted(step) else step() end
 end
 
 local function start()
@@ -898,6 +983,7 @@ local function start()
     ns:On("OWN_KILL", onOwnKill)
     ns:On("GROUP_KILL", onGroupKill)
     ns:On("REALM_CLAIM_SETTLED", onSettled)
+    ns:RegisterEvent("PARTY_KILL", onPartyKill)
     ns:RegisterEvent("PLAYER_REGEN_ENABLED", function()
       if afterFight then afterFight = false; changed() end
     end)
