@@ -904,6 +904,22 @@ end
 ---------------------------------------------------------------------------
 -- Open, close, events
 ---------------------------------------------------------------------------
+-- The notices and the game's system lines are only listened to while the window is open. A frame of its own: so they can
+-- be given back without taking them from the rest of the book.
+local EVENTS = { CHAT_MSG_CHANNEL_NOTICE = "OnNotice", CHAT_MSG_CHANNEL_NOTICE_USER = "OnNoticeUser", CHAT_MSG_SYSTEM = "OnSystem" }
+local frame
+local function listen(on)
+  if not frame then
+    if not on then return end
+    frame = CreateFrame("Frame")
+    frame:SetScript("OnEvent", function(_, event, ...)
+      if not EVENTS[event] then return end
+      local ok, err = pcall(Net[EVENTS[event]], event, ...)
+      if not ok and ns.ReportError then ns.ReportError(err) end
+    end)
+  end
+  for ev in pairs(EVENTS) do pcall(on and frame.RegisterEvent or frame.UnregisterEvent, frame, ev) end
+end
 function Net.IsOpen() return open end
 
 -- /dn probe net: opens the window; nothing is joined or sent
@@ -911,6 +927,7 @@ function Net.Open()
   if not Net.DB() then return false end
   if not open then
     open = true
+    listen(true)
     session = session or ("%d%04d"):format(now() % 1e6, math.random(0, 9999))
     local CI = _G.C_ChatInfo
     keep.prefix = tostring(Util.Safe(Call_(CI and CI.RegisterAddonMessagePrefix, C.PREFIX), "?"))
@@ -924,6 +941,7 @@ end
 function Net.Close()
   if not open then return end
   leave()
+  listen(false)
   open, busy, loadRun, heardAt = false, nil, nil, nil
   hostile, owner, pwTried = nil, nil, false
   pending, loadHeard = {}, {}
@@ -933,9 +951,6 @@ end
 
 ns:On("READY", function() if ns.Store.DB().probe and ns.Store.DB().probe.net ~= nil then Net.DB() end end)
 ns:RegisterEvent("CHAT_MSG_ADDON", Net.OnAddon)
-ns:RegisterEvent("CHAT_MSG_CHANNEL_NOTICE", Net.OnNotice)
-ns:RegisterEvent("CHAT_MSG_CHANNEL_NOTICE_USER", Net.OnNoticeUser)
-ns:RegisterEvent("CHAT_MSG_SYSTEM", Net.OnSystem)
 ns:RegisterEvent("ZONE_CHANGED_NEW_AREA", function() zoneAt = GetTime() end)
 ns:RegisterEvent("PLAYER_ENTERING_WORLD", function(_, login, reload)
   if True(reload) then reloadAt = GetTime()
