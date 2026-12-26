@@ -635,6 +635,8 @@ function RBU.EarnedSheet(x)
   local word, mean = RBU.EarnedWord(x)
   local lines = { Look.Join(Fmt(L.CLAIM_FOR, { target = x.name }), Zone(x.map)), Fmt(L.EARNED_KILLED_BY, { name = char }), { word, mean } }
   lines[#lines + 1] = Fmt(L[RBU.EARNED_NOTE[x.state] or "EARNED_NOTE_SENT"], { name = owner, char = char, button = L.REACHB_GOT })
+  local asks = ns.Realm.C.BOUNTY.CLAIM_DAYS      -- "no bounty" may change: the book asks again until then (RealmBounty.lua)
+  if x.state == "gone" and ns.Realm.Now() < x.t + asks * DAY then lines[#lines + 1] = Fmt(L.REACHB_GONE_ASKS, { days = asks }) end
   local acts, stamp
   if x.state ~= "paid" and x.state ~= "gone" then
     local days = ns.Realm.C.BOUNTY.UNPAID_DAYS

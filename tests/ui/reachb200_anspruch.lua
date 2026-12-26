@@ -81,6 +81,12 @@ for _, theme in ipairs(B.THEMES) do
   local n; for _, m in ipairs(W.out()) do if m.kind == "N" then n = m end end
   check(T .. "told, once, with what it means", x.un ~= nil and n ~= nil and W.button(L.REACHB_NOT) == nil
     and W.has(F(L.REACHB_NOT_SAID, { count = 3, button = L.REACHB_GOT })), W.words())
+  local asks, was, t1 = F(L.REACHB_GONE_ASKS, { days = 14 }), x.state, x.t
+  x.state = "gone"; ns.UI.Refresh(); W.settle()
+  local young = W.has(asks)
+  x.t = t1 - 8 * B.DAY; ui.sel = ui.EarnedKey(x); ui.dirty = true; ns.UI.Refresh(); W.settle()
+  check(T .. "no bounty: the book asks again until day 14, then no more", young and W.has(F(L.EARNED_NOTE_GONE, { name = "Berta" })) and not W.has(asks), W.words())
+  x.state, x.t = was, t1; ui.sel = ui.EarnedKey(x); ui.dirty = true; ns.UI.Refresh(); W.settle()
   local notes = 0
   ns.Extras.Debt = function() notes = notes + 1 end
   W.press(L.REACHB_GOT); W.settle()
