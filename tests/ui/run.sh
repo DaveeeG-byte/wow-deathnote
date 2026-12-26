@@ -266,8 +266,8 @@ if [ "$src" = "$adir" ] && [ -f "$adir/RealmBountyUI.lua" ]; then
   done
 fi
 
-# 2.0.0: proofs of the hunt "tempo" for the alarm and the photos (Alert.lua)
-for t in tests/jagd200/_tempo.lua tests/jagd200/tempo_0[38]_*.lua; do
+# 2.0.0: proofs of the hunt "tempo" for the alarm, the photos (Alert.lua) and the view Bounties
+for t in tests/jagd200/_tempo.lua tests/jagd200/tempo_0[348]_*.lua; do
   luajit -bl "$t" > /dev/null || { echo "SYNTAX RED: $t"; status=1; continue; }
   case "$t" in */_*) continue ;; esac
   [ "$src" = "$adir" ] || continue
@@ -286,7 +286,7 @@ done
 # 2.0.0 hunts: the proofs of the hunt "bedienung" and those of the others about the tab in reach (what the fixer changed in
 # them stands in their heads)
 if [ "$src" = "$adir" ]; then
-  for t in tests/jagd200/bedienung_*.lua tests/jagd200/funktion_03_*.lua tests/jagd200/feature_07_*.lua; do
+  for t in tests/jagd200/bedienung_*.lua tests/jagd200/funktion_03_*.lua tests/jagd200/feature_07_*.lua tests/jagd200/nach_a_4[0145]_*.lua; do   # nach_a: the hunt after the fixes
     out=$(luajit "$t" 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^FAIL\|^luajit\|error"; }
     printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
   done
