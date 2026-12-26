@@ -1609,11 +1609,12 @@ Guild.ReadRoster = readRoster
 -- 2.0.0: for the messages of the realm channel (one every few seconds, all day): the roster as it was read last. It is read
 -- only when there is none yet or it changed, never in a fight
 -- (GUILD_ROSTER_UPDATE makes rosterAt nil), at most every KEPT_TTL seconds, one with gaps sooner
-local KEPT_TTL, keptAt = { 600, 60 }, nil
-local function rosterKept()
-  if not rosterAt and (not roster or not keptAt or GetTime() - keptAt >= KEPT_TTL[Guild.rosterWhole and 1 or 2])
+-- (state in Guild: the file is close to Lua's limit of locals)
+Guild.KEPT_TTL = { 600, 60 }
+function Guild.RosterKept()
+  if not rosterAt and (not roster or not Guild.keptAt or GetTime() - Guild.keptAt >= Guild.KEPT_TTL[Guild.rosterWhole and 1 or 2])
     and not Util.True(Call(_G.InCombatLockdown)) then
-    keptAt = GetTime()
+    Guild.keptAt = GetTime()
     readRoster()
   end
   return roster
@@ -3364,12 +3365,12 @@ local function fullEq(a, b)
   local fb, sb = splitName(b)
   return sa ~= nil and sb ~= nil and fa:lower() == fb:lower() and sa:lower() == sb:lower()
 end
--- kept = true: from the roster read last (rosterKept)
+-- kept = true: from the roster read last (Guild.RosterKept)
 function Guild.IsGuildmate(short, kept)
   if IsSecret(short) or type(short) ~= "string" or not inGuild() then return false end
   local f, s1 = splitName(short)
   if not s1 then return false end
-  local r = kept and rosterKept() or not kept and rosterNow()
+  local r = kept and Guild.RosterKept() or not kept and rosterNow()
   if r then
     local x = r[f:lower()]
     if not x then return false end
@@ -3391,7 +3392,7 @@ function Guild.SurelyNoMate(full, kept)
   if IsSecret(full) or type(full) ~= "string" then return false end
   if not inGuild() then return true end
   local f, s = splitName(full)
-  local r = s and (kept and rosterKept() or not kept and rosterNow())
+  local r = s and (kept and Guild.RosterKept() or not kept and rosterNow())
   if not r or not Guild.rosterWhole then return false end
   local x = r[f:lower()]
   return not x or not (x[""] or x[s:lower()])

@@ -34,6 +34,7 @@ local PARENTLESS = {   -- file -> count of CreateFrame without a parent (never s
   ["Plate.lua"] = 1,    -- the event frame of the nameplate mark
   ["Probe.lua"] = 1,    -- a scratch frame to test event registration
   ["RealmNet.lua"] = 1,  -- the event frame of the channel (its events are given back when the realm part is off)
+  ["NetProbe.lua"] = 1,  -- the event frame of the channel test (listens only while its window is open)
 }
 local CHILDREN = { DeathNoteMenu = "the row menu, child of the book", DeathNoteSearch = "the search field, in the book",
   DeathNoteMinimapButton = "the own minimap button, on the minimap edge" }
