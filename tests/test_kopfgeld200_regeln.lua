@@ -74,7 +74,7 @@ test("C: only for the poster, his bounty, a kill while it stood", function()
   eq(T.gruende(b, "C.other"), 1); eq(#c.B.Claims(), 0)
   eq(C(W1, { B, KEY, time() + 700, t0, 0 }), 0); eq(T.gruende(b, "C.future"), 1)
   eq(C("Taeter Lamm", { B, KEY, time(), t0, 0 }), 0); eq(T.gruende(b, "C.self"), 1)
-  local q = T.net.of("Q"); eq(#q, 3); eq(q[1].fields[5], "3"); eq(q[1].to, W1)
+  local q = T.net.of("Q"); eq(#q, 1, "one answer an hour to one player, none about a player he had no bounty on"); eq(q[1].fields[5], "3"); eq(q[1].to, W1)
   eq(C(W1, { B, KEY, time(), t0, 0 }), 1)
 end)
 

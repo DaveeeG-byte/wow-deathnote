@@ -728,6 +728,21 @@ local function givesWay(l, g, at)
   return out
 end
 
+-- "No bounty" to somebody whose claim fits none. Everybody can invent claims, and each answer costs my own budget: only
+-- when this character had a bounty on that player at all, seldom, and as a repetition. Who gets no answer asks again.
+local noneAt, noneFrom, noneN = {}, nil, 0
+local function sayNone(m, sk, full, r, had)
+  local t = gt()
+  if not had then return end
+  if not noneFrom or t - noneFrom >= 3600 then
+    noneFrom, noneN = t, 0
+    for k, at in pairs(noneAt) do if t - at >= C.NONE_GAP then noneAt[k] = nil end end
+  end
+  if noneN >= C.NONE_HOUR or (noneAt[sk] and t - noneAt[sk] < C.NONE_GAP) then return end
+  noneAt[sk], noneN = t, noneN + 1
+  sendTo("Q", { to = full, key = m.key, t = m.t, b = m.b, s = 3, g = r and r.g or 0 }, "repeat")
+end
+
 local ON = {}
 function ON.B(m, sk, full, level, at)
   if m.key == sk then return "self" end
@@ -789,10 +804,16 @@ function ON.C(m, sk, full, level, at)
   if m.t < at - C.CLAIM_DAYS * DAY then return "old" end
   -- the own bounty he names, running or over
   local r, e = d.own[mine] and d.own[mine][m.key], nil
+  local had = r ~= nil
   if r and r.t == m.b then e = r.t + life()
   else
     r = nil
-    for _, x in ipairs(d.ended) do if x.key == m.key and x.char == mine and x.t == m.b then r, e = x, x.e end end
+    for _, x in ipairs(d.ended) do
+      if x.key == m.key and x.char == mine then
+        had = true
+        if x.t == m.b then r, e = x, x.e end
+      end
+    end
   end
   local paid, his, all, waiting = false, 0, 0, 0
   for _, c in ipairs(d.claims) do
@@ -810,7 +831,7 @@ function ON.C(m, sk, full, level, at)
   end
   local stands = r and m.t >= r.t - C.SKEW and m.t <= e + C.SKEW
   if not stands or paid or r.paid then
-    sendTo("Q", { to = full, key = m.key, t = m.t, b = m.b, s = 3, g = r and r.g or 0 })
+    sayNone(m, sk, full, r, had)
     return stands and "taken" or "none"
   end
   if his >= C.CLAIMS_PER_SHOOTER or all >= C.CLAIMS_PER_BOUNTY or waiting >= C.CLAIMS_MAX then return "full" end
