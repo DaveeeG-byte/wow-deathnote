@@ -272,27 +272,30 @@ local function sendC(x)
   if x.cn % 2 == 0 then return send("C", msg, { prio = "repeat" }) end
   return sendTo("C", msg, x.cn == 1 and "new" or "repeat")
 end
--- is it still worth asking for this record?
-local function claims(x, t) return (x.state == "sent" or x.state == "open") and t - x.t <= C.CLAIM_DAYS * DAY end
+-- Is it still worth asking for this record? Also when the poster said no, that somebody was first or that he paid: he may
+-- have changed that while this player was away, and his answer to a claim always names the state as it is now.
+local function claims(x, t) return x.state ~= "paid" and t - x.t <= C.CLAIM_DAYS * DAY end
 -- round = true: by the clock only (nobody knows whether the poster is there), so seldom, and half of the day's tries are
 -- left for the moment he is heard
 local function mayResend(x, t, round)
   if not claims(x, t) then return false end
   if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX / (round and 2 or 1) then return false end
-  local gap = t - x.t <= DAY and C.CLAIM_GAP or C.CLAIM_GAP_LONG
+  local gap = t - x.t <= DAY and (x.state == "sent" or x.state == "open") and C.CLAIM_GAP or C.CLAIM_GAP_LONG
   if round then gap = x.state == "sent" and C.CLAIM_GAP_LONG or C.WORD_GAP end
   return x.c == nil or t < x.c or t - x.c >= gap
 end
 
--- the receipt; only the char that posted may send it, another own char leaves it for his next login
-local function receipt(c)
+-- the receipt; only the char that posted may send it, another own char leaves it for his next login. again = the answer
+-- to a claim told before: to him alone, as a repetition
+local function receipt(c, again)
   local _, mine = me()
   if c.char ~= mine then c.q = true; return end
   if not on() then c.q = true; return end   -- (decided after he stopped taking part: said when he is back)
   local msg = { to = c.by, key = c.key, t = c.t, b = c.b, s = CODE[c.state], g = c.g }
   c.q = nil
   answered[c] = gt()
-  if c.state == "paid" then
+  if again then sendTo("Q", msg, "repeat")
+  elseif c.state == "paid" then
     -- everybody hears it: the bounty is over; the shooter gets it as a whisper too
     c.qs = now()
     send("Q", msg, { prio = "new", to = msg.to })
@@ -576,11 +579,13 @@ function RB.Incoming(from, gold, how)
   local ok, full = who(from)
   local _, mine = me()
   if not ok then return 0 end
-  local told, rest, n = {}, {}, 0
+  local told, rest, gone, n, took = {}, {}, {}, 0, 0
   for _, x in ipairs(d.earned) do
-    if WAITING[x.state] and x.owner == full and x.char == mine then
-      local l = (x.rep or x.state == "reported") and told or rest
-      l[#l + 1] = x
+    if x.owner == full and x.char == mine then
+      if WAITING[x.state] then
+        local l = (x.rep or x.state == "reported") and told or rest
+        l[#l + 1] = x
+      elseif x.state == "gone" and floor(x.g) == gold then gone[#gone + 1] = x end
     end
   end
   for _, x in ipairs(guildEarned(full, mine)) do
@@ -591,6 +596,7 @@ function RB.Incoming(from, gold, how)
     local x, i = D.Next(l, gold)
     while x do
       table.remove(l, i)
+      took = took + 1
       local guess = false
       if l == rest then for _, y in ipairs(l) do if y.g == x.g then guess = true end end end
       gold = gold - floor(x.g)
@@ -602,6 +608,9 @@ function RB.Incoming(from, gold, how)
       x, i = D.Next(l, gold)
     end
   end
+  -- It fits nothing that waits, but is exactly the gold of a bounty where somebody was first: the poster may have turned that one
+  -- down since. A guess, nobody is told until he names it.
+  if took == 0 and #gone > 0 and RB.ConfirmReceived((D.Next(gone, gold)), how, true) then n = n + 1 end
   return n
 end
 
@@ -765,7 +774,7 @@ function ON.C(m, sk, full, level, at)
     if c.key == m.key and c.char == mine and c.b == m.b then
       if c.by == full and (math.abs(c.t - m.t) < C.SAME or c.state ~= "declined") then
         -- a repeat (one bounty, one claim of a shooter until it is declined)
-        if c.q or not answered[c] or gt() - answered[c] >= C.RECEIPT_GAP then receipt(c) end
+        if c.q or not answered[c] or gt() - answered[c] >= C.RECEIPT_GAP then receipt(c, not c.q) end
         return "repeat"
       end
       if c.by == full then his = his + 1 end
