@@ -51,6 +51,9 @@ local C = {
   MAX_KILLERS = 500, MAX_VICTIMS = 20, MAX_ROWS = 50, CLOCK_SLACK = 600, LIST_GAP = 5,
   MAX_DEEDS = 5,            -- deeds kept per killer and victim (the newest; each further one weighs half anyway)
   EVICT = 20,               -- killers that go at once when the store is full
+  LOUD = 12,                -- a victim who names n killers, more than LOUD of them, counts LOUD / n when it is decided who
+                            -- goes: all his words together never more than LOUD, however many he names
+  WANTED_KEEP = 400,        -- so many wanted players never give way to a watched one; the rest of the places stays open
   START_STEP = 8,           -- killers looked through per frame at the start
   MAX_SENDERS = 12000,      -- senders remembered (level, killers per day), this session
   MAX_TIERS = 600, TIER_LOG = 10,   -- histories (more than MAX_KILLERS: whoever is wanted keeps his), changes in each
@@ -631,26 +634,59 @@ local function figures(key, at)
   return a
 end
 
--- Full: the killers with the fewest independent victims go first (guilds, then victims), so rubbish never pushes out a
--- real entry. Among those with one victim, the ones of a victim who fills the store with many go before others, then
--- the oldest.
+-- Full: the killers with the fewest independent victims go first (guilds, then victims; among those with one victim the
+-- ones of a victim who fills the store with many such, then the oldest). A victim who names more than C.LOUD killers
+-- counts the less, the more he names: a dozen characters who invent hundreds of names never stand above the one honest
+-- victim of a real killer. Whoever is wanted never goes for one who is only watched, as long as the wanted ones leave
+-- room (C.WANTED_KEEP; the strongest of them keep that right).
 local function evict(at)
-  local all, only, singles, rank, sorted = {}, {}, {}, {}, {}
-  for key in pairs(rd.killers) do all[#all + 1] = key end
+  local all, names, singles, rank, sorted, wanted = {}, {}, {}, {}, {}, {}
+  local killers = rd.killers
+  for key in pairs(killers) do all[#all + 1] = key end
   for i = 1, #all do
-    local a = figures(all[i], at)
-    local one = a and a.victims == 1 and next(rd.killers[all[i]].victims)
-    if one then only[all[i]] = one; singles[one] = (singles[one] or 0) + 1 end
+    local a, only = figures(all[i], at), nil
+    if a then
+      for vk in pairs(killers[all[i]].victims) do names[vk] = (names[vk] or 0) + 1; only = vk end
+      if a.victims == 1 then singles[only] = (singles[only] or 0) + 1 end
+    end
   end
   if nKillers < C.MAX_KILLERS then return end
-  -- one number per killer (sorting numbers is several times cheaper than a comparison in Lua): guilds, victims, 999 less
-  -- the singles of his only victim, time of the last deed
+  local from, span = at - WINDOW, WINDOW + 1
+  local base = 20 * C.MAX_VICTIMS + 1
+  local band = base * base * 100 * span
+  local weight, loud = {}, false   -- in whole numbers, so that the order of the victims does not matter
+  for vk, n in pairs(names) do
+    if n > C.LOUD then weight[vk] = max(1, floor(20 * C.LOUD / n + 0.5)); loud = true end
+  end
+  local best, mark = {}, {}
+  -- one number per killer (sorting numbers is several times cheaper than a comparison in Lua)
   for i = 1, #all do
-    local k, a = rd.killers[all[i]], agg[all[i]]
+    local key = all[i]
+    local k = killers[key]
     if k then
-      local crowded = only[all[i]] and min(singles[only[all[i]]], 999) or 0
-      local x = (((a.guilds * (C.MAX_VICTIMS + 1)) + a.victims) * 1000 + 999 - crowded) * 1e10 + k.last
-      rank[all[i]] = x
+      local a = agg[key]
+      local guilds, victims = a.guilds * 20, a.victims * 20
+      if loud then
+        guilds, victims = 0, 0   -- (of a guild the quietest victim counts)
+        for vk, v in pairs(k.victims) do
+          local w, g = weight[vk] or 20, v.g
+          victims = victims + w
+          if mark[g] ~= i then mark[g], best[g] = i, w; guilds = guilds + w
+          elseif w > best[g] then guilds = guilds + w - best[g]; best[g] = w end
+        end
+      end
+      local crowd = a.victims == 1 and singles[next(k.victims)] or 0
+      local x = ((guilds * base + victims) * 100 + 99 - min(crowd, 99)) * span + max(0, k.last - from)
+      rank[i] = x
+      if a.tier > 0 then wanted[#wanted + 1] = x end
+    end
+  end
+  local weak = -1
+  if #wanted > C.WANTED_KEEP then table.sort(wanted); weak = wanted[#wanted - C.WANTED_KEEP] end
+  for i = 1, #all do
+    local x = rank[i]
+    if x then
+      if x > weak and agg[all[i]].tier > 0 then x = x + band; rank[i] = x end
       sorted[#sorted + 1] = x
     end
   end
@@ -659,7 +695,7 @@ local function evict(at)
   local limit = sorted[n]
   for pass = 1, 2 do   -- those below the limit first, then as many at the limit as are left
     for i = 1, #all do
-      local x = rank[all[i]]
+      local x = rank[i]
       if n > 0 and x and ((pass == 1 and x < limit) or (pass == 2 and x == limit)) then dropKiller(all[i], at); n = n - 1 end
     end
   end
@@ -834,7 +870,7 @@ local function hear(sender, deed, meta)
   end
   if not k then
     if nKillers >= C.MAX_KILLERS then evict(at) end
-    k = { name = (d.key:gsub("%-", " ", 1)), level = d.level, lt = d.t, last = d.t, victims = {}, days = {}, seen = {} }
+    k = { name = (d.key:gsub("%-", " ", 1)), level = d.level, lt = min(d.t, at), last = min(d.t, at), victims = {}, days = {}, seen = {} }
     rd.killers[d.key] = k
     nKillers = nKillers + 1
   end
@@ -857,8 +893,9 @@ local function hear(sender, deed, meta)
   k.days[day] = max(k.days[day] or 0, d.t)
   learn(k, d.t, at)
   local newest = d.t >= k.last
-  k.last = max(k.last, d.t)
-  if d.level > 0 and d.t >= (k.lt or 0) then k.level, k.lt = d.level, d.t end
+  -- (a time ahead of my clock counts as now: it must not make anybody the newest)
+  k.last = max(k.last, min(d.t, at))
+  if d.level > 0 and min(d.t, at) >= (k.lt or 0) then k.level, k.lt = d.level, min(d.t, at) end
   -- an older statement (a letter) only fills what is not known yet
   if newest or not k.class then agree(k, "class", d.class, vk) end
   if newest or not k.guild then agree(k, "guild", d.guild, vk) end
@@ -1223,7 +1260,7 @@ local function cleanKiller(key, k, at)
       if int(t, 1, at + C.CLOCK_SLACK) and dayOf(t) == d and not days[d] and t > at - 2 * WINDOW then days[d] = t end
     end
   end
-  k.days, k.last = days, last
+  k.days, k.last = days, min(last, at)
   -- the newest C.T2.days of them; a table without them takes the days of the deeds
   local seen, order = {}, {}
   for d, t in pairs(type(k.seen) == "table" and k.seen or days) do
@@ -1232,7 +1269,7 @@ local function cleanKiller(key, k, at)
   table.sort(order)
   k.seen = {}
   for i = max(1, #order - SEEN_MAX + 1), #order do k.seen[seen[order[i]]] = order[i] end
-  k.lt = int(k.lt, 0, last) or last
+  k.lt = int(k.lt, 0, k.last) or k.last
   if k.served ~= nil then
     local s = {}
     if type(k.served) == "table" then
