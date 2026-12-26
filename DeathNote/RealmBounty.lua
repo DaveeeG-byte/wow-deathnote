@@ -294,11 +294,12 @@ local function heardSince(x, t)
 end
 -- round = true: by the clock only (not called up by a word of the poster), so seldom, and half of the day's tries are
 -- left for the moment he is heard. Was there no answer the last time (x.no), he is asked once he is heard, and until then
--- once an hour: he may be there and have nothing to say, and an evening together is short.
+-- once an hour while he never answered ("sent": he may be there and have nothing to say, and an evening together is
+-- short), once a day when he did.
 local function mayResend(x, t, round)
   if not claims(x, t) then return false end
   if x.no then
-    if x.c == nil or t < x.c or t - x.c >= C.CLAIM_GAP_SILENT then return true end
+    if x.c == nil or t < x.c or t - x.c >= (x.state == "sent" and C.CLAIM_GAP_SILENT or C.WORD_GAP) then return true end
     return t - x.c >= C.CLAIM_GAP and (not round or heardSince(x, t)) and (x.cd ~= dayOf(t) or (x.cn or 0) < C.CLAIM_DAY_MAX)
   end
   if x.cd == dayOf(t) and (x.cn or 0) >= C.CLAIM_DAY_MAX / (round and 2 or 1) then return false end

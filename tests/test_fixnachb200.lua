@@ -17,7 +17,7 @@ end
 local function kill(s) s.fire("NAME_PLATE_UNIT_ADDED", "nameplate9"); s.fire("PARTY_KILL", s.env.UnitGUID("player"), GUID) end
 local function asked(s) return N.count(s, "sent.C") end   -- how often a claim went out
 
-test("1: who moved up while he was away learns it on one evening, though he logs in an hour before the poster", function()
+test("1: who moved up while he was away learns it on one evening, though he logs in an hour before the poster, once the poster says anything", function()
   local W, X, p, s = pair()
   local b = p.ns.RealmBounty.OwnList()[1].t
   F.forge(p, "Luegen Baron", "C", { "Anton Wurst", KEY, time() - 100, b, 1434 }, 60, "WHISPER")
@@ -29,7 +29,10 @@ test("1: who moved up while he was away learns it on one evening, though he logs
   local dbP = F.logout(p, W)
   W.run(8 * F.DAY)   -- (the bounty has run out, the poster has nothing to say any more)
   s = F.login(W, X, s, dbS); W.run(H); eq(s.ns.RealmBounty.Earned()[1].state, "gone")
-  p = F.login(W, X, p, dbP); W.run(2 * H)
+  p = F.login(W, X, p, dbP); W.run(600)
+  -- (answered before, he is asked once a day only while nothing is heard of him: after-hunt d 02)
+  F.forge(s, "Anton Wurst", "D", { "Rabe Schwarz", "", "r", 60, "", time() - 60, 1434, 40, "", 9, "000" }, p.env.UnitLevel("player"))
+  W.run(1100)
   eq(s.ns.RealmBounty.Earned()[1].state, "open")
 end)
 
