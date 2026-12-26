@@ -233,7 +233,7 @@ end
 -- have the picture: the word beside it says the same
 function Look.Sign(tex, kind)
   local c, path = Look.Meaning(kind)
-  if not c or Util.False(tex:SetTexture(path)) then tex:Hide(); return false end
+  if not c or tex:SetTexture(path) == false then tex:Hide(); return false end
   tex:SetTexCoord(0, 1, 0, 1)
   tex:SetVertexColor(c[1], c[2], c[3], c[4] or 1)
   tex:Show()
@@ -341,7 +341,7 @@ function Look.RacePicture(tex, e)
   local race, sex = Look.RaceOf(e)
   if not race then return false end
   local t = Look.RACE_TILE[race]
-  if t and Look.FaceProof().sheet and not Util.False(tex:SetTexture(Look.RACE_SHEET)) then
+  if t and Look.FaceProof().sheet and tex:SetTexture(Look.RACE_SHEET) ~= false then
     local c, x, y = Look.RACE_CUT, t[1], t[2] + (sex == 3 and 2 or 0)
     tex:SetTexCoord((x + c) / 8, (x + 1 - c) / 8, (y + c) / 4, (y + 1 - c) / 4)
     return true
@@ -418,7 +418,7 @@ function Look.Face(face, e, unit)
     else
       stage = "none"
       icon:SetTexCoord(0, 1, 0, 1)
-      if not Look.TEX.silhouette or Util.False(icon:SetTexture(Look.TEX.silhouette)) then Look.ClassIcon(icon, nil) end
+      if not Look.TEX.silhouette or icon:SetTexture(Look.TEX.silhouette) == false then Look.ClassIcon(icon, nil) end
     end
     local t = (stage == "none" and icon.dnFlat == nil) and Look.COLOR.skullTint or Look.COLOR.mugTint
     icon:SetVertexColor(t[1], t[2], t[3], t[4] or 1)
