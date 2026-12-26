@@ -1710,6 +1710,7 @@ L.REACH_ST_ALONE = "Ingen at høre endnu. Listen fyldes, så snart andre er med.
 L.REACH_ST_BLOCKED = "Der kan ikke sendes lige nu. Bogen prøver videre af sig selv."
 L.REACH_ST_FULL = "Spillet har ikke mere plads. Forlad en af dine egne chats, så prøver bogen igen af sig selv."
 L.REACH_ST_MOVED = "Det gamle mødested var lukket. Bogen er flyttet, alt fortsætter."
+L.REACH_ST_NOSIDE = "Horden eller Alliancen? Bogen ved endnu ikke, hvilken side din karakter står på. /reload spørger igen."
 L.REACH_SEES = "Ses af alle i nærheden"  -- [max 40]
 L.REACH_SEES_TIP = "Alle i nærheden, der er med, kan se dette. Det, du skjuler, ved kun du."
 L.REACH_F_ZONE = "Min zone"  -- [max 24]

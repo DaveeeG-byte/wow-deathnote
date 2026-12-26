@@ -17,6 +17,12 @@ for _, theme in ipairs(Q.THEMES) do
     Q.clean(W, T .. "question", F)
     W.click(ru.ask.no); W.settle(); Q.clean(W, T .. "guild and friends only", F)
     W.click(ru.ask.yes); W.settle(); Q.clean(W, T .. "empty", F)
+    local enabled = W.R.Enabled      -- the side of the character is not known yet: its sentence, large on the right too
+    W.R.Enabled = function() return false end
+    ns:Fire("REALM_STATE", "off"); W.tick(1); W.settle(); Q.clean(W, T .. "side unknown", F)
+    check(T .. "side unknown: the sentence is not cut", A.say._text == L.REACH_ST_NOSIDE and not A.say:IsTruncated() and not W.RP().empty.big:IsTruncated())
+    W.R.Enabled = enabled
+    ns:Fire("REALM_STATE", "live"); W.tick(1); W.settle()
     W.gank("Maximilianus Wunderkammer", 20, 5, 3, { guild = "Die Schlaechter von Sturmwind" })
     W.gank("Bartholomaeus Donnerschlag", 10, 5, 3, { vl = 60, map = 7 })
     W.wanted(8)

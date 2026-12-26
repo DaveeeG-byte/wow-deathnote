@@ -1717,6 +1717,7 @@ L.REACH_ST_ALONE = "Na razie nikogo nie słychać. Lista zapełni się, gdy doł
 L.REACH_ST_BLOCKED = "Teraz nie da się wysyłać. Księga próbuje dalej sama."
 L.REACH_ST_FULL = "W grze nie ma już miejsca. Wyjdź z jednego ze swoich czatów, a księga sama spróbuje ponownie."
 L.REACH_ST_MOVED = "Stare miejsce spotkań zamknięto. Księga się przeniosła, wszystko działa dalej."
+L.REACH_ST_NOSIDE = "Horda czy Przymierze? Księga nie zna jeszcze strony twojej postaci. /reload zapyta ponownie."
 L.REACH_SEES = "Widzą wszyscy w pobliżu"  -- [max 40]
 L.REACH_SEES_TIP = "Widzą to wszyscy uczestnicy w pobliżu. O tym, co ukrywasz, wiesz tylko ty."
 L.REACH_F_ZONE = "Moja strefa"  -- [max 24]

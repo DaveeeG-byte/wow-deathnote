@@ -1717,6 +1717,7 @@ L.REACH_ST_ALONE = "Još se nikoga ne čuje. Popis će se napuniti čim se drugi
 L.REACH_ST_BLOCKED = "Slanje trenutačno ne radi. Knjiga sama pokušava dalje."
 L.REACH_ST_FULL = "U igri više nema mjesta. Napusti jedan od svojih razgovora i knjiga će sama pokušati ponovno."
 L.REACH_ST_MOVED = "Staro mjesto susreta bilo je zatvoreno. Knjiga se preselila, sve ide dalje."
+L.REACH_ST_NOSIDE = "Horda ili Savez? Knjiga još ne zna na kojoj je strani tvoj lik. /reload pita ponovno."
 L.REACH_SEES = "Vide svi u tvojoj blizini"  -- [max 40]
 L.REACH_SEES_TIP = "To mogu vidjeti svi koji sudjeluju u tvojoj blizini. Ono što sakriješ znaš samo ti."
 L.REACH_F_ZONE = "Moja zona"  -- [max 24]

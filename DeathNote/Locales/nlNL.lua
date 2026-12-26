@@ -1710,6 +1710,7 @@ L.REACH_ST_ALONE = "Nog niemand te horen. De lijst vult zich zodra anderen meedo
 L.REACH_ST_BLOCKED = "Verzenden lukt nu niet. Het boek blijft het zelf proberen."
 L.REACH_ST_FULL = "Het spel heeft geen plaats meer. Verlaat een van je eigen chats, dan probeert het boek het zelf opnieuw."
 L.REACH_ST_MOVED = "De oude ontmoetingsplek was dicht. Het boek is verhuisd, alles gaat door."
+L.REACH_ST_NOSIDE = "Horde of Alliance? Het boek kent de kant van je personage nog niet. /reload vraagt het opnieuw."
 L.REACH_SEES = "Te zien voor iedereen in je buurt"  -- [max 40]
 L.REACH_SEES_TIP = "Iedereen in je buurt die meedoet kan dit zien. Wat je verbergt, weet alleen jij."
 L.REACH_F_ZONE = "Mijn zone"  -- [max 24]

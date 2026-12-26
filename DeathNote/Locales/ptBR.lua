@@ -1705,6 +1705,7 @@ L.REACH_ST_ALONE = "Ainda não se ouve ninguém. A lista enche assim que outros 
 L.REACH_ST_BLOCKED = "O envio não funciona agora. O livro continua tentando sozinho."
 L.REACH_ST_FULL = "O jogo está sem espaço. Saia de um dos seus próprios chats e o livro tenta de novo sozinho."
 L.REACH_ST_MOVED = "O antigo ponto de encontro estava fechado. O livro se mudou, tudo continua."
+L.REACH_ST_NOSIDE = "Horda ou Aliança? O livro ainda não sabe a facção do seu personagem. /reload pergunta de novo."
 L.REACH_SEES = "Visto por todos ao seu alcance"  -- [max 40]
 L.REACH_SEES_TIP = "Todos os que participam ao seu alcance podem ver isto. O que você oculta, só você sabe."
 L.REACH_F_ZONE = "Minha zona"  -- [max 24]

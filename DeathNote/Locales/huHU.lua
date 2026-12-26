@@ -1719,6 +1719,7 @@ L.REACH_ST_ALONE = "Még senkit sem hallani. A lista megtelik, amint mások is r
 L.REACH_ST_BLOCKED = "A küldés most nem működik. A könyv magától próbálkozik tovább."
 L.REACH_ST_FULL = "A játékban nincs több hely. Lépj ki az egyik saját csevegésedből, és a könyv magától újra próbálja."
 L.REACH_ST_MOVED = "A régi találkozóhely zárva volt. A könyv elköltözött, minden megy tovább."
+L.REACH_ST_NOSIDE = "Horda vagy Szövetség? A könyv még nem tudja, melyik oldalon áll a karaktered. A /reload újra megkérdezi."
 L.REACH_SEES = "Mindenki látja a közeledben"  -- [max 40]
 L.REACH_SEES_TIP = "Mindenki láthatja, aki a közeledben részt vesz. Amit elrejtesz, azt csak te tudod."
 L.REACH_F_ZONE = "Az én zónám"  -- [max 24]

@@ -1706,6 +1706,7 @@ L.REACH_ST_ALONE = "Noch ist niemand zu hören. Die Liste füllt sich, sobald an
 L.REACH_ST_BLOCKED = "Senden klappt gerade nicht. Das Buch versucht es von selbst weiter."
 L.REACH_ST_FULL = "Im Spiel ist kein Platz mehr frei. Verlasse einen deiner eigenen Chats, das Buch versucht es dann von selbst wieder."
 L.REACH_ST_MOVED = "Der alte Treffpunkt war gesperrt. Das Buch ist umgezogen, alles geht weiter."
+L.REACH_ST_NOSIDE = "Horde oder Allianz? Das Buch kennt die Seite deines Charakters noch nicht. /reload fragt neu nach."
 L.REACH_SEES = "Sehen alle in deiner Reichweite"  -- [max 40]
 L.REACH_SEES_TIP = "Das können alle sehen, die in deiner Reichweite mitmachen. Was du ausblendest, weißt nur du."
 L.REACH_F_ZONE = "Meine Zone"  -- [max 24]

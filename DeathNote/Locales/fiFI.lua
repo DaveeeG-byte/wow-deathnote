@@ -1711,6 +1711,7 @@ L.REACH_ST_ALONE = "Ketään ei vielä kuulu. Lista täyttyy heti, kun muita tul
 L.REACH_ST_BLOCKED = "Lähettäminen ei juuri nyt onnistu. Kirja yrittää itse uudelleen."
 L.REACH_ST_FULL = "Pelissä ei ole enää tilaa. Poistu yhdestä omasta keskustelustasi, niin kirja yrittää itse uudelleen."
 L.REACH_ST_MOVED = "Vanha kohtaamispaikka oli suljettu. Kirja on muuttanut, kaikki jatkuu."
+L.REACH_ST_NOSIDE = "Horde vai Alliance? Kirja ei vielä tiedä hahmosi puolta. /reload kysyy uudelleen."
 L.REACH_SEES = "Näkyy kaikille lähistöllä"  -- [max 40]
 L.REACH_SEES_TIP = "Tämän näkevät kaikki lähistöllä mukana olevat. Sen, minkä piilotat, tiedät vain sinä."
 L.REACH_F_ZONE = "Oma alueeni"  -- [max 24]

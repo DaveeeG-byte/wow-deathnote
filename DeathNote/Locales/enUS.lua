@@ -1728,6 +1728,7 @@ L.REACH_ST_ALONE = "Nobody to be heard yet. The list fills as soon as others joi
 L.REACH_ST_BLOCKED = "Sending does not work right now. The book keeps trying by itself."  -- situation: sending is refused
 L.REACH_ST_FULL = "The game has no room left. Leave one of your own chats, the book tries again by itself."  -- situation: the player is in too many chat channels of his own (do not say channel)
 L.REACH_ST_MOVED = "The old meeting place was closed. The book has moved, everything goes on."  -- situation: another meeting place is used now
+L.REACH_ST_NOSIDE = "Horde or Alliance? The book does not know your character's side yet. /reload asks again."  -- situation: joined, but the client has not said yet whether this character is Horde or Alliance (use the names your players use)
 L.REACH_SEES = "Seen by all in your reach"  -- [max 40] label in the foot line, about 160 px, Friz 10 (9 when longer), tooltip
 L.REACH_SEES_TIP = "Everybody in your reach who takes part can see this. What you hide, only you know."  -- tooltip of the label REACH_SEES
 L.REACH_F_ZONE = "My zone"  -- [max 24] word and menu entry of the filter, 156 px, Friz 11

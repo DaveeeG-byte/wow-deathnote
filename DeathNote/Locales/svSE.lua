@@ -1710,6 +1710,7 @@ L.REACH_ST_ALONE = "Ingen hörs än. Listan fylls så snart andra är med."
 L.REACH_ST_BLOCKED = "Det går inte att skicka just nu. Boken försöker vidare av sig själv."
 L.REACH_ST_FULL = "Spelet har ingen plats kvar. Lämna en av dina egna chattar, så försöker boken igen av sig själv."
 L.REACH_ST_MOVED = "Den gamla mötesplatsen var stängd. Boken har flyttat, allt fortsätter."
+L.REACH_ST_NOSIDE = "Horden eller Alliansen? Boken vet ännu inte vilken sida din karaktär står på. /reload frågar igen."
 L.REACH_SEES = "Syns för alla inom räckhåll"  -- [max 40]
 L.REACH_SEES_TIP = "Alla inom räckhåll som är med kan se detta. Det du döljer vet bara du."
 L.REACH_F_ZONE = "Min zon"  -- [max 24]

@@ -1720,6 +1720,7 @@ L.REACH_ST_ALONE = "Henüz kimse duyulmuyor. Başkaları katılınca liste dolar
 L.REACH_ST_BLOCKED = "Şu an gönderilemiyor. Defter kendiliğinden denemeyi sürdürür."
 L.REACH_ST_FULL = "Oyunda yer kalmadı. Kendi sohbetlerinden birinden çık, defter kendiliğinden yeniden dener."
 L.REACH_ST_MOVED = "Eski buluşma yeri kapalıydı. Defter taşındı, her şey sürüyor."
+L.REACH_ST_NOSIDE = "Horde mu, Alliance mı? Defter karakterinin tarafını henüz bilmiyor. /reload yeniden sorar."
 L.REACH_SEES = "Yakınındaki herkes görür"  -- [max 40]
 L.REACH_SEES_TIP = "Yakınında katılan herkes bunu görebilir. Gizlediğini yalnız sen bilirsin."
 L.REACH_F_ZONE = "Bölgem"  -- [max 24]

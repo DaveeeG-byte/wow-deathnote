@@ -1717,6 +1717,7 @@ L.REACH_ST_ALONE = "Zatím není nikoho slyšet. Seznam se naplní, jakmile se z
 L.REACH_ST_BLOCKED = "Odesílání teď nejde. Kniha to zkouší dál sama."
 L.REACH_ST_FULL = "Ve hře už není místo. Opusť jeden ze svých chatů a kniha to sama zkusí znovu."
 L.REACH_ST_MOVED = "Staré místo setkání bylo zavřené. Kniha se přestěhovala, vše běží dál."
+L.REACH_ST_NOSIDE = "Horda, nebo Aliance? Kniha ještě nezná stranu tvé postavy. /reload se zeptá znovu."
 L.REACH_SEES = "Vidí všichni v dosahu"  -- [max 40]
 L.REACH_SEES_TIP = "Vidí to všichni v dosahu, kdo se zapojili. Co skryješ, víš jen ty."
 L.REACH_F_ZONE = "Moje zóna"  -- [max 24]

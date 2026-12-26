@@ -194,9 +194,11 @@ end
 -- The situation (one sentence per state)
 ---------------------------------------------------------------------------
 RU.SAY = { waiting = "REACH_ST_WAIT", off = "REACH_ST_WAIT", alone = "REACH_ST_ALONE", blocked = "REACH_ST_BLOCKED",
-  full = "REACH_ST_FULL", moved = "REACH_ST_MOVED", starting = "REACH_ST_START" }
+  full = "REACH_ST_FULL", moved = "REACH_ST_MOVED", starting = "REACH_ST_START", noside = "REACH_ST_NOSIDE" }
 function RU.State()
   local s = R().Stats()
+  -- joined and switched on, yet not running: the client has not named the side of this character (Realm.lua, noSide)
+  if R().Joined() and not R().Enabled() then return "noside", s end
   if s.starting then return "starting", s end
   local N = ns.RealmNet
   local ok, st
@@ -1063,6 +1065,14 @@ function RU.FillPoster(x)
 end
 RU.FIT_TALLY = { sizes = { 16, 13 }, lines = 2 }
 
+-- the empty page with the sentence of the state alone: nothing can be heard yet, so never "quiet around here"
+local function SayState()
+  kit().ShowEmpty("reach")
+  local _, _, RP = kit().Frames()
+  RP.empty.big:SetText((RU.Situation()))
+  RP.empty.small:SetText("")
+end
+
 function RU.ShowRight()
   local k = kit()
   if not k or k.state.filter ~= "reach" then return nil end
@@ -1086,7 +1096,7 @@ function RU.ShowRight()
     h.right:Show()
     if safe(spec.show, h.left, h.right) == "empty" then
       h.right:Hide()
-      k.ShowEmpty(k.EMPTY[spec.empty] and spec.empty or "reach")
+      if RU.State() == "noside" then SayState() else k.ShowEmpty(k.EMPTY[spec.empty] and spec.empty or "reach") end
     end
     return true
   end
@@ -1099,15 +1109,11 @@ function RU.ShowRight()
   if not x then
     -- (hidden by myself, or nothing can be heard yet: never "quiet around here")
     local st = RU.State()
-    if RU.what ~= "all" or RU.band ~= 1 then k.ShowEmpty("reachfiltered")
+    if st == "noside" then SayState()
+    elseif RU.what ~= "all" or RU.band ~= 1 then k.ShowEmpty("reachfiltered")
     elseif (RU.hiddenN or 0) > 0 then k.ShowEmpty("reachhidden")
-    else
-      k.ShowEmpty("reach")
-      if RU.SAY[st] and st ~= "alone" and st ~= "moved" then
-        RP.empty.big:SetText((RU.Situation()))
-        RP.empty.small:SetText("")
-      end
-    end
+    elseif RU.SAY[st] and st ~= "alone" and st ~= "moved" then SayState()
+    else k.ShowEmpty("reach") end
     return true
   end
   RU.FillPoster(x)

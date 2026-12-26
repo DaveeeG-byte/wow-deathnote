@@ -1704,6 +1704,7 @@ L.REACH_ST_ALONE = "Personne à l'écoute pour l'instant. La liste se remplit d�
 L.REACH_ST_BLOCKED = "L'envoi ne marche pas en ce moment. Le carnet réessaie tout seul."
 L.REACH_ST_FULL = "Le jeu n'a plus de place. Quitte une de tes discussions personnelles, le carnet réessaie tout seul."
 L.REACH_ST_MOVED = "L'ancien point de rencontre était fermé. Le carnet a déménagé, tout continue."
+L.REACH_ST_NOSIDE = "Horde ou Alliance ? Le carnet ne connaît pas encore le camp de ton personnage. /reload repose la question."
 L.REACH_SEES = "Vu par tous à ta portée"  -- [max 40]
 L.REACH_SEES_TIP = "Tous ceux qui participent à ta portée peuvent voir ceci. Ce que tu masques, toi seul le sais."
 L.REACH_F_ZONE = "Ma zone"  -- [max 24]

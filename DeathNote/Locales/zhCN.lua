@@ -1718,6 +1718,7 @@ L.REACH_ST_ALONE = "还听不到任何人。其他人参加后，名单就会填
 L.REACH_ST_BLOCKED = "现在无法发送。记仇本会自己继续尝试。"
 L.REACH_ST_FULL = "游戏里没有空位了。退出一个你自己加入的聊天，记仇本会自己再试。"
 L.REACH_ST_MOVED = "原来的碰头地点关闭了。记仇本换了地方，一切照常。"
+L.REACH_ST_NOSIDE = "部落还是联盟？记仇本还不知道你的角色属于哪一方。/reload会重新询问。"
 L.REACH_SEES = "你附近的人都能看到"  -- [max 40]
 L.REACH_SEES_TIP = "你附近所有参加的人都能看到。你隐藏了谁，只有你知道。"
 L.REACH_F_ZONE = "我的区域"  -- [max 24]
