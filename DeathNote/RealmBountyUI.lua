@@ -948,6 +948,7 @@ function RBU.FillPost()
   local ok, why = B().CanPost(key, own and own + 1 or 1)
   if not ok and why == "gold" then ok = true end      -- (already at the highest amount)
   R.why = not ok and why or nil
+  R.shown = nil
   R.body:SetShown(R.why == nil)
   R.go:SetShown(R.why == nil)
   R.block:SetShown(R.why ~= nil)
@@ -977,6 +978,7 @@ function RBU.FillPost()
     b:SetAlpha(b.off and 0.35 or 1)
   end
   g = g or RBU.Offer(own, R.max)      -- nothing typed: the amount the page shows is meant
+  R.shown = g                         -- (what the button says: DoPost posts this and nothing else)
   local right = g >= 1
   if right then ok, why = B().CanPost(key, g) else ok, why = false, "gold" end
   R.ok = ok
@@ -988,11 +990,20 @@ function RBU.FillPost()
   R.go:SetAlpha(ok and 1 or 0.5)
 end
 
+-- gold came or went while the sheet lies open: what is free and what the button offers follow
+local money
+local function WatchMoney()
+  if money then return end
+  money = true
+  ns:RegisterEvent("PLAYER_MONEY", Safe(function() RBU.FillPost() end))
+end
+
 function RBU.OpenPost(key)
   local k = kit()
   local _, _, RP, P = k.Frames()
   if not RP or not RBU.On() then return end
   local R = RP.reachPost or BuildPost()
+  WatchMoney()
   k.HideMenu()
   k.ClosePanel(true)
   k.SetPanel("reachpost")
@@ -1012,9 +1023,9 @@ end
 function RBU.DoPost()
   local R = RBU.post
   if not R or not R:IsShown() then return false end
+  local g = R.shown
   RBU.FillPost()
-  if R.why then return false end
-  local g = Typed(R) or RBU.Offer(RBU.OwnGold(R.key), R.max)
+  if R.why or R.shown ~= g then return false end      -- (another amount now: the button says it, the next click means it)
   if g < 1 then R.msg:SetText(RBU.Why("gold", R.key)); return false end
   local ok, why = B().Post(R.key, g)
   if not ok then R.msg:SetText(RBU.Why(why, R.key)); return false end
