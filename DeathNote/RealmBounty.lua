@@ -394,8 +394,9 @@ local function note(owner, field, shooterKey, key, t, own)
   local m = moraleOf(owner, true)
   if not m then return end
   local sure = field ~= "paid" or own or said(m, shooterKey, key, t)
-  local n = 0
-  if not m[field][shooterKey] then
+  local n, have = 0, m[field][shooterKey]
+  if have and have.q and not sure then return end   -- (a proven word never gives way to one without proof)
+  if not have then
     -- full: the oldest goes, one without proof first and never for another without proof
     local old
     for s, w in pairs(m[field]) do
@@ -633,8 +634,8 @@ function RB.Incoming(from, gold, how)
       x, i = D.Next(l, gold)
     end
   end
-  -- It fits nothing that waits, but is exactly the gold of a bounty where somebody was first: the poster may have turned that one
-  -- down since. A guess, nobody is told until he names it.
+  -- It fits nothing that waits, but is exactly the gold of a bounty where somebody was first: the poster may have turned
+  -- that one down since. A guess, nobody is told until he names it.
   if took == 0 and #gone > 0 and RB.ConfirmReceived((D.Next(gone, gold)), how, true) then n = n + 1 end
   return n
 end

@@ -139,6 +139,8 @@ test("9: 'received' heard before the poster's word counts from his word on; a fl
   for i = 1, 20 do T.falsch("F" .. T.word(i) .. " Flut", "R", { B, KEY, t + 5, t, 50, "h" }) end
   local mo, n = c.B.Morale(B); eq(mo, "paid"); eq(n, 1)
   eq(c.B.Confirmed(KEY, W1, t), B)
+  T.falsch(B, "B", { "Rabe-Schwarz", 5, t }); T.falsch(W1, "R", { B, "Rabe-Schwarz", t, t, 5, "h" })
+  eq(c.B.Morale(B), "paid", "a word without proof does not replace a proven one of the same shooter")
 end)
 
 test("1: invented claims about a real bounty: at most six answers an hour in all", function()
