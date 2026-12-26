@@ -98,17 +98,18 @@ test("not paid: from day 7 on, a note only from three shooters on, gone after th
   T.tage(0.2)
   -- the later ones were told "somebody was first": they have nothing to report
   r, why = e.B.ReportUnpaid(e.B.Earned()[1]); no(r); eq(why, "state")
-  ok(a.B.ReportUnpaid(x)); T.lauf()
+  -- (the others count it only after the poster said "paid" to him: hunt fehler 09)
+  ok(b.B.Pay(b.B.Claims()[3], "hand")); T.lauf(); ok(a.B.ReportUnpaid(x)); T.lauf()
   r, why = a.B.ReportUnpaid(x); eq(why, "said")
-  eq(c.B.Morale("Berta Senf"), "none", "one complaint is heard but not shown"); ok(b.B.Claims()[3].un)
+  eq(c.B.Morale("Berta Senf"), "reported", "one complaint is heard but not shown"); ok(b.B.Claims()[3].un)
   -- the first one is declined, the next moves up, and so on: three shooters without gold
   ok(b.B.Decide(b.B.Claims()[3], "declined")); T.lauf(); eq(e.B.Earned()[1].state, "open")
-  ok(e.B.ReportUnpaid(e.B.Earned()[1])); T.lauf(); eq(c.B.Morale("Berta Senf"), "none")
+  ok(b.B.Pay(b.B.Claims()[2], "hand")); T.lauf(); ok(e.B.ReportUnpaid(e.B.Earned()[1])); T.lauf(); eq(c.B.Morale("Berta Senf"), "reported")
   ok(b.B.Decide(b.B.Claims()[2], "declined")); T.lauf(); eq(f.B.Earned()[1].state, "open")
-  ok(f.B.ReportUnpaid(f.B.Earned()[1])); T.lauf()
+  ok(b.B.Pay(b.B.Claims()[1], "hand")); T.lauf(); ok(f.B.ReportUnpaid(f.B.Earned()[1])); T.lauf()
   local mo, n = c.B.Morale("Berta Senf"); eq(mo, "unpaid"); eq(n, 3)
   -- paid after all: this shooter's word is gone, the note with it
-  ok(b.D.Pay(b.B.Claims()[1], "hand")); T.lauf(); ok(f.B.ConfirmReceived(f.B.Earned()[1])); T.lauf()
+  ok(f.B.ConfirmReceived(f.B.Earned()[1])); T.lauf()
   eq(c.B.Morale("Berta Senf"), "paid")
 end)
 

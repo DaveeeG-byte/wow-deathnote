@@ -12,6 +12,9 @@
 --               to all as well: the bounty is over and "reported as paid"
 --   R  shooter  the gold of the poster came in (only this makes a payment a confirmed one)
 --   N  shooter  no gold after C.UNPAID_DAYS days; shown only from Realm.C.UNPAID_SHOOTERS different shooters on
+-- For the others R and N count only together with a Q 1 of the poster himself for the same shooter and kill: his word is
+-- the only proof that there ever was such a claim. (Q 0 is no proof: the poster's client sends it by itself to whoever
+-- claims a kill.) So a poster who never says "paid" cannot be marked; he stands as "nothing confirmed yet".
 -- The first kill wins: of the kills made while the bounty stood the earliest is "open" (owed), the others stand by as
 -- "later" and move up when the poster declines it. In a dispute the poster decides (Decide), Evidence shows him what
 -- supports a kill. The debts are entries of the one book of debts (Debt.lua reads Claims, via = "realm"): letters and
@@ -34,7 +37,8 @@
 --   earned           = { { key, name, owner, char, t, g, b, state, at, via = "realm", map, c, cn, cd, how, pa, un, rs,
 --                        rep = the poster said "paid" at, as = booked on a guess (Incoming) }, ... } state = sent | open | reported | paid | declined | gone
 --   heard[key][poster key] = { by, g, t, at = heard, e = over since, lv = level of the target, was = { { t, e }, ... } }
---   morale[poster key] = { by, at, paid = { [shooter key] = { t, k } }, rep = {...}, open = {...} }
+--   morale[poster key] = { by, at, paid = { [shooter key] = { t, k, q = true } }, rep = {...}, open = {...} }
+--                          (paid without q: heard before the poster's own word, does not count yet)
 
 local ADDON, ns = ...
 local Util = ns.Util
@@ -209,6 +213,7 @@ function RB.Sanitize(x, at, pause)
       for _, f in ipairs({ "paid", "rep", "open" }) do
         local c = 0
         for s, w in pairs(sub(m, f)) do
+          if type(w) == "table" and w.q ~= true then w.q = nil end
           if keyOK(s) and type(w) == "table" and keyOK(w.k) and int(w.t, at - C.KEEP_DAYS * DAY, late) and c < C.SHOOTERS_MAX then
             c = c + 1; any = true
           else m[f][s] = nil end
@@ -378,19 +383,39 @@ local function moraleOf(owner, make)
   end
   return m
 end
--- notes a word about a poster: field = paid (received by the shooter) | rep (said by the poster) | open (not received)
-local function note(owner, field, shooterKey, key, t)
+-- the poster himself said "paid" for this kill of this shooter
+local function said(m, shooterKey, key, t)
+  local w = m and m.rep[shooterKey]
+  return w ~= nil and w.k == key and math.abs(w.t - t) < C.SAME
+end
+-- notes a word about a poster: field = paid (received by the shooter) | rep (said by the poster) | open (not received).
+-- own = it is about a record of this account, which needs no proof
+local function note(owner, field, shooterKey, key, t, own)
   local m = moraleOf(owner, true)
   if not m then return end
+  local sure = field ~= "paid" or own or said(m, shooterKey, key, t)
   local n = 0
   if not m[field][shooterKey] then
+    -- full: the oldest goes, one without proof first and never for another without proof
     local old
-    for s, w in pairs(m[field]) do n = n + 1; if not old or w.t < m[field][old].t then old = s end end
-    if n >= C.SHOOTERS_MAX then m[field][old] = nil end
+    for s, w in pairs(m[field]) do
+      n = n + 1
+      local x = old and m[field][old]
+      local loose, xl = field == "paid" and not w.q, x and field == "paid" and not x.q
+      if not x or (loose and not xl) or (loose == xl and w.t < x.t) then old = s end
+    end
+    if n >= C.SHOOTERS_MAX then
+      if not sure and m[field][old].q then return end
+      m[field][old] = nil
+    end
   end
   m.at = now()
-  m[field][shooterKey] = { t = t, k = key }
+  m[field][shooterKey] = { t = t, k = key, q = field == "paid" and sure or nil }
   if field == "paid" then m.open[shooterKey] = nil end
+  if field == "rep" then
+    local p = m.paid[shooterKey]
+    if p and p.k == key and math.abs(p.t - t) < C.SAME then p.q = true end
+  end
 end
 
 local function settled(key, shooter, owner, t, g)
@@ -528,7 +553,7 @@ function RB.ConfirmReceived(x, how, guess)
   x.as = guess and true or nil
   local shooterKey = who(x.char)
   x.how, x.pa, x.un = HOW[how] and how or "hand", now(), nil
-  note(x.owner, "paid", shooterKey, x.key, x.t)
+  note(x.owner, "paid", shooterKey, x.key, x.t, true)
   setEarned(x, "paid")
   count("received." .. x.how)
   local _, mine = me()
@@ -839,7 +864,7 @@ function ON.Q(m, sk, full, level, at)
   return "unknown"
 end
 
--- R and N count only for a bounty this client heard itself and that stood at the kill
+-- R and N count only for a bounty this client heard itself, that stood at the kill, and with the poster's own word (said)
 function ON.R(m, sk, full, level, at)
   local ownerKey = who(m.to)
   if ownerKey == sk then return "self" end
@@ -891,6 +916,7 @@ function ON.N(m, sk, full, level, at)
   local p = mo and mo.paid[sk]
   if p and p.k == m.key and math.abs(p.t - m.t) < C.SAME then return "paid" end
   if mo and mo.open[sk] then return "repeat" end
+  if not said(mo, sk, m.key, m.t) then return "unproven" end
   note(m.to, "open", sk, m.key, m.t)
   changed(m.key)
 end
@@ -1082,7 +1108,7 @@ function RB.Morale(name)
   local from = now() - C.KEEP_DAYS * DAY
   local function n(field)
     local c = 0
-    for _, w in pairs(m and m[field] or EMPTY) do if w.t > from then c = c + 1 end end
+    for _, w in pairs(m and m[field] or EMPTY) do if w.t > from and (field ~= "paid" or w.q) then c = c + 1 end end
     return c
   end
   local bad = n("open")

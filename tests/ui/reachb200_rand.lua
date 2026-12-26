@@ -108,7 +108,8 @@ do
   check("nothing confirmed: neutral", W.has(L.REACHB_M_NONE))
   W.days(7.1); W.bounty("Anna Apfel", 70)
   for i, n in ipairs({ "Eins Schuetze", "Zwei Schuetze", "Drei Schuetze" }) do
-    W.hear({ W.msg(n, "N", { "Anna Apfel", B.KEY, t, r.t }) })
+    -- (a word "not received" counts only after the poster said "paid" to him: hunt fehler 09)
+    W.hear({ W.msg("Anna Apfel", "Q", { n, B.KEY, t, r.t, 1, 70 }) }); W.hear({ W.msg(n, "N", { "Anna Apfel", B.KEY, t, r.t }) })
     ns.UI.Refresh(); W.settle()
     if i == 2 then check("two complaints: still neutral", W.has(L.REACHB_M_NONE) and not W.has(L.REACHB_M_UNPAID), W.words()) end
   end

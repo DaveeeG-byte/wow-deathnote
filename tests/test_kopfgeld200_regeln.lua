@@ -130,6 +130,8 @@ test("R and N: only for a bounty this client heard and that stood at the kill, n
   T.tage(7.1)
   T.falsch(B, "N", { B, KEY, t0, t0 }); eq(T.gruende(c, "N.self"), 1)
   T.falsch("Emil Rot", "N", { B, KEY, t0 + 60, t0 + 1 }); eq(T.gruende(c, "N.unknown"), 1)
+  T.falsch(W1, "N", { B, KEY, t0, t0 }); eq(T.gruende(c, "N.unproven"), 1, "the poster never named him")
+  T.falsch(B, "Q", { W1, KEY, t0, t0, 1, 50 })
   T.falsch(W1, "N", { B, KEY, t0, t0 }); T.falsch(W1, "N", { B, KEY, t0, t0 }); eq(T.gruende(c, "N.repeat"), 1)
   T.falsch(W1, "R", { B, KEY, t0, t0, 50, "h" }); eq(c.B.Morale(B), "paid")
   T.falsch(W1, "N", { B, KEY, t0, t0 }); eq(T.gruende(c, "N.paid"), 1, "an old message again changes nothing")

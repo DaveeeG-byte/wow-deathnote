@@ -26,6 +26,8 @@ test("a poster who never pays: his word alone is never 'paid', three shooters ma
   T.tage(7.1)
   ok(a.B.ReportUnpaid(a.B.Earned()[1]), "also when he says he paid"); T.lauf()
   eq(c.B.Morale(B), "reported")
+  -- (his word "paid" to two others whom he did not pay either)
+  T.falsch(B, "Q", { "Emil Rot", KEY, t0 + 10, t0, 1, 50 }); T.falsch(B, "Q", { "Frida Blau", KEY, t0 + 20, t0, 1, 50 })
   T.falsch("Emil Rot", "N", { B, KEY, t0 + 10, t0 }); T.falsch("Frida Blau", "N", { B, KEY, t0 + 20, t0 })
   eq(c.B.Morale(B), "unpaid")
   -- his next bounty is seen with the mark and does not count in the sum
@@ -58,9 +60,9 @@ test("one envious player: no mark, however often he says it", function()
   eq(c.B.Morale(B), "none"); local _, n = c.B.Morale(B); eq(n, 0, "not even a hint")
 end)
 
--- OPEN on purpose: three real characters who agree are believed. Held: only about a bounty that stood, from day 7 on,
--- no throwaway characters, gone once the sum of voices sinks.
-test("three shooters in league blacken a poster: works, but not with throwaway chars or without a bounty", function()
+-- OPEN on purpose: three characters who agree are believed when the poster said "paid" to each of them. Held: nobody the
+-- poster never named (hunt fehler 09), only about a bounty that stood, from day 7 on, gone once the sum of voices sinks.
+test("three shooters in league blacken a poster: only when he himself said that he paid each of them", function()
   local b, _, c = T.drei(50)
   local t0 = b.B.OwnList()[1].t
   T.tage(7.2)
@@ -71,6 +73,14 @@ test("three shooters in league blacken a poster: works, but not with throwaway c
   eq(T.gruende(c, "N.level"), 3); eq(c.B.Morale(B), "none"); eq(c.B.Morale("Hans Grau"), "none")
   T.falsch("Emil Rot", "N", { B, KEY, t0 + 1, t0 }); eq(T.gruende(c, "N.level"), 4); eq(c.R.Muted("Emil Rot"), "level", "50 levels in a moment")
   for i, n in ipairs({ "Hilde Grau", "Ida Braun", "Jan Weiss" }) do T.falsch(n, "N", { B, KEY, t0 + i, t0 }) end
+  eq(T.gruende(c, "N.unproven"), 3); eq(c.B.Morale(B), "none")
+  for i, n in ipairs({ "Hilde Grau", "Ida Braun", "Jan Weiss" }) do
+    T.falsch(B, "Q", { n, KEY, t0 + i, t0, 0, 50 }); T.falsch(n, "N", { B, KEY, t0 + i, t0 })
+  end
+  eq(c.B.Morale(B), "none", "the receipt his client sends by itself is no proof")
+  for i, n in ipairs({ "Hilde Grau", "Ida Braun", "Jan Weiss" }) do
+    T.falsch(B, "Q", { n, KEY, t0 + i, t0, 1, 50 }); T.falsch(n, "N", { B, KEY, t0 + i, t0 })
+  end
   eq(c.B.Morale(B), "unpaid")
   T.tage(31); eq(c.B.Morale(B), "none", "runs out")
 end)
