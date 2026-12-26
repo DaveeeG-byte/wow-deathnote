@@ -209,21 +209,30 @@ function Debt.Pay(c, how)
 end
 
 -- The debt that `gold` pays next, out of a list (claims or records between the same two people), and its place in the
--- list: the one of exactly this sum, else the first one it covers. Among several: guild and friends before the bounties
--- in reach (their times come from different clocks), the oldest first, then by key.
-local function before(a, b)
+-- list. The rule is that of 1.10.0: the oldest one the gold covers. Only where debts of guild and friends meet debts of
+-- the bounties in reach (mixed = Debt.Mixed(...) of the whole list, asked once per payment) their times come from different
+-- clocks: then the one of exactly this sum goes first, else guild and friends before those in reach, each the oldest first.
+function Debt.Mixed(...)
+  local realm, guild = false, false
+  for i = 1, select("#", ...) do
+    for _, c in ipairs((select(i, ...))) do if c.via == "realm" then realm = true else guild = true end end
+  end
+  return realm and guild
+end
+local function before(a, b, mixed)
   local x, y = a.via == "realm" and 1 or 0, b.via == "realm" and 1 or 0
-  if x ~= y then return x < y end
+  if mixed and x ~= y then return x < y end
   if a.t ~= b.t then return a.t < b.t end
+  if x + y == 0 and not mixed then return false end      -- (the same second: the order of the list, as in 1.10.0)
   return tostring(a.key) < tostring(b.key)
 end
-function Debt.Next(list, gold)
+function Debt.Next(list, gold, mixed)
   local best, at, exact
   for i, c in ipairs(list) do
     local g = math.max(0, math.floor(c.g))
     if g <= gold then
-      local e = g == gold
-      if not best or (e and not exact) or (e == exact and before(c, best)) then best, at, exact = c, i, e end
+      local e = mixed and g == gold or false
+      if not best or (e and not exact) or (e == exact and before(c, best, mixed)) then best, at, exact = c, i, e end
     end
   end
   return best, at
@@ -258,16 +267,16 @@ function Debt.Book(to, gold, how, prep)
     end
     return booked, nil, "none"
   end
-  local left, ask = math.floor(gold), list[1]
+  local left, ask, mixed = math.floor(gold), list[1], Debt.Mixed(list)
   local c, at
   for i, x in ipairs(list) do
     if x == prep then ask = x; if x.g <= left then c, at = x, i end; break end
   end
-  if not c then c, at = Debt.Next(list, left) end
+  if not c then c, at = Debt.Next(list, left, mixed) end
   while c do
     table.remove(list, at)
     if Debt.Pay(c, how) then booked[#booked + 1] = c; left = left - math.max(0, math.floor(c.g)) end
-    c, at = Debt.Next(list, left)
+    c, at = Debt.Next(list, left, mixed)
   end
   if #booked == 0 then Debt.Count("book.short"); return booked, ask, "short" end
   Debt.Count("book." .. how, #booked)

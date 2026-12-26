@@ -619,8 +619,9 @@ function RB.Incoming(from, gold, how)
     local l = x.state == "paid" and (x.how == nil or x.how == how) and told or rest
     l[#l + 1] = x
   end
+  local mixed = D.Mixed(told, rest)
   for _, l in ipairs({ told, rest }) do
-    local x, i = D.Next(l, gold)
+    local x, i = D.Next(l, gold, mixed)
     while x do
       table.remove(l, i)
       took = took + 1
@@ -632,7 +633,7 @@ function RB.Incoming(from, gold, how)
       else
         x.got, x.as = true, guess and (HOW[how] and how or "hand") or nil
       end
-      x, i = D.Next(l, gold)
+      x, i = D.Next(l, gold, mixed)
     end
   end
   -- It fits nothing that waits, but is exactly the gold of a bounty where somebody was first: the poster may have turned
