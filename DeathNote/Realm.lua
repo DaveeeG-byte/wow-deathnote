@@ -21,7 +21,9 @@
 --           They change places when a character of the other side logs in (sided).
 --   heard = when somebody else was heard last (so that a /reload does not forget it)
 --   own[killer]     = { { t, name, class, level, guild, guid, map, vl, vg, vk, fe, cr, me = <victim key>, sent }, ... }
---   killers[killer] = { name, class, level, lt, guild, guid, last, p = <values named by one victim only>,
+--   killers[killer] = { name, class, level, lt, guild, guid, last, p = <a GUID named by one victim only>,
+--                       q = { guild = { [victim] = other word or "" }, class = ... }: guild and class are what most victims
+--                       name, q holds only those who said something else in their newest deed (see vote),
 --                       days = { [day] = newest time }, seen = { [day] = time }, served = { times },
 --                       (days: when the deeds were; seen: on which days this client learned of them, see newcomer)
 --                       victims = { [victim] = { g = <guild in lower case or "">, l = <level gap>, t1, w1, map1, ... } } }
@@ -570,10 +572,14 @@ local function fireTiers()
   end
 end
 
+local function forgetVictim(k, vk)
+  k.victims[vk] = nil
+  for _, said in pairs(k.q or {}) do said[vk] = nil end
+end
 local function dropVictim(k, vk)
   local v = k.victims[vk]
   for i = 1, #v, 3 do countKiller(vk, dayOf(v[i]), -1) end
-  k.victims[vk] = nil
+  forgetVictim(k, vk)
 end
 
 local function dropKiller(key, at)
@@ -590,7 +596,7 @@ local function expire(k, at)
   local from = at - WINDOW
   for vk, v in pairs(k.victims) do
     while v[1] and v[1] <= from do table.remove(v, 1); table.remove(v, 1); table.remove(v, 1) end
-    if not v[1] then k.victims[vk] = nil end
+    if not v[1] then forgetVictim(k, vk) end
   end
   for d, t in pairs(k.days) do if t <= from then k.days[d] = nil end end
   for d, t in pairs(k.seen) do if t <= from then k.seen[d] = nil end end
@@ -715,8 +721,53 @@ local function surplus(k, vk, g, t)
   return out
 end
 
--- class, guild and GUID of the killer are shown or kept only when two different victims name the same: one sender alone
--- cannot write a text under somebody's name
+-- What a victim says about the killer in his newest deed (field = guild | class, "" = nothing). The word of most victims
+-- stands in k[field]; its time never matters, so whoever speaks last (or ahead of the clock) does not win.
+local function word(k, field, vk)
+  local said = k.q and k.q[field]
+  return said and said[vk] or k[field] or ""
+end
+local function vote(k, field, value, vk)
+  value = value or ""
+  if word(k, field, vk) == value then return end
+  local all, n = {}, {}
+  for key in pairs(k.victims) do
+    local w = key == vk and value or word(k, field, key)
+    all[key] = w
+    if w ~= "" then n[w] = (n[w] or 0) + 1 end
+  end
+  local best = n[k[field] or ""] and k[field] or nil   -- (a draw: who is there stays)
+  for w, c in pairs(n) do
+    if not best or c > n[best] or (c == n[best] and best ~= k[field] and w < best) then best = w end
+  end
+  local other
+  for key, w in pairs(all) do if w ~= (best or "") then other = other or {}; other[key] = w end end
+  k[field] = best
+  k.q = k.q or {}
+  k.q[field] = other
+  if next(k.q) == nil then k.q = nil end
+end
+-- the class: from two victims on; the guild is a free text, so it is shown only when as many independent victims name it
+-- as it takes to be wanted at all, and more than half of all: else nil
+local function classOf(k)
+  local n = 0
+  for vk in pairs(k.victims) do if word(k, "class", vk) == k.class then n = n + 1 end end
+  return n >= 2 and k.class or nil
+end
+local function guildOfKiller(k)
+  if not k.guild then return nil end
+  local n, all, ng, seen = 0, 0, 0, {}
+  for vk, v in pairs(k.victims) do
+    all = all + 1
+    if word(k, "guild", vk) == k.guild then
+      n = n + 1
+      if not seen[v.g] then seen[v.g] = true; ng = ng + 1 end
+    end
+  end
+  return n >= C.T1.victims and ng >= C.T1.guilds and n * 2 > all and k.guild or nil
+end
+
+-- the GUID is kept only when two different victims name the same, and stays then
 local function agree(k, field, value, vk)
   if value == nil or k[field] == value then return end
   k.p = k.p or {}
@@ -880,6 +931,8 @@ local function hear(sender, deed, meta)
   while pos > 1 and v[pos - 3] > d.t do pos = pos - 3 end
   if pos > #v then
     v.g, v.l = g, d.level > 0 and d.level - d.vl or nil   -- guild and gap of the newest deed
+    vote(k, "class", d.class, vk)
+    vote(k, "guild", d.guild, vk)
   end
   table.insert(v, pos, d.map)
   table.insert(v, pos, Realm.Weight(d, 0))
@@ -892,14 +945,10 @@ local function hear(sender, deed, meta)
   if not own then addReport(vk) end
   k.days[day] = max(k.days[day] or 0, d.t)
   learn(k, d.t, at)
-  local newest = d.t >= k.last
   -- (a time ahead of my clock counts as now: it must not make anybody the newest)
   k.last = max(k.last, min(d.t, at))
   if d.level > 0 and min(d.t, at) >= (k.lt or 0) then k.level, k.lt = d.level, min(d.t, at) end
-  -- an older statement (a letter) only fills what is not known yet
-  if newest or not k.class then agree(k, "class", d.class, vk) end
-  if newest or not k.guild then agree(k, "guild", d.guild, vk) end
-  if newest or not k.guid then agree(k, "guid", d.guid, vk) end
+  if not k.guid then agree(k, "guid", d.guid, vk) end
   local a = agg[d.key]
   if a then a.till = min(a.till, at) end
   figures(d.key, at)
@@ -1129,8 +1178,12 @@ local function rowOf(key, a, place)
   local e = ns.Store.Get(key)
   local maps = mapsOf(k, now() - WINDOW)
   for i = #maps, C.MAPS + 1, -1 do maps[i] = nil end
+  -- guild: what this client saw itself (just now, else in the book), else what enough victims name
+  local T = ns.Tracker
+  local seen = T and T.Get and T.Get(key)
+  local guild = seen and Str(seen.guild) or e and Str(e.guild) or guildOfKiller(k) or ""
   -- guid: the own book's, else the one two victims named alike; nil when nobody knows it
-  return { key = key, name = k.name, guid = (e and guidOK(e.guid)) or k.guid, class = (e and Str(e.class)) or k.class, level = k.level, guild = k.guild or "",
+  return { key = key, name = k.name, guid = (e and guidOK(e.guid)) or k.guid, class = (e and Str(e.class)) or classOf(k), level = k.level, guild = guild,
     tier = a.tier, place = place, victims = a.victims, guilds = a.guilds, days = a.days, low = a.low, score = a.score,
     last = k.last, maps = maps, killedMe = e ~= nil and (tonumber(e.kills) or 0) > 0, hidden = rd.hidden[key] == true,
     served = a.served }
@@ -1239,6 +1292,7 @@ local function cleanKiller(key, k, at)
   if k.class ~= nil and not (type(k.class) == "string" and CLASSES[k.class]) then k.class = nil end
   k.level = int(k.level, 0, C.LEVEL_MAX) or 0
   if k.guild ~= nil then k.guild = guildOK(k.guild) end
+  if k.guild == "" then k.guild = nil end
   if k.guid ~= nil then k.guid = guidOK(k.guid) end
   k.p = nil   -- half-known values start again
   local n, last, days = 0, 0, {}
@@ -1254,6 +1308,17 @@ local function cleanKiller(key, k, at)
     end
   end
   if n == 0 then return false end
+  local q = type(k.q) == "table" and k.q or {}
+  k.q = nil
+  for _, f in ipairs({ "guild", "class" }) do
+    for vk, w in pairs(type(q[f]) == "table" and q[f] or {}) do
+      if k.victims[vk] and (w == "" or (f == "guild" and guildOK(w)) or (f == "class" and type(w) == "string" and CLASSES[w])) then
+        k.q = k.q or {}
+        k.q[f] = k.q[f] or {}
+        k.q[f][vk] = w
+      end
+    end
+  end
   -- days of victims that had to make room are kept, when they can be true
   if type(k.days) == "table" then
     for d, t in pairs(k.days) do
