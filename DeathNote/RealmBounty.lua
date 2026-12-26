@@ -672,6 +672,23 @@ local function ownerSeen(full)
   end
 end
 
+-- All places of a target are taken: which poster gives way to one who offers g gold? What is over; else the lowest one
+-- who offers less (first whoever is marked as not paying, last whoever has a confirmed payment; among equals the newest).
+-- nil: nobody.
+local function givesWay(l, g, at)
+  local out, w0
+  for ok, o in pairs(l) do
+    if not live(o, at) then return ok end
+    local m = RB.Morale(o.by)
+    local w = m == "unpaid" and 0 or m == "paid" and 2 or 1
+    local x = out and l[out]
+    if o.g < g and (not x or w < w0 or (w == w0 and (o.g < x.g or (o.g == x.g and (o.at or 0) > (x.at or 0))))) then
+      out, w0 = ok, w
+    end
+  end
+  return out
+end
+
 local ON = {}
 function ON.B(m, sk, full, level, at)
   if m.key == sk then return "self" end
@@ -696,9 +713,9 @@ function ON.B(m, sk, full, level, at)
   end
   if open >= Realm.C.BOUNTY_OPEN_MAX then return "cap" end
   if not r then
-    local gone
-    for ok, o in pairs(l or EMPTY) do here = here + 1; if not live(o, at) then gone = ok end end
+    for _ in pairs(l or EMPTY) do here = here + 1 end
     if here >= C.PER_TARGET then
+      local gone = givesWay(l, m.g, at)
       if not gone then return "full" end
       l[gone] = nil
     end
