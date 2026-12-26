@@ -57,7 +57,7 @@ test("6: 450 invented WANTED players do not lock the store: a real one gets in, 
   eq(R.Tier(G), 1); eq(R.Tier("Alter-Zorn"), 1)
 end)
 
-test("3: the guild: three victims of two guilds and more than half of those who name one, whatever the time; it survives a reload", function()
+test("3: the guild: five victims of three guilds and more than half of those who name one, whatever the time; it survives a reload", function()
   local _, R = K.load(); K.toNoon()
   K.gank("Grimm Zorn", 5, 3, 2, 0, { guild = "" }); eq(R.Get(G).guild, "")
   for i = 1, 2 do K.hear(K.victim(100 + i), { vg = "Bande " .. K.word(i), guild = "Text", t = time() + 500 }) end

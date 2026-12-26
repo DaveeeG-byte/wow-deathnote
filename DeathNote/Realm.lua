@@ -46,7 +46,7 @@ local C = {
   WINDOW_DAYS = 14,
   T1 = { victims = 5, guilds = 3, days = 2 },    -- wanted
   T2 = { victims = 10, guilds = 5, days = 3 },   -- most wanted
-  GUILD = { victims = 3, guilds = 2 },           -- so many victims must name his guild before it is shown (guildOfKiller)
+  GUILD = { victims = 5, guilds = 3 },           -- so many victims must name his guild before it is shown (guildOfKiller)
   PER_PAIR_DAY = 1, KILLERS_PER_VICTIM_DAY = 6,  -- (the day counter holds at most 7)
   W_MIN = 0.25, W_MAX = 2.0, REPEAT_HALF = 0.5,
   -- the factors of a deed's weight (Realm.Weight)

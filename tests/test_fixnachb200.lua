@@ -119,15 +119,15 @@ local function name3(R, from, to, guild, g)
   end
   return R.Get("Grimm-Zorn") and R.Get("Grimm-Zorn").guild
 end
-test("3: the guild: two name it, or three of one guild: nothing; three of two guilds: shown; half of those who name one: nothing", function()
+test("3: the guild: four name it, or five of two guilds: nothing; five of three guilds: shown; half of those who name one: nothing", function()
   local W, X, a = F.world(1)
   local R = a.ns.Realm
   name3(R, 1, 5, "", 5)
-  eq(name3(R, 6, 7, "Nacht", 5), ""); eq(name3(R, 8, 8, "Nacht", 5), "Nacht")
-  eq(name3(R, 9, 11, "Morgen", 5), ""); eq(name3(R, 12, 12, "Nacht", 5), "Nacht", "four of seven")
+  eq(name3(R, 6, 9, "Nacht", 5), ""); eq(name3(R, 10, 10, "Nacht", 5), "Nacht", "five of ten, the others name none")
+  eq(name3(R, 11, 15, "Morgen", 5), ""); eq(name3(R, 16, 16, "Nacht", 5), "Nacht", "six of eleven")
   W, X, a = F.world(1); R = a.ns.Realm
   name3(R, 1, 5, "", 5)
-  eq(name3(R, 6, 9, "Nacht", 1), "")
+  eq(name3(R, 6, 11, "Nacht", 2), "")
 end)
 
 M.done("test_fixnachb200")
