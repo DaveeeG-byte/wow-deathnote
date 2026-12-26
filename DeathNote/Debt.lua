@@ -6,8 +6,9 @@
 -- Three ways lead there: the click "Mark as paid" (how = "hand"), a letter with gold to the shooter (how = "mail",
 -- booked only at MAIL_SEND_SUCCESS) and a trade with him (how = "trade", booked only when the client says the trade is
 -- complete). The book never moves gold and never presses a button for the player. Booked by itself only with the full
--- name of the shooter (never half a name, never another realm), the oldest debts first, never a second time; a sum too
--- small books nothing and says so. "Open again" undoes every booking.
+-- name of the shooter (never half a name, never another realm), never a second time; a sum too small books nothing and
+-- says so. "Open again" undoes every booking. Which debts a sum pays is one rule for both sides (Debt.Next): the poster's
+-- book and the shooter's (RealmBounty.Incoming) lay the same gold on the same debts.
 --
 -- The receipt P (Sync.lua): after DEBT_PAID the payer's book tells guild and the shooter (whisper when he is a friend):
 -- key, payer (the sender, his own payment only), kill time, shooter, gold, way. The answer to a hello repeats the own
@@ -20,7 +21,8 @@
 --   DeathNoteDB.debts = { heard = { { key, by, to, t, g, how, at } } }  receipts of others heard: by = payer,
 --                       to = shooter; newest first, at most HEARD_MAX, DAYS days
 --   DeathNoteDB.claims[i].how, .pa, .rd (Claim.lua sanitizes): the way and time of the payment, the day reminded last
---   DeathNoteDB.earned[i].how, .pa: the way and time the poster named
+--   DeathNoteDB.earned[i].how, .pa: the way and time the poster named; .got, .as (RealmBounty.lua): gold that came in was
+--                       laid on this record, .as = on a guess
 --   DeathNoteDB.probe.debt     counters (sent and received, dropped per reason, bookings per way, API found)
 
 local ADDON, ns = ...
@@ -129,7 +131,7 @@ end
 local function claims()
   local Fe, RB = ns.Feud, ns.RealmBounty
   local list = Fe and Fe.Claims and Fe.Claims() or EMPTY
-  -- the debts of the realm bounties (via = "realm"; none while that part is off) stand in the same book
+  -- the debts of the realm bounties (via = "realm"; also after the player stopped taking part) stand in the same book
   local more = RB and RB.Claims() or EMPTY
   if #more == 0 then return list end
   local out = {}
@@ -206,8 +208,29 @@ function Debt.Pay(c, how)
   return Cl.Pay(c, how)
 end
 
+-- The debt that `gold` pays next, out of a list (claims or records between the same two people), and its place in the
+-- list: the one of exactly this sum, else the first one it covers. Among several: guild and friends before the bounties
+-- in reach (their times come from different clocks), the oldest first, then by key.
+local function before(a, b)
+  local x, y = a.via == "realm" and 1 or 0, b.via == "realm" and 1 or 0
+  if x ~= y then return x < y end
+  if a.t ~= b.t then return a.t < b.t end
+  return tostring(a.key) < tostring(b.key)
+end
+function Debt.Next(list, gold)
+  local best, at, exact
+  for i, c in ipairs(list) do
+    local g = math.max(0, math.floor(c.g))
+    if g <= gold then
+      local e = g == gold
+      if not best or (e and not exact) or (e == exact and before(c, best)) then best, at, exact = c, i, e end
+    end
+  end
+  return best, at
+end
+
 -- a payment of `gold` whole gold to `to` (as the player typed or the client named it) the way `how`: the open debts to
--- exactly that name, oldest first, as long as the gold covers each one. Returns the booked claims and, when nothing was
+-- exactly that name, in the order of Debt.Next, as long as the gold covers one. Returns the booked claims and, when nothing was
 -- booked though debts are open, the oldest one (the screen asks: "30g sent, 50g open: mark as paid?").
 -- prep = a claim the book prepared the letter for: it goes first.
 function Debt.Book(to, gold, how, prep)
@@ -235,19 +258,18 @@ function Debt.Book(to, gold, how, prep)
     end
     return booked, nil, "none"
   end
-  if type(prep) == "table" then
-    for i, c in ipairs(list) do
-      if c == prep then table.remove(list, i); table.insert(list, 1, c); break end
-    end
+  local left, ask = math.floor(gold), list[1]
+  local c, at
+  for i, x in ipairs(list) do
+    if x == prep then ask = x; if x.g <= left then c, at = x, i end; break end
   end
-  local left = math.floor(gold)
-  for _, c in ipairs(list) do
-    local g = math.max(0, math.floor(c.g))
-    if g <= left then
-      if Debt.Pay(c, how) then booked[#booked + 1] = c; left = left - g end
-    end
+  if not c then c, at = Debt.Next(list, left) end
+  while c do
+    table.remove(list, at)
+    if Debt.Pay(c, how) then booked[#booked + 1] = c; left = left - math.max(0, math.floor(c.g)) end
+    c, at = Debt.Next(list, left)
   end
-  if #booked == 0 then Debt.Count("book.short"); return booked, list[1], "short" end
+  if #booked == 0 then Debt.Count("book.short"); return booked, ask, "short" end
   Debt.Count("book." .. how, #booked)
   return booked, nil, nil, left
 end
@@ -374,6 +396,8 @@ local function applyShooter(ctx, m)
     x.pa = x.pa or now()
     ns:Fire("DEBT_RECEIVED", x, m.how)
   end
+  local RB = ns.RealmBounty
+  if RB and RB.Named then RB.Named(x) end   -- (gold that came in may have been laid on another record of this sum)
 end
 
 local function applyHeard(ctx, m)
@@ -437,7 +461,8 @@ function Debt.Remind(t)
   local out = {}
   local day = dayOf(t)
   for _, c in ipairs((Debt.Owed())) do
-    if c.via ~= "realm" and t - c.t >= Debt.REMIND_AGE and c.rd ~= day then out[#out + 1] = c end
+    -- (those of the bounties in reach have their own reminder, while that part runs)
+    if (c.via ~= "realm" or not (ns.Realm and ns.Realm.Enabled())) and t - c.t >= Debt.REMIND_AGE and c.rd ~= day then out[#out + 1] = c end
   end
   for _, c in ipairs(out) do c.rd = day end
   if #out > 0 then Debt.Count("remind", #out) end

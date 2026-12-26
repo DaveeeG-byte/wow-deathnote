@@ -12,7 +12,7 @@ test("B: only a running bounty with whole gold by somebody else, in time", funct
     no(c.B.Has(KEY), why)
     if why then eq(T.gruende(c, "B." .. why), 1, why) end
   end
-  rein("Taeter Lamm", { KEY, 50, t }, "self")
+  rein("Selbst Lob", { "Selbst-Lob", 50, t }, "self")     -- (not Taeter Lamm: whoever speaks on my side leaves the list)
   rein(B, { KEY, 50, t + 700 }, "future")
   rein(B, { KEY, 50, t - 7 * T.DAY }, "old")
   rein(B, { KEY, 0, t }, "gold"); c.B.Counters()

@@ -44,6 +44,7 @@ local C = {
   HOLD = 60,                             -- lockdown or battleground: look again
   REFUSE_WAIT = 30, REFUSE_MAX = 3, REFUSE_MOVE = 6, BLOCK_WAIT = 900,
   LETTER_DELAY = 60, LETTER = 4,         -- first round of repetitions after the join; statements per round
+  LEAVE_WAIT = 75,                       -- so long the last messages may take (a full minute's budget)
   LIVE_FOR = 1200,                       -- "live": somebody was heard in this time (longer than one round)
   BRAKE_FROM = 0.5, BRAKE_MAX = 16,      -- from this share of HEAR_ALL_PER_MIN on everybody sends less often
   MAX_SENDERS = 4000, RUNS = 5, WHISPER_NOTE = 5,
@@ -67,7 +68,8 @@ local loadMinute, loadNow, loadLast = 0, 0, 0
 local strikes, stated = {}, {}
 local whispered = {}     -- target -> GetTime of the last whisper
 local counters = {}
-local pump, tryJoin      -- (below)
+local pump, tryJoin, shutDown      -- (below)
+local leaving            -- the player stopped taking part: the last messages go out, then the channel is left
 
 local function gt() return Num(Call(_G.GetTime)) or 0 end
 local now = Realm.Now   -- one clock for the whole realm part
@@ -292,6 +294,7 @@ end
 
 -- on to the next name; after the last one a pause, then once more from the first
 local function advance(why)
+  if leaving then return shutDown() end
   leaveRoom()
   takeBack(why)
   count("move." .. why)
@@ -349,6 +352,7 @@ end
 -- gone = only the number is missing, no word from the game (a loading screen): back to the same name, however often
 local function dropped(gone)
   if not room then return end
+  if leaving then return shutDown() end
   room = nil
   count("left")
   takeBack("left")
@@ -416,9 +420,13 @@ end
 ---------------------------------------------------------------------------
 -- Sending: one queue, one message at a time, one timer
 ---------------------------------------------------------------------------
+local function leaveWhenDone()
+  if leaving then After(0, function() if leaving and #queue == 0 and #flights == 0 then shutDown() end end) end
+end
 local function finish(e, ok, why)
   if not ok then count("sendFailed") end
   if e.done then safe(e.done, ok, why) end
+  leaveWhenDone()
 end
 local function unqueue(e)
   for i = 1, #queue do if queue[i] == e then table.remove(queue, i); return end end
@@ -438,7 +446,7 @@ local function arrived(fl)
     refusals = 0
     if blocked then blocked = false; notify() end
   end
-  finish(fl.e, true)
+  finish(fl.e, true, fl.way)
 end
 
 -- The server does not let us send: first stay and listen (blocked), one message every C.BLOCK_WAIT finds out when it is
@@ -453,6 +461,7 @@ local function refused()
     holdTill = gt() + C.REFUSE_WAIT
     return advance("refused")
   end
+  if leaving then return shutDown() end
   holdTill = gt() + C.BLOCK_WAIT
   local first = not blocked
   blocked = true
@@ -552,7 +561,9 @@ function pump()
 end
 
 -- opt = { prio = "new" | "repeat", to = full name (a whisper; over the channel when the client refuses it), delay =
--- seconds, done = function(ok, why) once it is known whether it went out }. True: it waits in the queue. False and the
+-- seconds, done = function(ok, why) once it is known whether it went out (ok: why = "CHANNEL" | "WHISPER"), last = true: it
+-- still goes out when the player stops taking part, present = true: when the game says that he is not there it ends as
+-- done(false, "offline") instead of going over the channel }. True: it waits in the queue. False and the
 -- reason: off, kind, way (this kind is never personal), to, encode, long, blocked or full (no channel), queue.
 function Net.Send(kind, tbl, opt)
   if not running or not Realm.Enabled() then return false, "off" end
@@ -581,7 +592,7 @@ function Net.Send(kind, tbl, opt)
   end
   serial = serial + 1
   queue[#queue + 1] = { kind = kind, body = body, to = to, rep = rep, at = gt() + max(0, min(C.QUEUE_TTL, Num(opt.delay) or 0)),
-    n = serial, tries = 0, done = type(opt.done) == "function" and opt.done or nil }
+    n = serial, tries = 0, last = opt.last == true or nil, present = opt.present == true or nil, done = type(opt.done) == "function" and opt.done or nil }
   arm(0)   -- never within the caller's own work
   return true
 end
@@ -589,6 +600,11 @@ end
 ---------------------------------------------------------------------------
 -- Hearing
 ---------------------------------------------------------------------------
+-- was this player heard within the last `sec` seconds (this session)?
+function Net.Heard(name, sec)
+  local h = hears[Realm.SenderKey(name) or ""]
+  return h ~= nil and h.at ~= nil and gt() - h.at <= sec
+end
 function Net.Mute(sender, why)
   local key = Realm.SenderKey(sender)
   if not key or key == myKey() or Realm.Muted(sender) then return false end
@@ -644,6 +660,7 @@ local function hear(text, way, sender, chan)
     end
     return "echo"
   end
+  if leaving then return "leaving" end
   if Realm.Muted(sender) then return "muted" end
   local t = gt()
   local h = windowsOf(key, t)
@@ -673,7 +690,10 @@ local function hear(text, way, sender, chan)
   if fields then ok, tbl = pcall(spec.decode, fields) end
   if not ok or type(tbl) ~= "table" then strike(key, sender); return "broken" end
   if way == "CHANNEL" then lastHeard = t; Realm.NoteHeard() end
+  h.at = t
   count("heard." .. m.kind)
+  local H = ns.RealmHonor
+  if H and H.Seen then safe(H.Seen, key) end   -- (a thank you may wait for him)
   safe(spec.handle, sender, tbl, { level = m.level, side = m.side, whisper = way == "WHISPER" or m.to ~= nil, way = way })
   notify()
 end
@@ -743,6 +763,7 @@ local function onSystem(text)
       if ok and line == text then
         table.remove(flights, i)
         count("whisperRefused")
+        if e.present then return finish(e, false, "offline") end
         e.byChannel = true
         queue[#queue + 1] = e
         return arm(0)
@@ -882,7 +903,7 @@ local EVENTS = {
 }
 
 local function startUp(r)
-  running = true
+  running, leaving = true, nil
   epoch = epoch + 1
   net = Net.Sanitize(r.net, now())
   r.net = net
@@ -918,20 +939,40 @@ local function startUp(r)
   After(Realm.C.JOIN_DELAY, begin)
 end
 
-local function shutDown()
+function shutDown()
+  leaving = nil
+  local left = queue
+  for i = 1, #flights do left[#left + 1] = flights[i].e end
   leaveRoom()
   for i = 1, #C.NAMES do if channelId(C.NAMES[i]) then Call(api("LeaveChannelByName"), C.NAMES[i]) end end
   running = false
   epoch = epoch + 1
   for ev in pairs(EVENTS) do pcall(frame.UnregisterEvent, frame, ev) end
   queue, flights, stated, gaveUp, net, armedAt = {}, {}, {}, nil, nil, nil
+  for i = 1, #left do if left[i].last and left[i].done then safe(left[i].done, false, "off") end end
+end
+
+-- The player stopped taking part. What must still be said (opt.last: his bounties are taken back) goes out first, within
+-- the budget; nothing is heard any more, everything else is dropped. Without such a message, or without a way to send
+-- it, the channel is left at once.
+local function depart()
+  local keep = {}
+  for i = 1, #queue do if queue[i].last then keep[#keep + 1] = queue[i] end end
+  if #keep == 0 or not room or blocked then return shutDown() end
+  queue = keep
+  local mine = {}
+  leaving = mine
+  After(C.LEAVE_WAIT, function() if leaving == mine then shutDown() end end)
 end
 
 local function sync()
   local db = ns.Store and ns.Store.DB and ns.Store.DB()
   local r = type(db) == "table" and db.realm
   local want = type(r) == "table" and Realm.Enabled()
-  if want and not running then startUp(r) elseif not want and running then shutDown() end
+  if want then
+    leaving = nil   -- (back before the last message went out: he never left)
+    if not running then startUp(r) end
+  elseif running and not leaving then depart() end
 end
 ns:On("READY", sync)
 ns:On("REALM_STATE", sync)

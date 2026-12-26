@@ -30,7 +30,7 @@ test("switched off in the middle: silent; on again: everything is there", functi
   local b, a, _, net = T.drei(50)
   T.toetet(a); T.lauf()
   b.R.SetJoin(false)
-  eq(#b.D.Owed(), 0); no(b.B.Has(KEY))
+  eq(#b.D.Owed(), 1, "a debt stays a debt"); no(b.B.Has(KEY))
   local n = #net.of("B", b.full); T.lauf(5000); eq(#net.of("B", b.full), n)
   b.R.SetJoin(true); eq(#b.D.Owed(), 1)
 end)
