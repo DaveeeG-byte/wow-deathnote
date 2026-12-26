@@ -14,6 +14,8 @@
 - **Class colour in three places**: a bar at the right edge of a row, the name in the row's tooltip, the edge of the badge.
 - **Empty pages show the next step**: a button (enter a name, post a bounty, show all, House Rules, Wanted) where
   there is something to do.
+- **Wording**: the German alarm and the news of 1.10.0 say "ausgelobt" like the rest of the book (was "ausgesetzt"), and in
+  the tab Bounties your own bounty reads "von dir" (was "von du"), corrected in twelve languages.
 - The manual has a new chapter "Signs and photos"; one chat line after the update points to it (once per account).
 
 ### For testers

@@ -1425,7 +1425,7 @@ L.CHAT_NEWS_180 = "1.8.0 新功能：第四種封面{theme}，可在{rules} > {s
 L.TAB_BOUNTY = "賞金"  -- [max 16]
 L.VIEW_POSTED = "懸賞中"  -- [max 14]
 L.VIEW_CASHED = "已兌現"  -- [max 14]
-L.ACT_POST_BOUNTY = "發布懸賞"  -- [max 24]
+L.ACT_POST_BOUNTY = "設定賞金"  -- [max 24]
 L.ACT_TO_OWN_BOOK = "記入我的記仇本"  -- [max 30]
 L.BU_CHANGE = "修改你的"  -- [max 24]
 L.BU_TAKEBACK = "撤回你的"  -- [max 24]
@@ -1802,7 +1802,7 @@ L.MANUAL_REACH_5_HEAD = "榜單"  -- [max 14]
 L.MANUAL_REACH_5 = "{reach_avengers}顯示誰擊倒了通緝者。只有證人或已付的賞金證實的才算數。如果某次擒獲也替你報了仇，點擊「{av_thank}」。"
 -- <<< 2.0.0 reach avengers
 -- >>> 2.0.0 reach bounty
-L.REACHB_POST = "發布懸賞"  -- [max 20]
+L.REACHB_POST = "設定賞金"  -- [max 20]
 L.REACHB_ONLY_MOST = "公開賞金只能懸賞頭號通緝。"
 L.REACHB_PROMISE = "你承諾把{gold}給第一個殺死他的人。記仇本不會替你付錢。"
 L.REACHB_SEEN = "附近所有人都能看到你的名字、目標和金額。有效{days}天，可以加價，不能降價。"
