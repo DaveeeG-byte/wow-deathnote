@@ -76,4 +76,39 @@ test("1: answered, it is asked for once a day only", function()
   eq(asked(s), n)
 end)
 
+local P, R1 = "Nie Zahler", "Emil Rot"
+local function paid(a, name, t, b) F.forge(a, P, "Q", { name, KEY, t, b, 1, 50 }); return a end
+local function invented(W, a, n, t, b) for i = 1, n do paid(a, "Nie" .. string.char(96 + i) .. " Mand", t + i % 5, b); W.run(700) end end
+local function rep(a) local _, m = next(a.env.DeathNoteDB.realm.bounty.morale); return m.rep end
+local function board(a, name, t) F.forge(a, name, "A", { "Taeter Lamm", t, 1434, "WARRIOR", 0, "-" }) end
+
+test("2: the poster's word for a kill the shooter stated gets in though six invented names were first, and stays", function()
+  local W, X, a = F.world(1)
+  F.wanted(a)
+  local b = time()
+  F.forge(a, P, "B", { KEY, 50, b }); W.run(5)
+  board(a, R1, b + 2); W.run(5)
+  invented(W, a, 6, b + 10, b); eq(rep(a)["Emil-Rot"], nil)
+  paid(a, R1, b + 2, b); ok(rep(a)["Emil-Rot"], "the known shooter took a place")
+  paid(a, "Frida Blau", b + 2, b); eq(rep(a)["Frida-Blau"], nil, "an unknown one waits")
+  -- nor can another kill under his own name wash it out
+  paid(a, R1, b + 63, b)
+  invented(W, a, 9, b + 20, b); eq(rep(a)["Emil-Rot"].t, b + 2)
+  W.run(7.2 * F.DAY); F.forge(a, R1, "N", { P, KEY, b + 2, b })
+  eq(a.ns.RealmBounty.Counters()["drop.N.unproven"], nil)
+  -- six places, whatever is said
+  local n = 0; for _ in pairs(rep(a)) do n = n + 1 end; eq(n, 6)
+end)
+
+test("2: after two weeks an unknown one gives way to the next", function()
+  local W, X, a = F.world(1)
+  F.wanted(a)
+  local b = time()
+  F.forge(a, P, "B", { KEY, 50, b }); W.run(5)
+  invented(W, a, 6, b + 10, b); W.run(15 * F.DAY)
+  F.wanted(a); b = time()
+  F.forge(a, P, "B", { KEY, 50, b }); W.run(5)
+  paid(a, R1, b + 2, b); ok(rep(a)["Emil-Rot"])
+end)
+
 M.done("test_fixnachb200")

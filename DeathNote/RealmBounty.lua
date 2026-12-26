@@ -405,29 +405,56 @@ local function said(m, shooterKey, key, t)
   local w = m and m.rep[shooterKey]
   return w ~= nil and w.k == key and math.abs(w.t - t) < C.SAME
 end
+-- does this client know of the shooter's claim? He stated the kill himself for the board of the avengers (RealmHonor.lua)
+local function stated(shooterKey, key, t)
+  local r = ns.Store.DB().realm
+  local av = type(r) == "table" and type(r.honor) == "table" and type(r.honor.av) == "table" and r.honor.av[shooterKey]
+  for _, c in ipairs(type(av) == "table" and type(av.c) == "table" and av.c or EMPTY) do
+    if type(c) == "table" and c.k == key and finite(c.t) and math.abs(c.t - t) < C.SAME then return true end
+  end
+  return false
+end
+-- a word "paid" of the poster (morale.rep) to somebody this client knows as a shooter: by his statement, or because he
+-- said himself that he got the gold or not. A changed client can say it to any number of invented names
+local function known(m, shooterKey, key, t)
+  local p = m.paid[shooterKey]
+  return m.open[shooterKey] ~= nil or (p ~= nil and p.k == key and math.abs(p.t - t) < C.SAME) or stated(shooterKey, key, t)
+end
 -- notes a word about a poster: field = paid (received by the shooter) | rep (said by the poster) | open (not received).
 -- own = it is about a record of this account, which needs no proof
 local function note(owner, field, shooterKey, key, t, own)
   local m = moraleOf(owner, true)
   if not m then return end
-  local sure = field ~= "paid" or own or said(m, shooterKey, key, t)
+  local at = now()
+  local sure = own or field == "open" or (field == "paid" and said or known)(m, shooterKey, key, t)
   local n, have = 0, m[field][shooterKey]
   if have and have.q and not sure then return end   -- (a proven word never gives way to one without proof)
+  -- nor the word for a kill he stated, and has no gold for yet, to one for a kill nobody knows of
+  if have and field == "rep" and not sure and not said({ rep = m.paid }, shooterKey, have.k, have.t) and stated(shooterKey, have.k, have.t) then
+    return
+  end
   if not have then
-    -- full: the oldest goes, one without proof first and never for another without proof
+    -- full: the oldest goes, one without proof first and never for another without proof. "Paid" of the poster (rep)
+    -- needs no proof, there it is the one to an unknown shooter, and it gives way to another such only when it is so old
+    -- that he had the time to say "not received"
     local old
+    local function isLoose(s, w)
+      if field == "rep" then return not known(m, s, w.k, w.t) end
+      return field == "paid" and not w.q
+    end
     for s, w in pairs(m[field]) do
       n = n + 1
       local x = old and m[field][old]
-      local loose, xl = field == "paid" and not w.q, x and field == "paid" and not x.q
+      local loose, xl = isLoose(s, w), x and isLoose(old, x)
       if not x or (loose and not xl) or (loose == xl and w.t < x.t) then old = s end
     end
     if n >= C.SHOOTERS_MAX then
-      if not sure and m[field][old].q then return end
+      local x = m[field][old]
+      if not sure and (x.q or (field == "rep" and (not isLoose(old, x) or at - x.t < C.CLAIM_DAYS * DAY))) then return end
       m[field][old] = nil
     end
   end
-  m.at = now()
+  m.at = at
   m[field][shooterKey] = { t = t, k = key, q = field == "paid" and sure or nil }
   if field == "paid" then m.open[shooterKey] = nil end
   if field == "rep" then
