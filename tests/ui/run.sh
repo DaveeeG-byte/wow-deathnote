@@ -286,7 +286,7 @@ done
 # 2.0.0 hunts: the proofs of the hunt "bedienung" and those of the others about the tab in reach (what the fixer changed in
 # them stands in their heads)
 if [ "$src" = "$adir" ]; then
-  for t in tests/jagd200/bedienung_*.lua tests/jagd200/funktion_03_*.lua tests/jagd200/feature_07_*.lua tests/jagd200/nach_a_4[0145]_*.lua; do   # nach_a: the hunt after the fixes
+  for t in tests/jagd200/bedienung_*.lua tests/jagd200/funktion_03_*.lua tests/jagd200/feature_07_*.lua tests/jagd200/nach_a_4[0145]_*.lua tests/jagd200/nach_c_00_*.lua; do   # nach_a, nach_c: the hunts after the fixes
     out=$(luajit "$t" 2>&1) || { status=1; printf '%s\n' "$out" | grep "^ROT\|^FAIL\|^luajit\|error"; }
     printf '%s: %s\n' "$(basename "$t" .lua)" "$(printf '%s\n' "$out" | tail -1)"
   done

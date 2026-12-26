@@ -642,14 +642,15 @@ end
 
 -- Gold of `from` came in, for the waiting records of exactly that name. One letter pays one thing: the bounties of guild
 -- and friends take part too, by the rule the poster's book follows (Debt.Next). First come the records the poster named
--- as paid this way, then the others. Returns the number of records of this part that it paid.
+-- as paid this way, then the open ones, last those he named as paid another way.
+-- Returns the number of records of this part that it paid.
 function RB.Incoming(from, gold, how)
   local D = ns.Debt
   if not on() or not finite(gold) or not (D and D.Next) then return 0 end
   local ok, full = who(from)
   local _, mine = me()
   if not ok then return 0 end
-  local told, rest, gone, n, took = {}, {}, {}, 0, 0
+  local told, rest, late, gone, taken, n = {}, {}, {}, {}, {}, 0
   for _, x in ipairs(d.earned) do
     if x.owner == full and x.char == mine then
       if WAITING[x.state] then
@@ -659,17 +660,23 @@ function RB.Incoming(from, gold, how)
     end
   end
   for _, x in ipairs(guildEarned(full, mine)) do
-    local l = x.state == "paid" and (x.how == nil or x.how == how) and told or rest
+    -- (paid another way, as the poster says: no debt of his any more, so only what nothing else takes)
+    local l = x.state ~= "paid" and rest or (x.how == nil or x.how == how) and told or late
     l[#l + 1] = x
   end
-  local mixed = D.Mixed(told, rest)
-  for _, l in ipairs({ told, rest }) do
+  for _, l in ipairs({ told, rest, late }) do
+    -- the poster's book asks this of what he still owed when he sent the gold: what he named as paid and this gold did not
+    -- take was no longer among it
+    local mixed
+    if l == told then mixed = D.Mixed(told, rest) else mixed = D.Mixed(taken, rest) end
     local x, i = D.Next(l, gold, mixed)
     while x do
       table.remove(l, i)
-      took = took + 1
+      taken[#taken + 1] = x
       local guess = false
-      if l == rest then for _, y in ipairs(l) do if y.g == x.g then guess = true end end end
+      if l ~= told then
+        for _, o in ipairs({ rest, late }) do for _, y in ipairs(o) do if y.g == x.g then guess = true end end end
+      end
       gold = gold - floor(x.g)
       if x.via == "realm" then
         if RB.ConfirmReceived(x, how, guess) then n = n + 1 end
@@ -681,7 +688,7 @@ function RB.Incoming(from, gold, how)
   end
   -- It fits nothing that waits, but is exactly the gold of a bounty where somebody was first: the poster may have turned
   -- that one down since. A guess, nobody is told until he names it.
-  if took == 0 and #gone > 0 and RB.ConfirmReceived((D.Next(gone, gold)), how, true) then n = n + 1 end
+  if #taken == 0 and #gone > 0 and RB.ConfirmReceived((D.Next(gone, gold)), how, true) then n = n + 1 end
   return n
 end
 
